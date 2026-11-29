@@ -3,9 +3,21 @@
     "navLabel": "Alat belajar",
     "plan": "Rencana",
     "progress": "Progres",
+    "practice": "Latihan",
     "review": "Soal yang salah",
     "timer": "Timer",
-    "help": "Bantuan"
+    "help": "Bantuan",
+    "practiceHub": {
+      "title": "Latihan",
+      "intro": "Pilih topik untuk mengerjakan kuis, atau tinjau kembali soal yang pernah salah.",
+      "topicsHeading": "Topik kuis",
+      "takeQuiz": "Kerjakan kuis",
+      "questionCount": "{count} soal",
+      "noTopics": "Saat ini belum ada kuis yang sudah ditinjau.",
+      "missedHeading": "Soal yang salah",
+      "missedIntro": "Coba ulang soal yang pernah kamu jawab salah. Mengulang hanya untuk latihan dan tidak mengubah estimasi penguasaanmu.",
+      "openMissed": "Tinjau soal yang salah"
+    }
   },
   "progress": {
     "title": "Progresmu",

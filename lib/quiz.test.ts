@@ -13,6 +13,7 @@ vi.mock("@/lib/db", () => ({
       fixture.selectedColumns = columns;
       const builder = {
         from: () => builder,
+        innerJoin: () => builder,
         where: () => Promise.resolve(fixture.rows),
       };
       return builder;
@@ -20,8 +21,9 @@ vi.mock("@/lib/db", () => ({
   },
 }));
 
-import { getQuizQuestionsForTopic } from "./quiz";
+import { getAvailableQuizTopics, getQuizQuestionsForTopic } from "./quiz";
 import { quizQuestions } from "./db/schema";
+import { getPlannerTopicIds } from "./syllabus";
 
 beforeEach(() => {
   fixture.selectedColumns = null;
@@ -59,6 +61,82 @@ describe("public quiz question read (answer-key privacy)", () => {
   });
 });
 
+describe("available quiz topic discovery", () => {
+  it("counts only parseable questions on primary-syllabus topics and exposes no question content", async () => {
+    const astronomySyllabusTopicId = getPlannerTopicIds("astronomy")[0]!;
+    const physicsSyllabusTopicId = getPlannerTopicIds("physics")[0]!;
+    fixture.rows = [
+      {
+        topicId: "astronomy-topic",
+        subject: "astronomy",
+        syllabusTopicId: astronomySyllabusTopicId,
+        order: 2,
+        content: { type: "single_choice", choices: ["a", "b"] },
+      },
+      {
+        topicId: "astronomy-topic",
+        subject: "astronomy",
+        syllabusTopicId: astronomySyllabusTopicId,
+        order: 2,
+        content: { type: "numeric_response", unit: "au" },
+      },
+      {
+        topicId: "astronomy-topic",
+        subject: "astronomy",
+        syllabusTopicId: astronomySyllabusTopicId,
+        order: 2,
+        content: { type: "essay" },
+      },
+      {
+        topicId: "legacy-topic",
+        subject: "astronomy",
+        syllabusTopicId: "not-in-the-primary-syllabus",
+        order: 1,
+        content: { type: "single_choice", choices: ["a", "b"] },
+      },
+      {
+        topicId: "physics-topic",
+        subject: "physics",
+        syllabusTopicId: physicsSyllabusTopicId,
+        order: 1,
+        content: { type: "true_false_set", statements: ["a", "b", "c"] },
+      },
+    ];
+
+    const topics = await getAvailableQuizTopics();
+    expect(topics).toEqual([
+      {
+        subject: "physics",
+        topicId: "physics-topic",
+        syllabusTopicId: physicsSyllabusTopicId,
+        order: 1,
+        questionCount: 1,
+      },
+      {
+        subject: "astronomy",
+        topicId: "astronomy-topic",
+        syllabusTopicId: astronomySyllabusTopicId,
+        order: 2,
+        questionCount: 2,
+      },
+    ]);
+    expect(Object.values(fixture.selectedColumns ?? {})).not.toContain(quizQuestions.answerKey);
+    expect(Object.keys(fixture.selectedColumns ?? {}).sort()).toEqual([
+      "content",
+      "order",
+      "subject",
+      "syllabusTopicId",
+      "topicId",
+    ]);
+    expect(JSON.stringify(topics)).not.toContain("content");
+  });
+
+  it("returns no quiz choices when there are no eligible questions", async () => {
+    fixture.rows = [];
+    await expect(getAvailableQuizTopics()).resolves.toEqual([]);
+  });
+});
+
 // Static guard: the client-side quiz components and the public read module must
 // never mention the server-only answer key.
 describe("client quiz code does not touch answer-key material", () => {
@@ -74,6 +152,6 @@ describe("client quiz code does not touch answer-key material", () => {
     // (RevealedAnswer fields such as truthValues are fine in components: they
     // only ever hold a value the server returned AFTER submission.)
     expect(code).not.toMatch(/answerKey|answer_key/);
-    if (!file.endsWith("lib/quiz.ts")) expect(code).not.toMatch(/@\/lib\/db/);
+    if (file !== join(root, "lib/quiz.ts")) expect(code).not.toMatch(/@\/lib\/db/);
   });
 });

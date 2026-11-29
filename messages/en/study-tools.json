@@ -3,9 +3,21 @@
     "navLabel": "Study tools",
     "plan": "Plan",
     "progress": "Progress",
+    "practice": "Practice",
     "review": "Missed questions",
     "timer": "Timer",
-    "help": "Help"
+    "help": "Help",
+    "practiceHub": {
+      "title": "Practice",
+      "intro": "Choose a topic to take a quiz, or revisit questions you have missed.",
+      "topicsHeading": "Quiz topics",
+      "takeQuiz": "Take a quiz",
+      "questionCount": "{count, plural, one {# question} other {# questions}}",
+      "noTopics": "There are no reviewed quizzes available right now.",
+      "missedHeading": "Missed questions",
+      "missedIntro": "Retry questions you answered incorrectly. Retries are practice and do not change your mastery estimate.",
+      "openMissed": "Review missed questions"
+    }
   },
   "progress": {
     "title": "Your progress",
