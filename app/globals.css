@@ -775,7 +775,10 @@ html[data-nav-open="true"] .neutrino-dock {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
 }
-.nt-unfold { animation: nt-unfold 180ms steps(3, end) 1 both; }
+/* `backwards`, not `both`: with `both` the last keyframe (an inset(0) clip) was
+   kept for ever, and a clip-path cuts off everything painted outside the box,
+   which is exactly where the hard shadow and the outline of the shell live. */
+.nt-unfold { animation: nt-unfold 180ms steps(3, end) 1 backwards; }
 /* The pixel punctuation glyph: a notched chip with a hard shadow. */
 .nt-glyph {
   box-shadow:
@@ -956,4 +959,254 @@ html[data-nav-open="true"] .neutrino-dock {
 .nt-pixel *::-webkit-scrollbar-corner { background: hsl(var(--muted)); }
 @supports not selector(::-webkit-scrollbar) {
   .nt-pixel * { scrollbar-width: thin; scrollbar-color: hsl(var(--foreground)) hsl(var(--muted)); }
+}
+
+/* ===========================================================================
+   Neutrino pixel style, "Aero" window chrome.
+
+   The panel is a small Windows 7 window in the project's colours: a glass title
+   bar with a hard-stepped gloss (two bands and a pair of diagonal reflections,
+   no smooth gradient, so it stays pixel), glass side and bottom frames, a flat
+   client area, and a joined group of caption buttons (Minimise, Maximise or
+   Restore, Close) hanging from the top-right corner. Close is the red one;
+   here that red is cherenkov-pink. Every colour is a palette value (comments
+   give the ratios). Light and dark both have a full set, because the window
+   sits on the page, not on the mascot's always-dark plate.
+
+   Contrast, light:  title ink on the gloss 14.2:1, on the lower band 10.5:1; the
+   dimmed status text (blue-900) 8.4:1 / 6.2:1. Min/Max glyph ink on blue-100
+   14.1, on blue-300 10.5, hovered on blue-500 7.3, pressed cream on blue-800
+   6.0. Close glyph cream on pink-400 3.0 (a graphic needs 3), on pink-600 5.2,
+   hovered on pink-500 4.1 / pink-700 7.0, pressed on pink-800 9.6.
+   Dark:  title cream on the bands 10.7 / 13.2, status (blue-300) 7.3 / 9.0.
+   Min/Max glyph cream on 9.1 / 10.7, hovered on blue-700 3.9 / blue-800 6.0.
+   Close glyph cream on pink-700 7.0 / pink-800 9.6, hovered on pink-500 4.1.
+   =========================================================================== */
+:root {
+  --aero-line: #0b2436; /* cherenkov-ink: the 2px outline, like the rest of the pixel skin */
+  --aero-hi: rgb(239 255 251 / 0.75); /* cherenkov-cream, the 1px inner highlight */
+  --aero-base: #97dcf6; /* cherenkov-blue-300: the frame under the title bar */
+  --aero-band-top: #cbeaf6; /* cherenkov-blue-200 */
+  --aero-band-bottom: #97dcf6; /* cherenkov-blue-300 */
+  --aero-gloss: rgb(239 255 251 / 0.55); /* cream over the top band */
+  --aero-sheen: rgb(239 255 251 / 0.3);
+  --aero-title: #0b2436; /* cherenkov-ink */
+  --aero-title-dim: #0b4c65; /* cherenkov-blue-900 */
+  --aero-glow: rgb(239 255 251 / 0.85);
+  --aero-sel-top: #e8f3f8; /* blue-100 */
+  --aero-sel-bottom: #cbeaf6; /* blue-200 */
+  --aero-sel-fg: #0b2436;
+  /* Caption buttons: top half, bottom half, glyph, glyph shadow. */
+  --cap-top: #e8f3f8;
+  --cap-bottom: #97dcf6;
+  --cap-fg: #0b2436;
+  --cap-shadow: rgb(239 255 251 / 0.8);
+  --cap-hover-top: #effffb;
+  --cap-hover-bottom: #20bcf8; /* blue-500 */
+  --cap-active-top: #0c698d; /* blue-800 */
+  --cap-active-bottom: #0b4c65; /* blue-900 */
+  --cap-active-fg: #effffb;
+  --cap-close-top: #ed647f; /* pink-400 */
+  --cap-close-bottom: #d2183d; /* pink-600 */
+  --cap-close-fg: #effffb;
+  --cap-close-shadow: rgb(94 18 33 / 0.6); /* pink-900 */
+  --cap-close-hover-top: #e73155; /* pink-500 */
+  --cap-close-hover-bottom: #aa1835; /* pink-700 */
+  --cap-close-active-top: #83162c; /* pink-800 */
+  --cap-close-active-bottom: #5e1221; /* pink-900 */
+  --cap-glow: #f3ced5; /* pink-200, the hover rim on Close */
+  --cap-ring-a: #0b2436;
+  --cap-ring-b: #effffb;
+}
+.dark {
+  --aero-line: #effffb; /* cherenkov-cream */
+  --aero-hi: rgb(151 220 246 / 0.35); /* blue-300 */
+  --aero-base: #0f3049; /* the dark card colour */
+  --aero-band-top: #184058;
+  --aero-band-bottom: #0f3049;
+  --aero-gloss: rgb(239 255 251 / 0.1);
+  --aero-sheen: rgb(151 220 246 / 0.12);
+  --aero-title: #effffb;
+  --aero-title-dim: #97dcf6; /* blue-300 */
+  --aero-glow: #0b2436;
+  --aero-sel-top: #0c698d; /* blue-800 */
+  --aero-sel-bottom: #0b4c65; /* blue-900 */
+  --aero-sel-fg: #effffb;
+  --cap-top: #1f4a66;
+  --cap-bottom: #184058;
+  --cap-fg: #effffb;
+  --cap-shadow: rgb(11 36 54 / 0.8);
+  --cap-hover-top: #0a88b8; /* blue-700 */
+  --cap-hover-bottom: #0c698d; /* blue-800 */
+  --cap-active-top: #0b2436;
+  --cap-active-bottom: #071a29;
+  --cap-active-fg: #effffb;
+  --cap-close-top: #aa1835; /* pink-700 */
+  --cap-close-bottom: #83162c; /* pink-800 */
+  --cap-close-shadow: rgb(11 36 54 / 0.7);
+  --cap-close-hover-top: #e73155; /* pink-500 */
+  --cap-close-hover-bottom: #d2183d; /* pink-600 */
+  --cap-close-active-top: #5e1221;
+  --cap-close-active-bottom: #5e1221;
+  --cap-glow: #f3ced5;
+}
+
+/* The window itself: a 2px notched outline and a hard shadow, outside the box
+   (no clip-path, so nothing is cut). The glass is the panel's own background. */
+.nt-shell {
+  border-width: 0;
+  border-radius: 0;
+  background: var(--aero-base);
+  box-shadow:
+    0 -2px 0 0 var(--aero-line), 0 2px 0 0 var(--aero-line),
+    -2px 0 0 0 var(--aero-line), 2px 0 0 0 var(--aero-line),
+    6px 6px 0 0 hsl(var(--foreground) / 0.3);
+}
+.nt-shell[data-window="maximised"] {
+  box-shadow:
+    0 -2px 0 0 var(--aero-line), 0 2px 0 0 var(--aero-line),
+    -2px 0 0 0 var(--aero-line), 2px 0 0 0 var(--aero-line);
+}
+
+.nt-pixel.nt-panel {
+  --aero-frame: 6px;
+  /* Title bar: a hard-stepped gloss over two bands, then two diagonal
+     reflections, all 40px tall; below it the plain frame colour. */
+  background:
+    linear-gradient(115deg, transparent 0 58%, var(--aero-sheen) 58% 70%, transparent 70% 78%, var(--aero-sheen) 78% 84%, transparent 84%) 0 0 / 100% 40px no-repeat,
+    linear-gradient(180deg, var(--aero-gloss) 0 50%, transparent 50%) 0 0 / 100% 40px no-repeat,
+    linear-gradient(180deg, var(--aero-band-top) 0 50%, var(--aero-band-bottom) 50%) 0 0 / 100% 40px no-repeat,
+    var(--aero-base);
+  box-shadow: inset 0 0 0 1px var(--aero-hi);
+  color: hsl(var(--foreground));
+}
+
+.nt-pixel .nt-header {
+  min-height: 40px;
+  padding: 0 0 0 8px;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--aero-title);
+}
+.nt-pixel .nt-header .nt-avatar { width: 28px; height: 28px; }
+/* Name, then the status after it on the same line, like "Document - Word". */
+.nt-pixel .nt-header .nt-title { display: flex; align-items: baseline; gap: 0.5rem; }
+.nt-pixel .nt-header .nt-title > p:first-child { flex: none; font-weight: 700; color: var(--aero-title); text-shadow: 1px 1px 0 var(--aero-glow); }
+.nt-pixel .nt-header .nt-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--aero-title-dim); text-shadow: 1px 1px 0 var(--aero-glow); }
+.nt-pixel .nt-header-actions { align-self: stretch; align-items: flex-start; gap: 0; }
+
+/* Everything under the title bar sits in a flat client area, inset into the glass. */
+.nt-pixel .nt-client {
+  margin: 0 var(--aero-frame) var(--aero-frame);
+  background: hsl(var(--background));
+  box-shadow: 0 0 0 1px var(--aero-line);
+}
+.nt-pixel[data-window="minimised"] .nt-header { align-self: stretch; }
+
+/* Command bar and selection, in the Explorer way: a two-tone strip, and a
+   selected item that is a light-blue (dark: deep-blue) glass tile. */
+.nt-pixel .nt-tabs { background: linear-gradient(180deg, hsl(var(--card)) 0 50%, hsl(var(--muted)) 50% 100%); }
+.nt-pixel .nt-tab[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--aero-sel-top) 0 50%, var(--aero-sel-bottom) 50% 100%);
+  color: var(--aero-sel-fg);
+  box-shadow: var(--nt-edge);
+}
+
+/* Pop-out ("Float") button: a small glass tile, not a caption button. */
+.nt-pixel .nt-header .nt-tool {
+  height: 28px;
+  min-height: 0;
+  margin: 3px 8px 0 0;
+  padding: 0 4px;
+  background: linear-gradient(180deg, var(--cap-top) 0 50%, var(--cap-bottom) 50% 100%);
+  color: var(--cap-fg);
+}
+.nt-pixel .nt-header .nt-tool:hover { background: linear-gradient(180deg, var(--cap-hover-top) 0 50%, var(--cap-hover-bottom) 50% 100%); color: var(--cap-fg); }
+
+/* ---- Caption buttons -------------------------------------------------------
+   One joined group, 1px apart, hanging from the top edge (1px of glass above it
+   shows its outline). Min and Max are 32px wide, Close 48px: Close is the wide
+   one, as on Windows. 24px tall; 36px for touch. */
+.nt-pixel .nt-caption {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 2px 6px 0 0;
+  box-shadow:
+    0 -1px 0 0 var(--aero-line), 0 1px 0 0 var(--aero-line),
+    -1px 0 0 0 var(--aero-line), 1px 0 0 0 var(--aero-line);
+}
+.nt-pixel .nt-header .nt-caption button.nt-cap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--aero-line);
+  background: linear-gradient(180deg, var(--cap-top) 0 50%, var(--cap-bottom) 50% 100%);
+  color: var(--cap-fg);
+  box-shadow: none;
+  cursor: default;
+}
+.nt-pixel .nt-header .nt-caption button.nt-cap:first-child { border-left: 0; }
+.nt-pixel .nt-header .nt-caption button.nt-cap-close {
+  width: 48px;
+  background: linear-gradient(180deg, var(--cap-close-top) 0 50%, var(--cap-close-bottom) 50% 100%);
+  color: var(--cap-close-fg);
+}
+.nt-pixel .nt-cap-glyph { display: block; filter: drop-shadow(1px 1px 0 var(--cap-shadow)); }
+.nt-pixel .nt-cap-close .nt-cap-glyph { filter: drop-shadow(1px 1px 0 var(--cap-close-shadow)); }
+
+.nt-pixel .nt-header .nt-caption button.nt-cap:hover {
+  background: linear-gradient(180deg, var(--cap-hover-top) 0 50%, var(--cap-hover-bottom) 50% 100%);
+  color: var(--cap-fg);
+}
+.nt-pixel .nt-header .nt-caption button.nt-cap-close:hover {
+  background: linear-gradient(180deg, var(--cap-close-hover-top) 0 50%, var(--cap-close-hover-bottom) 50% 100%);
+  color: var(--cap-close-fg);
+  box-shadow: inset 0 0 0 1px var(--cap-glow);
+}
+/* Pressed: darker, and the glyph sits one unit lower. No transform, so the
+   button never moves out from under the pointer. */
+.nt-pixel .nt-header .nt-caption button.nt-cap:active:not(:disabled) {
+  transform: none;
+  background: linear-gradient(180deg, var(--cap-active-top) 0 50%, var(--cap-active-bottom) 50% 100%);
+  color: var(--cap-active-fg);
+}
+.nt-pixel .nt-header .nt-caption button.nt-cap-close:active:not(:disabled) {
+  background: linear-gradient(180deg, var(--cap-close-active-top) 0 50%, var(--cap-close-active-bottom) 50% 100%);
+  color: var(--cap-close-fg);
+}
+.nt-pixel .nt-caption button.nt-cap:active:not(:disabled) .nt-cap-glyph { transform: translate(0, var(--px)); }
+/* Minimise while already rolled up: present but inert. */
+.nt-pixel .nt-caption button.nt-cap[aria-disabled="true"] { background: linear-gradient(180deg, var(--cap-top) 0 50%, var(--cap-bottom) 50% 100%); color: var(--cap-fg); }
+.nt-pixel .nt-caption button.nt-cap[aria-disabled="true"] .nt-cap-glyph { opacity: 0.45; }
+/* Focus: a two-tone ring inside the button (cream, then ink), so it shows on
+   the pale buttons and on the pink one, and never overlaps a neighbour. */
+.nt-pixel .nt-header .nt-caption button.nt-cap:focus-visible {
+  outline: 2px solid var(--cap-ring-a);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px var(--cap-ring-b);
+}
+.nt-pixel .nt-header .nt-tool:focus-visible { outline-offset: -3px; }
+
+@media (pointer: coarse) {
+  .nt-pixel .nt-header .nt-caption button.nt-cap { width: 44px; height: 36px; }
+  .nt-pixel .nt-header .nt-caption button.nt-cap-close { width: 56px; }
+  .nt-pixel .nt-header .nt-tool { height: 36px; min-width: 36px; margin-top: 2px; }
+}
+
+/* High contrast: the system colours replace the glass. */
+@media (forced-colors: active) {
+  .nt-pixel.nt-panel, .nt-shell { background: Canvas; box-shadow: none; }
+  .nt-shell { border: 2px solid CanvasText; }
+  .nt-pixel .nt-header .nt-caption button.nt-cap,
+  .nt-pixel .nt-header .nt-tool { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; forced-color-adjust: none; }
+  .nt-pixel .nt-cap-glyph { filter: none; }
+  .nt-pixel .nt-header .nt-caption button.nt-cap:focus-visible { outline: 2px solid Highlight; }
+  .nt-pixel .nt-client { box-shadow: none; border: 1px solid CanvasText; }
 }

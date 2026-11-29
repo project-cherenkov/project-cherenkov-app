@@ -9,6 +9,12 @@
     "unsupported": "The floating companion needs a recent desktop Chrome browser with Document Picture-in-Picture support.",
     "subtitle": "Your study companion",
     "close": "Close companion",
+    "window": {
+      "group": "Window controls",
+      "minimise": "Minimise",
+      "maximise": "Maximise",
+      "restore": "Restore"
+    },
     "tools": "Companion tools",
     "timerTab": "Study timer",
     "signInTitle": "Sign in to use AI chat",

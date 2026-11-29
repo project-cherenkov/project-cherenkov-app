@@ -10,6 +10,7 @@ import { ManifoldMascot, type MascotMood } from "@/components/study/manifold-mas
 import { CompanionTrail } from "@/components/study/companion-trail";
 import { NtIcon, NtStyleProvider } from "@/components/study/nt-icon";
 import { NeutrinoGlyph, type GlyphKind } from "@/components/study/neutrino-glyph";
+import { NtWindowControls, type NtWindowState } from "@/components/study/neutrino-window-controls";
 import { CompanionPreferences } from "@/components/study/companion-preferences";
 import { NeutrinoFaq } from "@/components/study/neutrino-faq";
 import { NeutrinoChatList } from "@/components/study/neutrino-chat-list";
@@ -35,6 +36,7 @@ import {
   DEFAULT_DOCK_POSITION,
   DOCK_MARGIN,
   MIN_PANEL_SIZE,
+  MINIMISED_PANEL_HEIGHT,
   clampPixels,
   keyboardResize,
   parseStoredPanelSize,
@@ -43,6 +45,7 @@ import {
   placePanel,
   positionToPixels,
   resizeFrame,
+  windowFrame,
   type DockPosition,
   type PanelEdge,
   type PanelFrame,
@@ -140,6 +143,10 @@ function CompanionPanel({
   onResetPanelSize,
   onResetAll,
   onHideUntilReload,
+  windowState,
+  onMinimise,
+  onMaximise,
+  onRestore,
 }: {
   name: string;
   signedIn: boolean;
@@ -174,6 +181,11 @@ function CompanionPanel({
   onResetPanelSize?: () => void;
   onResetAll?: () => void;
   onHideUntilReload?: () => void;
+  /** Pixel style only: the window state and its handlers. Left out in the Picture-in-Picture window, which has its own OS frame. */
+  windowState?: NtWindowState;
+  onMinimise?: () => void;
+  onMaximise?: () => void;
+  onRestore?: () => void;
 }) {
   const t = useTranslations("companion");
   const [tab, setTab] = useState<"ask" | "timer" | "settings">("ask");
@@ -310,6 +322,9 @@ function CompanionPanel({
   }
 
   const statusText = tab !== "ask" ? t("subtitle") : pixel ? (mode === "ai" && aiEnabled ? t("statusAi") : t("statusFaq")) : mode === "ai" && aiEnabled ? t("subtitleAi") : t("subtitleFaq");
+  // The window controls exist in the pixel style, and only where the panel is a
+  // window of ours (not the Picture-in-Picture window, which has an OS frame).
+  const captions = pixel && windowState !== undefined && onMinimise !== undefined;
   const canTryPersonalKey = !ownKey && (error === "provider_quota" || error === "provider_unavailable" || error === "configuration" || error === "cherenkov_limit");
 
   return (
@@ -318,11 +333,19 @@ function CompanionPanel({
     // .nt-panel scrolls as a last resort when even the tight tier cannot fit.
     <NtStyleProvider value={chatStyle}>
     <div className={`nt-container relative ${embedded ? "h-full" : "h-screen"}`}>
-    <div data-style={chatStyle} className={`nt-panel ${pixel ? "nt-pixel" : ""} flex h-full flex-col overflow-y-auto bg-background text-foreground`}>
-      <header className="nt-header flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
+    <div data-style={chatStyle} data-window={captions ? windowState : undefined} className={`nt-panel ${pixel ? "nt-pixel" : ""} flex h-full flex-col overflow-hidden bg-background text-foreground`}>
+      <header
+        // A double-click on the title bar maximises, or restores, like a desktop window.
+        onDoubleClick={captions ? (event) => {
+          if ((event.target as HTMLElement).closest("button")) return;
+          if (windowState === "normal") onMaximise?.();
+          else onRestore?.();
+        } : undefined}
+        className="nt-header flex shrink-0 items-center justify-between border-b border-border px-4 py-3"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <span className="nt-avatar nt-frame flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full">
-            <ManifoldMascot size={36} mood={mascot} lite />
+            <ManifoldMascot size={captions ? 28 : 36} mood={mascot} lite />
           </span>
           <div className="nt-title min-w-0">
             <p className="nt-font truncate text-sm font-semibold">{name}</p>
@@ -331,19 +354,34 @@ function CompanionPanel({
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="nt-header-actions flex items-center gap-1">
           {openFloating ? (
-            <button type="button" onClick={openFloating} className="inline-flex h-11 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("openFloating")} title={t("openFloating")}>
+            <button type="button" onClick={openFloating} className="nt-tool inline-flex h-11 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("openFloating")} title={t("openFloating")}>
               <NtIcon name="external" className="h-4 w-4" />
               <span className="hidden min-[360px]:inline">{t("floatingShort")}</span>
             </button>
           ) : null}
-          <button type="button" onClick={close} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted" aria-label={t("close")}>
-            <NtIcon name="close" className="h-4 w-4" />
-          </button>
+          {captions ? (
+            <NtWindowControls
+              state={windowState}
+              onMinimise={() => onMinimise?.()}
+              onMaximise={() => onMaximise?.()}
+              onRestore={() => onRestore?.()}
+              onClose={close}
+              labels={{ group: t("window.group"), minimise: t("window.minimise"), maximise: t("window.maximise"), restore: t("window.restore"), close: t("close") }}
+            />
+          ) : (
+            <button type="button" onClick={close} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted" aria-label={t("close")}>
+              <NtIcon name="close" className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </header>
 
+      {/* Everything under the title bar scrolls as one when even the tight tier
+          cannot fit, so the title bar (and the window controls in it) never
+          scroll out of reach. */}
+      <div className={`nt-client min-h-0 flex-1 flex-col overflow-y-auto ${windowState === "minimised" && captions ? "hidden" : "flex"}`}>
       {floatingUnsupported ? <p role="status" className="nt-frame shrink-0 border-b border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{t("unsupported")}</p> : null}
 
       <nav aria-label={t("tools")} className="nt-tabs grid shrink-0 grid-cols-3 gap-1 border-b border-border p-2">
@@ -544,6 +582,7 @@ function CompanionPanel({
           )}
         </>
       </div>
+      </div>
     </div>
       {aiNoticeOpen ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-background/90 p-4" role="dialog" aria-modal="true" aria-labelledby="neutrino-ai-notice-title">
@@ -596,6 +635,8 @@ export function InPageNeutrino() {
   const [pipRoot, setPipRoot] = useState<HTMLDivElement | null>(null);
   const [floatingUnsupported, setFloatingUnsupported] = useState(false);
   const [aiNoticeOpen, setAiNoticeOpen] = useState(false);
+  // Pixel style only. Never saved: the panel always opens as a normal window.
+  const [windowState, setWindowState] = useState<NtWindowState>("normal");
 
   const [hiddenForNow, setHiddenForNow] = useState(false);
   const [fellBack, setFellBack] = useState(false);
@@ -703,6 +744,11 @@ export function InPageNeutrino() {
     if (!showDock || hiddenForNow) setOpen(false);
   }, [showDock, hiddenForNow]);
 
+  // However the panel closed, it opens as a normal window next time.
+  useEffect(() => {
+    if (!open) setWindowState("normal");
+  }, [open]);
+
   useEffect(() => {
     if (!open && !pipWindow) return;
     if (driftTimer.current !== null) window.clearTimeout(driftTimer.current);
@@ -745,6 +791,7 @@ export function InPageNeutrino() {
 
   function closePanel() {
     restoreFocus.current = true;
+    setWindowState("normal");
     setOpen(false);
     setOpenAnchor(null);
     pauseDriftForCooldown();
@@ -1069,6 +1116,7 @@ export function InPageNeutrino() {
       companionWindow.document.body.replaceChildren(root);
       setPipRoot(root);
       setPipWindow(companionWindow);
+      setWindowState("normal");
       setOpen(false);
     } catch {
       setFloatingUnsupported(true);
@@ -1079,7 +1127,12 @@ export function InPageNeutrino() {
   const placement = open ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}) : null;
   const sheetOpen = placement?.mode === "sheet";
   sheetOpenRef.current = sheetOpen;
-  const frame: PanelFrame | null = placement?.mode === "floating" ? (liveFrame ?? placement) : null;
+  // The window state only exists in the pixel style (that is where the controls
+  // are), so switching to smooth from Settings can never strand a rolled-up panel.
+  const win: NtWindowState = prefs.style === "pixel" ? windowState : "normal";
+  const normalFrame: PanelFrame | null = placement?.mode === "floating" ? (liveFrame ?? placement) : null;
+  const frame: PanelFrame | null =
+    normalFrame && placement?.mode === "floating" ? windowFrame(normalFrame, win, placement.freeVertical, viewport) : normalFrame;
 
   // Pixel punctuation beside the mascot (pixel style only). Decorative: the
   // panel's status text stays authoritative.
@@ -1107,12 +1160,18 @@ export function InPageNeutrino() {
           }}
           className={
             placement.mode === "sheet"
-              ? "fixed inset-x-2 bottom-2 z-50 h-[min(36rem,calc(100dvh-1rem))] focus:outline-none"
+              ? win === "maximised" ? "fixed inset-2 z-50 focus:outline-none"
+              : win === "minimised" ? "fixed inset-x-2 bottom-2 z-50 focus:outline-none"
+              : "fixed inset-x-2 bottom-2 z-50 h-[min(36rem,calc(100dvh-1rem))] focus:outline-none"
               : "fixed z-50 focus:outline-none"
           }
-          style={frame ? { left: frame.left, top: frame.top, width: frame.width, height: frame.height } : undefined}
+          style={
+            frame ? { left: frame.left, top: frame.top, width: frame.width, height: frame.height }
+            : placement.mode === "sheet" && win === "minimised" ? { height: MINIMISED_PANEL_HEIGHT }
+            : undefined
+          }
         >
-          <div className={`${prefs.style === "pixel" ? "nt-shell nt-unfold " : ""}h-full overflow-hidden rounded-xl border border-border bg-background shadow-2xl`}>
+          <div data-window={prefs.style === "pixel" ? win : undefined} className={`${prefs.style === "pixel" ? "nt-shell nt-unfold " : ""}h-full overflow-hidden rounded-xl border border-border bg-background shadow-2xl`}>
             <CompanionPanel
               name={prefs.name}
               signedIn={signedIn}
@@ -1146,10 +1205,14 @@ export function InPageNeutrino() {
               onResetPanelSize={placement.mode === "floating" ? () => savePanelSize(null) : undefined}
               onResetAll={resetAllLayout}
               onHideUntilReload={() => { closePanel(); hideUntilReload(); }}
+              windowState={win}
+              onMinimise={() => setWindowState("minimised")}
+              onMaximise={() => setWindowState("maximised")}
+              onRestore={() => setWindowState("normal")}
             />
           </div>
 
-          {placement.mode === "floating" && frame ? (
+          {placement.mode === "floating" && frame && win === "normal" ? (
             <ResizeHandles
               frame={frame}
               freeHorizontal={placement.freeHorizontal}
@@ -1217,7 +1280,7 @@ export function InPageNeutrino() {
           data-paused={driftPaused ? "true" : "false"}
           data-open={open ? "true" : "false"}
           data-motion-reset={resetMotion ? "true" : "false"}
-          hidden={sheetOpen}
+          hidden={sheetOpen || win === "maximised"}
           style={{ left: px.left, top: px.top, width: size, height: size }}
         >
           {introVisible && !open ? (

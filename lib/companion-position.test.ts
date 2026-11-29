@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   DOCK_MARGIN,
+  MAXIMISED_INSET,
   MIN_PANEL_SIZE,
+  MINIMISED_PANEL_HEIGHT,
   PANEL_CHROME_TIGHT,
   PANEL_CONTENT_FLOOR,
   PANEL_MARGIN,
@@ -16,6 +18,7 @@ import {
   placePanel,
   positionToPixels,
   resizeFrame,
+  windowFrame,
   type PanelFrame,
 } from "./companion-position";
 
@@ -273,5 +276,45 @@ describe("parseStoredPanelSize", () => {
     expect(parseStoredPanelSize('{"width":"500","height":600}')).toBeNull();
     expect(parseStoredPanelSize('{"width":500}')).toBeNull();
     expect(parseStoredPanelSize('{"width":1e999,"height":600}')).toBeNull();
+  });
+});
+
+describe("windowFrame", () => {
+  const frame: PanelFrame = { left: 800, top: 100, width: 400, height: 600 };
+
+  it("leaves a normal window alone", () => {
+    expect(windowFrame(frame, "normal", "top", desktop)).toEqual(frame);
+  });
+
+  it("rolls a panel above the mascot up towards the mascot (its bottom edge stays)", () => {
+    const rolled = windowFrame(frame, "minimised", "top", desktop);
+    expect(rolled.height).toBe(MINIMISED_PANEL_HEIGHT);
+    expect(rolled.top + rolled.height).toBe(frame.top + frame.height);
+    expect(rolled.left).toBe(frame.left);
+    expect(rolled.width).toBe(frame.width);
+  });
+
+  it("rolls a panel below the mascot up towards the mascot (its top edge stays)", () => {
+    const rolled = windowFrame(frame, "minimised", "bottom", desktop);
+    expect(rolled.top).toBe(frame.top);
+    expect(rolled.height).toBe(MINIMISED_PANEL_HEIGHT);
+  });
+
+  it("never makes a short frame taller when rolling up", () => {
+    expect(windowFrame({ ...frame, height: 30 }, "minimised", "bottom", desktop).height).toBe(30);
+  });
+
+  it("maximises to the viewport minus a small inset, on every side", () => {
+    expect(windowFrame(frame, "maximised", "top", desktop)).toEqual({
+      left: MAXIMISED_INSET,
+      top: MAXIMISED_INSET,
+      width: desktop.width - MAXIMISED_INSET * 2,
+      height: desktop.height - MAXIMISED_INSET * 2,
+    });
+  });
+
+  it("keeps the rolled-up bar inside the title-bar budget of the tight tier", () => {
+    // Title bar 40 + glass frame 8 = the 48px the tight tier budgets for the header.
+    expect(MINIMISED_PANEL_HEIGHT).toBeLessThanOrEqual(PANEL_CHROME_TIGHT.header);
   });
 });

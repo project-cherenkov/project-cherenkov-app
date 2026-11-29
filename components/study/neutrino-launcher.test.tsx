@@ -120,6 +120,105 @@ describe("style", () => {
   });
 });
 
+describe("window controls (pixel style)", () => {
+  const caption = (label: string) => panel()!.querySelector<HTMLButtonElement>(`.nt-caption button[aria-label="${label}"]`);
+  const client = () => panel()!.querySelector<HTMLElement>(".nt-client")!;
+  const dock = () => document.querySelector<HTMLElement>(".neutrino-dock")!;
+
+  it("shows Minimise, Maximise and Close as one named group, and no separate close button", async () => {
+    await openPanel();
+    const group = panel()!.querySelector<HTMLElement>('.nt-caption[role="group"]')!;
+    expect(group.getAttribute("aria-label")).toBe("Window controls");
+    expect([...group.querySelectorAll("button")].map((b) => b.getAttribute("aria-label"))).toEqual(["Minimise", "Maximise", "Close companion"]);
+    expect(panel()!.querySelectorAll('button[aria-label="Close companion"]').length).toBe(1);
+  });
+
+  it("closes from the Close button", async () => {
+    await openPanel();
+    act(() => caption("Close companion")!.click());
+    expect(panel()).toBeNull();
+  });
+
+  it("minimise rolls the panel up to its title bar and keeps everything mounted", async () => {
+    await openPanel();
+    act(() => byText("Settings")!.click());
+    act(() => caption("Minimise")!.click());
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("minimised");
+    expect(client().className).toContain("hidden");
+    expect(client().isConnected).toBe(true);
+    expect(panel()!.style.height).toBe("48px");
+    expect(caption("Minimise")!.getAttribute("aria-disabled")).toBe("true");
+    expect(caption("Restore")).not.toBeNull();
+    expect(separator("Panel width")).toBeNull();
+    expect(separator("Panel height")).toBeNull();
+  });
+
+  it("restore unrolls it to the same size, on the same tab", async () => {
+    await openPanel();
+    const before = panel()!.style.height;
+    act(() => byText("Settings")!.click());
+    act(() => caption("Minimise")!.click());
+    act(() => caption("Restore")!.click());
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("normal");
+    expect(client().className).not.toContain("hidden");
+    expect(panel()!.style.height).toBe(before);
+    expect(byText("Settings")!.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("maximise fills the viewport, hides the mascot, and Restore brings both back", async () => {
+    await openPanel();
+    act(() => caption("Maximise")!.click());
+    expect(panel()!.style.left).toBe("8px");
+    expect(panel()!.style.top).toBe("8px");
+    expect(panel()!.style.width).toBe(`${1280 - 16}px`);
+    expect(panel()!.style.height).toBe(`${800 - 16}px`);
+    expect(dock().hidden).toBe(true);
+    expect(caption("Maximise")).toBeNull();
+    act(() => caption("Restore")!.click());
+    expect(dock().hidden).toBe(false);
+    expect(panel()!.style.width).not.toBe(`${1280 - 16}px`);
+  });
+
+  it("maximises and restores on a double-click of the title bar, but not on a button", async () => {
+    await openPanel();
+    const header = panel()!.querySelector<HTMLElement>("header")!;
+    act(() => { header.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); });
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("maximised");
+    act(() => { header.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); });
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("normal");
+    act(() => { caption("Minimise")!.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); });
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("normal");
+  });
+
+  it("moves between the three buttons with the arrow keys", async () => {
+    await openPanel();
+    caption("Minimise")!.focus();
+    key(caption("Minimise")!, "ArrowRight");
+    expect(document.activeElement).toBe(caption("Maximise"));
+    key(caption("Maximise")!, "End");
+    expect(document.activeElement).toBe(caption("Close companion"));
+    key(caption("Close companion")!, "ArrowRight");
+    expect(document.activeElement).toBe(caption("Minimise"));
+  });
+
+  it("always reopens as a normal window", async () => {
+    await openPanel();
+    act(() => caption("Minimise")!.click());
+    act(() => caption("Close companion")!.click());
+    act(() => document.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!.click());
+    expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("normal");
+    expect(client().className).not.toContain("hidden");
+  });
+
+  it("smooth has no window controls and the one original close button", async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "smooth" }));
+    await openPanel();
+    expect(panel()!.querySelector(".nt-caption")).toBeNull();
+    expect(panel()!.querySelectorAll('button[aria-label="Close companion"]').length).toBe(1);
+    expect(panel()!.querySelector(".nt-shell")).toBeNull();
+  });
+});
+
 describe("answer mode", () => {
   it("opens in the FAQ and says so", async () => {
     await openPanel();

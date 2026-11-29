@@ -9,6 +9,12 @@
     "unsupported": "Jendela mengambang memerlukan Chrome desktop terbaru yang mendukung Document Picture-in-Picture.",
     "subtitle": "Pendamping belajarmu",
     "close": "Tutup pendamping",
+    "window": {
+      "group": "Kontrol jendela",
+      "minimise": "Minimalkan",
+      "maximise": "Maksimalkan",
+      "restore": "Pulihkan"
+    },
     "tools": "Alat pendamping",
     "timerTab": "Timer belajar",
     "signInTitle": "Masuk untuk menggunakan obrolan AI",

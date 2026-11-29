@@ -102,6 +102,40 @@ export const PANEL_GAP = 12;
 export const PANEL_KEY_STEP = 24;
 export const PANEL_KEY_STEP_LARGE = 96;
 
+// ---------------------------------------------------------------------------
+// Window states (pixel style): minimised and maximised.
+//
+// Minimised rolls the panel up to its title bar. The edge that faces the mascot
+// stays where it is, so a panel above the mascot shrinks downwards and one
+// below it shrinks upwards, never leaving the mascot. Maximised fills the
+// viewport with a small inset so the page edge and the hard shadow still read.
+// ---------------------------------------------------------------------------
+
+/** Title bar (40) plus the glass frame under it (8). */
+export const MINIMISED_PANEL_HEIGHT = 48;
+export const MAXIMISED_INSET = 8;
+
+export function windowFrame(
+  frame: PanelFrame,
+  state: "normal" | "minimised" | "maximised",
+  freeVertical: "top" | "bottom",
+  viewport: Viewport,
+): PanelFrame {
+  if (state === "maximised") {
+    return {
+      left: MAXIMISED_INSET,
+      top: MAXIMISED_INSET,
+      width: Math.max(0, viewport.width - MAXIMISED_INSET * 2),
+      height: Math.max(0, viewport.height - MAXIMISED_INSET * 2),
+    };
+  }
+  if (state === "minimised") {
+    const height = Math.min(MINIMISED_PANEL_HEIGHT, frame.height);
+    return { ...frame, height, top: freeVertical === "top" ? frame.top + frame.height - height : frame.top };
+  }
+  return frame;
+}
+
 export type PanelPlacement =
   | { mode: "sheet" }
   | ({
