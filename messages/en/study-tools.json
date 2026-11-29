@@ -11,6 +11,7 @@
       "title": "Practice",
       "intro": "Choose a topic to take a quiz, or revisit questions you have missed.",
       "topicsHeading": "Quiz topics",
+      "subjectLabel": "Subject",
       "takeQuiz": "Take a quiz",
       "questionCount": "{count, plural, one {# question} other {# questions}}",
       "noTopics": "There are no reviewed quizzes available right now.",

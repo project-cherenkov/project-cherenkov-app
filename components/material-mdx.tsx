@@ -14,6 +14,10 @@ import { VizEngine } from "@/components/viz/viz-engine";
 //  - vizConfig "none": nothing is rendered for the visualization, and a stray
 //    <Interactive /> in the body renders nothing;
 //  - configured and <Interactive /> placed: the engine renders there;
+//  - <Interactive stage="..." /> may appear several times, each a separate
+//    instance with its own state; an engine with stages (the celestial sphere
+//    explorer) uses the attribute to pick its preset, and a bare tag means the
+//    engine's default mode (its stage switcher);
 //  - configured but the tag forgotten: the engine renders above the body with
 //    a notice, mirroring EditorialMDX, rather than silently dropping it.
 // Engines are code-split inside VizEngine, so a material without a
@@ -31,11 +35,14 @@ export function MaterialMDX({
   return useMemo(() => {
     const hasViz = vizConfig.discriminant !== "none";
 
-    function Interactive() {
+    // `stage` is a string literal in the MDX. Anything else is passed on as
+    // text so the engine reports it as an unknown stage instead of ignoring it.
+    function Interactive(props: { stage?: unknown }) {
       if (!hasViz) return null;
+      const stage = props.stage === undefined ? undefined : String(props.stage);
       return (
         <div className="not-prose my-8">
-          <VizEngine editorial={{ vizConfig }} />
+          <VizEngine editorial={{ vizConfig }} stage={stage} />
         </div>
       );
     }

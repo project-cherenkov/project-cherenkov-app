@@ -4,6 +4,44 @@ import { quizKeyPattern } from "./lib/quiz-bank/key";
 import { QUESTION_TYPES, MAX_STATEMENTS } from "./lib/quiz-types";
 import { plannerTopicSelectOptions, topicSelectOptions } from "./lib/syllabus";
 
+// Stage presets of the celestial-sphere-explorer engine (see its types.ts).
+const CELESTIAL_STAGES = ["overview", "equatorial", "horizontal", "ecliptic", "compare"] as const;
+
+function celestialStagePreset(stage: (typeof CELESTIAL_STAGES)[number]) {
+  return fields.object({
+    world: fields.select({
+      label: "World",
+      options: [
+        { label: "Ground (observer's horizon fixed)", value: "ground" },
+        { label: "Sky (equatorial frame fixed)", value: "sky" },
+      ],
+      defaultValue: stage === "equatorial" || stage === "ecliptic" ? "sky" : "ground",
+    }),
+    star: fields.select({
+      label: "Star",
+      options: ["sirius", "betelgeuse", "vega", "polaris"].map((value) => ({ label: value, value })),
+      defaultValue: "sirius",
+    }),
+    latitudeDeg: fields.number({ label: "Observer latitude (deg)", description: "-90 to 90." }),
+    lstMinutes: fields.integer({ label: "Local sidereal time (minutes)", description: "0 to 1439." }),
+    frame: fields.select({
+      label: "Frame",
+      options: [
+        { label: "Equatorial", value: "equatorial" },
+        { label: "Horizontal", value: "horizontal" },
+        { label: "Ecliptic", value: "ecliptic" },
+        ...(stage === "compare" ? [{ label: "All", value: "all" }] : []),
+      ],
+      defaultValue: stage === "compare" ? "all" : stage === "horizontal" ? "horizontal" : stage === "ecliptic" ? "ecliptic" : "equatorial",
+    }),
+    sunLambdaDeg: fields.number({ label: "Sun's ecliptic longitude (deg)", description: "0 to 360." }),
+    camera: fields.object({
+      yawDeg: fields.number({ label: "Camera yaw (deg)", description: "-180 to 180." }),
+      pitchDeg: fields.number({ label: "Camera pitch (deg)", description: "-85 to 85." }),
+    }),
+  });
+}
+
 // Mirrors velite.config.ts field-for-field (spec §11 CMS-002). If either
 // schema changes, the other must change with it — there is no automated
 // sync between them (flagged as a MEDIUM risk in the architect spec, §9).
@@ -108,6 +146,7 @@ function vizConfigConditional(
         { label: "Relative period sandbox", value: "relative-period-sandbox" },
         { label: "Composed scene", value: "composed-scene" },
         { label: "Programmable scene", value: "programmable-scene" },
+        { label: "Celestial sphere explorer", value: "celestial-sphere-explorer" },
         { label: "None", value: "none" },
       ],
       defaultValue: "none",
@@ -297,6 +336,31 @@ function vizConfigConditional(
             `for now (see PROG-004 in git history).`,
         },
       ),
+      // Per-stage presets, one object per stage. Every field is optional on
+      // disk (the engine fills defaults, see celestial-sphere-explorer/types.ts),
+      // and the engine's type guard is the real validation. Saving from this
+      // form writes every stage, so a material that lists only some stages
+      // should be edited in the MDX frontmatter instead.
+      "celestial-sphere-explorer": fields.object({
+        obliquityDeg: fields.number({ label: "Obliquity (deg)", description: "0 to 40. Defaults to 23.44." }),
+        stageSwitcher: fields.checkbox({
+          label: "Stage switcher for a bare <Interactive />",
+          description: "Tabs over all stages when the tag has no stage. Default on.",
+          defaultValue: true,
+        }),
+        defaultStage: fields.select({
+          label: "Default stage",
+          options: CELESTIAL_STAGES.map((value) => ({ label: value, value })),
+          defaultValue: "overview",
+        }),
+        stages: fields.object(
+          Object.fromEntries(CELESTIAL_STAGES.map((id) => [id, celestialStagePreset(id)])) as Record<
+            (typeof CELESTIAL_STAGES)[number],
+            ReturnType<typeof celestialStagePreset>
+          >,
+          { description: 'Place <Interactive stage="horizontal" /> in the body to put one stage at one spot.' },
+        ),
+      }),
       none: fields.empty(),
     },
   );

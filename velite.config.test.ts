@@ -27,6 +27,10 @@ describe("velite.config vizEngines", () => {
     expect(schema.safeParse("programmable-scene").success).toBe(true);
   });
 
+  it("accepts celestial-sphere-explorer", () => {
+    expect(schema.safeParse("celestial-sphere-explorer").success).toBe(true);
+  });
+
   it("accepts relative-period-sandbox", () => {
     expect(schema.safeParse("relative-period-sandbox").success).toBe(true);
   });

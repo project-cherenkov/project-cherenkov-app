@@ -18,9 +18,10 @@ export function PlannerSubnav() {
   const t = useTranslations("studyTools");
   const pathname = usePathname();
 
+  // Match ArchiveSubnav's desktop offset so the tabs clear the hanging ribbons.
   return (
-    <nav aria-label={t("navLabel")} className="border-b border-border">
-      <ul className="mx-auto flex max-w-4xl flex-wrap items-center gap-1 px-4 py-2 sm:px-6">
+    <nav aria-label={t("navLabel")} className="border-b border-border min-[960px]:pt-11">
+      <ul className="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-4 font-mono text-xs uppercase tracking-wide sm:px-6">
         {ITEMS.map((item) => {
           const active =
             item.key === "practice"
@@ -34,10 +35,10 @@ export function PlannerSubnav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "inline-flex min-h-10 items-center rounded-md px-3 text-sm font-medium",
+                  "-mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 transition-colors",
                   active
-                    ? "bg-foreground text-background"
-                    : "text-foreground hover:bg-muted",
+                    ? "border-cherenkov-blue-600 font-semibold text-foreground dark:border-cherenkov-blue-pastel"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 ].join(" ")}
               >
                 {t(item.key)}
@@ -48,7 +49,7 @@ export function PlannerSubnav() {
         <li className="ml-auto">
           <Link
             href="/docs/study-planner"
-            className="inline-flex min-h-10 items-center rounded-md px-3 text-sm text-muted-foreground underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 shrink-0 items-center px-3 font-sans text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             {t("help")}
           </Link>

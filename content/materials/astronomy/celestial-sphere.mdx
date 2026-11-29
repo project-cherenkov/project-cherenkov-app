@@ -1,0 +1,159 @@
+---
+title: "Celestial Coordinate Systems"
+subject: astronomy
+status: published
+topic: "celestial-sphere"
+summary: "Read a position on the sky in equatorial, horizontal and ecliptic coordinates, see what each system measures from, and convert between them for a given observer latitude and local sidereal time."
+vizConfig:
+  discriminant: celestial-sphere-explorer
+  value:
+    obliquityDeg: 23.44
+    stageSwitcher: true
+    defaultStage: overview
+    stages:
+      overview:
+        world: ground
+        star: sirius
+        latitudeDeg: -7
+        lstMinutes: 180
+        frame: equatorial
+        camera: { yawDeg: 20, pitchDeg: 25 }
+      equatorial:
+        world: sky
+        star: sirius
+        frame: equatorial
+        camera: { yawDeg: 50, pitchDeg: 20 }
+      horizontal:
+        world: ground
+        star: sirius
+        latitudeDeg: -7
+        lstMinutes: 180
+        frame: horizontal
+        camera: { yawDeg: 20, pitchDeg: 25 }
+      ecliptic:
+        world: sky
+        star: sirius
+        frame: ecliptic
+        sunLambdaDeg: 45
+        camera: { yawDeg: 50, pitchDeg: 20 }
+      compare:
+        world: ground
+        star: sirius
+        latitudeDeg: -7
+        lstMinutes: 180
+        frame: all
+        camera: { yawDeg: 20, pitchDeg: 25 }
+---
+
+## What a coordinate system is
+
+Face south from central Java and wait until Sirius crosses the meridian. It passes about $10^\circ$ from your zenith. A friend at $30^\circ$ north sees the same star at an altitude of $43^\circ$. A star catalog lists it at right ascension $6^\mathrm{h}45^\mathrm{m}$ and declination $-16.7^\circ$, and a planetary almanac gives it an ecliptic longitude of $104^\circ$ and latitude of $-39.6^\circ$. The same star has three addresses because each system measures from a different circle.
+
+Every celestial coordinate system is built the same way. It needs a reference great circle that splits the sky into two halves, a zero point on that circle, and a direction of counting. One coordinate is the angle along the circle from the zero point. The other is the angle above or below the circle. The systems differ in the circle they pick, and that choice decides what each system stays attached to.
+
+| | Equatorial | Horizontal | Ecliptic |
+| --- | --- | --- | --- |
+| Reference circle | Celestial equator | Horizon | Ecliptic |
+| Poles | Celestial poles | Zenith and nadir | Ecliptic poles |
+| Zero point | Vernal equinox $\gamma$ | North point | Vernal equinox $\gamma$ |
+| Along the circle | Right ascension $\alpha$, eastward, 0h to 24h | Azimuth $A$, from north through east, 0° to 360° | Longitude $\lambda$, eastward, 0° to 360° |
+| Off the circle | Declination $\delta$, from −90° to +90° | Altitude $a$, from −90° to +90° | Latitude $\beta$, from −90° to +90° |
+| Attached to | Earth's rotation axis, so stars keep their values | The observer's ground, so values change as the sky turns | Earth's orbit, so the Sun stays on the circle |
+| Typical use | Star catalogs, telescope setting circles | Where to look right now | Sun, Moon and planets |
+
+In the viewer below, switch between the three reference circles and see which pair of arcs the star's address is measured along.
+
+<Interactive stage="overview" />
+
+## Equatorial: right ascension and declination
+
+Earth's rotation axis points at the north celestial pole, and the celestial equator lies $90^\circ$ from it. Declination $\delta$ is the angle north or south of the equator, much like latitude. Right ascension $\alpha$ is the angle along the equator, measured eastward from the vernal equinox $\gamma$, the point where the Sun crosses the equator heading north around March 20.
+
+Right ascension is written in hours because the sky turns $360^\circ$ in 24 sidereal hours. One hour is $15^\circ$, and one minute of right ascension is $15'$ of arc. The values $\alpha$ and $\delta$ of a star do not change as the sky turns, which is why catalogs list them. All coordinates in this material refer to the equator and equinox of J2000.0.
+
+Set the declination to 0 degrees and the star falls on the equator. Push it to 90 degrees and every right ascension lands on the same point, so right ascension has no value there.
+
+<Interactive stage="equatorial" />
+
+## Horizontal: azimuth and altitude
+
+The horizon is the great circle $90^\circ$ from the zenith, the point straight overhead. Altitude $a$ is the angle above the horizon, from $-90^\circ$ at the nadir to $+90^\circ$ at the zenith, so a negative altitude means the object is below the horizon. The zenith distance is $z = 90^\circ - a$. Azimuth $A$ starts at the north point and increases through east ($90^\circ$), south ($180^\circ$) and west ($270^\circ$).
+
+The meridian is the great circle through the zenith and both celestial poles. The hour angle $H$ of a star is the angle westward along the equator from the meridian to the star's hour circle, which is the great circle through the star and the celestial poles. The local sidereal time $\theta$ is the right ascension of the meridian, so
+
+$$H = \theta - \alpha.$$
+
+Here $\theta$ is simply given. A star is on the meridian when $H = 0$.
+
+Because $\theta$ grows by $15^\circ$ per sidereal hour, $H$ grows with it and the star moves along a circle of constant declination, its diurnal circle. The observer's latitude $\varphi$ sets how that circle sits against the horizon. The north celestial pole stands at altitude $\varphi$, which is negative in the southern hemisphere, so from Java it lies just below the northern horizon. At the equator the diurnal circles stand upright, and at a pole they run parallel to the horizon.
+
+On the meridian a star of declination $\delta$ reaches altitude $90^\circ - \lvert \varphi - \delta \rvert$. For a northern observer ($\varphi > 0$), a star never sets when $\delta > 90^\circ - \varphi$ and never rises when $\delta < -(90^\circ - \varphi)$. For a southern observer, swap the signs of $\delta$ and $\varphi$ first.
+
+Move the sidereal time forward and the star runs along its diurnal circle. Change the latitude and the tilt of that circle against the horizon changes with it, while the celestial pole stays at an altitude equal to the latitude.
+
+<Interactive stage="horizontal" />
+
+## Ecliptic: longitude and latitude
+
+The ecliptic is the Sun's apparent path through the stars over a year, which is the plane of Earth's orbit seen on the sky. It is tilted to the celestial equator by the obliquity $\varepsilon \approx 23.44^\circ$. The two circles cross at the vernal equinox $\gamma$ and at the opposite point, the autumnal equinox. The Sun is farthest from the equator at the solstices, where $\delta = \pm\varepsilon$. The ecliptic poles lie $\varepsilon$ from the celestial poles, and the north ecliptic pole is at $\alpha = 18^\mathrm{h}$, $\delta = 90^\circ - \varepsilon$.
+
+Ecliptic longitude $\lambda$ is measured eastward along the ecliptic from $\gamma$, and ecliptic latitude $\beta$ is the angle north or south of it. The Sun has $\beta \approx 0$, and its $\lambda$ grows by about $360^\circ / 365.2422 = 0.9856^\circ$ per day. The Moon and planets stay close to the ecliptic, so their latitudes are small. That makes it the natural grid for the Solar System.
+
+Right ascension and longitude agree only at $0^\circ$, $90^\circ$, $180^\circ$ and $270^\circ$. Between those points equal steps along the ecliptic do not give equal steps along the equator. At $\lambda = 45^\circ$ the Sun is at $\alpha = 42.5^\circ$, $\delta = 16.3^\circ$.
+
+Slide the Sun along the ecliptic and compare its right ascension with its longitude. They match only at the four marked points. The obliquity control sets the tilt of the ecliptic, and at zero the two circles coincide.
+
+<Interactive stage="ecliptic" />
+
+## Key results
+
+Let $\varphi$ be the observer's latitude, $H = \theta - \alpha$ the hour angle and $\varepsilon$ the obliquity. Equatorial to horizontal:
+
+$$
+\begin{aligned}
+\sin a &= \sin\varphi \sin\delta + \cos\varphi \cos\delta \cos H \\
+\cos a \sin A &= -\cos\delta \sin H \\
+\cos a \cos A &= \sin\delta \cos\varphi - \cos\delta \sin\varphi \cos H
+\end{aligned}
+$$
+
+The first line is the spherical law of cosines for the triangle made by the zenith, the celestial pole and the star. Its sides are $90^\circ - \varphi$, $90^\circ - \delta$ and $90^\circ - a$, and its angle at the pole is $H$. Equatorial to ecliptic:
+
+$$
+\begin{aligned}
+\sin\beta &= \sin\delta \cos\varepsilon - \cos\delta \sin\varepsilon \sin\alpha \\
+\cos\beta \cos\lambda &= \cos\delta \cos\alpha \\
+\cos\beta \sin\lambda &= \sin\delta \sin\varepsilon + \cos\delta \sin\alpha \cos\varepsilon
+\end{aligned}
+$$
+
+The reverse conversion uses the same equations with $\varepsilon$ replaced by $-\varepsilon$ and the two coordinate pairs swapped. In every case, take the angle along the circle from the last two equations with the two-argument arctangent, so that the quadrant comes out right. Add $360^\circ$ if the result is negative.
+
+## Worked example
+
+Convert the J2000 position of Sirius, $\alpha = 6^\mathrm{h}45^\mathrm{m}09^\mathrm{s}$ and $\delta = -16^\circ 42' 58''$, to ecliptic coordinates. Then find where it stands for an observer at $\varphi = -7^\circ$ when the local sidereal time is $3^\mathrm{h}00^\mathrm{m}$.
+
+In degrees, $\alpha = 6.7525 \times 15 = 101.2875^\circ$ and $\delta = -16.7161^\circ$. With $\varepsilon = 23.44^\circ$, the ecliptic equations give $\sin\beta = -0.2639 - 0.3736 = -0.6375$, so $\beta = -39.61^\circ$. For the longitude, $\cos\beta \sin\lambda = 0.7473$ and $\cos\beta \cos\lambda = -0.1875$, which puts $\lambda = 104.08^\circ$ in the second quadrant.
+
+For the horizontal position, $\theta = 3^\mathrm{h} = 45^\circ$, so $H = 45^\circ - 101.2875^\circ = -56.29^\circ$. The negative sign puts the star east of the meridian. Then $\sin a = 0.5627$, so $a = 34.24^\circ$. Also $\cos a \sin A = 0.7967$ and $\cos a \cos A = -0.2207$, so $A = 105.48^\circ$, which is east-southeast.
+
+Three checks put the result in context. When $\theta = \alpha$, at $6^\mathrm{h}45^\mathrm{m}$, the star is on the meridian at altitude $90^\circ - \lvert -7^\circ + 16.72^\circ \rvert = 80.28^\circ$, due south. That is the opening observation: Sirius passes about $10^\circ$ from the zenith. Setting $a = 0$ in the first equation gives $\cos H = -\tan\varphi \tan\delta$, so the star rises at $H = -92.11^\circ$. That is at $\theta \approx 0^\mathrm{h}37^\mathrm{m}$, at azimuth $106.85^\circ$ from $\cos A = \sin\delta / \cos\varphi$. It sets at $\theta \approx 12^\mathrm{h}54^\mathrm{m}$ and stays above the horizon for 12.28 sidereal hours.
+
+Select Sirius, set the latitude to $-7^\circ$ and the sidereal time to $3^\mathrm{h}00^\mathrm{m}$, and compare the readouts with the worked example. Then move the sidereal time and see which numbers change.
+
+<Interactive stage="compare" />
+
+## Common traps
+
+- Azimuth here starts at north and increases through east. Some books start at south, so check the convention before using a formula or an answer key.
+- Hour angle grows westward and right ascension grows eastward, which is why $H = \theta - \alpha$ and not the reverse.
+- Right ascension in hours must be multiplied by 15 before it goes into a sine or cosine.
+- Local sidereal time is not clock time. It advances $24^\mathrm{h}$ in one sidereal day, which is about four minutes shorter than a solar day.
+- Arcsine returns only angles from $-90^\circ$ to $90^\circ$. Use the two-argument arctangent for $A$, $\alpha$ and $\lambda$.
+- Latitude is negative in the southern hemisphere. Dropping the sign puts the celestial pole on the wrong side of the horizon.
+- Some coordinates are undefined: right ascension at the celestial poles, azimuth at the zenith and nadir, and longitude at the ecliptic poles.
+- Coordinates here use the J2000 equinox. Precession moves the equinox by about $50''$ per year, roughly $0.4^\circ$ since J2000. That is small enough to ignore in most olympiad-style questions but not for pointing a telescope. Altitudes are geometric, because atmospheric refraction lifts an object at the horizon by about half a degree.
+
+## Further reading
+
+Karttunen et al., *Fundamental Astronomy*, 6th edition, Chapter 2, pp. 11–50; specifically Section 2.3, p. 16; Section 2.4, pp. 16–17; Section 2.5, pp. 17–20; Section 2.7, pp. 21–22; Section 2.8, p. 22; and Section 2.9, pp. 22–26.

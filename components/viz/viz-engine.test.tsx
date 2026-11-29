@@ -88,6 +88,39 @@ describe("VizEngine dispatch", () => {
     }
   });
 
+  it("renders VizConfigError for an invalid celestial-sphere-explorer config", () => {
+    for (const value of [{ stages: { nightly: {} } }, { stages: { overview: { star: "antares" } } }, { obliquityDeg: 90 }]) {
+      const html = renderToStaticMarkup(
+        <VizEngine editorial={{ vizConfig: { discriminant: "celestial-sphere-explorer", value } }} />,
+      );
+      expect(html).toContain("vizConfigError");
+    }
+  });
+
+  it("accepts a valid celestial-sphere-explorer config, with or without a stage", () => {
+    for (const stage of [undefined, "overview"]) {
+      const html = renderToStaticMarkup(
+        <VizEngine
+          editorial={{ vizConfig: { discriminant: "celestial-sphere-explorer", value: { stages: { overview: {} } } } }}
+          stage={stage}
+        />,
+      );
+      expect(html).not.toContain("vizConfigError");
+      expect(html).not.toContain("vizStageError");
+      expect(html).not.toContain("vizMissing");
+    }
+  });
+
+  it("reports a stage that is not in the config", () => {
+    const html = renderToStaticMarkup(
+      <VizEngine
+        editorial={{ vizConfig: { discriminant: "celestial-sphere-explorer", value: { stages: { overview: {} } } } }}
+        stage="compare"
+      />,
+    );
+    expect(html).toContain("vizStageError");
+  });
+
   it("still renders VizMissing for vizConfig.discriminant: none, unaffected by the new case", () => {
     const html = renderToStaticMarkup(
       <VizEngine editorial={{ vizConfig: { discriminant: "none", value: {} } }} />,

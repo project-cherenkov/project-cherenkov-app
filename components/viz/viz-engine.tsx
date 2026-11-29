@@ -12,6 +12,8 @@ import { isBlackbodySpectrumComparisonConfig } from "./blackbody-spectrum-compar
 import { isRelativePeriodSandboxConfig } from "./relative-period-sandbox/types";
 import { isComposedSceneConfig } from "./composed-scene/types";
 import { isProgrammableSceneConfig } from "./programmable-scene/types";
+import { hasStage, isCelestialSphereExplorerConfig, isStageId } from "./celestial-sphere-explorer/types";
+import { NearViewport } from "./shared/near-viewport";
 
 // Each engine is its own dynamic import (ssr: false — they're all
 // canvas/SVG + browser APIs like ResizeObserver) so an editorial page only
@@ -53,6 +55,13 @@ const ProgrammableScene = dynamic(
   { ssr: false, loading: () => <VizSkeleton /> },
 );
 
+// One component serves every placement of the celestial sphere, so all
+// placements on a page share this one downloaded chunk.
+const CelestialSphereExplorer = dynamic(
+  () => import("./celestial-sphere-explorer").then((m) => m.CelestialSphereExplorer),
+  { ssr: false, loading: () => <VizSkeleton /> },
+);
+
 type VizEditorial = Pick<Editorial, "vizConfig">;
 
 // One bordered card holds the sliders, the canvas and the playback controls,
@@ -78,14 +87,18 @@ export function VizEngine({
   editorial,
   description,
   contentLang,
+  stage,
 }: {
   editorial: VizEditorial;
   description?: string;
   // Language of the prose written into the configuration (step notes), when it
   // is not the page's language. Only the engines that carry such prose use it.
   contentLang?: string;
+  // A placement's stage (`<Interactive stage="horizontal" />`). Only engines
+  // with stages read it; the celestial-sphere explorer is the first.
+  stage?: string;
 }) {
-  const inner = <VizEngineBase editorial={editorial} contentLang={contentLang} />;
+  const inner = <VizEngineBase editorial={editorial} contentLang={contentLang} stage={stage} />;
   if (!description || editorial.vizConfig.discriminant === "none") return inner;
   return (
     <figure className="m-0">
@@ -98,9 +111,11 @@ export function VizEngine({
 function VizEngineBase({
   editorial,
   contentLang,
+  stage,
 }: {
   editorial: VizEditorial;
   contentLang?: string;
+  stage?: string;
 }) {
   const { discriminant, value } = editorial.vizConfig;
   switch (discriminant) {
@@ -174,6 +189,22 @@ function VizEngineBase({
         </VizFrame>
       );
 
+    case "celestial-sphere-explorer":
+      if (!isCelestialSphereExplorerConfig(value)) {
+        return <VizConfigError engine={discriminant} />;
+      }
+      // A stage the config does not offer is an authoring error, shown as one
+      // rather than silently falling back to another stage.
+      const placement = stage === undefined ? undefined : isStageId(stage) && hasStage(value, stage) ? stage : null;
+      if (placement === null) return <VizStageError stage={stage as string} />;
+      return (
+        <VizFrame>
+          <NearViewport placeholderClassName="h-96">
+            <CelestialSphereExplorer config={value} stage={placement} />
+          </NearViewport>
+        </VizFrame>
+      );
+
     case "none":
     default:
       return <VizMissing />;
@@ -202,6 +233,15 @@ function VizMissing() {
   return (
     <div className="rounded-md border border-dashed border-cherenkov-pink-pastel bg-cherenkov-pink/20 p-4 text-sm text-foreground/80">
       {t("vizMissing")}
+    </div>
+  );
+}
+
+function VizStageError({ stage }: { stage: string }) {
+  const t = useTranslations("materials");
+  return (
+    <div className="rounded-md border border-dashed border-danger-border bg-danger-bg p-4 text-sm text-danger">
+      {t("vizStageError", { stage })}
     </div>
   );
 }

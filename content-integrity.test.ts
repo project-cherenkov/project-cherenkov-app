@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest";
 import { isBlackbodySpectrumComparisonConfig } from "./components/viz/blackbody-spectrum-comparison/types";
 import { isRelativePeriodSandboxConfig } from "./components/viz/relative-period-sandbox/types";
 import { isGraphArrayStepperConfig } from "./components/viz/graph-array-stepper/types";
+import { isCelestialSphereExplorerConfig, stagesOf, type CelestialSphereExplorerConfig } from "./components/viz/celestial-sphere-explorer/types";
+import { checkPlacements, findInteractiveTags } from "./lib/interactive-placements";
 import { isSafePracticeUrl } from "./lib/practice-links";
 import { SUBJECTS } from "./lib/subjects";
 import { getTopicLocation } from "./lib/syllabus";
@@ -86,6 +88,27 @@ describe("materials ↔ visualization integrity", () => {
       if (viz.discriminant === "relative-period-sandbox") {
         expect(isRelativePeriodSandboxConfig(viz.value)).toBe(true);
       }
+      if (viz.discriminant === "celestial-sphere-explorer") {
+        expect(isCelestialSphereExplorerConfig(viz.value)).toBe(true);
+      }
+    });
+  }
+});
+
+// A material may place its visualization several times, each with a stage. A
+// stage that the config lacks would only show as an error on the reader's
+// screen, and the same stage twice is almost certainly a paste mistake.
+describe("materials ↔ <Interactive /> placements", () => {
+  for (const m of readAll("materials")) {
+    const raw = readFileSync(join(root, "content", "materials", m.subject, `${m.slug}.mdx`), "utf-8");
+    const body = matter(raw).content;
+    const { tags, problems } = findInteractiveTags(body);
+    if (tags.length === 0 && problems.length === 0) continue;
+    it(`${m.subject}/${m.slug} places its tags validly`, () => {
+      const viz = m.data.vizConfig as { discriminant?: string; value?: unknown } | undefined;
+      const hasStages = viz?.discriminant === "celestial-sphere-explorer" && isCelestialSphereExplorerConfig(viz.value);
+      const offered = hasStages ? stagesOf(viz!.value as CelestialSphereExplorerConfig) : null;
+      expect([...problems, ...checkPlacements(tags, offered)]).toEqual([]);
     });
   }
 });

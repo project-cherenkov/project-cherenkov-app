@@ -75,7 +75,8 @@
     "chapters": "On this subject",
     "chaptersToggle": "Chapters in this subject",
     "comingSoon": "coming soon",
-    "vizFallbackNotice": "This material's <Interactive /> tag wasn't placed in the text, so its visualization is shown here by default. Move the tag in the MDX body to reposition it."
+    "vizFallbackNotice": "This material's <Interactive /> tag wasn't placed in the text, so its visualization is shown here by default. Move the tag in the MDX body to reposition it.",
+    "vizStageError": "One of this material's Interactive tags names the stage \"{stage}\", which its visualization does not offer. Check the stage name against the stages in the material's vizConfig."
   },
   "understood": {
     "mark": "Mark as understood",

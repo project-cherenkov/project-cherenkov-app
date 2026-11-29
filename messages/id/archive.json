@@ -75,7 +75,8 @@
     "chapters": "Dalam mata lomba ini",
     "chaptersToggle": "Bab dalam mata lomba ini",
     "comingSoon": "segera hadir",
-    "vizFallbackNotice": "Tag <Interactive /> pada materi ini belum diletakkan di dalam teks, jadi visualisasinya ditampilkan di sini secara default. Pindahkan tag tersebut di body MDX untuk mengubah posisinya."
+    "vizFallbackNotice": "Tag <Interactive /> pada materi ini belum diletakkan di dalam teks, jadi visualisasinya ditampilkan di sini secara default. Pindahkan tag tersebut di body MDX untuk mengubah posisinya.",
+    "vizStageError": "Salah satu tag Interactive pada materi ini menyebut tahap \"{stage}\", yang tidak disediakan visualisasinya. Periksa nama tahap terhadap tahap di vizConfig materi."
   },
   "understood": {
     "mark": "Tandai sudah paham",

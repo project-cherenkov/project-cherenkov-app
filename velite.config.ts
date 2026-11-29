@@ -32,6 +32,7 @@ export const vizEngines = [
   "relative-period-sandbox",
   "composed-scene",
   "programmable-scene",
+  "celestial-sphere-explorer",
   "none",
 ] as const;
 

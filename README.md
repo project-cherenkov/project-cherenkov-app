@@ -325,7 +325,7 @@ Add a `.mdx` file under `content/editorials/<subject>/`. Frontmatter is validate
 | `tags` | string[] | Short, lowercase. |
 | `principle` | string | The general idea this editorial teaches. Free text on purpose. See [Section XIII](#xiii-current-status-and-open-questions). |
 | `errorType` | string, optional | The specific mistake this editorial corrects. Also free text. |
-| `vizConfig` | `{ discriminant, value }` | `discriminant` is `"graph-array-stepper"` \| `"trajectory-sandbox"` \| `"orbital-sandbox"` \| `"blackbody-spectrum-comparison"` \| `"relative-period-sandbox"` \| `"composed-scene"` \| `"programmable-scene"` \| `"none"`, and it selects which engine to render. `value` is that engine's own config object; see the engine-by-engine notes below. The first five engines are hand-written per visualisation type; `composed-scene` and `programmable-scene` are authored visually rather than by hand. See [Section VIII](#viii-composed-and-programmable-scenes-the-scene-builder). `"none"` is a legal schema value but a flagged content error in the UI. See FAQ C. There is no separate `vizEngine` frontmatter key: `discriminant` is the sole engine selector, in both the real content files and the Keystatic CMS field config. |
+| `vizConfig` | `{ discriminant, value }` | `discriminant` is `"graph-array-stepper"` \| `"trajectory-sandbox"` \| `"orbital-sandbox"` \| `"blackbody-spectrum-comparison"` \| `"relative-period-sandbox"` \| `"celestial-sphere-explorer"` \| `"composed-scene"` \| `"programmable-scene"` \| `"none"`, and it selects which engine to render. `value` is that engine's own config object; see the engine-by-engine notes below. The first five engines are hand-written per visualisation type; `composed-scene` and `programmable-scene` are authored visually rather than by hand. See [Section VIII](#viii-composed-and-programmable-scenes-the-scene-builder). `"none"` is a legal schema value but a flagged content error in the UI. See FAQ C. There is no separate `vizEngine` frontmatter key: `discriminant` is the sole engine selector, in both the real content files and the Keystatic CMS field config. |
 | `publishedAt` | ISO date, year 2020 or later | Earlier dates are rejected at build time as placeholder/test data. |
 | `status` | `published` (default) or `draft` | Published is visible to everyone. Draft is visible to editors only (signed in, email in `ADMIN_EMAILS`): it appears in the archive list with a "Draft" badge and opens by direct URL, and is left out of every public list, search, the sitemap and `llms.txt`. Visitors get a 404. |
 | `author` | string | n/a |
@@ -348,6 +348,7 @@ Real, complete examples to copy from:
 - `content/editorials/astronomy/eccentric-transit-duration.mdx` (`orbital-sandbox`)
 - `content/editorials/astronomy/why-classical-blackbody-radiation-fails.mdx` (`blackbody-spectrum-comparison`)
 - `content/editorials/astronomy/why-a-sidereal-day-is-shorter.mdx` and `content/materials/astronomy/sidereal-synodic-periods.mdx` (`relative-period-sandbox`)
+- `content/materials/astronomy/celestial-sphere.mdx` (`celestial-sphere-explorer`, five placements)
 
 There is also `content/editorials/informatics/programmable-scene-fixture.mdx` (`programmable-scene`). It is an implementation fixture, not a real editorial: a one-circle program that exists to prove the engine round-trips end to end. It is a draft with a placeholder author and is excluded from public archive surfaces. No editorial uses `composed-scene` yet.
 
@@ -415,6 +416,22 @@ vizConfig:
     allowModeSwitch: false # optional, default true
     periodADays: 365.2564
     periodBDays: 4330.6
+```
+
+`celestial-sphere-explorer`: a 3D orthographic view of the celestial sphere with the equatorial, horizontal and ecliptic frames, one star (or a custom RA/Dec), an observer latitude, local sidereal time and the Sun. All geometry is computed as equatorial unit vectors, and the readouts come from the same vectors the picture is drawn from, so they cannot disagree. Epoch J2000; the horizontal frame is the left-handed (N, E, Zenith) triple, azimuth from north through east; azimuth, hour angle's meaning and rise/set are reported as undefined where they genuinely are (zenith, nadir, the poles, circumpolar and never-rising stars). Every config field is optional and range-checked (`obliquityDeg` 0 to 40, `stages.<id>.latitudeDeg/lstMinutes/star/...`; see `components/viz/celestial-sphere-explorer/types.ts`).
+
+*Placements.* One material can place the engine several times. `<Interactive />` with no attribute is the stage-switcher (Tabs over every stage in `vizConfig.stages`); `<Interactive stage="equatorial" />` renders a single stage preset with no tabs. The valid stages are `overview`, `equatorial`, `horizontal`, `ecliptic` and `compare`; an unknown stage, or one missing from `stages`, shows a content error instead of a viewer. Each placement is an independent instance with its own state and mounts lazily when it nears the viewport. `lib/interactive-placements.ts` (checked in `content-integrity.test.ts`) enforces at most one bare tag, no duplicate stage, and that every staged tag names a stage defined in the config.
+
+```yaml
+vizConfig:
+  discriminant: celestial-sphere-explorer
+  value:
+    obliquityDeg: 23.4393
+    stageSwitcher: true
+    defaultStage: overview
+    stages:
+      overview: {}
+      horizontal: { latitudeDeg: 40, lstMinutes: 360 }
 ```
 
 `composed-scene`: a general-purpose engine: a scene made of reusable element templates (shapes, curves, text, a slider-bound marker, an array-with-pointers widget) instead of one bespoke renderer per visualisation type. Its `vizConfig.value` is a structured object (canvas size, elements, optional controls, optional steps) that's impractical to hand-write in frontmatter, so it's authored visually instead, at `/keystatic/scene-builder`. See [Section VIII](#viii-composed-and-programmable-scenes-the-scene-builder) for the full shape and the authoring workflow.

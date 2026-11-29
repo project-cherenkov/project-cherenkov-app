@@ -53,3 +53,56 @@ describe("MaterialMDX — visualization is optional", () => {
     expect(html.indexOf("vizFallbackNotice")).toBeLessThan(html.indexOf("Prose only."));
   });
 });
+
+// Several <Interactive stage="..." /> tags in one body (the celestial sphere).
+// The fixture mirrors how compiled MDX passes a string attribute.
+const staged = (...stages: (string | null)[]) =>
+  makeCode(
+    `s(F, { children: [${stages
+      .map((stage, i) => `e("p", { children: "Prose ${i}." }), e(Interactive, ${stage === null ? "{}" : `{ stage: "${stage}" }`})`)
+      .join(", ")}] })`,
+  );
+const sphere = (stages?: Record<string, unknown>) => ({
+  discriminant: "celestial-sphere-explorer" as const,
+  value: { stages: stages ?? { overview: {}, horizontal: {}, compare: {} } },
+});
+
+describe("MaterialMDX — several placements of one visualization", () => {
+  it("mounts one instance per tag, in place, with no fallback notice", () => {
+    const html = renderToStaticMarkup(
+      <MaterialMDX code={staged("overview", "horizontal", "compare")} vizConfig={sphere()} />,
+    );
+    expect(html).not.toContain("vizFallbackNotice");
+    expect(html.match(/role="status"/g)).toHaveLength(3); // three placeholders, each its own instance
+    expect(html.indexOf("Prose 0.")).toBeLessThan(html.indexOf("Prose 1."));
+  });
+
+  it("each instance stays a placeholder until it is near the viewport (nothing is mounted at render time)", () => {
+    const html = renderToStaticMarkup(<MaterialMDX code={staged("overview")} vizConfig={sphere()} />);
+    expect(html).toContain('aria-busy="true"');
+    expect(html).not.toContain("<canvas");
+  });
+
+  it("reports a stage the config does not offer instead of ignoring it", () => {
+    const html = renderToStaticMarkup(<MaterialMDX code={staged("ecliptic")} vizConfig={sphere()} />);
+    expect(html).toContain("vizStageError");
+  });
+
+  it("a bare tag stays valid for the same engine", () => {
+    const html = renderToStaticMarkup(<MaterialMDX code={staged(null)} vizConfig={sphere()} />);
+    expect(html).not.toContain("vizFallbackNotice");
+    expect(html).not.toContain("vizStageError");
+  });
+
+  it("a staged tag in a material with no visualization still renders nothing", () => {
+    const html = renderToStaticMarkup(<MaterialMDX code={staged("overview")} vizConfig={none} />);
+    expect(html).not.toContain("vizStageError");
+    expect(html).not.toContain('aria-busy');
+  });
+
+  it("forgetting every tag still falls back to one instance with a notice", () => {
+    const html = renderToStaticMarkup(<MaterialMDX code={withoutTag} vizConfig={sphere()} />);
+    expect(html).toContain("vizFallbackNotice");
+  });
+});
+

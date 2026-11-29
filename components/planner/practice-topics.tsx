@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+
+import { Link } from "@/i18n/routing";
+import { isKnownSubject, SUBJECTS, type Subject } from "@/lib/subjects";
+import { controlClasses } from "@/components/ui/input";
+
+export interface PracticeTopic {
+  topicId: string;
+  subject: Subject;
+  title: string;
+  section: string;
+  questionCountLabel: string;
+}
+
+export interface PracticeSubjectGroup {
+  subject: Subject;
+  topics: PracticeTopic[];
+}
+
+interface PracticeTopicsProps {
+  groups: PracticeSubjectGroup[];
+  initialSubject: Subject;
+  labels: {
+    heading: string;
+    subjectLabel: string;
+    noTopics: string;
+    subjectNames: Record<Subject, string>;
+  };
+}
+
+export function PracticeTopics({ groups, initialSubject, labels }: PracticeTopicsProps) {
+  const [subject, setSubject] = useState(initialSubject);
+  const selectedGroup = groups.find((group) => group.subject === subject);
+  const topics = selectedGroup?.topics ?? [];
+
+  return (
+    <section aria-labelledby="quiz-topics-heading" className="space-y-4">
+      <h2 id="quiz-topics-heading" className="text-xl font-semibold text-foreground">
+        {labels.heading}
+      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold text-foreground">{labels.subjectNames[subject]}</h3>
+        <label>
+          <span className="sr-only">{labels.subjectLabel}</span>
+          <select
+            aria-label={labels.subjectLabel}
+            className={`${controlClasses} w-auto min-w-44`}
+            value={subject}
+            onChange={(event) => {
+              if (isKnownSubject(event.target.value)) setSubject(event.target.value);
+            }}
+          >
+            {SUBJECTS.map((option) => (
+              <option key={option} value={option}>
+                {labels.subjectNames[option]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {topics.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-border p-6 text-center text-muted-foreground">
+          {labels.noTopics}
+        </p>
+      ) : (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {topics.map((topic) => (
+            <li key={topic.topicId}>
+              <Link
+                href={`/planner/${topic.subject}/${topic.topicId}`}
+                className="flex min-h-16 items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 hover:bg-muted"
+              >
+                <span>
+                  <span className="block text-sm font-medium text-foreground">{topic.title}</span>
+                  <span className="block text-xs text-muted-foreground">{topic.section}</span>
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  {topic.questionCountLabel}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

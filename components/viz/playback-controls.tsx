@@ -18,6 +18,15 @@ interface PlaybackControlsProps {
   onReset: () => void;
   /** e.g. "Step 3 of 8" vs "t = 1.4s" — engine-specific formatting. */
   label: string;
+  /** Optional overrides for engines whose position is not a "step" (the
+   *  celestial-sphere explorer scrubs a sidereal time). Defaults are unchanged. */
+  scrubLabel?: string;
+  stepBackLabel?: string;
+  stepForwardLabel?: string;
+  resetLabel?: string;
+  /** Turns Play off (reduced motion), with the reason shown as its tooltip. */
+  playDisabled?: boolean;
+  playDisabledReason?: string;
 }
 
 // Shared by all three viz engines (spec §7: "playback controls
@@ -32,6 +41,12 @@ export function PlaybackControls({
   onScrub,
   onReset,
   label,
+  scrubLabel,
+  stepBackLabel,
+  stepForwardLabel,
+  resetLabel,
+  playDisabled = false,
+  playDisabledReason,
 }: PlaybackControlsProps) {
   const t = useTranslations("viz");
 
@@ -42,7 +57,7 @@ export function PlaybackControls({
           <Button
             variant="outline"
             size="icon"
-            aria-label={t("stepBack")}
+            aria-label={stepBackLabel ?? t("stepBack")}
             onClick={() => onStep(-1)}
           >
             <SkipBack className="h-4 w-4" aria-hidden="true" />
@@ -52,6 +67,8 @@ export function PlaybackControls({
             size="icon"
             aria-label={isPlaying ? t("pause") : t("play")}
             onClick={onPlayPause}
+            disabled={playDisabled}
+            title={playDisabled ? playDisabledReason : undefined}
           >
             {isPlaying ? (
               <Pause className="h-4 w-4" aria-hidden="true" />
@@ -62,7 +79,7 @@ export function PlaybackControls({
           <Button
             variant="outline"
             size="icon"
-            aria-label={t("stepForward")}
+            aria-label={stepForwardLabel ?? t("stepForward")}
             onClick={() => onStep(1)}
           >
             <SkipForward className="h-4 w-4" aria-hidden="true" />
@@ -70,7 +87,7 @@ export function PlaybackControls({
           <Button
             variant="ghost"
             size="icon"
-            aria-label={t("reset")}
+            aria-label={resetLabel ?? t("reset")}
             onClick={onReset}
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -86,7 +103,7 @@ export function PlaybackControls({
       </div>
 
       <Slider
-        aria-label={t("scrub")}
+        aria-label={scrubLabel ?? t("scrub")}
         min={0}
         max={total}
         step={1}
