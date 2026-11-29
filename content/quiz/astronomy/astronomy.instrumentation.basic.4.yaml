@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.basic.4
 topic: instrumentation
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "A slit spectrograph has a dispersion of $0.5$ nm/mm at the detector, and the CCD pixels are $15\\ \\mu$m wide. Two spectral lines are $0.15$ nm apart. How many pixels separate them on the detector?"

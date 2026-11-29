@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.basic.2
 topic: numerical-methods
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: An equation has been rewritten as $x=f(x)$ and is being solved by direct iteration, $x_{n+1}=f(x_n)$. When

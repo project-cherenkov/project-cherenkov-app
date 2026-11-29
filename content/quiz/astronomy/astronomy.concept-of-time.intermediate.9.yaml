@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.intermediate.9
 topic: concept-of-time
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "For a heliocentric correction, use $\\Delta t=(\\mathbf r\\cdot\\hat{\\mathbf n})/c$ and $HJD_{UTC}=JD_{UTC}+\\\

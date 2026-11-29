@@ -1,7 +1,7 @@
 questionId: astronomy.star-clusters.advanced.2
 topic: star-clusters
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: Model a cluster as $N$ stars of equal mass $m$ (total mass $M=Nm$) in virial equilibrium. Assume all $N(N-1)/2\approx

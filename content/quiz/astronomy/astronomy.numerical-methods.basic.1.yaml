@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.basic.1
 topic: numerical-methods
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: For $|x|\ll 1$, which expression is the first-order (linear) approximation of $1/\sqrt{1+x}$?

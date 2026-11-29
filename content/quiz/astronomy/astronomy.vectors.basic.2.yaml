@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.basic.2
 topic: vectors
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: Which of the following vectors is perpendicular to $\mathbf A=\hat\imath+2\,\hat\jmath+3\,\hat k$?

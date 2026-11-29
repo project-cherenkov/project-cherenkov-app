@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.intermediate.3
 topic: numerical-methods
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Which of the following statements about solving an equation numerically by interval halving and by direct

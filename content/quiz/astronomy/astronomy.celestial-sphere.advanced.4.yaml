@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.advanced.4
 topic: celestial-sphere
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "A star of declination $+20.0^\\circ$ is observed at altitude $40.0^\\circ$ at the moment its hour angle is $-3^{\\rm h}$ (east of the meridian). Ignoring refraction, and given that the observer is in the northern hemisphere ($\\varphi>0$), find the observer's latitude. Give the answer in degrees, rounded to one decimal place."

@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-interiors-atmospheres.intermediate.5
 topic: stellar-interiors-atmospheres
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: 'A gas is completely ionised and obeys the perfect gas law $P=\rho kT/(\mu m_{\rm H})$, where $\mu$ is the

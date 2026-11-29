@@ -1,7 +1,7 @@
 questionId: astronomy.galaxies.intermediate.5
 topic: galaxies
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: The rotation speed of a spiral galaxy is $200\ \mathrm{km\,s^{-1}}$ at $R=12$ kpc. The total luminosity

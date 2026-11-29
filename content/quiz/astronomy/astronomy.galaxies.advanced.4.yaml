@@ -1,7 +1,7 @@
 questionId: astronomy.galaxies.advanced.4
 topic: galaxies
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: The galaxies of a cluster have a line-of-sight velocity dispersion $\sigma=900\ \mathrm{km\,s^{-1}}$. Assume

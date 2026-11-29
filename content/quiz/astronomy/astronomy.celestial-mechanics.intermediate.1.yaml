@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.intermediate.1
 topic: celestial-mechanics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: true
 prompt: "Why is it wrong to assume constant orbital speed when estimating an eccentric planet's transit duration?"
 choices:

@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.basic.3
 topic: vectors
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: Two vectors have magnitudes $|\mathbf A|=4$ and $|\mathbf B|=3$, and the angle between them is $30^\circ$.

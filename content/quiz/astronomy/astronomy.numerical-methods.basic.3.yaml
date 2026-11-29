@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.basic.3
 topic: numerical-methods
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: The function $f(x)=x^2-2$ has $f(1)=-1$ and $f(2)=2$. After one step of interval halving applied to $[1,2]$,

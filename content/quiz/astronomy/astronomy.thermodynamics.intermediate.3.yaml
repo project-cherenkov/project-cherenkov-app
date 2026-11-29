@@ -1,7 +1,7 @@
 questionId: astronomy.thermodynamics.intermediate.3
 topic: thermodynamics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Inside a star the gas pressure is $P_{\rm gas}=\rho kT/(\mu m_{\rm H})$ and the radiation pressure is $P_{\rm rad}=aT^{4}/3$. Select **all** correct statements.

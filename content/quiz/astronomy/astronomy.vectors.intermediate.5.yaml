@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.intermediate.5
 topic: vectors
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: At some instant a comet has position $\mathbf r=(1.00,\,0.50,\,0.20)$ au and velocity $\mathbf v=(-2.0,\,5.0,\,1.0)$

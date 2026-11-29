@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.basic.3
 topic: concept-of-time
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "The Julian date (JD) of the epoch J2000.0 is $2{,}451{,}545.0$. To which instant does this value correspond?"

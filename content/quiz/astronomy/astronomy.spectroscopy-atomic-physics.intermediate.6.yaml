@@ -1,7 +1,7 @@
 questionId: astronomy.spectroscopy-atomic-physics.intermediate.6
 topic: spectroscopy-atomic-physics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Atomic hydrogen is in thermal equilibrium at temperature $T$. The energy of level $n$ is $E_n=-13.6/n^{2}$

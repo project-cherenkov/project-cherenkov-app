@@ -1,7 +1,7 @@
 questionId: astronomy.star-clusters.advanced.3
 topic: star-clusters
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A globular cluster of radius $R=8.0$ pc has a measured line-of-sight velocity dispersion $\sigma=6.0$ km/s.

@@ -1,7 +1,7 @@
 questionId: astronomy.thermodynamics.advanced.3
 topic: thermodynamics
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Model a star of mass $1.60\,M_\odot$ and radius $1.50\,R_\odot$ as a sphere of **uniform** density in hydrostatic equilibrium. Its composition is $X=0.70$, $Y=0.28$, $Z=0.02$ and the gas is completely ionised and perfect. Ignore radiation pressure and degeneracy. Use $M_\odot=1.989\times10^{30}$ kg, $R_\odot=6.957\times10^{8}$ m, $G=6.674\times10^{-11}$ N m$^{2}$ kg$^{-2}$, $k=1.381\times10^{-23}$ J K$^{-1}$ and $m_{\rm H}=1.673\times10^{-27}$ kg. Estimate the central temperature. Enter it in units of $10^{6}$ K, rounded to two decimal places.

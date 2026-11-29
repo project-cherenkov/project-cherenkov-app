@@ -1,7 +1,7 @@
 questionId: astronomy.galaxies.advanced.1
 topic: galaxies
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: 'The rotation curve of a spiral galaxy is measured at four radii: $v=180,\ 200,\ 200,\ 198\ \mathrm{km\,s^{-1}}$

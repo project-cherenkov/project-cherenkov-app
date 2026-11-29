@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-interiors-atmospheres.advanced.1
 topic: stellar-interiors-atmospheres
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: 'A star of mass $M$ and radius $R$ is in hydrostatic equilibrium and has uniform composition. Use order-of-magnitude

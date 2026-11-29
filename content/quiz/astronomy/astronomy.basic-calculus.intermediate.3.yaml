@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.3
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: For motion under a central attraction the vector $\mathbf k=\mathbf r\times\dot{\mathbf r}$ is constant,

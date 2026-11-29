@@ -1,7 +1,7 @@
 questionId: astronomy.interstellar-medium.advanced.4
 topic: interstellar-medium
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A 21 cm line has antenna temperature $T_A=52.5$ K measured with beam efficiency $\eta_B=0.75$. Assume the

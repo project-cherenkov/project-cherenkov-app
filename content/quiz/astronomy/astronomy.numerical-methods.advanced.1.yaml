@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.advanced.1
 topic: numerical-methods
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: A planet has a small eccentricity $e\ll1$ and mean anomaly $M$ (in radians). Its eccentric anomaly $E$ satisfies

@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.basic.1
 topic: basic-calculus
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A spacecraft moves in a plane with position components $x(t)=2t$ and $y(t)=t^2$, where $x$ and $y$ are in

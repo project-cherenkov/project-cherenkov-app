@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.6
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: A body moves under $\ddot{\mathbf r}=-\mu\mathbf r/r^3$, with $r=|\mathbf r|$, $v=|\dot{\mathbf

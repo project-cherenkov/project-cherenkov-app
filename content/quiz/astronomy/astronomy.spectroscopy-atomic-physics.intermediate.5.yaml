@@ -1,7 +1,7 @@
 questionId: astronomy.spectroscopy-atomic-physics.intermediate.5
 topic: spectroscopy-atomic-physics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: In a star's spectrum the H$\beta$ line (the transition between $n=4$ and $n=2$ of hydrogen) is observed at $486.60$ nm. Use the Rydberg constant $R=1.097\times10^{7}$ m$^{-1}$ to find the rest wavelength, then find the radial velocity from $\Delta\lambda/\lambda_0=v_r/c$ with $c=2.998\times10^{5}$ km/s. Treat receding motion as positive. Enter $v_r$ in km/s, rounded to the nearest km/s.

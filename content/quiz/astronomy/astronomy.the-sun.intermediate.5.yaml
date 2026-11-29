@@ -1,7 +1,7 @@
 questionId: astronomy.the-sun.intermediate.5
 topic: the-sun
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Treat the Sun as a blackbody sphere. The solar constant (flux density at 1 au) is $1370\ \mathrm{W\,m^{-2}}$,

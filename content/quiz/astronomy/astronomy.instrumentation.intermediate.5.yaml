@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.intermediate.5
 topic: instrumentation
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "Atmospheric seeing spreads stellar images into discs of $1.0''$. For light of wavelength $550$ nm, use $\\theta\\approx\\lambda/D$ with $1\\,{\\rm rad}=206{,}265''$ and find the telescope aperture $D$ for which the diffraction limit equals $1.0''$ (larger apertures are seeing-limited). Give $D$ in centimetres, to one decimal place."

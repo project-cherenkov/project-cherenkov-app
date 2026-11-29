@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.intermediate.8
 topic: vectors
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Relative to the Sun, an asteroid has $\mathbf r=(0.80,\,1.20,\,0.60)$ au and $\mathbf v=(-4.0,\,2.5,\,1.5)$

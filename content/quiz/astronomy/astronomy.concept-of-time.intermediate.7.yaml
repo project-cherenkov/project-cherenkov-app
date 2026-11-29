@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.intermediate.7
 topic: concept-of-time
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: "Use $\\mathrm{MJD}=\\mathrm{JD}-2{,}400{,}000.5$ and $T=(J-2{,}451{,}545.0)/36{,}525$ for $T$ in Julian centuries. Also use $TT=UTC+32.184\\,{\\rm s}+(TAI-UTC)$, where $TAI-UTC=29$ s throughout 1995. Which statements are correct?"

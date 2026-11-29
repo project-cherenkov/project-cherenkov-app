@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.advanced.3
 topic: concept-of-time
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "A star of right ascension $5^{\\rm h}\\,30^{\\rm m}$ crosses the observer's meridian at upper culmination exactly when the local mean time is $21^{\\rm h}\\,00^{\\rm m}$. Model the mean sun as moving uniformly along the celestial equator, with right ascension $0^{\\rm h}$ at the March equinox and one full $24^{\\rm h}$ revolution in a tropical year of $365.2422$ d. How many days after the March equinox is the date of this observation? Give the answer to the nearest whole day."

@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.intermediate.5
 topic: celestial-sphere
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "A star has declination $\\delta=+20.0^\\circ$ and is observed from latitude $\\varphi=-7.8^\\circ$ (southern hemisphere). Ignoring refraction, how long after rising does the star reach upper culmination? Give the answer in hours of sidereal time, rounded to two decimal places."

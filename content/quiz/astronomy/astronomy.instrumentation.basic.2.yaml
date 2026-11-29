@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.basic.2
 topic: instrumentation
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "Telescope A has an objective diameter of $100$ mm and telescope B has $200$ mm. Other things being equal, how many times more light does B collect from a point source?"

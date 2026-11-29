@@ -1,10 +1,10 @@
 questionId: astronomy.celestial-mechanics.basic.4
 topic: celestial-mechanics
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
-author: "Project Cherenkov Remediation"
+author: Renee
 source: "Original replacement wording derived from Kepler’s second law in Fundamental Astronomy, Sixth Edition, §6.5, printed pp. 128–129; original legacy draft provenance is unavailable."
 prompt: "Why is it wrong to assume constant orbital speed when estimating an eccentric planet's transit duration?"
 choices:

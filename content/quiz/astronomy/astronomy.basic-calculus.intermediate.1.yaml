@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.1
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: 'A body moves on a circle of radius $R$ with constant angular speed $\omega$: $\mathbf r(t)=R(\cos\omega

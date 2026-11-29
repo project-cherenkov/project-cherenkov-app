@@ -1,7 +1,7 @@
 questionId: astronomy.exoplanets.advanced.4
 topic: exoplanets
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A star of mass $0.90\,M_\odot$ shows transits and a radial-velocity curve of period $P=3.50$ d and semi-amplitude

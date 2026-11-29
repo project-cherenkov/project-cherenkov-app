@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.basic.3
 topic: celestial-sphere
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "At a certain moment the local sidereal time is $14^{\\rm h}\\,20^{\\rm m}$. A star has right ascension $\\alpha = 16^{\\rm h}\\,05^{\\rm m}$. Which statement describes the star's position relative to the observer's meridian?"

@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.basic.3
 topic: instrumentation
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "Which calibration frame is used to correct the differences in sensitivity between individual pixels of a CCD?"

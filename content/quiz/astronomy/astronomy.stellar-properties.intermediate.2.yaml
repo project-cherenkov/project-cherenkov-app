@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-properties.intermediate.2
 topic: stellar-properties
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A classical Cepheid has mean apparent magnitude $V=14.0$. Its period–luminosity relation gives $M_V=-4.0$.

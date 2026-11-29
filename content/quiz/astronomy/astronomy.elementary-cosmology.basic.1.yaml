@@ -1,7 +1,7 @@
 questionId: astronomy.elementary-cosmology.basic.1
 topic: elementary-cosmology
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A galaxy has a cosmological redshift $z=0.014$. Using Hubble's law in the form $z=Hr/c$ with $H=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$

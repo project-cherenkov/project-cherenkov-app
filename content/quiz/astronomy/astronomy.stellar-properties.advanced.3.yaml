@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-properties.advanced.3
 topic: stellar-properties
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A star has apparent magnitude $m=12.00$ and absolute magnitude $M=0.00$. The interstellar medium along the

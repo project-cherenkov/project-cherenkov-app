@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.intermediate.7
 topic: celestial-sphere
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: Judge each statement independently. Use $c=299{,}792$ km/s and the conversion 1 rad = 206265 arcsec;

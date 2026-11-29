@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.intermediate.2
 topic: electromagnetic-theory
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A dust cloud at $300$ K is observed at wavelength $\lambda=3.0$ mm. Use $hc/k=1.439\times10^{-2}$ m K. Which statement best describes the appropriate approximation to Planck's law here?

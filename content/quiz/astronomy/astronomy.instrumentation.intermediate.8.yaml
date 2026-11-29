@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.intermediate.8
 topic: instrumentation
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: In a slit-spectrograph CCD spectrum with dispersion $0.40$ nm/mm and pixel width $13.5\ \mu$m,

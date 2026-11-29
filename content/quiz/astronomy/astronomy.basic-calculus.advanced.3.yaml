@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.advanced.3
 topic: basic-calculus
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: 'A planet has semi-major axis $a=2.50$ au and eccentricity $e=0.400$. Its distance is $r=a(1-e\cos E)$,

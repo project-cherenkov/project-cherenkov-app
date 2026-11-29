@@ -1,7 +1,7 @@
 questionId: astronomy.interstellar-medium.intermediate.1
 topic: interstellar-medium
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A star of known spectral type has intrinsic colour $(B-V)_0=-0.20$ and absolute magnitude $M_V=-1.50$. It

@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.intermediate.2
 topic: celestial-sphere
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "At latitude $+40^\\circ$, a star of declination $+20^\\circ$ rises. Ignoring refraction, what is its azimuth at the moment of rising? Azimuth is measured from $0^\\circ$ at north, increasing towards east (so due east is $90^\\circ$)."

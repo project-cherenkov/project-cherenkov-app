@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.5
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: In spherical coordinates with $\theta$ measured from the $xy$-plane, the volume element is $\mathrm dV=r^2\cos\theta\,\mathrm

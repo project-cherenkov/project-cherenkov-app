@@ -1,7 +1,7 @@
 questionId: astronomy.exoplanets.intermediate.5
 topic: exoplanets
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Treat the Sun and Jupiter as an isolated two-body system with circular orbits, viewed exactly edge-on. Jupiter

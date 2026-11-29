@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-evolution.intermediate.6
 topic: stellar-evolution
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A $15\,M_\odot$ star has main-sequence luminosity $L=15^{3.8}L_\odot$ and lifetime $t=10^{10}\,\text{yr}\times(M/M_\odot)/(L/L_\odot)$.

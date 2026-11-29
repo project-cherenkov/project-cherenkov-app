@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.intermediate.1
 topic: vectors
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A planet at $\mathbf r=3\,\hat\imath$ (au) has velocity $\mathbf v=\hat\jmath+\hat k$ (au/yr). Which unit

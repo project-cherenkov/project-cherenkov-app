@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.intermediate.5
 topic: celestial-mechanics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A fluid moon with no internal strength orbits a planet of radius $S=8.0\times10^{3}$ km and mean density $5500$ kg m$^{-3}$. The moon's mean density is $2700$ kg m$^{-3}$. Model the moon as two touching identical spheres, each of radius $r$ and mass $m$, held together only by their mutual gravity. Let $R\gg r$ be the distance from the planet's centre to the midpoint of the two spheres, with the line joining them pointing at the planet. The difference between the planet's pull on the two sphere centres is $\Delta F\approx 4GMm\,r/R^{3}$, where $M$ is the planet's mass. The spheres separate when $\Delta F$ exceeds their mutual attraction $Gm^{2}/(4r^{2})$. Find the Roche-limit distance $R$ at which these two are equal. Enter $R$ in units of $10^{3}$ km, rounded to two decimal places.

@@ -1,7 +1,7 @@
 questionId: astronomy.milky-way.intermediate.2
 topic: milky-way
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: The IAU Oort constants are $A=15$ km s$^{-1}$ kpc$^{-1}$ and $B=-10$ km s$^{-1}$ kpc$^{-1}$. For a Keplerian

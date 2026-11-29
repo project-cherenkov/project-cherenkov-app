@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.intermediate.3
 topic: concept-of-time
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: "Which of the following time scales are built from the SI second so that they all advance at the same rate, differing from one another only by a constant offset or by whole leap seconds?"

@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.basic.3
 topic: basic-calculus
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: The area element in plane polar coordinates is $\mathrm dA=r\,\mathrm dr\,\mathrm d\varphi$. Integrating

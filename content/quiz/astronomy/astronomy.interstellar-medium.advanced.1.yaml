@@ -1,7 +1,7 @@
 questionId: astronomy.interstellar-medium.advanced.1
 topic: interstellar-medium
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Stars P and Q have the same spectral class and luminosity class, so both have intrinsic colour $(B-V)_0=-0.15$

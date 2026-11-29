@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-evolution.intermediate.5
 topic: stellar-evolution
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Assume a main-sequence star obeys $L/L_\odot=(M/M_\odot)^{3.8}$, and that its main-sequence lifetime is

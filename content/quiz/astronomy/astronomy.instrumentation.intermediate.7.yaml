@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.intermediate.7
 topic: instrumentation
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: Judge each statement independently. Use $1\,{\rm rad}=206{,}265''$.

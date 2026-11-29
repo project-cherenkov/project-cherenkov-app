@@ -1,7 +1,7 @@
 questionId: astronomy.accretion-processes.basic.4
 topic: accretion-processes
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "For a spherical radiating source, use the Eddington luminosity relation $L_{Edd}=1.3\\times10^{38}(M/M_\\\

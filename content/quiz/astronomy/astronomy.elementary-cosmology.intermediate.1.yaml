@@ -1,7 +1,7 @@
 questionId: astronomy.elementary-cosmology.intermediate.1
 topic: elementary-cosmology
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: The critical density is $\rho_c=3H^2/(8\pi G)$. Take $H=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$, $1\ \mathrm{Mpc}=3.086\times10^{19}$

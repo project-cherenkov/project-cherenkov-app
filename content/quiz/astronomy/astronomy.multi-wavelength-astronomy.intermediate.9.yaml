@@ -1,7 +1,7 @@
 questionId: astronomy.multi-wavelength-astronomy.intermediate.9
 topic: multi-wavelength-astronomy
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: "Use $hc=1239.84$ eV nm. Take the bands as: soft X-rays $10$–$0.1$ nm; extreme ultraviolet (EUV) $10$–$91.2$ nm; gamma rays above $10^5$ eV. Which statements are correct?"

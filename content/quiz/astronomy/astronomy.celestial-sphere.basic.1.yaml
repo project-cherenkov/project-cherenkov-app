@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.basic.1
 topic: celestial-sphere
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "An observer stands at geographic latitude $+35^\\circ$ (northern hemisphere). Ignoring refraction, what is the altitude of the north celestial pole above the horizon?"

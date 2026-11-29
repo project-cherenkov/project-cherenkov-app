@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.intermediate.4
 topic: vectors
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: A particle moves on the circle $\mathbf r(t)=R(\cos\omega t\,\hat\imath+\sin\omega t\,\hat\jmath)$, where

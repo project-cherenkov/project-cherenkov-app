@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.intermediate.1
 topic: electromagnetic-theory
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: Star A has twice the effective temperature of star B and half its radius. Both radiate as blackbodies. What is the luminosity ratio $L_A/L_B$?

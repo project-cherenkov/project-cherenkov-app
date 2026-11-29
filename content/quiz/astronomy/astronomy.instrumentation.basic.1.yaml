@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.basic.1
 topic: instrumentation
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "A refracting telescope has an objective of focal length $1200$ mm and is used with an eyepiece of focal length $25$ mm. What is its magnification?"

@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.intermediate.3
 topic: electromagnetic-theory
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Radiation crosses a medium with source function $S_\nu=j_\nu/\alpha_\nu$ and optical depth $\tau_\nu$ along the ray, obeying $dI_\nu/d\tau_\nu=-I_\nu+S_\nu$. Select **all** correct statements.

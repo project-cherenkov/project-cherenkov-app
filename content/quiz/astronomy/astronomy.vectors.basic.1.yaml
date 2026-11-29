@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.basic.1
 topic: vectors
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: What is the magnitude of the vector $\mathbf A=3\,\hat\imath+4\,\hat\jmath+12\,\hat k$?

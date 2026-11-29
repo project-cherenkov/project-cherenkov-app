@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.basic.1
 topic: celestial-mechanics
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: In the two-body problem, the motion of a planet relative to the Sun stays in one fixed plane. Which quantity, defined per unit mass as $\mathbf{r}\times\dot{\mathbf{r}}$ and constant in time, is responsible for this?

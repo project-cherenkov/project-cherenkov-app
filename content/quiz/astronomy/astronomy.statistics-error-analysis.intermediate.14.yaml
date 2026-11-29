@@ -1,7 +1,7 @@
 questionId: astronomy.statistics-error-analysis.intermediate.14
 topic: statistics-error-analysis
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: 'A data set of stellar magnitudes has the five-number summary: minimum 2, lower quartile $Q_1=4$,

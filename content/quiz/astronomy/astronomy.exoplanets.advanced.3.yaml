@@ -1,7 +1,7 @@
 questionId: astronomy.exoplanets.advanced.3
 topic: exoplanets
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A planet is a fast-rotating, uniform-temperature body with Bond albedo $A=0.30$, so its equilibrium temperature

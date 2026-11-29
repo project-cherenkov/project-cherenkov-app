@@ -1,7 +1,7 @@
 questionId: astronomy.space-exploration.intermediate.5
 topic: space-exploration
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A spacecraft is in a circular orbit 400 km above the surface of Mars. Take Mars's radius as $3.390\times10^{6}$

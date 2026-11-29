@@ -1,7 +1,7 @@
 questionId: astronomy.milky-way.advanced.3
 topic: milky-way
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Take $A=15$ and $B=-10$ (in km s$^{-1}$ kpc$^{-1}$) and $R_0=8.5$ kpc. Use $V_0=(A-B)R_0$ for the circular

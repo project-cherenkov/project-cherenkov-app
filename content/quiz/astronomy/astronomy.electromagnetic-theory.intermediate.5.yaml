@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.intermediate.5
 topic: electromagnetic-theory
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A star radiating as a blackbody has a measured bolometric flux density at Earth of $2.0\times10^{-8}$ W m$^{-2}$ and an angular diameter of $1.0$ milliarcsecond (use $1\ \mathrm{mas}=4.848\times10^{-9}$ rad). Take $\sigma=5.670\times10^{-8}$ W m$^{-2}$ K$^{-4}$. Find its effective temperature. Enter the value in K, rounded to the nearest 100 K.

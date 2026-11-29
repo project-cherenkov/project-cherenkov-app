@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.intermediate.8
 topic: concept-of-time
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: "In the Gregorian calendar, $97$ leap years occur in every $400$ years. Taking the tropical year to be $365.24219$ d, after about how many years does the Gregorian calendar accumulate an error of one day relative to the tropical year? Give the answer in years, to the nearest year."

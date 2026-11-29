@@ -1,7 +1,7 @@
 questionId: astronomy.milky-way.intermediate.1
 topic: milky-way
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: Use Oort's near-Sun approximation $v_r\approx A\,r\sin2l$ with $A=15$ km s$^{-1}$ kpc$^{-1}$. A disc object

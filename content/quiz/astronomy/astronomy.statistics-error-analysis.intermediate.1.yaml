@@ -1,7 +1,7 @@
 questionId: astronomy.statistics-error-analysis.intermediate.1
 topic: statistics-error-analysis
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A star's distance is found from $m-M=5\lg(r/10\,\mathrm{pc})$. Its absolute magnitude is uncertain by $\Delta

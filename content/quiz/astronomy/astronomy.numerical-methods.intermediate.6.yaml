@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.intermediate.6
 topic: numerical-methods
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: The equation $x=\cos x$ ($x$ in radians) is written as $f(x)=x-\cos x=0$. Its root is near $0.739$.

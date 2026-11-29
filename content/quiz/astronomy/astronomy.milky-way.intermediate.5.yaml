@@ -1,7 +1,7 @@
 questionId: astronomy.milky-way.intermediate.5
 topic: milky-way
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Using $A=15$ km s$^{-1}$ kpc$^{-1}$ and $B=-10$ km s$^{-1}$ kpc$^{-1}$, find the orbital period of the local

@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.intermediate.4
 topic: celestial-sphere
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: "An observer is at latitude $+50^\\circ$ (northern hemisphere). Ignore refraction. Judge each statement independently."

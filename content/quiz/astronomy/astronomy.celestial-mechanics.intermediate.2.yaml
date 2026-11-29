@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.intermediate.2
 topic: celestial-mechanics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A spacecraft moves on a circular orbit around a planet with orbital speed $v_c=6.0$ km/s. Neglect all other bodies and any atmosphere. By how much must the spacecraft increase its speed, in its direction of motion at that point, to reach exactly the escape speed from that distance?

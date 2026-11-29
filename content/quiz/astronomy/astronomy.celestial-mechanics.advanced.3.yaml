@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.advanced.3
 topic: celestial-mechanics
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A binary consists of stars of $3.0\,M_\odot$ and $1.0\,M_\odot$. Their relative orbit is an ellipse with semi-major axis $a=8.0$ au and eccentricity $e=0.50$. Use $GM_\odot=1.327\times10^{20}$ m$^{3}$ s$^{-2}$ and $1\ \mathrm{au}=1.496\times10^{11}$ m. In the frame of the barycentre, what is the speed of the $1.0\,M_\odot$ star at periastron (closest approach)? Enter the speed in km/s, rounded to one decimal place.

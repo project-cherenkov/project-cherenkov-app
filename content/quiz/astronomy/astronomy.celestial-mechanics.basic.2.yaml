@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.basic.2
 topic: celestial-mechanics
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A small asteroid orbits the Sun with semi-major axis $a=4.00$ au. Use Kepler's third law in solar units (period in years, distance in au, masses small compared with the Sun). What is its orbital period?

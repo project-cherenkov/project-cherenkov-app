@@ -1,7 +1,7 @@
 questionId: astronomy.concept-of-time.intermediate.4
 topic: concept-of-time
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: "Judge each statement independently. Use the equation-of-time convention $E.T.=T-T_M$, where $T$ is apparent (true) solar time and $T_M$ is local mean solar time."

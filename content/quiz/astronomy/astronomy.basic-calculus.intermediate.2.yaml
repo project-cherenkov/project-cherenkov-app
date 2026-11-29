@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.2
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: Use the derivatives of $f(x)=\sqrt{1+x}$ at $x=0$ to find the coefficient of $x^3$ in its Taylor series

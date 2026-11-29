@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.advanced.3
 topic: electromagnetic-theory
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: The flux density per unit wavelength of a star is measured at two wavelengths and the ratio is $F_\lambda(400\ \mathrm{nm})/F_\lambda(700\ \mathrm{nm})=2.71$. Assume the spectrum between these wavelengths follows Planck's law $B_\lambda\propto\lambda^{-5}/(e^{hc/\lambda kT}-1)$ and use $hc/k=1.4388\times10^{-2}$ m K. Do **not** use the Wien approximation. Find the colour temperature. Enter it in K, rounded to the nearest 100 K.

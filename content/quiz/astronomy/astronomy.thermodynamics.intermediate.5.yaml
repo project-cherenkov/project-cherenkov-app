@@ -1,7 +1,7 @@
 questionId: astronomy.thermodynamics.intermediate.5
 topic: thermodynamics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A rapidly rotating planet with Bond albedo $0.25$ orbits the Sun at $1.52$ au on a circular path. It absorbs sunlight and re-emits it as a blackbody from its whole surface, with no atmosphere and no internal heat. Take the Sun's effective temperature $5772$ K, its radius $6.957\times10^{8}$ m and $1\ \mathrm{au}=1.496\times10^{11}$ m. Find the planet's equilibrium temperature. Enter it in K, rounded to the nearest kelvin.

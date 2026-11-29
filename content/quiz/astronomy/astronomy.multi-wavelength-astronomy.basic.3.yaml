@@ -1,7 +1,7 @@
 questionId: astronomy.multi-wavelength-astronomy.basic.3
 topic: multi-wavelength-astronomy
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "Rayleigh scattering by air molecules is inversely proportional to the fourth power of wavelength. How many times more strongly is light of wavelength $400$ nm scattered than light of wavelength $800$ nm?"

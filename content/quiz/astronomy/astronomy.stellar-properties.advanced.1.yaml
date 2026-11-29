@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-properties.advanced.1
 topic: stellar-properties
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: A single main-sequence star has luminosity $L=40\,L_\odot$ and effective temperature $T_{\rm eff}=8200$

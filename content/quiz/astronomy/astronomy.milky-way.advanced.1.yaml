@@ -1,7 +1,7 @@
 questionId: astronomy.milky-way.advanced.1
 topic: milky-way
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: The Oort constants are $A=15$ and $B=-10$ (both in km s$^{-1}$ kpc$^{-1}$), with $A-B=V_0/R_0$ and $A+B=-(\mathrm{d}V/\mathrm{d}R)_{R_0}$.

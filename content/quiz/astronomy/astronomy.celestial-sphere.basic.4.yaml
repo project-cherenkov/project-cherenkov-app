@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.basic.4
 topic: celestial-sphere
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: An observer at latitude $+40^\circ$ (northern hemisphere) watches a star of declination $\delta=-20^\circ$.

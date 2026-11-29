@@ -1,7 +1,7 @@
 questionId: astronomy.statistics-error-analysis.intermediate.6
 topic: statistics-error-analysis
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: Two independent observing runs measure the same quantity. Run A has $n_A=25$ observations and

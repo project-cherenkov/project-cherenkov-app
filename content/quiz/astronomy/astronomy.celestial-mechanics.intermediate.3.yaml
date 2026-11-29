@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-mechanics.intermediate.3
 topic: celestial-mechanics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Two stars of masses $m_1$ and $m_2$ move about their common barycentre. The relative orbit has semi-major axis $a$ and period $P$, and these obey $P^2=\dfrac{4\pi^2a^3}{G(m_1+m_2)}$. Select **all** correct statements.

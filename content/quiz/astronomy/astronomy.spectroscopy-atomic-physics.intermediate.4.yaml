@@ -1,7 +1,7 @@
 questionId: astronomy.spectroscopy-atomic-physics.intermediate.4
 topic: spectroscopy-atomic-physics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: Judge each statement about hydrogen-like atoms (electric dipole selection rule $\Delta l=\pm1$).

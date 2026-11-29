@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.intermediate.2
 topic: numerical-methods
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: The approximation $\sin x\approx x$ is used for $x=0.30$ rad. Using the next term of the Taylor series of

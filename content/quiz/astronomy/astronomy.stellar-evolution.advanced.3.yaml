@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-evolution.advanced.3
 topic: stellar-evolution
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A $1\,M_\odot$ protostar contracts quasi-statically along a Hayashi-like track at constant effective temperature

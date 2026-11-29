@@ -1,7 +1,7 @@
 questionId: astronomy.stellar-evolution.advanced.1
 topic: stellar-evolution
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: Take the Chandrasekhar mass as $1.4\,M_\odot$ and the maximum mass of a cold neutron star as $2.0\,M_\odot$.

@@ -1,7 +1,7 @@
 questionId: astronomy.electromagnetic-theory.advanced.1
 topic: electromagnetic-theory
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: The Planck function can be written per unit frequency, $B_\nu(T)$, or per unit wavelength, $B_\lambda(T)$, with $B_\nu\,d\nu=-B_\lambda\,d\lambda$. Select **all** correct statements for a blackbody of temperature $T$.

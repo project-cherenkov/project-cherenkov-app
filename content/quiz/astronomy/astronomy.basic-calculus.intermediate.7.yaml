@@ -1,7 +1,7 @@
 questionId: astronomy.basic-calculus.intermediate.7
 topic: basic-calculus
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: true_false_set
 prompt: For a Keplerian ellipse with semi-major axis $a$, semi-minor axis $b$, eccentricity $e$, gravitational

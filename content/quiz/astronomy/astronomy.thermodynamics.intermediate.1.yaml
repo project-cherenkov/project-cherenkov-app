@@ -1,7 +1,7 @@
 questionId: astronomy.thermodynamics.intermediate.1
 topic: thermodynamics
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: A stellar layer is just stable against convection, meaning its radiative temperature gradient is slightly smaller in magnitude than the adiabatic gradient. Which single change makes convection more likely? Use $|dT/dr|_{\rm rad}\propto\kappa\rho L_r/(T^{3}r^{2})$ and $|dT/dr|_{\rm ad}=(1-1/\gamma)(T/P)|dP/dr|$.

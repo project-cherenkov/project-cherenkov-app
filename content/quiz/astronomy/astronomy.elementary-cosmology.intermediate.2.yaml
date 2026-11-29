@@ -1,7 +1,7 @@
 questionId: astronomy.elementary-cosmology.intermediate.2
 topic: elementary-cosmology
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: For small redshifts, standard candles of absolute magnitude $M_0$ obey Hubble's law, so that $m=5\lg z+C$.

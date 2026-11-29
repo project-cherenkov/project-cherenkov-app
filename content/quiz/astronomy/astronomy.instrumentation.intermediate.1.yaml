@@ -1,7 +1,7 @@
 questionId: astronomy.instrumentation.intermediate.1
 topic: instrumentation
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "A telescope has an objective of diameter $D=150$ mm and focal length $f=1200$ mm. Use the rule that the largest useful magnification is $\\omega_{\\max}\\approx D/(1\\ {\\rm mm})$. Which eyepiece focal length gives this maximum useful magnification?"

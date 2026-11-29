@@ -1,7 +1,7 @@
 questionId: astronomy.accretion-processes.intermediate.7
 topic: accretion-processes
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: 'An object of mass $15.0\,M_\odot$ radiates at $L=2.925\times10^{39}$ erg s$^{-1}$. Use $L_{Edd}=1.3\times10^{38}(M/M_\odot)$ erg s$^{-1}$. What is the dimensionless Eddington ratio $L/L_{Edd}$? Enter to two decimal places.'

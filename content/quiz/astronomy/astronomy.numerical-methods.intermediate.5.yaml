@@ -1,7 +1,7 @@
 questionId: astronomy.numerical-methods.intermediate.5
 topic: numerical-methods
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: Solve Kepler's equation $E-e\sin E=M$ for $e=0.300$ and $M=1.000$ rad by the fixed-point iteration $E_{n+1}=M+e\sin

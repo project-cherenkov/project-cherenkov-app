@@ -1,7 +1,7 @@
 questionId: astronomy.celestial-sphere.basic.2
 topic: celestial-sphere
 difficulty: basic
-status: draft
+status: reviewed
 archived: false
 questionType: single_choice
 prompt: "At latitude $+35^\\circ$ N, which of the following stars never sets? Ignore refraction."

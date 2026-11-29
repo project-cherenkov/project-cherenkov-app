@@ -1,7 +1,7 @@
 questionId: astronomy.star-clusters.advanced.4
 topic: star-clusters
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: The standard single-star main sequence has $M_V=4.85$ at colour $(B-V)_0=0.65$. In a distant cluster, two

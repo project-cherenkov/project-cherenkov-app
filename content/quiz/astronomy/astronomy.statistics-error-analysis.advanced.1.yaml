@@ -1,7 +1,7 @@
 questionId: astronomy.statistics-error-analysis.advanced.1
 topic: statistics-error-analysis
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: multiple_select
 prompt: A star's absolute magnitude is estimated as $M=-0.35\pm0.30$ mag (taken as a maximum error), with the apparent

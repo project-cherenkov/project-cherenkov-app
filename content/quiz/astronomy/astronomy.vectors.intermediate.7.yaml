@@ -1,7 +1,7 @@
 questionId: astronomy.vectors.intermediate.7
 topic: vectors
 difficulty: intermediate
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A body is at $\mathbf r=(1.50,\,0,\,0)$ au with velocity $\mathbf v=(1.00,\,4.00,\,0)$ au/yr about

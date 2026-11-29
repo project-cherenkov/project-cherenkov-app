@@ -1,7 +1,7 @@
 questionId: astronomy.binary-stars.advanced.4
 topic: binary-stars
 difficulty: advanced
-status: draft
+status: reviewed
 archived: false
 questionType: numeric_response
 prompt: A single-lined spectroscopic binary has a mass function $f=m_2^3\sin^3 i/(m_1+m_2)^2=0.300\,M_\odot$. The
