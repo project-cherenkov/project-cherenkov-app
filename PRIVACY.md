@@ -8,7 +8,7 @@ Project Cherenkov is a student-run project. The website is available at https://
 
 ## 2. What we collect
 
-Without an account we collect nothing about you beyond ordinary server logs kept by our hosting provider. The study timer, the "try it first" preference, site search and the visualizations you choose for the home page ("Your picks") run in your browser and are not sent to us.
+Without an account we collect nothing about you beyond ordinary server logs kept by our hosting provider. If you submit a quiz, we process your answers on the server to calculate your score and show feedback, but do not save the answers or result to our database. The study timer, the "try it first" preference, site search and the visualizations you choose for the home page ("Your picks") run in your browser and are not sent to us.
 
 With an account we store your email address, your sign-in credentials (passwords are stored hashed; if you use Google sign-in we receive your Google account email and name), and the study data you create: quiz answers and retries, study sessions (when, how long, subject), pages you marked as understood, and planner settings and self-ratings, and which visualizations you chose for the home page. You can see this on your Progress and Missed questions pages and delete individual study sessions there.
 

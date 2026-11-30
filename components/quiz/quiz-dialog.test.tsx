@@ -25,6 +25,11 @@ vi.mock("next-intl", () => ({
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn() }),
 }));
+vi.mock("@/i18n/routing", () => ({
+  Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
 
 // QuizDialog's own <Dialog> doesn't force itself open, and Radix's
 // Dialog.Content is wrapped in Portal+Presence — closed by default, it
@@ -228,6 +233,7 @@ describe("QuizDialog — submitting each type", () => {
     submitQuizAttempt.mockResolvedValue({
       ok: true,
       score: 0.5,
+      saved: true,
       results: [
         { questionId: "m1", correct: false, correctAnswer: { type: "multiple_select", correctChoiceIndices: [0, 2] }, explanation: "Because M." },
         { questionId: "t1", correct: false, correctAnswer: { type: "true_false_set", truthValues: [true, false, true] }, explanation: null },
@@ -252,5 +258,27 @@ describe("QuizDialog — submitting each type", () => {
     expect(text).toContain("correctAnswerIs(numericAccepted(2.35,0.01,au))");
     expect(container.querySelector("input[type=checkbox]")).toHaveProperty("disabled", true);
     expect(container.querySelector("input[inputmode=decimal]")).toHaveProperty("disabled", true);
+  });
+
+  it("tells guests their result is not saved and offers sign-in", async () => {
+    submitQuizAttempt.mockResolvedValue({
+      ok: true,
+      score: 1,
+      saved: false,
+      results: [
+        {
+          questionId: "s1",
+          correct: true,
+          correctAnswer: { type: "single_choice", correctChoiceIndex: 0 },
+          explanation: null,
+        },
+      ],
+    });
+    act(() => root.render(<QuizDialog topicId="topic-1" questions={[MIXED[0]!]} />));
+    await click(container.querySelectorAll("input[type=radio]")[0]!);
+    await click(submitButton());
+
+    expect(container.textContent).toContain("guestResultNotSaved");
+    expect(container.querySelector('a[href="/login"]')?.textContent).toBe("signInToSave");
   });
 });

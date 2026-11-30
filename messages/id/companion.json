@@ -153,6 +153,7 @@
         "login": "Masuk",
         "materials": "Jelajahi materi",
         "planner": "Buka perencana belajar",
+        "practice": "Jelajahi kuis latihan",
         "privacy": "Baca halaman Privasi",
         "progress": "Buka Progres",
         "review": "Buka Soal yang salah",
@@ -167,11 +168,11 @@
         },
         "account-needed": {
           "q": "Apakah aku perlu akun?",
-          "a": "Tidak. Semuanya bisa dibaca tanpa akun: silabus, materi, editorial, visualisasi, pencarian, timer, dan FAQ ini.\n\nAkun diperlukan untuk perencana belajar, kuis topik, menyimpan sesi timer yang sudah selesai, halaman progres, dan obrolan AI."
+          "a": "Tidak. Semuanya bisa dibaca tanpa akun: silabus, materi, editorial, visualisasi, kuis topik, pencarian, timer, dan FAQ ini. Hasil kuis hanya disimpan jika kamu sudah masuk.\n\nAkun diperlukan untuk perencana belajar, menyimpan sesi timer yang sudah selesai, halaman progres, dan obrolan AI."
         },
         "three-sections": {
-          "q": "Apa bedanya silabus, materi, dan editorial?",
-          "a": "Silabus memuat cakupan resmi OSN untuk tiap mata pelajaran, topik demi topik, dan menunjukkan topik mana yang sudah punya materi atau editorial.\n\nMateri adalah uraian singkat satu topik silabus, cocok untuk mengulang dengan cepat.\n\nEditorial adalah isi arsip: satu gagasan ditulis lengkap, dengan visualisasi yang berfungsi dan bukti yang utuh."
+          "q": "Apa saja yang ada di Perpustakaan?",
+          "a": "Silabus memuat cakupan resmi OSN untuk tiap mata pelajaran, topik demi topik, dan menunjukkan topik mana yang sudah punya materi atau editorial.\n\nMateri adalah uraian singkat topik silabus, cocok untuk mengulang dengan cepat. Editorial menjelaskan satu gagasan secara lengkap, dengan visualisasi yang berfungsi dan bukti yang utuh. Latihan berisi kuis topik yang sudah ditinjau; siapa pun bisa mengerjakannya, tetapi hasilnya hanya disimpan untuk akun yang sudah masuk."
         },
         "where-begin": {
           "q": "Sebaiknya mulai dari mana?",
@@ -243,7 +244,7 @@
         },
         "planner-quiz": {
           "q": "Bagaimana kuis topik bekerja?",
-          "a": "Setiap halaman topik di perencana punya kuis yang dinilai otomatis dengan empat jenis soal: pilihan tunggal, pilih semua yang benar, kumpulan pernyataan benar/salah, dan jawaban numerik. Tingkat kesulitannya mengikuti tahap yang kamu tuju: soal dasar sampai menengah untuk OSN-K, menengah sampai lanjutan untuk OSN-P, dan lanjutan untuk semifinal dan final. Jawaban yang benar tidak dikirim ke browsermu sebelum kamu mengirim jawaban. Lulus kuis suatu topik otomatis menyelesaikan butir konfirmasinya di rencanamu."
+          "a": "Buka Perpustakaan → Latihan, lalu pilih topik. Kamu bisa mengerjakan kuis tanpa akun; skor dan penjelasan muncul setelah jawaban dikirim, tetapi hasilnya tidak disimpan. Jika sudah masuk, percobaan akan disimpan ke progresmu dan kuis yang lulus dapat menyelesaikan butir konfirmasi di rencanamu. Kuis memakai empat jenis soal: pilihan tunggal, pilih semua yang benar, kumpulan pernyataan benar/salah, dan jawaban numerik. Jawaban yang benar tidak dikirim ke browser sebelum kamu mengirim jawaban."
         },
         "planner-trust": {
           "q": "Seberapa jauh aku boleh memercayai rencana ini?",

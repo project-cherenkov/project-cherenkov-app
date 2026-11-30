@@ -9,10 +9,12 @@
     "help": "Bantuan",
     "practiceHub": {
       "title": "Latihan",
-      "intro": "Pilih topik untuk mengerjakan kuis, atau tinjau kembali soal yang pernah salah.",
+      "intro": "Pilih topik dan uji pemahamanmu dengan kuis. Hasil kuis hanya disimpan jika kamu sudah masuk.",
       "topicsHeading": "Topik kuis",
       "subjectLabel": "Mata pelajaran",
       "takeQuiz": "Kerjakan kuis",
+      "backToPractice": "Kembali ke Latihan",
+      "quizIntro": "Jawab soal-soalnya, lalu kirim jawaban untuk melihat skor dan penjelasan.",
       "questionCount": "{count} soal",
       "noTopics": "Saat ini belum ada kuis yang sudah ditinjau.",
       "missedHeading": "Soal yang salah",

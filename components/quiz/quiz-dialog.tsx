@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
+import { Link } from "@/i18n/routing";
 import {
   Dialog,
   DialogContent,
@@ -45,10 +46,9 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
   const [activeTab, setActiveTab] = useState("0");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [score, setScore] = useState<number | null>(null);
-  const [submitError, setSubmitError] = useState<
-    "unauthenticated" | "no_valid_answers" | null
-  >(null);
+  const [submitError, setSubmitError] = useState<"no_valid_answers" | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [saved, setSaved] = useState<boolean | null>(null);
 
   if (questions.length === 0) return null;
 
@@ -70,6 +70,7 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
       if (result.ok) {
         setFeedback(result.results);
         setScore(result.score);
+        setSaved(result.saved);
         router.refresh();
       } else {
         // UX-001 / TICKET-07: previously this branch did nothing — the
@@ -87,6 +88,7 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
     setDrafts({});
     setFeedback(null);
     setScore(null);
+    setSaved(null);
     setSubmitError(null);
     setActiveTab("0");
   }
@@ -102,6 +104,14 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
           <DialogDescription>
             {t("scoreLabel", { score: Math.round(score * 100) })}
           </DialogDescription>
+        ) : null}
+        {saved === false ? (
+          <p role="status" className="text-sm text-muted-foreground">
+            {t("guestResultNotSaved")}{" "}
+            <Link href="/login" className="font-medium text-brand underline underline-offset-2">
+              {t("signInToSave")}
+            </Link>
+          </p>
         ) : null}
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -182,9 +192,7 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
         <div className="mt-4">
           {submitError ? (
             <p role="alert" className="mb-2 text-sm text-danger">
-              {submitError === "unauthenticated"
-                ? t("submitErrorUnauthenticated")
-                : t("submitErrorGeneric")}
+              {t("submitErrorGeneric")}
             </p>
           ) : null}
           {feedback === null ? (

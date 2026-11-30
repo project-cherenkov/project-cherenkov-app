@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({
   user: { id: "user-1", email: "user@example.com" } as { id: string; email: string } | null,
   answerKeys: [] as { id: string; content: unknown; answerKey: unknown; explanation: string | null }[],
+  topic: null as { subject: string; syllabusTopicId: string | null } | null,
   attempts: [] as { score: number; attemptedAt: Date }[],
   planId: "plan-1" as string | null,
   planItem: { id: "item-1", completedAt: null as Date | null } as
@@ -59,6 +60,7 @@ vi.mock("@/lib/db", async () => {
       then(resolve: (rows: unknown[]) => void, reject?: (e: unknown) => void) {
         let rows: unknown[];
         if (table === schema.quizQuestions) rows = fixture.answerKeys;
+        else if (table === schema.topics) rows = fixture.topic ? [fixture.topic] : [];
         else if (table === schema.quizAttempts) rows = fixture.attempts;
         else if (table === schema.studyPlans) rows = fixture.planId ? [{ id: fixture.planId }] : [];
         else if (table === schema.planItems) {
@@ -106,14 +108,20 @@ vi.mock("@/lib/db", async () => {
 
   return {
     db: {
+      select: () => selectBuilder(),
       transaction: async (callback: (tx: unknown) => Promise<unknown>) => callback(tx),
     },
   };
 });
 
 import { submitQuizAttempt } from "./quiz-actions";
+import { getPlannerTopicIds } from "@/lib/syllabus";
 
 beforeEach(() => {
+  fixture.topic = {
+    subject: "physics",
+    syllabusTopicId: getPlannerTopicIds("physics")[0]!,
+  };
   fixture.confirmItem = null;
   fixture.planItemQueries = 0;
   fixture.user = { id: "user-1", email: "user@example.com" };
@@ -138,6 +146,34 @@ function answersWithScore(correctCount: number) {
 }
 
 describe("submitQuizAttempt — transaction-mode completion path uses MASTERY_THRESHOLD (T-03)", () => {
+  it("rejects topics outside the public planner syllabus", async () => {
+    fixture.topic = null;
+    fixture.user = null;
+
+    const result = await submitQuizAttempt({
+      topicId: "topic-1",
+      answers: answersWithScore(4),
+    });
+
+    expect(result).toEqual({ ok: false, reason: "no_valid_answers" });
+    expect(fixture.attempts).toEqual([]);
+    expect(fixture.responses).toEqual([]);
+  });
+
+  it("grades a guest attempt without saving any study data", async () => {
+    fixture.user = null;
+
+    const result = await submitQuizAttempt({
+      topicId: "topic-1",
+      answers: answersWithScore(4),
+    });
+
+    expect(result).toEqual({ ok: true, score: 0.8, saved: false, results: expect.any(Array) });
+    expect(fixture.attempts).toEqual([]);
+    expect(fixture.responses).toEqual([]);
+    expect(fixture.markCompleteCalls).toBe(0);
+  });
+
   it("marks the plan item complete when the new attempt is exactly at MASTERY_THRESHOLD (4/5 = 0.8)", async () => {
     const result = await submitQuizAttempt({
       topicId: "topic-1",
@@ -145,7 +181,7 @@ describe("submitQuizAttempt — transaction-mode completion path uses MASTERY_TH
     });
 
     expect(result).toEqual(
-      expect.objectContaining({ ok: true, score: 0.8 }),
+      expect.objectContaining({ ok: true, score: 0.8, saved: true }),
     );
     expect(fixture.markCompleteCalls).toBe(1);
   });

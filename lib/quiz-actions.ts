@@ -8,6 +8,7 @@ import {
   quizQuestionResponses,
   studyPlans,
   planItems,
+  topics,
 } from "@/lib/db/schema";
 import { getCurrentUser } from "@/lib/auth-guard";
 import { deriveStatusFromAttempts } from "@/lib/planner";
@@ -17,6 +18,7 @@ import {
   type PlanSyncDeps,
 } from "@/lib/planner-sync";
 import {
+  gradeQuizAttemptCore,
   submitQuizAttemptCore,
   type QuizAttemptDeps,
   type QuizAttemptTxDeps,
@@ -25,16 +27,18 @@ import {
   type SubmitQuizAttemptInput,
 } from "@/lib/quiz-scoring";
 import { toServerQuestion } from "@/lib/quiz-types";
+import { getPlannerTopicLocation } from "@/lib/syllabus";
 
 export type SubmitQuizResult =
   | {
       ok: true;
       score: number;
+      saved: boolean;
       // One entry per ANSWERED question: correctness, the type-appropriate
       // correct answer and the explanation, revealed only after submission.
       results: QuestionFeedback[];
     }
-  | { ok: false; reason: "unauthenticated" | "no_valid_answers" };
+  | { ok: false; reason: "no_valid_answers" };
 
 // The questions served for a topic (reviewed, not archived) WITH their answer
 // keys. This is one of the only server-side reads of quiz_questions.answer_key
@@ -190,15 +194,46 @@ const realDeps: QuizAttemptDeps = {
 // all, so there is nothing here for a forged client payload to influence
 // (spec §5, §8, §9 HIGH risk).
 //
-// Defense-in-depth (spec §9): derives the user from the session
-// server-side, never from the request — even though middleware.ts already
-// blocks unauthenticated requests to /planner/**.
+function warnRejected(topicId: string, rejectedCount: number) {
+  if (rejectedCount > 0) {
+    console.warn(
+      `submitQuizAttempt: rejected ${rejectedCount} invalid answer(s) ` +
+        `(unknown question or invalid response for its type) for topic ${topicId}.`,
+    );
+  }
+}
+
+// Account identity is always derived from the session on the server. Guests
+// receive a grade but never create study-history rows.
 export async function submitQuizAttempt(
   input: SubmitQuizAttemptInput,
 ): Promise<SubmitQuizResult> {
+  const [topic] = await db
+    .select({
+      subject: topics.subject,
+      syllabusTopicId: topics.syllabusTopicId,
+    })
+    .from(topics)
+    .where(eq(topics.id, input.topicId))
+    .limit(1);
+  if (!topic?.syllabusTopicId || !getPlannerTopicLocation(topic.subject, topic.syllabusTopicId)) {
+    return { ok: false, reason: "no_valid_answers" };
+  }
+
   const user = await getCurrentUser();
   if (!user) {
-    return { ok: false, reason: "unauthenticated" };
+    const questions = await selectServedQuestions(db, input.topicId);
+    const grade = gradeQuizAttemptCore(questions, input.answers);
+    warnRejected(input.topicId, grade.rejected.length);
+    if (grade.scoredAnswers.length === 0) {
+      return { ok: false, reason: "no_valid_answers" };
+    }
+    return {
+      ok: true,
+      score: grade.score,
+      results: grade.feedback,
+      saved: false,
+    };
   }
 
   const { scoredAnswers, feedback, score, rejected } = await submitQuizAttemptCore(
@@ -207,16 +242,11 @@ export async function submitQuizAttempt(
     input,
   );
 
-  if (rejected.length > 0) {
-    console.warn(
-      `submitQuizAttempt: rejected ${rejected.length} invalid answer(s) ` +
-        `(unknown question or invalid response for its type) for topic ${input.topicId}.`,
-    );
-  }
+  warnRejected(input.topicId, rejected.length);
 
   if (scoredAnswers.length === 0) {
     return { ok: false, reason: "no_valid_answers" };
   }
 
-  return { ok: true, score, results: feedback };
+  return { ok: true, score, results: feedback, saved: true };
 }

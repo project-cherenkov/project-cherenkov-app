@@ -16,23 +16,23 @@ vi.mock("@/i18n/routing", () => ({
   usePathname: () => mockPathname,
 }));
 
-import { ArchiveSubnav, isTabActive } from "./archive-subnav";
+import { LibrarySubnav, isTabActive } from "./library-subnav";
 
 function render(pathname: string) {
   mockPathname = pathname;
-  return renderToStaticMarkup(<ArchiveSubnav />);
+  return renderToStaticMarkup(<LibrarySubnav />);
 }
 
 function currentHrefs(html: string): string[] {
   return [...html.matchAll(/<a href="([^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]!);
 }
 
-describe("ArchiveSubnav", () => {
-  it("links to all three sections, in order, inside a labelled <nav>", () => {
+describe("LibrarySubnav", () => {
+  it("links to all four sections, in order, inside a labelled <nav>", () => {
     const html = render("/syllabus");
-    expect(html).toContain('<nav aria-label="archiveSections"');
+    expect(html).toContain('<nav aria-label="librarySections"');
     const hrefs = [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(["/syllabus", "/materials", "/archive"]);
+    expect(hrefs).toEqual(["/syllabus", "/materials", "/archive", "/practice"]);
   });
 
   it.each([
@@ -41,11 +41,13 @@ describe("ArchiveSubnav", () => {
     ["/materials/informatics/binary-search", "/materials"],
     ["/archive", "/archive"],
     ["/archive/informatics/binary-search-on-answer", "/archive"],
+    ["/practice", "/practice"],
+    ["/practice/astronomy/topic-1", "/practice"],
   ])("marks exactly one tab current on %s", (pathname, expected) => {
     expect(currentHrefs(render(pathname))).toEqual([expected]);
   });
 
-  it("marks nothing current outside the archive sections", () => {
+  it("marks nothing current outside the Library sections", () => {
     expect(currentHrefs(render("/about"))).toEqual([]);
   });
 

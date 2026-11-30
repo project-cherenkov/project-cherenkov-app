@@ -11,7 +11,7 @@ import {
 } from "./home-viz-picks";
 
 const A = "physics/projectile-range-symmetry";
-const B = "astronomy/eccentric-transit-duration";
+const B = "astronomy/celestial-sphere";
 const C = "informatics/binary-search-on-answer";
 const D = "astronomy/why-a-sidereal-day-is-shorter";
 

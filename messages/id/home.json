@@ -22,8 +22,11 @@
       "picks": {
         "title": "Pilihanmu",
         "tablistLabel": "Visualisasi yang kamu pilih",
+        "editorial": "Editorial",
+        "material": "Materi",
         "change": "Ubah",
         "openEditorial": "Buka editorialnya",
+        "openMaterial": "Buka materinya",
         "chooseTitle": "Pilih visualisasimu",
         "chooseHelp": "Pilih satu sampai tiga. Yang pertama kamu pilih ditampilkan lebih dulu. Pilihanmu diingat di perangkat ini, dan di akunmu jika kamu sudah masuk.",
         "count": "{count} dari {max} dipilih.",

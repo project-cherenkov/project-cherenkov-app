@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
-import { ArchiveSubnav } from "@/components/site/archive-subnav";
+import { LibrarySubnav } from "@/components/site/library-subnav";
 
-// Puts the Syllabus | Materials | Editorials bar above every page in this
-// section. See components/site/archive-subnav.tsx.
+// Puts the Library section bar above every syllabus page.
 export default function ArchiveSectionLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <ArchiveSubnav />
+      <LibrarySubnav />
       {children}
     </>
   );

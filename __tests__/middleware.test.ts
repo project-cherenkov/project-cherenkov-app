@@ -52,6 +52,26 @@ describe("middleware — /planner requires auth", () => {
     const location = response?.headers.get("location");
     expect(location ? new URL(location).pathname : null).not.toBe("/id/login");
   });
+
+  it("allows anonymous visitors to reach the public Practice route", async () => {
+    const response = await middleware(makeRequest("/id/practice"));
+    const location = response?.headers.get("location");
+    expect(location ? new URL(location).pathname : null).not.toBe("/id/login");
+  });
+
+  it("redirects the old planner practice URL to public practice without requiring login", async () => {
+    const response = await middleware(
+      makeRequest("/en/planner/practice?subject=physics"),
+    );
+
+    expect(response?.status).toBe(307);
+    expect(new URL(response!.headers.get("location")!).pathname).toBe(
+      "/en/practice",
+    );
+    expect(new URL(response!.headers.get("location")!).search).toBe(
+      "?subject=physics",
+    );
+  });
 });
 
 // SCENE-003 required test (spec §11): "/api/scene-builder" joins the

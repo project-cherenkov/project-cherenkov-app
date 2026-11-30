@@ -15,6 +15,7 @@
   "nav": {
     "home": "Beranda",
     "archive": "Arsip",
+    "library": "Perpustakaan",
     "updates": "Pembaruan",
     "about": "Tentang",
     "repo": "GitHub",
@@ -26,7 +27,8 @@
     "syllabus": "Silabus",
     "materials": "Materi",
     "editorials": "Editorial",
-    "archiveSections": "Bagian arsip",
+    "practice": "Latihan",
+    "librarySections": "Bagian perpustakaan",
     "account": "Akun",
     "docs": "Dokumentasi",
     "unreadUpdates": "Pembaruan yang belum dibaca",

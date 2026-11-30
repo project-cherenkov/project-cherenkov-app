@@ -15,20 +15,32 @@ vi.mock("#content", () => {
     materialTranslations: read("materialTranslations.json"),
   };
 });
-import { getAllEditorials } from "@/lib/content";
+import { getAllEditorials, getAllMaterials } from "@/lib/content";
 import { getHomeVizCandidates } from "./home-viz-candidates";
 import { DEFAULT_HOME_VIZ_KEYS, isHomeVizKey } from "./home-viz-picks";
 
 describe("getHomeVizCandidates", () => {
   const candidates = getHomeVizCandidates("en");
 
-  it("lists only published editorials that have a visualization", () => {
-    const published = new Set(getAllEditorials().map((e) => `${e.subject}/${e.slug}`));
+  it("lists published editorials and materials that have a visualization", () => {
+    const publishedEditorials = new Set(getAllEditorials().map((e) => `${e.subject}/${e.slug}`));
+    const publishedMaterials = new Set(getAllMaterials().map((m) => `${m.subject}/${m.slug}`));
     expect(candidates.length).toBeGreaterThan(0);
     for (const candidate of candidates) {
-      expect(published.has(candidate.key)).toBe(true);
+      expect(
+        candidate.kind === "editorial"
+          ? publishedEditorials.has(candidate.key)
+          : publishedMaterials.has(candidate.key),
+      ).toBe(true);
       expect(candidate.vizConfig.discriminant).not.toBe("none");
     }
+    expect(candidates).toContainEqual(
+      expect.objectContaining({
+        key: "astronomy/celestial-sphere",
+        kind: "material",
+        title: "Celestial Coordinate Systems",
+      }),
+    );
   });
 
   it("has unique, well-formed keys", () => {
@@ -40,6 +52,8 @@ describe("getHomeVizCandidates", () => {
   it("includes every default pick, so a new visitor sees the intended three", () => {
     const keys = new Set(candidates.map((c) => c.key));
     for (const key of DEFAULT_HOME_VIZ_KEYS) expect(keys.has(key)).toBe(true);
+    expect(DEFAULT_HOME_VIZ_KEYS).toContain("astronomy/celestial-sphere");
+    expect(DEFAULT_HOME_VIZ_KEYS).not.toContain("astronomy/eccentric-transit-duration");
   });
 
   it("excludes drafts", () => {

@@ -154,6 +154,30 @@ export interface SubmitQuizAttemptResult {
   rejected: SubmittedAnswer[];
 }
 
+export function gradeQuizAttemptCore(
+  questions: QuizQuestionForScoring[],
+  submitted: SubmittedAnswer[],
+): SubmitQuizAttemptResult {
+  const answers = Array.isArray(submitted) ? submitted : [];
+  const { scored, invalid } = scoreAnswers(questions, answers);
+  const score =
+    questions.length === 0
+      ? 0
+      : scored.filter((answer) => answer.correct).length / questions.length;
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const feedback: QuestionFeedback[] = scored.map((answer) => {
+    const question = byId.get(answer.questionId)!;
+    return {
+      questionId: answer.questionId,
+      correct: answer.correct,
+      correctAnswer: revealAnswer(question),
+      explanation: question.explanation ?? null,
+    };
+  });
+
+  return { scoredAnswers: scored, feedback, score, rejected: invalid };
+}
+
 // The actual submission orchestration, DI'd so it's testable without a DB.
 // `input` is typed narrowly (topicId + answers only) — there is no `score`
 // field anywhere in this signature, so even a client that appends an extra
@@ -175,23 +199,21 @@ export async function submitQuizAttemptCore(
   }
 
   const questions = await deps.getQuestions(input.topicId);
-  const answers = Array.isArray(input.answers) ? input.answers : [];
-  const { scored, invalid } = scoreAnswers(questions, answers);
+  const grade = gradeQuizAttemptCore(questions, input.answers);
 
-  if (scored.length === 0) {
+  if (grade.scoredAnswers.length === 0) {
     // Nothing valid to record — no quiz_attempts row written (spec §6).
-    return { scoredAnswers: [], feedback: [], score: 0, rejected: invalid };
+    return grade;
   }
 
   // Partial answers remain valid for feedback, but mastery must reflect the
   // complete topic rather than only the questions answered in this request:
   // the denominator is every served question, answered or not. Multiple-select
   // and true/false are all-or-nothing, so each question is 0 or 1.
-  const score = scored.filter((answer) => answer.correct).length / questions.length;
   const attemptId = await deps.insertAttempt({
     userId,
     topicId: input.topicId,
-    score,
+    score: grade.score,
   });
   // Only valid, answered questions get a response row. Rejected answers
   // (unknown question, wrong type/shape, duplicates) never do, and
@@ -200,7 +222,7 @@ export async function submitQuizAttemptCore(
   // FIRST answer for a duplicated question id, and `scored` carries that
   // validated response, so history matches what was graded.
   await deps.insertResponses(
-    scored.map((answer) => ({
+    grade.scoredAnswers.map((answer) => ({
       attemptId,
       questionId: answer.questionId,
       correct: answer.correct,
@@ -211,16 +233,5 @@ export async function submitQuizAttemptCore(
   );
   await deps.onAttemptRecorded?.(userId, input.topicId);
 
-  const byId = new Map(questions.map((q) => [q.id, q]));
-  const feedback: QuestionFeedback[] = scored.map((answer) => {
-    const question = byId.get(answer.questionId)!;
-    return {
-      questionId: answer.questionId,
-      correct: answer.correct,
-      correctAnswer: revealAnswer(question),
-      explanation: question.explanation ?? null,
-    };
-  });
-
-  return { scoredAnswers: scored, feedback, score, rejected: invalid };
+  return grade;
 }

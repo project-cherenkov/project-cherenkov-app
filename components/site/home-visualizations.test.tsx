@@ -40,6 +40,7 @@ function candidate(key: string, title: string, over: Partial<HomeVizCandidate> =
   const [subject, slug] = key.split("/") as [HomeVizCandidate["subject"], string];
   return {
     key,
+    kind: "editorial",
     subject,
     slug,
     title,
@@ -54,6 +55,7 @@ function candidate(key: string, title: string, over: Partial<HomeVizCandidate> =
 const ALL = [
   candidate("physics/projectile-range-symmetry", "Projectile range symmetry"),
   candidate("astronomy/eccentric-transit-duration", "Eccentric transit duration"),
+  candidate("astronomy/celestial-sphere", "Celestial Coordinate Systems", { kind: "material" }),
   candidate("informatics/binary-search-on-answer", "Binary search on the answer"),
   candidate("astronomy/why-a-sidereal-day-is-shorter", "Why a sidereal day is shorter"),
 ];
@@ -70,6 +72,8 @@ describe("HomeVisualizations (server render)", () => {
     expect(out.match(/role="tab"/g)).toHaveLength(3);
     expect(out).toContain("Projectile range symmetry");
     expect(out).toContain("Binary search on the answer");
+    expect(out).toContain("Celestial Coordinate Systems");
+    expect(out).not.toContain("Eccentric transit duration</span>");
     expect(out).not.toContain("Why a sidereal day is shorter</span>");
     expect(out.match(/aria-selected="true"/g)).toHaveLength(1);
     expect(out.match(/tabindex="0"/g)).toHaveLength(1);
@@ -116,6 +120,15 @@ describe("HomeVisualizations (server render)", () => {
     expect(out.match(/role="tab"/g)).toHaveLength(1);
     // With one pick there is nothing to step through.
     expect(out).not.toContain("Next visualization");
+  });
+
+  it("links a material visualization to its material page", () => {
+    const material = candidate("astronomy/celestial-sphere", "Celestial Coordinate Systems", {
+      kind: "material",
+    });
+    const out = renderToStaticMarkup(<HomeVisualizations candidates={[material]} />);
+    expect(out).toContain('href="/materials/astronomy/celestial-sphere"');
+    expect(out).toContain("Open the material");
   });
 
   it("renders nothing at all when there is nothing to show", () => {

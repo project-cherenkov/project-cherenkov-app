@@ -15,6 +15,7 @@
   "nav": {
     "home": "Home",
     "archive": "Archive",
+    "library": "Library",
     "updates": "Updates",
     "about": "About",
     "repo": "GitHub",
@@ -26,7 +27,8 @@
     "syllabus": "Syllabus",
     "materials": "Materials",
     "editorials": "Editorials",
-    "archiveSections": "Archive sections",
+    "practice": "Practice",
+    "librarySections": "Library sections",
     "account": "Account",
     "docs": "Docs",
     "unreadUpdates": "Unread updates",

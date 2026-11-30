@@ -10,7 +10,7 @@ import { Link, usePathname } from "@/i18n/routing";
 const ITEMS = [
   { href: "/planner", key: "plan", exact: true },
   { href: "/planner/progress", key: "progress", exact: false },
-  { href: "/planner/practice", key: "practice", exact: false },
+  { href: "/practice", key: "practice", exact: false },
   { href: "/timer", key: "timer", exact: false },
 ] as const;
 
@@ -18,7 +18,7 @@ export function PlannerSubnav() {
   const t = useTranslations("studyTools");
   const pathname = usePathname();
 
-  // Match ArchiveSubnav's desktop offset so the tabs clear the hanging ribbons.
+  // Match LibrarySubnav's desktop offset so the tabs clear the hanging ribbons.
   return (
     <nav aria-label={t("navLabel")} className="border-b border-border min-[960px]:pt-11">
       <ul className="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-4 font-mono text-xs uppercase tracking-wide sm:px-6">

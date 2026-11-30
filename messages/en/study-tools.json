@@ -9,10 +9,12 @@
     "help": "Help",
     "practiceHub": {
       "title": "Practice",
-      "intro": "Choose a topic to take a quiz, or revisit questions you have missed.",
+      "intro": "Choose a topic and test yourself with a quiz. Quiz results are saved only when you are signed in.",
       "topicsHeading": "Quiz topics",
       "subjectLabel": "Subject",
       "takeQuiz": "Take a quiz",
+      "backToPractice": "Back to Practice",
+      "quizIntro": "Answer the questions, then submit to see your score and explanations.",
       "questionCount": "{count, plural, one {# question} other {# questions}}",
       "noTopics": "There are no reviewed quizzes available right now.",
       "missedHeading": "Missed questions",

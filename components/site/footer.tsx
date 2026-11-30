@@ -50,6 +50,9 @@ export function SiteFooter() {
           <Link href="/archive" className={linkClass}>
             {tNav("editorials")}
           </Link>
+          <Link href="/practice" className={linkClass}>
+            {tNav("practice")}
+          </Link>
           <Link href="/about" className={linkClass}>
             {tNav("about")}
           </Link>

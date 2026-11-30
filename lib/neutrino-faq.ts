@@ -41,6 +41,7 @@ export const FAQ_LINKS = {
   login: "/login",
   materials: "/materials",
   planner: "/planner",
+  practice: "/practice",
   privacy: "/privacy",
   progress: "/planner/progress",
   review: "/planner/review",
@@ -62,7 +63,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   // Getting started
   { id: "what-is", group: "start", related: ["three-sections", "account-needed", "where-begin"], links: ["docsStart", "about"] },
   { id: "account-needed", group: "start", related: ["planner-what", "faq-vs-ai", "data-stored"], links: ["signup"] },
-  { id: "three-sections", group: "start", related: ["where-begin", "syllabus-link", "subjects-coverage"], links: ["syllabus", "materials", "archive"] },
+  { id: "three-sections", group: "start", related: ["where-begin", "syllabus-link", "subjects-coverage"], links: ["syllabus", "materials", "archive", "practice"] },
   { id: "where-begin", group: "start", related: ["three-sections", "anatomy", "search"], links: ["syllabus", "archive"] },
   { id: "subjects-coverage", group: "start", related: ["three-sections", "planner-quiz", "contribute"], links: ["syllabus"] },
   { id: "language", group: "start", related: ["search", "phone", "contribute"] },
@@ -84,7 +85,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   { id: "planner-contents", group: "planner", related: ["planner-short", "planner-regen", "timer-how"], links: ["planner"] },
   { id: "planner-short", group: "planner", related: ["planner-setup", "planner-regen", "planner-contents"], links: ["planner"] },
   { id: "planner-regen", group: "planner", related: ["planner-contents", "planner-quiz", "planner-trust"] },
-  { id: "planner-quiz", group: "planner", related: ["missed-questions", "planner-confirm", "subjects-coverage"], links: ["planner"] },
+  { id: "planner-quiz", group: "planner", related: ["missed-questions", "planner-confirm", "subjects-coverage"], links: ["practice", "planner"] },
   { id: "planner-trust", group: "planner", related: ["planner-confirm", "planner-quiz", "report"], links: ["docsPlanner"] },
 
   // Timer and progress

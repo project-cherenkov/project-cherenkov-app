@@ -12,12 +12,12 @@ import { UpdatesBell, markUpdatesRead, useUnreadUpdates } from "@/components/sit
 import { BrandMark } from "@/components/site/brand-mark";
 import { NavRibbonArt } from "@/components/site/nav-ribbon-art";
 
-// The "Archive" bookmark stands for three sections (see archive-subnav.tsx), so
-// it stays highlighted on any of them, not just on /archive itself.
-const ARCHIVE_SECTIONS = [
+// The "Library" bookmark stands for the four sections in library-subnav.tsx.
+const LIBRARY_SECTIONS = [
   { href: "/syllabus", labelKey: "syllabus" },
   { href: "/materials", labelKey: "materials" },
   { href: "/archive", labelKey: "editorials" },
+  { href: "/practice", labelKey: "practice" },
 ] as const;
 
 function drawerRow(active: boolean) {
@@ -127,13 +127,13 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
 
   const navItems = [
     {
-      href: "/archive",
-      label: t("archive"),
+      href: "/syllabus",
+      label: t("library"),
       isExternal: false,
-      // Highlighted on all three archive sections; the mobile drawer also
+      // Highlighted on all four library sections; the mobile drawer also
       // lists them as an indented group under this item.
-      activeFor: ARCHIVE_SECTIONS.map((entry) => entry.href),
-      children: ARCHIVE_SECTIONS.map((entry) => ({
+      activeFor: LIBRARY_SECTIONS.map((entry) => entry.href),
+      children: LIBRARY_SECTIONS.map((entry) => ({
         href: entry.href,
         label: t(entry.labelKey),
       })),

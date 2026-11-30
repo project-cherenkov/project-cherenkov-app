@@ -26,6 +26,7 @@ interface PracticeTopicsProps {
     heading: string;
     subjectLabel: string;
     noTopics: string;
+    takeQuiz: string;
     subjectNames: Record<Subject, string>;
   };
 }
@@ -69,15 +70,16 @@ export function PracticeTopics({ groups, initialSubject, labels }: PracticeTopic
           {topics.map((topic) => (
             <li key={topic.topicId}>
               <Link
-                href={`/planner/${topic.subject}/${topic.topicId}`}
+                href={`/practice/${topic.subject}/${topic.topicId}`}
                 className="flex min-h-16 items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 hover:bg-muted"
               >
                 <span>
                   <span className="block text-sm font-medium text-foreground">{topic.title}</span>
                   <span className="block text-xs text-muted-foreground">{topic.section}</span>
                 </span>
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  {topic.questionCountLabel}
+                <span className="flex shrink-0 flex-col items-end gap-1 text-xs text-muted-foreground">
+                  <span>{topic.questionCountLabel}</span>
+                  <span className="font-medium text-brand">{labels.takeQuiz} →</span>
                 </span>
               </Link>
             </li>

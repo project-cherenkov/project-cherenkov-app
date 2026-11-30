@@ -27,23 +27,23 @@ vi.mock("@/i18n/routing", () => ({
 
 import { SiteHeader } from "./header";
 
-// The active bookmark carries aria-current="true" (it stands for three
+// The active bookmark carries aria-current="true" (it stands for four
 // sections, so it is not aria-current="page"). Asserting the attribute rather
 // than a styling class keeps this test valid when the ribbon's look changes.
-function archiveIsActive(pathname: string): boolean {
+function libraryIsActive(pathname: string): boolean {
   mockPathname = pathname;
   const html = renderToStaticMarkup(<SiteHeader />);
-  const archiveAnchor = html.match(/<a href="\/archive"[^>]*>/)?.[0] ?? "";
-  return archiveAnchor.includes('aria-current="true"');
+  const libraryAnchor = html.match(/<a href="\/syllabus"[^>]*>/)?.[0] ?? "";
+  return libraryAnchor.includes('aria-current="true"');
 }
 
-describe("SiteHeader — Archive bookmark covers all three archive sections", () => {
-  it.each(["/archive", "/archive/informatics/x", "/syllabus", "/syllabus/physics", "/materials", "/materials/informatics/binary-search"])(
+describe("SiteHeader — Library bookmark covers all four library sections", () => {
+  it.each(["/archive", "/archive/informatics/x", "/syllabus", "/syllabus/physics", "/materials", "/materials/informatics/binary-search", "/practice", "/practice/astronomy/topic-1"])(
     "is active on %s",
-    (pathname) => expect(archiveIsActive(pathname)).toBe(true),
+    (pathname) => expect(libraryIsActive(pathname)).toBe(true),
   );
 
   it.each(["/about", "/", "/planner"])("is not active on %s", (pathname) =>
-    expect(archiveIsActive(pathname)).toBe(false),
+    expect(libraryIsActive(pathname)).toBe(false),
   );
 });

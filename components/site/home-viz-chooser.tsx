@@ -92,7 +92,9 @@ export function HomeVizChooser({
                       <span lang={other(candidate.titleLang)} className="block text-sm font-semibold">
                         {candidate.title}
                       </span>
-                      <span className="label-mono block">{subjectLabel(candidate.subject)}</span>
+                      <span className="label-mono block">
+                        {subjectLabel(candidate.subject)} · {t(candidate.kind)}
+                      </span>
                       {candidate.description && (
                         <span
                           lang={other(candidate.descriptionLang)}

@@ -1,10 +1,10 @@
 // Which visualizations a visitor has chosen for the home hero ("your picks").
 //
 // Everything here is pure, so the browser hook, the API route and the tests all
-// use the same rules. A pick is the key of a published editorial that has a
-// visualization: "<subject>/<slug>", for example "physics/projectile-range-
-// symmetry". Picks are editorial instances, not engines: two picks may use the
-// same engine, and they are not grouped by subject.
+// use the same rules. A pick is the key of a published editorial or material
+// that has a visualization: "<subject>/<slug>", for example
+// "physics/projectile-range-symmetry". Picks identify content, not engines:
+// two picks may use the same engine, and they are not grouped by subject.
 
 export const MIN_HOME_VIZ_PICKS = 1;
 export const MAX_HOME_VIZ_PICKS = 3;
@@ -15,7 +15,7 @@ export const MAX_HOME_VIZ_PICKS = 3;
 // skipped (see resolveHomeVizPicks), so renaming or unpublishing is safe.
 export const DEFAULT_HOME_VIZ_KEYS: readonly string[] = [
   "physics/projectile-range-symmetry",
-  "astronomy/eccentric-transit-duration",
+  "astronomy/celestial-sphere",
   "informatics/binary-search-on-answer",
 ];
 

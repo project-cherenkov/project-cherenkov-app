@@ -15,9 +15,9 @@ import { resolveHomeVizPicks } from "@/lib/home-viz-picks";
 // one at a time. On wide screens the picker and its caption share the top row
 // with the hero text, and the stage spans the full row below.
 //
-// The picks come from `candidates`, built on the server from the published
-// editorials (lib/home-viz-candidates.ts), so nothing here keeps its own copy
-// of a visualization's configuration.
+// The picks come from `candidates`, built on the server from published
+// editorials and materials (lib/home-viz-candidates.ts), so nothing here keeps
+// its own copy of a visualization's configuration.
 //
 // Every pick is mounted at once and the inactive ones are hidden; the reason
 // is in the comment above the stage.
@@ -181,10 +181,10 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
             </p>
           )}
           <Link
-            href={`/archive/${active.subject}/${active.slug}`}
+            href={`/${active.kind === "material" ? "materials" : "archive"}/${active.subject}/${active.slug}`}
             className="mt-1 inline-flex min-h-11 items-center font-medium text-brand underline-offset-4 hover:underline"
           >
-            {t("picks.openEditorial")}
+            {t(active.kind === "material" ? "picks.openMaterial" : "picks.openEditorial")}
             <span className="sr-only">: </span>
             <span lang={titleLang(active)} className="sr-only">
               {active.title}

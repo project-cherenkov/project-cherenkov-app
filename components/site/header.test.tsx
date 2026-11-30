@@ -22,7 +22,7 @@ vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string) => {
     const translations: Record<string, string> = {
-      archive: "Archive",
+      library: "Library",
       updates: "Updates",
       about: "About",
       repo: "GitHub",
@@ -65,7 +65,8 @@ describe("SiteHeader — session awareness", () => {
 
     const html = renderToStaticMarkup(<SiteHeader />);
 
-    expect(html).toContain("Archive");
+    expect(html).toContain("Library");
+    expect(html).toContain('href="/syllabus"');
     expect(html).toContain("Updates");
     expect(html).toContain('href="/docs"');
     expect(html).toContain('aria-label="Docs"');

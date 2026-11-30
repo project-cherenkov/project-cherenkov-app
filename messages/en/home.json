@@ -22,8 +22,11 @@
       "picks": {
         "title": "Your picks",
         "tablistLabel": "Your chosen visualizations",
+        "editorial": "Editorial",
+        "material": "Material",
         "change": "Change",
         "openEditorial": "Open the editorial",
+        "openMaterial": "Open the material",
         "chooseTitle": "Choose your visualizations",
         "chooseHelp": "Choose one to three. The first one you choose is shown first. Your choice is remembered on this device, and on your account if you are signed in.",
         "count": "{count} of {max} chosen.",

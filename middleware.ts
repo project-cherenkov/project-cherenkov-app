@@ -36,8 +36,8 @@ function isAdminSurfacePath(pathname: string): boolean {
 }
 
 // AUTH-002: the study-planner "gated surface", alongside (not replacing)
-// ADMIN_SURFACE_PREFIXES above. Every /[locale]/planner path must carry a
-// valid Better Auth session — spec §2, §5, §6.
+// ADMIN_SURFACE_PREFIXES above. Every /[locale]/planner path except the legacy
+// practice URL (redirected to its new public route below) requires a session.
 const PLANNER_GATED_PREFIXES = ["/planner"];
 
 // Strips a leading /<locale> segment if present, so the planner check works
@@ -62,6 +62,10 @@ function isPlannerPath(pathname: string): boolean {
   return PLANNER_GATED_PREFIXES.some(
     (prefix) => rest === prefix || rest.startsWith(`${prefix}/`),
   );
+}
+
+function isLegacyPracticePath(pathname: string): boolean {
+  return stripLocalePrefix(pathname).rest === "/planner/practice";
 }
 
 // DEPLOYMENT-READINESS FIX, not part of the original spec: previously this
@@ -89,6 +93,16 @@ export default async function middleware(request: NextRequest) {
   // as before.
   if (pathname.startsWith("/api")) {
     return NextResponse.next();
+  }
+
+  if (isLegacyPracticePath(pathname)) {
+    const { locale } = stripLocalePrefix(pathname);
+    const practiceUrl = new URL(
+      `/${locale ?? routing.defaultLocale}/practice`,
+      request.url,
+    );
+    practiceUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(practiceUrl);
   }
 
   // AUTH-002: planner-auth branch. Redirect, don't render partial data and

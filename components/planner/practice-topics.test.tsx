@@ -43,6 +43,7 @@ const labels = {
   heading: "Quiz topics",
   subjectLabel: "Subject",
   noTopics: "No reviewed quizzes are available for this subject.",
+  takeQuiz: "Take a quiz",
   subjectNames: {
     informatics: "Informatics",
     physics: "Physics",
@@ -57,6 +58,7 @@ describe("PracticeTopics", () => {
     );
 
     expect(html).toContain("Mechanics");
+    expect(html).toContain('href="/practice/physics/mechanics"');
     expect(html).not.toContain(">Stars<");
     expect(html).toContain('value="informatics"');
     expect(html).toContain('value="physics" selected');

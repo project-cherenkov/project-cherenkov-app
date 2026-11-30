@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/routing";
 
-// Shared by the three archive sections (syllabus, materials, editorials). It
+// Shared by the Library sections (syllabus, materials, editorials, practice). It
 // is a plain link bar — <nav> + aria-current — not an ARIA tablist: each tab
 // is its own URL, so links are the correct semantics, they work without JS
 // and they stay reachable by keyboard and touch (no hover dependence).
@@ -14,13 +14,14 @@ const TABS = [
   { href: "/syllabus", labelKey: "syllabus" },
   { href: "/materials", labelKey: "materials" },
   { href: "/archive", labelKey: "editorials" },
+  { href: "/practice", labelKey: "practice" },
 ] as const;
 
 export function isTabActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function ArchiveSubnav() {
+export function LibrarySubnav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
 
@@ -29,7 +30,7 @@ export function ArchiveSubnav() {
   // steal clicks from) the tabs. Below 960px the ribbons collapse into the Menu
   // drawer, so no extra space is needed.
   return (
-    <nav aria-label={t("archiveSections")} className="border-b border-border min-[960px]:pt-11">
+    <nav aria-label={t("librarySections")} className="border-b border-border min-[960px]:pt-11">
       <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 font-mono text-xs uppercase tracking-wide sm:px-6">
         {TABS.map(({ href, labelKey }) => {
           const active = isTabActive(pathname, href);
