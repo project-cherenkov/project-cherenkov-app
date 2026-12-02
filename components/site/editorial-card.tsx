@@ -3,6 +3,7 @@ import { Link } from "@/i18n/routing";
 import { humanizeSlug } from "@/lib/utils";
 import { Chip } from "@/components/ui/chip";
 import type { Editorial } from "#content";
+import { interactiveCardClasses } from "@/components/ui/card";
 
 const MAX_CARD_TAGS = 3;
 
@@ -23,7 +24,7 @@ export function EditorialCard({
   return (
     <Link
       href={`/archive/${editorial.subject}/${editorial.slug}`}
-      className="group flex h-full min-w-0 flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-cherenkov-blue-600 dark:hover:border-cherenkov-blue-pastel"
+      className={`group flex h-full min-w-0 flex-col rounded-lg border border-border bg-card p-5 ${interactiveCardClasses}`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Chip variant="subject" className="label-code text-brand">

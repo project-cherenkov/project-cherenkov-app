@@ -36,7 +36,11 @@
     "skipToContent": "Skip to main content",
     "mainNavigation": "Main navigation",
     "language": "Language",
-    "toggleTheme": "Toggle theme"
+    "toggleTheme": "Toggle theme",
+    "themeLabel": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "footer": {
     "tagline": "From Curiosity to Vision.",
@@ -50,7 +54,10 @@
     "docs": "Docs",
     "navLabel": "Site information",
     "opensInNewTab": "(opens in a new tab)",
-    "updates": "Updates"
+    "updates": "Updates",
+    "learn": "Learn",
+    "project": "Project",
+    "legal": "Legal"
   },
   "error": {
     "heading": "Something went wrong",
@@ -80,6 +87,8 @@
       "material": "Material",
       "editorial": "Editorial",
       "doc": "Docs"
-    }
+    },
+    "suggested": "Suggestions",
+    "newest": "New editorial"
   }
 }

@@ -26,6 +26,8 @@ export interface SearchEntry {
   subject?: string;
   // Extra words that should find this entry (tags, principle, topic, ...).
   keywords: string[];
+  // Editorials only: ISO publish date, so the empty search state can suggest the newest.
+  date?: string;
 }
 
 export interface SearchSources {
@@ -38,6 +40,7 @@ export interface SearchSources {
     principle: string;
     errorType?: string;
     syllabusTopic?: string;
+    publishedAt?: string;
   }[];
   materials: { subject: string; slug: string; title: string; summary: string; topic: string }[];
   docs: { slug: string; title: string; description: string }[];
@@ -119,6 +122,7 @@ export function buildSearchIndex(sources: SearchSources, locale: string): Search
       summary: e.hook,
       href: `/archive/${e.subject}/${e.slug}`,
       subject: e.subject,
+      ...(e.publishedAt ? { date: e.publishedAt } : {}),
       keywords: [
         ...e.tags,
         e.principle,

@@ -24,6 +24,7 @@ export function EditorialContents({
 }) {
   const t = useTranslations("editorial");
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [currentId, setCurrentId] = useState<string | null>(null);
 
   useEffect(() => {
     const body = document.getElementById(bodyId);
@@ -38,6 +39,30 @@ export function EditorialContents({
     });
     setEntries(found);
   }, [bodyId]);
+
+  // Scroll-spy for the rail: the heading nearest the top of the viewport is the
+  // current section. A passive observer, no scroll listener; skipped when the
+  // browser has no IntersectionObserver.
+  useEffect(() => {
+    if (variant !== "rail" || entries.length < 2 || typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (observed) => {
+        for (const item of observed) {
+          if (item.isIntersecting) visible.add(item.target.id);
+          else visible.delete(item.target.id);
+        }
+        const firstVisible = entries.find((entry) => visible.has(entry.id));
+        if (firstVisible) setCurrentId(firstVisible.id);
+      },
+      { rootMargin: "-80px 0px -65% 0px" },
+    );
+    for (const entry of entries) {
+      const element = document.getElementById(entry.id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, [entries, variant]);
 
   if (entries.length < 2) return null;
 
@@ -68,7 +93,10 @@ export function EditorialContents({
           <li key={entry.id}>
             <a
               href={`#${entry.id}`}
-              className="inline-flex min-h-6 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              aria-current={currentId === entry.id ? "location" : undefined}
+              className={`inline-flex min-h-6 items-center underline-offset-4 hover:text-foreground hover:underline ${
+                currentId === entry.id ? "-ml-[calc(0.75rem+1px)] border-l-2 border-brand pl-3 font-medium text-foreground" : "text-muted-foreground"
+              }`}
             >
               {entry.title}
             </a>

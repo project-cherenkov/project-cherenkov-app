@@ -17,7 +17,7 @@ function isKnownSubject(value: string): value is "informatics" | "physics" | "as
   return SUBJECT_KEYS.includes(value);
 }
 
-const FILTER_KEYS = ["subject", "principle", "errorType", "tag"] as const;
+const FILTER_KEYS = ["subject", "principle", "errorType", "tag", "sort"] as const;
 
 export function ArchiveFilters({
   subjects,
@@ -40,7 +40,8 @@ export function ArchiveFilters({
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   }
 
-  const hasActiveFilters = FILTER_KEYS.some((key) => searchParams.get(key));
+  // Sort is a view setting, not a filter: it does not light up "Clear".
+  const hasActiveFilters = FILTER_KEYS.some((key) => key !== "sort" && searchParams.get(key));
 
   return (
     <div className="flex flex-wrap items-end gap-3">
@@ -58,6 +59,7 @@ export function ArchiveFilters({
         value={searchParams.get("principle") ?? ""}
         options={principles}
         labelFor={humanizeSlug}
+        help={t("principleHelp")}
         onChange={(v) => setFilter("principle", v)}
       />
       <FilterSelect
@@ -66,13 +68,32 @@ export function ArchiveFilters({
         value={searchParams.get("errorType") ?? ""}
         options={errorTypes}
         labelFor={humanizeSlug}
+        help={t("errorTypeHelp")}
         onChange={(v) => setFilter("errorType", v)}
       />
+      <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
+        <span className="label-code">{t("sort")}</span>
+        <Select
+          value={searchParams.get("sort") === "oldest" ? "oldest" : "newest"}
+          onChange={(event) => setFilter("sort", event.target.value === "newest" ? "" : event.target.value)}
+          className="sm:w-auto sm:min-w-[9rem]"
+        >
+          <option value="newest">{t("newest")}</option>
+          <option value="oldest">{t("oldest")}</option>
+        </Select>
+      </label>
 
       {searchParams.get("tag") && (
-        <span className="label-mono inline-flex min-h-11 items-center rounded-full bg-cherenkov-pink/40 px-3 text-foreground dark:bg-cherenkov-pink/25">
-          {t("tag")}: {searchParams.get("tag")}
-        </span>
+        // The active tag is removable on its own, without clearing the rest.
+        <button
+          type="button"
+          onClick={() => setFilter("tag", "")}
+          aria-label={t("removeTag", { tag: humanizeSlug(searchParams.get("tag") ?? "") })}
+          className="label-mono inline-flex min-h-11 items-center gap-2 rounded-full bg-cherenkov-pink/40 px-3 text-foreground hover:bg-cherenkov-pink/60 dark:bg-cherenkov-pink/25"
+        >
+          {t("tag")}: {humanizeSlug(searchParams.get("tag") ?? "")}
+          <span aria-hidden="true">✕</span>
+        </button>
       )}
 
       {hasActiveFilters && (
@@ -94,8 +115,10 @@ function FilterSelect({
   value,
   options,
   labelFor,
+  help,
   onChange,
 }: {
+  help?: string;
   label: string;
   allLabel: string;
   value: string;
@@ -106,6 +129,7 @@ function FilterSelect({
   return (
     <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
       <span className="label-code">{label}</span>
+      {help ? <span className="text-xs text-muted-foreground">{help}</span> : null}
       {/* Native <select> on purpose — best touch target + keyboard support
           on mobile for free, no custom listbox to maintain (spec §7/§8:
           mobile-first, touch-friendly, keyboard-operable). */}

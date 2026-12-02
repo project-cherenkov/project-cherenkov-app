@@ -7,6 +7,7 @@ import { QuizDialog } from "@/components/quiz/quiz-dialog";
 import { getAvailableQuizTopics, getQuizQuestionsForTopic } from "@/lib/quiz";
 import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
 import { pageMetadata } from "@/lib/seo-metadata";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 export const dynamic = "force-dynamic";
 
@@ -65,7 +66,7 @@ export default async function PracticeQuizPage({
   const subjectName = tSubjects(topic.available.subject);
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6">
+    <main className={pageShellClasses("app") + " space-y-6 py-10"}>
       <Link
         href="/practice"
         className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline-offset-4 hover:underline"

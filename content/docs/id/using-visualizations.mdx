@@ -1,0 +1,55 @@
+---
+title: "Menggunakan visualisasi"
+description: "Cara kerja visualisasi interaktif: kontrol pemutaran, penggeser, penggunaan keyboard dan layar sentuh, serta jenis visualisasi yang akan kamu temui."
+section: reading
+order: 20
+updatedAt: "2026-10-11"
+---
+
+Visualisasi adalah bagian dari argumen setiap editorial. Visualisasi bisa dipakai di ponsel: tidak ada yang bergantung pada hover, dan setiap kontrol bisa dipakai lewat sentuhan atau keyboard.
+
+## Kontrol pemutaran
+
+Sebagian besar visualisasi memakai satu bilah kontrol yang sama:
+
+| Kontrol | Fungsinya |
+| --- | --- |
+| Mundur / Maju satu langkah | Bergerak satu langkah sekali jalan. |
+| Putar / Jeda | Menjalankan visualisasi secara otomatis. Tidak ada yang berjalan sampai kamu menekan Putar. |
+| Atur ulang | Kembali ke keadaan awal. |
+| Penggeser waktu | Melompat ke langkah atau saat mana pun. |
+
+Label pendek di samping kontrol menunjukkan posisimu, misalnya "Langkah 3 dari 8" atau waktu yang sudah berlalu.
+
+## Penggeser
+
+Visualisasi bergaya sandbox menampilkan besaran kuncinya sebagai penggeser, seperti sudut tembak sebuah proyektil atau eksentrisitas sebuah orbit. Geser penggesernya, atau fokuskan lalu gunakan tombol panah, dan gambarnya ikut berubah.
+
+Sebagian visualisasi mengajukan pertanyaan. Sandbox lintasan bisa menampilkan sasaran di tanah: atur tembakannya, tekan Putar, dan kamu diberi tahu apakah mengenai sasaran. Setelah dua kali meleset, muncul petunjuk. Percobaanmu tidak disimpan di mana pun dan dimulai lagi saat halaman dimuat ulang.
+
+Bila visualisasi berpindah antarlangkah, gambarnya meluncur ke langkah berikutnya, bukan melompat. Jika perangkatmu diatur untuk mengurangi gerakan, gambarnya melompat.
+
+## Penggunaan keyboard
+
+- Tab berpindah antarkontrol, dan cincin fokus menunjukkan posisimu.
+- Spasi atau Enter mengaktifkan tombol.
+- Gagang tembak di sandbox lintasan juga bisa difokuskan: Kiri / Kanan (atau Bawah / Atas) mengubah sudut 1°, Shift dengan tombol panah mengubahnya 5°, dan Home / End melompat ke sudut terkecil atau terbesar.
+- Pada penggeser, Kiri / Kanan (atau Bawah / Atas) mengubah nilai satu langkah, Page Up / Page Down dengan langkah lebih besar, dan Home / End melompat ke nilai minimum atau maksimum.
+
+## Jenis visualisasi
+
+| Jenis | Yang bisa kamu lakukan |
+| --- | --- |
+| Penelusur larik / graf | Menelusuri sebuah algoritma pada larik atau graf, dengan penunjuk, sel yang disorot, dan satu baris catatan per langkah. |
+| Sandbox lintasan | Mengubah kecepatan dan sudut tembak lalu mengamati lintasannya. Seret gagang bulat di titik tembak untuk membidik, atau pakai penggeser sudut. Sebagian punya sasaran untuk dikenai. |
+| Sandbox orbit | Mengubah eksentrisitas dan rasio massa lalu mengamati orbit serta kurva cahaya transit skematis. |
+| Perbandingan spektrum benda hitam | Berganti antara hukum Rayleigh–Jeans, hukum Planck, dan keduanya, mengubah suhu, dan menggeser kursor di sepanjang sumbu panjang gelombang untuk membaca kedua hukum. Klik atau seret plotnya, atau fokuskan lalu gunakan Kiri / Kanan (Shift untuk langkah lebih besar, Home / End untuk ujungnya). |
+| Sandbox periode relatif | Berganti antara hari Bumi dan orbit planet, mengubah periode, lalu memutar atau menggeser satu siklus penuh. Pada mode hari Bumi, dua tombol lompat membawamu ke saat meridian yang ditandai kembali ke bintang dan saat ia menghadap Matahari lagi. |
+| Adegan tersusun | Adegan khusus yang dibangun dari bentuk, kurva, dan label yang dapat dipakai ulang, dengan penggeser dan langkah opsional. |
+| Adegan terprogram | Adegan khusus yang digerakkan program kecil dalam kotak pasir, dibangun secara visual dari blok. |
+
+Dua yang terakhir dibuat tanpa menulis kode. Jika ingin membuatnya sendiri, lihat [Pembangun adegan](/docs/scene-builder).
+
+## Jika visualisasi tidak termuat
+
+Visualisasi dimuat setelah halamannya, jadi kamu mungkin melihat penampung sebentar. Visualisasi butuh JavaScript, tetapi teks editorial, termasuk bukti lengkapnya, tersedia tanpa itu. Jika sebuah visualisasi menampilkan galat konfigurasi, berarti pengaturan editorialnya keliru, jadi mohon [laporkan](/docs/contributing).

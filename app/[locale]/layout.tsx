@@ -84,7 +84,16 @@ export default async function LocaleLayout({
 
   // Enables static rendering for this locale (next-intl requirement).
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  // The Neutrino FAQ (about 21 KB) is the largest block in every page's message
+  // payload and only one view reads it, so it is left out here and fetched
+  // when that view opens (components/study/faq-messages.tsx).
+  const { companion, ...otherMessages } = allMessages as typeof allMessages & {
+    companion: { faq: unknown } & Record<string, unknown>;
+  };
+  const { faq: _faq, ...companionWithoutFaq } = companion;
+  void _faq;
+  const messages = { ...otherMessages, companion: companionWithoutFaq } as typeof allMessages;
   const latestUpdateDate = getLatestUpdateDate();
 
   return (

@@ -37,7 +37,13 @@
     },
     "ratings": {
       "scaleHelp": "Nilai seberapa kamu menguasai tiap topik: 1 = hampir tidak tahu, 5 = bisa mengajarkannya. Nilai ini hanya tebakan awal; kuis yang memastikannya. Topik yang dilewati dianggap belum diketahui.",
-      "progress": "{rated} dari {total} topik dinilai"
+      "progress": "{rated} dari {total} topik dinilai",
+      "progressLabel": "Topik dinilai",
+      "setAll": "Atur semua ke…",
+      "setAllAria": "Atur semua topik di {section}",
+      "decideLater": "Putuskan nanti (kosongkan)",
+      "scaleLegend": "Nilai untuk {topic}, dari 1 sampai 5",
+      "ratedValue": "dinilai {value}"
     },
     "errors": {
       "unauthenticated": "Sesi kamu telah berakhir. Silakan masuk kembali dan coba lagi.",
@@ -61,7 +67,10 @@
       "step2": "Langkah 2: Seberapa kamu menguasai tiap topik?",
       "step2Body": "Rencana ini kebanyakan revisi, jadi yang sudah kamu kuasai dilewati. Jujurlah: kuis akan memeriksa penilaianmu.",
       "topicsMissing": "Sebagian topik rencana belajar belum tersedia di database untuk bidang ini. Minta admin menjalankan seed sebelum mengirim penilaian.",
-      "generate": "Buat rencanaku"
+      "generate": "Buat rencanaku",
+      "stepLabel": "Langkah {current} dari {total}",
+      "step1Name": "Tujuanmu",
+      "step2Name": "Penilaian topik"
     },
     "plan": {
       "title": "Rencana belajarmu",
@@ -111,7 +120,15 @@
         "uncertain": "Belum pasti",
         "not_known": "Belum dikuasai"
       },
-      "datesVerified": "Tanggal terakhir dicek dengan penyelenggara: {date}."
+      "datesVerified": "Tanggal terakhir dicek dengan penyelenggara: {date}.",
+      "todayCardTitle": "Berikutnya",
+      "todayCardMinutes": "Sekitar {minutes} menit",
+      "start": "Mulai",
+      "startAria": "Mulai timer untuk {title}",
+      "weekProgress": "Minggu ini",
+      "weekProgressText": "{done} dari {total} selesai",
+      "masteryBarLabel": "Posisi topikmu",
+      "allDoneToday": "Kamu sudah mengejar semuanya. Tidak ada yang menunggu."
     },
     "reason": {
       "confirm_high": "Kamu menilai ini tinggi. Kuis singkat memeriksanya.",

@@ -51,7 +51,7 @@ export function MaterialNav({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="material-nav"
-        className="flex min-h-11 w-full items-center justify-between rounded-md border border-border px-3 font-mono text-xs uppercase tracking-wide text-foreground lg:hidden"
+        className="flex min-h-11 w-full items-center justify-between rounded-md border border-border px-3 label-caps text-foreground lg:hidden"
       >
         {labels.toggle}
         <ChevronDown

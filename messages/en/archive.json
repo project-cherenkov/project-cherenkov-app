@@ -11,7 +11,13 @@
       "allPrinciples": "All principles",
       "allErrorTypes": "All error types",
       "clear": "Clear filters",
-      "tag": "Tag"
+      "tag": "Tag",
+      "sort": "Sort",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "removeTag": "Remove the tag filter: {tag}",
+      "principleHelp": "The idea an editorial is built around.",
+      "errorTypeHelp": "The kind of mistake an editorial corrects."
     },
     "empty": "No editorials match these filters.",
     "count": "{count, plural, =0 {No editorials} one {# editorial} other {# editorials}}",
@@ -81,6 +87,8 @@
   "understood": {
     "mark": "Mark as understood",
     "marked": "Understood",
-    "error": "Could not save that. Please try again."
+    "error": "Could not save that. Please try again.",
+    "signInHint": "Log in to keep track of what you have understood.",
+    "signIn": "Log in"
   }
 }

@@ -167,6 +167,14 @@
       "minutes": "Menit",
       "submit": "Simpan sesi",
       "saved": "Tersimpan {minutes} menit belajar."
-    }
+    },
+    "discardConfirm": "Buang sesi ini? Waktu sejauh ini tidak akan disimpan.",
+    "discardYes": "Buang sesi",
+    "discardKeep": "Lanjutkan",
+    "alertsLabel": "Bunyi dan notifikasi saat satu blok selesai",
+    "alertsBlocked": "Browser memblokir notifikasi, jadi hanya bunyi yang akan diputar.",
+    "notificationFocus": "Blok fokus selesai",
+    "notificationBreak": "Istirahat selesai",
+    "ringLabel": "Kemajuan blok ini"
   }
 }

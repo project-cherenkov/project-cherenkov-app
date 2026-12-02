@@ -5,11 +5,17 @@ import { useTranslations, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signUp, signIn } from "@/lib/auth-client";
+import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/auth/password-input";
 import { authCodeKey, classifyAuthError, classifyCallbackError } from "@/lib/auth-error-messages";
 import { isSafeReturnTo } from "@/lib/safe-redirect";
+
+// Better Auth's default minimum; the server stays the authority, this only
+// tells the person the rule before they hit it.
+const MIN_PASSWORD_LENGTH = 8;
 
 export interface SignupFormProps {
   googleEnabled: boolean;
@@ -31,6 +37,7 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordTouched, setPasswordTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [isGooglePending, setIsGooglePending] = useState(false);
@@ -123,38 +130,56 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
   return (
     <div className="pt-8">
       <h1 className="font-pixel mb-6 text-2xl font-semibold text-foreground">
-        {t("title")}
+        {t("welcome")}
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
-          {t("nameLabel")}
-          <Input
-            type="text"
-            autoComplete="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            required
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          {t("emailLabel")}
-          <Input
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          {t("passwordLabel")}
-          <PasswordInput
-            autoComplete="new-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </label>
+        <Field label={t("nameLabel")}>
+          {(control) => (
+            <Input
+              {...control}
+              type="text"
+              autoComplete="name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        <Field label={t("emailLabel")}>
+          {(control) => (
+            <Input
+              {...control}
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          )}
+        </Field>
+        {/* The rule is visible before typing and tied to the field; the error
+            appears on blur (inline validation), not on every keystroke. */}
+        <Field
+          label={t("passwordLabel")}
+          hint={t("passwordHint", { min: MIN_PASSWORD_LENGTH })}
+          error={
+            passwordTouched && password.length > 0 && password.length < MIN_PASSWORD_LENGTH
+              ? t("passwordTooShort", { min: MIN_PASSWORD_LENGTH })
+              : undefined
+          }
+        >
+          {(control) => (
+            <PasswordInput
+              {...control}
+              autoComplete="new-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              onBlur={() => setPasswordTouched(true)}
+              minLength={MIN_PASSWORD_LENGTH}
+              required
+            />
+          )}
+        </Field>
         {error ? (
           <p role="alert" className="text-sm text-danger">
             {error}
@@ -187,6 +212,7 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
             onClick={handleGoogle}
             disabled={isGooglePending}
           >
+            <GoogleIcon />
             {t("googleButton")}
           </Button>
         </div>

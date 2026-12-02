@@ -4,7 +4,9 @@ import { ChevronRight } from "lucide-react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { SyllabusSourceFilter } from "@/components/site/syllabus-source-filter";
+import { SyllabusMaterialFilter } from "@/components/site/syllabus-material-filter";
 import { SyllabusToggleAll } from "@/components/site/syllabus-toggle-all";
+import { TopicStateChip, TopicStateProvider } from "@/components/site/topic-state";
 import { Link } from "@/i18n/routing";
 import { getAllEditorials, getAllMaterials } from "@/lib/content";
 import { buildSubjectCoverage, type EditorialRef, type MaterialRef, type SectionEntry } from "@/lib/library";
@@ -23,6 +25,7 @@ import {
 } from "@/lib/syllabus";
 import { SUBJECTS } from "@/lib/subjects";
 import { pageMetadata } from "@/lib/seo-metadata";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 export function generateStaticParams() {
   return SUBJECTS.map((subject) => ({ subject }));
@@ -74,7 +77,7 @@ export default async function SubjectSyllabusPage({
   const practical = coverage.sections.filter((entry) => entry.section.part === "practical");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div className={pageShellClasses("wide") + " py-10"}>
       <Link href="/syllabus" className="label-code inline-flex min-h-11 items-center hover:text-foreground">
         ← {t("title")}
       </Link>
@@ -98,12 +101,33 @@ export default async function SubjectSyllabusPage({
               : []),
           ].join(" · ")}
         </p>
-        <SyllabusToggleAll
-          targetId={LIST_ID}
-          expandLabel={t("expandAll")}
-          collapseLabel={t("collapseAll")}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          {coverage.materialCount > 0 ? (
+            <SyllabusMaterialFilter targetId={LIST_ID} label={t("onlyWithMaterial")} />
+          ) : null}
+          <SyllabusToggleAll
+            targetId={LIST_ID}
+            expandLabel={t("expandAll")}
+            collapseLabel={t("collapseAll")}
+          />
+        </div>
       </div>
+
+      {/* A long syllabus is one tall list; this is a way into it. */}
+      <nav aria-label={t("sectionIndex")} className="mt-4">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {coverage.sections.map(({ section }) => (
+            <li key={section.id}>
+              <a
+                href={`#${sectionAnchor(section.id)}`}
+                className="inline-flex min-h-8 items-center text-brand underline underline-offset-4 hover:text-foreground"
+              >
+                {localize(section.name, locale)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {syllabus.sources.length > 1 && (
         <div className="mt-3">
@@ -118,6 +142,7 @@ export default async function SubjectSyllabusPage({
         </div>
       )}
 
+      <TopicStateProvider subject={syllabus.subject}>
       <div id={LIST_ID} className="mt-6 space-y-3">
         <h2 className="heading-section">{t("theory")}</h2>
         {theory.map((entry) => (
@@ -158,6 +183,7 @@ export default async function SubjectSyllabusPage({
           </>
         )}
       </div>
+      </TopicStateProvider>
     </div>
   );
 }
@@ -203,12 +229,16 @@ async function SectionBlock({
             key={topic.id}
             id={topicAnchor(topic.id)}
             data-topic
+            data-material={material || subtopics.some((entry) => entry.material) ? "true" : "false"}
             data-sources={topic.in.join(" ")}
             className="px-4 py-3"
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
               <div className="min-w-0">
-                <h3 className="font-medium text-foreground">{localize(topic.name, locale)}</h3>
+                <h3 className="font-medium text-foreground">
+                  {localize(topic.name, locale)}
+                  <TopicStateChip topicId={topic.id} />
+                </h3>
                 <TopicBadges syllabus={syllabus} topic={topic} />
                 {topic.detail && (
                   <p

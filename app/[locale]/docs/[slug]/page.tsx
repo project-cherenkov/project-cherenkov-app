@@ -127,7 +127,7 @@ export default async function DocPage({
           and translation tools (WCAG 3.1.2 Language of Parts). */}
       <div
         lang={isFallback ? doc.locale : undefined}
-        className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-a:text-cherenkov-blue-800 dark:prose-a:text-cherenkov-blue-pastel prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none"
+        className="prose prose-cherenkov mt-8 max-w-none prose-headings:scroll-mt-24 prose-code:before:content-none prose-code:after:content-none"
       >
         <DocMDX code={doc.body} />
       </div>

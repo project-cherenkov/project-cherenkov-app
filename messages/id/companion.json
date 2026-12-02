@@ -416,6 +416,8 @@
     "dataError": "Data obrolan tidak dapat dimuat atau diubah. Coba lagi.",
     "dataSignIn": "Masuk untuk melihat dan mengelola obrolan tersimpan.",
     "statusFaq": "mode: FAQ · tidak mengirim apa pun",
-    "statusAi": "mode: AI · teks keluar dari perangkatmu"
+    "statusAi": "mode: AI · teks keluar dari perangkatmu",
+    "faqLoading": "Memuat FAQ…",
+    "faqLoadError": "FAQ tidak dapat dimuat. Silakan coba lagi."
   }
 }

@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo-metadata";
 import { getAvailableQuizTopics } from "@/lib/quiz";
 import { SUBJECTS } from "@/lib/subjects";
 import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +57,7 @@ export default async function PracticePage() {
   const initialSubject = groups.find((group) => group.topics.length > 0)?.subject ?? SUBJECTS[0];
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
+    <main className={pageShellClasses("app") + " space-y-8 py-10"}>
       <header>
         <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">{t("intro")}</p>

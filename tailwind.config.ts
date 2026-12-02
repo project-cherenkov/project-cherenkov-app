@@ -27,7 +27,6 @@ const config: Config = {
             800: "#0C698D",
             900: "#0B4C65",
           },
-          "blue-alt": "#8AD7FF",
           "blue-pastel": "#8AD7FF",
           pink: {
             DEFAULT: "#F5A9B8",
@@ -42,12 +41,10 @@ const config: Config = {
             800: "#83162C",
             900: "#5E1221",
           },
-          "pink-alt": "#FFC8E6",
           "pink-pastel": "#FFC8E6",
           cream: "#EFFFFB",
           white: "#FFFFFF",
           ink: "#0B2436",
-          offwhite: "#EFFFFB",
         },
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
@@ -130,6 +127,33 @@ const config: Config = {
         DEFAULT: {
           css: {
             maxWidth: "none",
+          },
+        },
+        // One reading theme for editorials, materials, docs, updates and the
+        // legal pages. It maps the plugin's --tw-prose-* variables onto the
+        // semantic tokens, which already switch with the theme, so reading
+        // surfaces use the same ink, links and rules as the rest of the site
+        // and no `dark:prose-invert` is needed (prose-invert would overwrite
+        // these variables with slate values).
+        cherenkov: {
+          css: {
+            "--tw-prose-body": "hsl(var(--foreground))",
+            "--tw-prose-headings": "hsl(var(--foreground))",
+            "--tw-prose-lead": "hsl(var(--muted-foreground))",
+            "--tw-prose-links": "hsl(var(--brand))",
+            "--tw-prose-bold": "hsl(var(--foreground))",
+            "--tw-prose-counters": "hsl(var(--muted-foreground))",
+            "--tw-prose-bullets": "hsl(var(--muted-foreground))",
+            "--tw-prose-hr": "hsl(var(--border))",
+            "--tw-prose-quotes": "hsl(var(--foreground))",
+            "--tw-prose-quote-borders": "hsl(var(--border-strong))",
+            "--tw-prose-captions": "hsl(var(--muted-foreground))",
+            "--tw-prose-kbd": "hsl(var(--foreground))",
+            "--tw-prose-code": "hsl(var(--foreground))",
+            "--tw-prose-pre-code": "hsl(var(--foreground))",
+            "--tw-prose-pre-bg": "hsl(var(--muted))",
+            "--tw-prose-th-borders": "hsl(var(--border-strong))",
+            "--tw-prose-td-borders": "hsl(var(--border))",
           },
         },
       },

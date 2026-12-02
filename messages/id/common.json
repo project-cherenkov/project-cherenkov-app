@@ -36,7 +36,11 @@
     "skipToContent": "Lewati ke konten utama",
     "mainNavigation": "Navigasi utama",
     "language": "Bahasa",
-    "toggleTheme": "Ganti tema"
+    "toggleTheme": "Ganti tema",
+    "themeLabel": "Tema",
+    "themeSystem": "Sistem",
+    "themeLight": "Terang",
+    "themeDark": "Gelap"
   },
   "footer": {
     "tagline": "From Curiosity to Vision.",
@@ -50,7 +54,10 @@
     "docs": "Dokumentasi",
     "navLabel": "Informasi situs",
     "opensInNewTab": "(terbuka di tab baru)",
-    "updates": "Pembaruan"
+    "updates": "Pembaruan",
+    "learn": "Belajar",
+    "project": "Proyek",
+    "legal": "Hukum"
   },
   "error": {
     "heading": "Terjadi kesalahan",
@@ -80,6 +87,8 @@
       "material": "Materi",
       "editorial": "Edisi",
       "doc": "Dokumentasi"
-    }
+    },
+    "suggested": "Saran",
+    "newest": "Editorial baru"
   }
 }

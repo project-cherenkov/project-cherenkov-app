@@ -477,8 +477,11 @@ describe("the mascot dock", () => {
     expect(classes).toContain("-right-3");
     expect(classes).toContain("-top-3");
     expect(classes).not.toContain("before:-inset-2.5");
-    // Touch-only devices get no hide button; Settings has the 44px one.
-    expect(classes).toContain("[@media(hover:none)]:hidden");
+    // Touch devices cannot hover, so there the button is always shown and
+    // clickable: it used to be removed, leaving no way to dismiss the mascot.
+    expect(classes).not.toContain("[@media(hover:none)]:hidden");
+    expect(classes).toContain("[@media(pointer:coarse)]:pointer-events-auto");
+    expect(classes).toContain("[@media(pointer:coarse)]:opacity-100");
   });
 });
 

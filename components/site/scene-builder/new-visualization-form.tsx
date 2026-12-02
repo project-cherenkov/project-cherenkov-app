@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { SUBJECTS } from "@/lib/subjects";
 import { buildGithubAuthorizeUrl, isGithubAuthRequiredError } from "@/lib/scene-builder-oauth-client";
 
@@ -150,13 +151,9 @@ export function NewVisualizationForm() {
         </label>
       </div>
 
-      <button
-        type="submit"
-        className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-cherenkov-blue px-4 py-2 text-sm font-medium text-cherenkov-ink transition-colors hover:bg-cherenkov-blue-pastel focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-        disabled={!canSubmit || status === "creating"}
-      >
+      <Button type="submit" disabled={!canSubmit || status === "creating"}>
         {status === "creating" ? "Creating…" : "Create and open the scene builder"}
-      </button>
+      </Button>
       {status === "error" && error && (
         <div className="text-sm text-danger">
           <p>{error}</p>

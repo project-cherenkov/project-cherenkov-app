@@ -29,7 +29,7 @@ describe("LoginForm password reset link (U10)", () => {
 
   it("offers a show/hide password toggle", () => {
     const html = renderToStaticMarkup(<LoginForm googleEnabled={false} />);
-    expect(html).toContain('aria-pressed="false"');
+    expect(html).not.toMatch(/aria-pressed="/);
     expect(html).toContain("showPassword");
   });
 });

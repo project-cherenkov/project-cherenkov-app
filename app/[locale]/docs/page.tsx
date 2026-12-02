@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { getDocSections } from "@/lib/docs";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
+import { interactiveCardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -53,7 +54,7 @@ export default async function DocsIndexPage({
                 <li key={doc.slug}>
                   <Link
                     href={`/docs/${doc.slug}`}
-                    className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-cherenkov-blue-700 dark:hover:border-cherenkov-blue-pastel"
+                    className={`group flex h-full flex-col rounded-lg border border-border bg-card p-5 ${interactiveCardClasses}`}
                   >
                     <span className="text-lg font-semibold text-foreground group-hover:underline">
                       {doc.title}

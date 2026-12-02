@@ -9,6 +9,9 @@ import { pageMetadata } from "@/lib/seo-metadata";
 import { getUpdates } from "@/lib/updates";
 import "katex/dist/katex.min.css";
 import { UpdatesReadMarker } from "@/components/site/updates-read-marker";
+import { UpdatesFilter } from "@/components/site/updates-filter";
+import { Chip } from "@/components/ui/chip";
+import { PageShell } from "@/components/ui/page-shell";
 
 export async function generateMetadata({
   params,
@@ -39,7 +42,7 @@ export default async function UpdatesPage({
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <PageShell width="prose" className="py-10">
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("title") }])} />
       <UpdatesReadMarker latestUpdateDate={entries[0]?.date} />
       <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
@@ -51,17 +54,25 @@ export default async function UpdatesPage({
         </a>
       </p>
 
+      <UpdatesFilter
+        targetId="updates-list"
+        label={t("filterLabel")}
+        allLabel={t("filterAll")}
+        options={[...new Set(entries.map((entry) => entry.type))].map((type) => ({
+          value: type,
+          label: t(`types.${type}`),
+        }))}
+      />
+
       {entries.length === 0 ? (
         <p className="mt-8 text-foreground/75">{t("empty")}</p>
       ) : (
-        <ol className="mt-8 space-y-10">
+        <ol id="updates-list" className="mt-8 space-y-10">
           {entries.map(({ update, date: published, type, author, isFallback, pinned }) => (
-            <li key={update.slug} id={update.slug} lang={update.locale} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
+            <li key={update.slug} id={update.slug} lang={update.locale} data-update-type={type} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
               <article>
                 <p className="flex flex-wrap items-center gap-2">
-                  <span className="label-code rounded bg-muted px-2 py-0.5 text-foreground/80">
-                    {t(`types.${type}`)}
-                  </span>
+                  <Chip variant="subject">{t(`types.${type}`)}</Chip>
                   <time dateTime={published} className="label-code">
                     {date.format(new Date(published.includes("T") ? published : `${published}T00:00:00Z`))}
                   </time>
@@ -80,7 +91,17 @@ export default async function UpdatesPage({
                     </span>
                   )}
                 </p>
-                <h2 className="mt-2 text-xl font-semibold text-foreground">{update.title}</h2>
+                <h2 className="group mt-2 text-xl font-semibold text-foreground">
+                  {update.title}{" "}
+                  {/* Each entry already has an id; this makes it a link someone can copy. */}
+                  <a
+                    href={`#${update.slug}`}
+                    aria-label={t("permalink", { title: update.title })}
+                    className="ml-1 text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 [@media(pointer:coarse)]:opacity-100"
+                  >
+                    #
+                  </a>
+                </h2>
                 {author && <p className="mt-1 text-sm text-foreground/70">{tEditorial("byAuthor", { author })}</p>}
                 {/* Shown per entry, and only while this entry has no version in
                     the reader's language: adding the translation file removes it. */}
@@ -92,7 +113,7 @@ export default async function UpdatesPage({
                     })}
                   />
                 )}
-                <div className="prose prose-slate mt-3 max-w-none dark:prose-invert">
+                <div className="prose prose-cherenkov mt-3 max-w-none">
                   <DocMDX code={update.body} />
                 </div>
               </article>
@@ -100,6 +121,6 @@ export default async function UpdatesPage({
           ))}
         </ol>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -167,6 +167,14 @@
       "minutes": "Minutes",
       "submit": "Save session",
       "saved": "Saved {minutes} min of study."
-    }
+    },
+    "discardConfirm": "Discard this session? The time so far will not be saved.",
+    "discardYes": "Discard session",
+    "discardKeep": "Keep going",
+    "alertsLabel": "Sound and notification when a block ends",
+    "alertsBlocked": "Your browser has blocked notifications, so only the sound will play.",
+    "notificationFocus": "Focus block complete",
+    "notificationBreak": "Break over",
+    "ringLabel": "Progress through this block"
   }
 }

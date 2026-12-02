@@ -97,6 +97,16 @@
       "copyFailed": "Could not copy. Select the link and copy it by hand.",
       "error": "Something went wrong. Please try again.",
       "addToCalendar": "Add to calendar"
+    },
+    "sections": {
+      "navLabel": "On this page",
+      "profile": "Profile",
+      "security": "Security",
+      "appearance": "Appearance",
+      "calendar": "Calendar",
+      "neutrino": "Neutrino",
+      "data": "Data",
+      "danger": "Danger zone"
     }
   }
 }

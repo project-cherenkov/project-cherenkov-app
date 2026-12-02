@@ -236,19 +236,22 @@ export function TrajectorySandbox({
     ctx.lineTo(handle.x, handle.y);
     ctx.stroke();
 
-    // Ghost: complementary angle, dotted pink.
+    // Ghost: complementary angle, dotted blue. Roles follow docs/design/colour.md:
+    // the learner's own choice is pink, the derived complement is the phenomenon
+    // (blue). The line styles (dashed for yours, dotted for the complement) are
+    // kept, so colour is never the only cue.
     if (showGhost) {
       ctx.setLineDash([2, 5]);
       ctx.lineCap = "round";
-      ctx.strokeStyle = themeColors.pink;
+      ctx.strokeStyle = themeColors.blue;
       ctx.lineWidth = 2;
       tracePath(ghostInitial, ghostFlightTime);
       ctx.lineCap = "butt";
     }
 
-    // Path (dashed, full flight preview).
+    // Path (dashed, full flight preview): the learner's launch, so pink.
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = themeColors.blue;
+    ctx.strokeStyle = themeColors.pink;
     ctx.lineWidth = 2;
     tracePath(initial, flightTime);
     ctx.setLineDash([]);
@@ -438,11 +441,11 @@ export function TrajectorySandbox({
           aria-hidden={showLegend ? undefined : true}
         >
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block w-5 border-t-2 border-dashed border-cherenkov-blue-700 dark:border-cherenkov-blue-400" />
+            <span aria-hidden className="inline-block w-5 border-t-2 border-dashed border-cherenkov-pink-400" />
             {t("trajectoryLegendLaunch", { angle: angleDeg.toFixed(0) })}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block w-5 border-t-2 border-dotted border-cherenkov-pink-400" />
+            <span aria-hidden className="inline-block w-5 border-t-2 border-dotted border-cherenkov-blue-700 dark:border-cherenkov-blue-400" />
             {t("trajectoryLegendComplement", { angle: (90 - angleDeg).toFixed(0) })}
           </span>
         </p>

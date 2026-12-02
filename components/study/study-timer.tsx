@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Maximize2, Minimize2 } from "lucide-react";
+import { Bell, BellOff, Maximize2, Minimize2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Notice } from "@/components/ui/notice";
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { Link } from "@/i18n/routing";
 import { logStudySession } from "@/lib/study-session-actions";
@@ -31,6 +32,34 @@ import {
 import { TopicPicker, type PickerPlanItem, type PickerSubject, type PickerValue } from "./topic-picker";
 
 const EMPTY_TARGET: PickerValue = { subject: "", syllabusTopicId: "", planItemId: "" };
+const ALERTS_STORAGE_KEY = "cherenkov-timer-alerts-v1";
+
+// A short two-tone chime from the Web Audio API, so no audio file is shipped.
+// Wrapped in try/catch: a browser without audio, or one that blocks it until a
+// click, just stays silent.
+function playChime() {
+  try {
+    const Context: typeof AudioContext | undefined =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Context) return;
+    const context = new Context();
+    const start = context.currentTime;
+    [660, 880].forEach((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, start + index * 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.15, start + index * 0.25 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + index * 0.25 + 0.4);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(start + index * 0.25);
+      oscillator.stop(start + index * 0.25 + 0.45);
+    });
+    window.setTimeout(() => void context.close(), 1200);
+  } catch {
+    // Silent is fine.
+  }
+}
 
 function readStored(): TimerState {
   try {
@@ -64,18 +93,30 @@ export function StudyTimer({
   subjects,
   planItems,
   showFocusView = true,
+  initialPlanItemId,
 }: {
   signedIn: boolean;
   subjects: PickerSubject[];
   planItems: PickerPlanItem[];
   showFocusView?: boolean;
+  /** From the dashboard's Start button: pre-selects that plan item (and so its subject and topic). */
+  initialPlanItemId?: string;
 }) {
   const t = useTranslations("timer");
   const [timer, setTimer] = useState<TimerState>({ status: "idle" });
   const [hydrated, setHydrated] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [preset, setPreset] = useState<TimerPreset>(TIMER_PRESETS[0]!);
-  const [target, setTarget] = useState<PickerValue>(EMPTY_TARGET);
+  const [target, setTarget] = useState<PickerValue>(() => {
+    const item = initialPlanItemId ? planItems.find((entry) => entry.id === initialPlanItemId) : undefined;
+    if (!item) return EMPTY_TARGET;
+    return { subject: item.subject, syllabusTopicId: item.syllabusTopicId, planItemId: item.id };
+  });
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
+  // Off by default: a sound or a notification is something to opt into.
+  const [alertsOn, setAlertsOn] = useState(false);
+  const [notificationsBlocked, setNotificationsBlocked] = useState(false);
+  const keepGoingRef = useRef<HTMLButtonElement>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
   const [fullscreen, setFullscreen] = useState(false);
@@ -86,6 +127,11 @@ export function StudyTimer({
     setTimer(readStored());
     setNow(Date.now());
     setHydrated(true);
+    try {
+      setAlertsOn(window.localStorage.getItem(ALERTS_STORAGE_KEY) === "on");
+    } catch {
+      // Storage blocked: alerts simply start off.
+    }
     const onStorage = (event: StorageEvent) => {
       if (event.key === TIMER_STORAGE_KEY) setTimer(readStored());
     };
@@ -122,6 +168,31 @@ export function StudyTimer({
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
+  useEffect(() => {
+    if (confirmingDiscard) keepGoingRef.current?.focus();
+  }, [confirmingDiscard]);
+
+  // When a block completes: chime, and a notification if the person allowed one.
+  const blockComplete = timer.status === "active" && timer.phaseComplete;
+  const completedPhase = timer.status === "active" ? timer.phase : null;
+  const alertedRef = useRef(false);
+  useEffect(() => {
+    if (!blockComplete) {
+      alertedRef.current = false;
+      return;
+    }
+    if (alertedRef.current || !alertsOn) return;
+    alertedRef.current = true;
+    playChime();
+    try {
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        new Notification(t(completedPhase === "focus" ? "notificationFocus" : "notificationBreak"));
+      }
+    } catch {
+      // Some mobile browsers only allow notifications through a service worker.
+    }
+  }, [blockComplete, completedPhase, alertsOn, t]);
+
   // Show the countdown in the tab title so it is visible from other tabs.
   useEffect(() => {
     if (!showFocusView || timer.status !== "active") return;
@@ -149,9 +220,27 @@ export function StudyTimer({
     );
   }
 
+  // Discarding throws a running session away, so it asks first. Focus moves to
+  // the safe choice, and Escape cancels.
   function discard() {
     setMessage(null);
+    setConfirmingDiscard(false);
     apply({ status: "idle" });
+  }
+
+  function toggleAlerts() {
+    const next = !alertsOn;
+    setAlertsOn(next);
+    try {
+      window.localStorage.setItem(ALERTS_STORAGE_KEY, next ? "on" : "off");
+    } catch {
+      // Not remembered across reloads.
+    }
+    if (next && typeof Notification !== "undefined" && Notification.permission === "default") {
+      void Notification.requestPermission().then((permission) => setNotificationsBlocked(permission === "denied"));
+    } else if (next && typeof Notification !== "undefined") {
+      setNotificationsBlocked(Notification.permission === "denied");
+    }
   }
 
   function endSession() {
@@ -218,13 +307,36 @@ export function StudyTimer({
           <p className="label-code">{t(timer.phase === "focus" ? "phaseFocus" : "phaseBreak")}</p>
           {/* aria-live off: a clock that talks every second is unusable with a
               screen reader. Phase changes are announced in the status below. */}
-          <p
-            role="timer"
-            aria-live="off"
-            className={`font-mono font-bold tabular-nums text-foreground ${fullscreen ? "text-9xl" : "text-7xl"}`}
+          {/* The ring is decoration (aria-hidden): the digits stay the
+              accessible value. The size and the digits use clamp() so a
+              landscape phone in full-screen view does not overflow. */}
+          <div
+            className="relative mx-auto aspect-square"
+            style={{ width: fullscreen ? "min(80vmin, 34rem)" : "min(80vw, 18rem)" }}
           >
-            {formatClock(planned - elapsed)}
-          </p>
+            <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full -rotate-90">
+              <circle cx="50" cy="50" r="46" fill="none" strokeWidth="4" className="stroke-border" />
+              <circle
+                cx="50"
+                cy="50"
+                r="46"
+                fill="none"
+                strokeWidth="4"
+                strokeLinecap="round"
+                className="stroke-brand transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none"
+                strokeDasharray={2 * Math.PI * 46}
+                strokeDashoffset={2 * Math.PI * 46 * (1 - (planned > 0 ? Math.min(elapsed / planned, 1) : 0))}
+              />
+            </svg>
+            <p
+              role="timer"
+              aria-live="off"
+              className="absolute inset-0 flex items-center justify-center font-mono font-bold tabular-nums text-foreground"
+              style={{ fontSize: fullscreen ? "clamp(3rem, 20vmin, 9rem)" : "clamp(2.5rem, 14vw, 4.5rem)" }}
+            >
+              {formatClock(planned - elapsed)}
+            </p>
+          </div>
           <p className="text-sm text-muted-foreground">{t("elapsedFocus", { minutes: focusMinutes })}</p>
 
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -252,10 +364,31 @@ export function StudyTimer({
             <Button variant="outline" onClick={endSession} disabled={pending}>
               {t("finish")}
             </Button>
-            <Button variant="ghost" onClick={discard} disabled={pending}>
+            <Button variant="ghost" onClick={() => setConfirmingDiscard(true)} disabled={pending}>
               {t("discard")}
             </Button>
           </div>
+          {confirmingDiscard ? (
+            <Notice
+              tone="warning"
+              role="alertdialog"
+              aria-label={t("discardConfirm")}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setConfirmingDiscard(false);
+              }}
+              className="mx-auto max-w-md space-y-3 text-left"
+            >
+              <p>{t("discardConfirm")}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button ref={keepGoingRef} onClick={() => setConfirmingDiscard(false)}>
+                  {t("discardKeep")}
+                </Button>
+                <Button variant="outline" onClick={discard}>
+                  {t("discardYes")}
+                </Button>
+              </div>
+            </Notice>
+          ) : null}
         </section>
       ) : (
         <section className="space-y-5">
@@ -314,7 +447,7 @@ export function StudyTimer({
           {!signedIn ? (
             <p className="text-sm text-muted-foreground">
               {t("guestNote")}{" "}
-              <Link href="/login" className="underline underline-offset-4">
+              <Link href="/login?next=/timer" className="underline underline-offset-4">
                 {t("signInToLog")}
               </Link>
             </p>
@@ -339,6 +472,16 @@ export function StudyTimer({
           >
             {message.text}
           </p>
+        ) : null}
+      </div>
+
+      <div className="flex flex-col items-center gap-1">
+        <ToggleChip selected={alertsOn} onClick={toggleAlerts} className="gap-2">
+          {alertsOn ? <Bell aria-hidden className="h-4 w-4" /> : <BellOff aria-hidden className="h-4 w-4" />}
+          {t("alertsLabel")}
+        </ToggleChip>
+        {alertsOn && notificationsBlocked ? (
+          <p className="text-xs text-muted-foreground">{t("alertsBlocked")}</p>
         ) : null}
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ComposedScene } from "@/components/viz/composed-scene";
@@ -296,14 +297,13 @@ export function SceneBuilderApp({
             </div>
 
             <div className="flex items-center gap-3">
-              <button
+              <Button
                 type="button"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-cherenkov-blue px-4 py-2 text-sm font-medium text-cherenkov-ink transition-colors hover:bg-cherenkov-blue-pastel focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
                 disabled={!targetReady || !isProgramValid || saveStatus === "saving"}
                 onClick={() => void handleSave()}
               >
                 {saveStatus === "saving" ? "Saving…" : "Save to editorial"}
-              </button>
+              </Button>
               {!targetReady && (
                 <p className="text-xs text-muted-foreground">
                   Choose a subject and slug above to enable saving.
@@ -407,14 +407,13 @@ export function SceneBuilderApp({
           />
 
           <div className="flex items-center gap-3">
-            <button
+            <Button
               type="button"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-cherenkov-blue px-4 py-2 text-sm font-medium text-cherenkov-ink transition-colors hover:bg-cherenkov-blue-pastel focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
               disabled={!targetReady || !isValidConfig || saveStatus === "saving"}
               onClick={() => void handleSave()}
             >
               {saveStatus === "saving" ? "Saving…" : "Save to editorial"}
-            </button>
+            </Button>
             {!targetReady && (
               <p className="text-xs text-muted-foreground">
                 Choose a subject and slug above to enable saving.

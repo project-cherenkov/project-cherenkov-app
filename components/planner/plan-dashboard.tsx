@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { CalendarExport } from "@/components/planner/calendar-export";
 import { Link, useRouter } from "@/i18n/routing";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PageShell } from "@/components/ui/page-shell";
+import { Progress } from "@/components/ui/progress";
 import { generateStudyPlan, setPlanItemDone } from "@/lib/planner-actions";
 import { STAGES } from "@/lib/osn-stages";
 import { buildTodayList, groupItemsByWeek, type ItemView, type PlannerPageData } from "@/lib/plan-view";
@@ -25,6 +27,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
   const t = useTranslations("planner.plan");
   const tErr = useTranslations("planner.errors");
   const tCal = useTranslations("account.calendar");
+  const tSubjects = useTranslations("syllabus.subjects");
   const locale = useLocale();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -34,6 +37,14 @@ export function PlanDashboard({ data }: { data: PlanData }) {
   const { summary } = data;
   const todayList = buildTodayList(data.items, data.today);
   const weeks = groupItemsByWeek(data.items, data.today);
+  // The first open item that has something to start: a quiz item goes to its
+  // quiz, anything else goes to the timer already pointed at that item.
+  const nextItem = [...todayList.overdue, ...todayList.today, ...todayList.upNext].find((item) => !item.done) ?? null;
+  const currentWeek = weeks[0] ?? null;
+  const subjectName =
+    data.settings.subject === "informatics" || data.settings.subject === "physics" || data.settings.subject === "astronomy"
+      ? tSubjects(data.settings.subject)
+      : data.settings.subject;
   const topicTitle = new Map(data.topics.map((x) => [x.topicId, x.title]));
 
   function regenerate() {
@@ -46,11 +57,11 @@ export function PlanDashboard({ data }: { data: PlanData }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
+    <PageShell width="app" className="space-y-8 py-10">
       <header>
         <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">
-          {stage.label[locale as "en" | "id"]} · {data.settings.subject} ·{" "}
+          {stage.label[locale as "en" | "id"]} · {subjectName} ·{" "}
           {t("daysLeft", { days: data.daysLeft })} · {t("hoursPerWeek", { hours: data.settings.hoursPerWeek })}
         </p>
         {data.stageDates?.status === "projected" ? (
@@ -63,6 +74,52 @@ export function PlanDashboard({ data }: { data: PlanData }) {
           </p>
         ) : null}
       </header>
+
+      {/* The one thing to do next, with a single obvious action. */}
+      <section aria-labelledby="next-heading" className="rounded-lg border border-border-strong bg-card p-4">
+        <h2 id="next-heading" className="label-caps text-muted-foreground">
+          {t("todayCardTitle")}
+        </h2>
+        {nextItem ? (
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-lg font-semibold text-foreground">{nextItem.title}</p>
+              <p className="text-sm text-muted-foreground">
+                {t(`kind.${nextItem.kind}`)}
+                {nextItem.minutes !== null ? ` · ${t("todayCardMinutes", { minutes: nextItem.minutes })}` : ""}
+              </p>
+            </div>
+            {nextItem.kind === "confirm" ? (
+              <Link
+                href={`/planner/${data.settings.subject}/${nextItem.topicId}`}
+                className={buttonVariants({ size: "lg" })}
+              >
+                {t("takeQuiz")}
+              </Link>
+            ) : (
+              <Link
+                href={`/timer?planItem=${encodeURIComponent(nextItem.id)}`}
+                aria-label={t("startAria", { title: nextItem.title })}
+                className={buttonVariants({ size: "lg" })}
+              >
+                {t("start")}
+              </Link>
+            )}
+          </div>
+        ) : (
+          <p className="mt-2 text-foreground/75">{t("allDoneToday")}</p>
+        )}
+        {currentWeek ? (
+          <Progress
+            className="mt-4"
+            value={currentWeek.doneCount}
+            max={currentWeek.itemCount}
+            label={t("weekProgress")}
+            valueText={t("weekProgressText", { done: currentWeek.doneCount, total: currentWeek.itemCount })}
+            showValue
+          />
+        ) : null}
+      </section>
 
       <details className="rounded-lg border border-border">
         <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">{tCal("addToCalendar")}</summary>
@@ -106,14 +163,14 @@ export function PlanDashboard({ data }: { data: PlanData }) {
         ) : null}
         {todayList.overdue.length > 0 ? (
           <div className="mt-3">
-            <h3 className="font-mono text-xs uppercase tracking-wide text-danger">{t("overdue")}</h3>
+            <h3 className="label-caps text-danger">{t("overdue")}</h3>
             <ItemList items={todayList.overdue} locale={locale} subject={data.settings.subject} showDate />
           </div>
         ) : null}
         {todayList.today.length > 0 ? <ItemList items={todayList.today} locale={locale} subject={data.settings.subject} /> : null}
         {todayList.upNext.length > 0 ? (
           <div className="mt-3">
-            <h3 className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("upNext")}</h3>
+            <h3 className="label-caps text-muted-foreground">{t("upNext")}</h3>
             <ItemList items={todayList.upNext} locale={locale} subject={data.settings.subject} showDate />
           </div>
         ) : null}
@@ -131,7 +188,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
               <div className="space-y-3 px-4 pb-4">
                 {week.days.map((day) => (
                   <div key={day.date}>
-                    <h3 className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                    <h3 className="label-caps text-muted-foreground">
                       {formatDay(day.date, locale)} · {day.minutes} {t("min")}
                     </h3>
                     <ItemList items={day.items} locale={locale} subject={data.settings.subject} />
@@ -146,17 +203,24 @@ export function PlanDashboard({ data }: { data: PlanData }) {
 
       <section aria-labelledby="topics-heading">
         <h2 id="topics-heading" className="text-xl font-semibold text-foreground">{t("topics")}</h2>
-        <p className="mt-1 text-sm text-foreground/75">
-          {t("masterySummary", {
+        <MasteryBar
+          label={t("masteryBarLabel")}
+          summary={t("masterySummary", {
             known: data.masteryCounts.known,
             uncertain: data.masteryCounts.uncertain,
             notKnown: data.masteryCounts.not_known,
             unverified: data.masteryCounts.unverified,
           })}
-        </p>
+          segments={[
+            { key: "known", label: t("status.known"), count: data.masteryCounts.known, className: "bg-success" },
+            { key: "uncertain", label: t("status.uncertain"), count: data.masteryCounts.uncertain, className: "bg-warning" },
+            { key: "not_known", label: t("status.not_known"), count: data.masteryCounts.not_known, className: "bg-danger" },
+            { key: "unverified", label: t("status.unverified"), count: data.masteryCounts.unverified, className: "bg-border-strong" },
+          ]}
+        />
         <div className="mt-3 overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-left text-sm">
-            <thead className="bg-card font-mono text-xs uppercase tracking-wide text-muted-foreground">
+            <thead className="bg-card label-caps text-muted-foreground">
               <tr>
                 <th className="px-3 py-2">{t("colTopic")}</th>
                 <th className="px-3 py-2">{t("colRating")}</th>
@@ -221,6 +285,51 @@ export function PlanDashboard({ data }: { data: PlanData }) {
         </details>
         <Button variant="outline" onClick={regenerate} disabled={pending}>{t("regenerate")}</Button>
       </section>
+    </PageShell>
+  );
+}
+
+// A stacked bar of how many topics are known, uncertain, not known or not yet
+// checked. Colour is never the only cue: each segment has a text legend with
+// its count, and the whole bar carries the original sentence as its text
+// alternative.
+function MasteryBar({
+  label,
+  summary,
+  segments,
+}: {
+  label: string;
+  summary: string;
+  segments: { key: string; label: string; count: number; className: string }[];
+}) {
+  const total = segments.reduce((sum, segment) => sum + segment.count, 0);
+  return (
+    <div className="mt-3 space-y-2">
+      <div
+        role="img"
+        aria-label={`${label}: ${summary}`}
+        className="flex h-3 overflow-hidden rounded-full border border-border-strong bg-muted"
+      >
+        {total > 0
+          ? segments
+              .filter((segment) => segment.count > 0)
+              .map((segment) => (
+                <span
+                  key={segment.key}
+                  className={`h-full ${segment.className}`}
+                  style={{ width: `${(segment.count / total) * 100}%` }}
+                />
+              ))
+          : null}
+      </div>
+      <ul aria-hidden="true" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground">
+        {segments.map((segment) => (
+          <li key={segment.key} className="inline-flex items-center gap-1.5">
+            <span className={`h-2.5 w-2.5 rounded-sm ${segment.className}`} />
+            <span className="tabular-nums">{segment.count}</span> {segment.label}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -261,7 +370,7 @@ function ItemList({
           <li key={item.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
             <div className="min-w-0 flex-1">
               <p className={["text-sm font-medium", done ? "text-muted-foreground line-through" : "text-foreground"].join(" ")}>
-                <span className="mr-2 rounded bg-muted px-1.5 py-0.5 font-mono text-xs uppercase tracking-wide">
+                <span className="mr-2 rounded bg-muted px-1.5 py-0.5 label-caps">
                   {t(`kind.${item.kind}`)}
                 </span>
                 <Link href={`/planner/${subject}/${item.topicId}`} className="underline-offset-2 hover:underline">

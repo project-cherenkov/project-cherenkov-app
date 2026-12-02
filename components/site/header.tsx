@@ -5,9 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import NextLink from "next/link";
 import { useSession } from "@/lib/auth-client";
-import { Bell, FileText, Github, Menu, X } from "lucide-react";
+import { Bell, FileText, Github, Menu, Timer, X } from "lucide-react";
 import { SearchPalette } from "@/components/site/search-palette";
-import { ThemeToggle, ThemeToggleRow } from "@/components/site/theme-toggle";
+import { ThemeChoice, ThemeToggle } from "@/components/site/theme-toggle";
 import { UpdatesBell, markUpdatesRead, useUnreadUpdates } from "@/components/site/updates-bell";
 import { BrandMark } from "@/components/site/brand-mark";
 import { NavRibbonArt } from "@/components/site/nav-ribbon-art";
@@ -24,8 +24,8 @@ function drawerRow(active: boolean) {
   return [
     "flex min-h-12 items-center rounded-md px-3 font-semibold transition-colors",
     active
-      ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-      : "text-foreground hover:bg-slate-100 dark:hover:bg-slate-800",
+      ? "bg-cherenkov-pink text-cherenkov-ink"
+      : "text-foreground hover:bg-muted",
   ].join(" ");
 }
 
@@ -48,9 +48,10 @@ const localeOptions = [
 export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) {
   const t = useTranslations("nav");
   const tFooter = useTranslations("footer");
+  const tTools = useTranslations("studyTools");
   const currentLocale = useLocale();
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, isPending: sessionPending } = useSession();
   const [canEdit, setCanEdit] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -125,6 +126,17 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
     };
   }, [mobileMenuOpen]);
 
+  /* The scrim only dims the page; without `inert` a keyboard user can still tab
+     into the hidden content behind the drawer. */
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const behind = [document.getElementById("main-content"), document.querySelector("footer")].filter(
+      (element): element is HTMLElement => element instanceof HTMLElement,
+    );
+    behind.forEach((element) => element.setAttribute("inert", ""));
+    return () => behind.forEach((element) => element.removeAttribute("inert"));
+  }, [mobileMenuOpen]);
+
   const navItems = [
     {
       href: "/syllabus",
@@ -140,12 +152,24 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
     },
     { href: "/about", label: t("about"), isExternal: false },
     ...(canEdit ? [{ href: "/keystatic", label: t("edit"), isExternal: true }] : []),
-    ...(session
+    // Two ribbons in every state, so the bar does not reflow when the session
+    // resolves after hydration: while it is unknown the two slots are held by
+    // invisible placeholders, then signed-out shows Log in + Sign up and
+    // signed-in shows My plan + Account.
+    ...(sessionPending
       ? [
-          { href: "/planner", label: t("myPlan"), isExternal: false },
-          { href: "/account", label: t("account"), isExternal: false },
+          { href: "#session-1", label: "", isExternal: false, placeholder: true },
+          { href: "#session-2", label: "", isExternal: false, placeholder: true },
         ]
-      : [{ href: "/account", label: t("account"), isExternal: false }]),
+      : session
+        ? [
+            { href: "/planner", label: t("myPlan"), isExternal: false },
+            { href: "/account", label: t("account"), isExternal: false },
+          ]
+        : [
+            { href: "/account", label: t("login"), isExternal: false },
+            { href: "/signup", label: t("signup"), isExternal: false },
+          ]),
   ];
 
   return (
@@ -164,9 +188,18 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
           {/* Desktop Navigation: Active at 960px and above with fixed dimensions */}
           <nav
             aria-label={t("mainNavigation")}
-            className="hidden min-[960px]:flex items-center gap-2 font-mono text-xs uppercase tracking-wide overflow-visible z-20 shrink-0"
+            className="hidden min-[960px]:flex items-center gap-2 label-caps overflow-visible z-20 shrink-0"
           >
             {navItems.map((item) => {
+              if ("placeholder" in item && item.placeholder) {
+                return (
+                  <span
+                    key={item.href}
+                    aria-hidden="true"
+                    className="invisible -mt-2 inline-block h-28 w-24 shrink-0"
+                  />
+                );
+              }
               const isActive = item.href
                 ? item.activeFor
                   ? item.activeFor.some((href) => isWithin(pathname, href))
@@ -232,7 +265,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
             <div
               role="group"
               aria-label={t("language")}
-              className="flex items-center gap-0.5 rounded-full border border-border bg-white/70 p-0.5 shadow-sm sm:gap-1 sm:p-1 dark:bg-slate-800/70"
+              className="flex items-center gap-0.5 rounded-full border border-border bg-card/70 p-0.5 shadow-sm sm:gap-1 sm:p-1"
             >
               {localeOptions.map(({ code, label, name }) => {
                 const isActive = code === currentLocale;
@@ -248,8 +281,8 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
                     className={[
                       "inline-flex min-h-9 items-center rounded-full px-2 transition-colors text-xs sm:px-2.5",
                       isActive
-                        ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white",
+                        ? "bg-cherenkov-pink text-cherenkov-ink"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     ].join(" ")}
                   >
                     <span className="font-semibold leading-none">{label}</span>
@@ -262,15 +295,6 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
               })}
             </div>
 
-            <a
-              href="https://github.com/project-cherenkov/project-cherenkov-app"
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t("repo")}
-              className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-md border border-border p-2 text-slate-700 hover:bg-white/70 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
-              <Github className="h-4 w-4" aria-hidden />
-            </a>
 
             {/* Menu ribbon, shown below 960px. It hangs from the top edge like the
                 desktop ribbons but is drawn at the artwork's own proportions
@@ -335,6 +359,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
               className="mx-auto flex max-w-5xl flex-col gap-1 text-base"
             >
               {navItems.map((item) => {
+                if ("placeholder" in item && item.placeholder) return null;
                 const isActive = item.href
                   ? item.activeFor
                     ? item.activeFor.some((href) => isWithin(pathname, href))
@@ -435,15 +460,29 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
                 {hasUnreadUpdates ? <span className="sr-only">{t("unreadUpdates")}</span> : null}
               </Link>
 
-              <ThemeToggleRow className="sm:hidden" />
+              {/* The timer is public but was only linked from the planner's
+                  sub-nav, so signed-out visitors never found it. */}
+              <Link
+                href="/timer"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isWithin(pathname, "/timer") ? "page" : undefined}
+                className={`${drawerRow(isWithin(pathname, "/timer"))} gap-2`}
+              >
+                <Timer className="h-4 w-4" aria-hidden />
+                {tTools("timer")}
+              </Link>
 
-              {/* The bar hides the GitHub icon below 640px, which left no way
-                  to reach the repository on a phone. It is a row here instead. */}
+              {/* System / Light / Dark, so the person can go back to following
+                  their device after choosing a theme. */}
+              <ThemeChoice className="px-3 py-2" />
+
+              {/* The repository link left the bar (the footer has it too), so it
+                  is a drawer row at every width. */}
               <a
                 href="https://github.com/project-cherenkov/project-cherenkov-app"
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-12 items-center gap-2 rounded-md px-3 font-semibold text-foreground transition-colors hover:bg-slate-100 sm:hidden dark:hover:bg-slate-800"
+                className="flex min-h-12 items-center gap-2 rounded-md px-3 font-semibold text-foreground transition-colors hover:bg-muted"
               >
                 <Github className="h-4 w-4" aria-hidden />
                 {t("repo")}

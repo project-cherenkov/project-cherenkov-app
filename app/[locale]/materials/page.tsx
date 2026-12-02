@@ -6,6 +6,8 @@ import { pageMetadata } from "@/lib/seo-metadata";
 import { getAllEditorials, getAllMaterials } from "@/lib/content";
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi, localize } from "@/lib/syllabus";
+import { pageShellClasses } from "@/components/ui/page-shell";
+import { interactiveCardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -37,7 +39,7 @@ export default async function MaterialsIndexPage({
   const editorials = getAllEditorials();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div className={pageShellClasses("wide") + " py-10"}>
       <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
       <h1 className="font-pixel mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-foreground/75">{t("description")}</p>
@@ -104,7 +106,7 @@ export default async function MaterialsIndexPage({
                           <li key={key}>
                             <Link
                               href={`/materials/${syllabus.subject}/${material.slug}`}
-                              className="group block h-full rounded-lg border border-border bg-card p-4 transition-colors hover:border-cherenkov-blue-pastel"
+                              className={`group block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
                             >
                               <span className="font-semibold text-foreground group-hover:underline">
                                 {material.title}

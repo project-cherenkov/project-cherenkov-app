@@ -11,6 +11,9 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { HomeVisualizations } from "@/components/site/home-visualizations";
 import { Credo } from "@/components/site/credo";
+import { PlanLink } from "@/components/site/plan-link";
+import { interactiveCardClasses } from "@/components/ui/card";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 export async function generateMetadata({
   params,
@@ -49,7 +52,7 @@ export default async function HomePage({
         ]}
       />
       <section className="hero-band">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+        <div className={pageShellClasses("wide") + " py-14"}>
           <div className="grid gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-8 lg:items-start">
             <div className="lg:col-start-1 lg:row-start-1">
               <p className="label-pixel text-cherenkov-blue-800 dark:text-cherenkov-blue-300" aria-hidden="true">{t("eyebrow")}</p>
@@ -60,7 +63,6 @@ export default async function HomePage({
               <h1 lang="en" className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                 {t("heroTitle")}
               </h1>
-              <Credo className="mt-5" />
               <p className="mt-4 max-w-xl text-lg text-foreground/80">{t("heroBody")}</p>
 
               {/* One primary and one secondary action. Syllabus, Docs and About
@@ -69,22 +71,61 @@ export default async function HomePage({
                 <Link href="/archive" className={buttonVariants({ size: "lg" })}>
                   {t("ctaArchive")}
                 </Link>
-                <Link
-                  href="/docs/study-planner"
+                {/* Signed in, this opens their own plan instead of the docs. */}
+                <PlanLink
+                  signedOutHref="/docs/study-planner"
+                  signedInHref="/planner"
+                  signedOutLabel={t("ctaPlan")}
+                  signedInLabel={t("ctaMyPlan")}
                   className={buttonVariants({ variant: "outline", size: "lg" })}
-                >
-                  {t("ctaPlan")}
-                </Link>
+                />
               </div>
             </div>
             {/* ONE instance: the picker shares the top row with the hero text,
                 while its visualization stage spans the full row below. */}
             <HomeVisualizations candidates={vizCandidates} />
           </div>
+          {/* The credo closes the hero rather than competing with the headline. */}
+          <Credo className="mt-8" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6">
+      {/* The site is several things; this says what, in one place, before the
+          recent editorials. */}
+      <section aria-labelledby="whats-here" className={pageShellClasses("wide") + " pt-10"}>
+        <h2 id="whats-here" className="heading-section">{t("whatsHere.heading")}</h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {(
+            [
+              { key: "syllabus", href: "/syllabus" },
+              { key: "materials", href: "/materials" },
+              { key: "editorials", href: "/archive" },
+            ] as const
+          ).map((entry) => (
+            <li key={entry.key}>
+              <Link
+                href={entry.href}
+                className={`block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
+              >
+                <span className="block font-semibold text-foreground">{t(`whatsHere.${entry.key}.title`)}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{t(`whatsHere.${entry.key}.body`)}</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <PlanLink
+              signedOutHref="/docs/study-planner"
+              signedInHref="/planner"
+              className={`block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
+            >
+              <span className="block font-semibold text-foreground">{t("whatsHere.planner.title")}</span>
+              <span className="mt-1 block text-sm text-muted-foreground">{t("whatsHere.planner.body")}</span>
+            </PlanLink>
+          </li>
+        </ul>
+      </section>
+
+      <section className={pageShellClasses("wide") + " pb-14 pt-10"}>
         <div className="mb-4 flex items-baseline justify-between gap-4">
           <h2 className="heading-section">{t("recentHeading")}</h2>
           <Link

@@ -17,6 +17,7 @@ import { getSyllabus, getTopicLocation, localize, topicAnchor } from "@/lib/syll
 // Imported here, not globally — KaTeX's CSS only ships to pages that render
 // math (Non-Functional Requirements §8), same as the editorial page.
 import "katex/dist/katex.min.css";
+import { interactiveCardClasses } from "@/components/ui/card";
 
 // Same rule as editorials: published materials resolve for everyone, an
 // draft one only for an editor, and the session is read only when the
@@ -177,9 +178,18 @@ export default async function MaterialPage({
           <UnderstoodButton kind="material" subject={material.subject} slug={material.slug} />
         )}
 
-        <div className="prose prose-slate mt-8 max-w-none dark:prose-invert">
+        <div className="prose prose-cherenkov mt-8 max-w-none">
           <MaterialMDX code={text.body} vizConfig={material.vizConfig} />
         </div>
+
+        {!draft && (
+          <UnderstoodButton
+            kind="material"
+            subject={material.subject}
+            slug={material.slug}
+            className="mt-8"
+          />
+        )}
 
         {related.length > 0 && (
           <section className="mt-10 border-t border-border pt-6">
@@ -207,7 +217,7 @@ export default async function MaterialPage({
             {previous ? (
               <Link
                 href={`/materials/${previous.subject}/${previous.slug}`}
-                className="rounded-lg border border-border p-4 hover:border-cherenkov-blue-pastel"
+                className={`rounded-lg border border-border p-4 ${interactiveCardClasses}`}
               >
                 <span className="label-code block">← {t("previous")}</span>
                 <span className="font-medium text-foreground">{previous.title}</span>
@@ -218,7 +228,7 @@ export default async function MaterialPage({
             {next && (
               <Link
                 href={`/materials/${next.subject}/${next.slug}`}
-                className="rounded-lg border border-border p-4 hover:border-cherenkov-blue-pastel sm:text-right"
+                className={`rounded-lg border border-border p-4 sm:text-right ${interactiveCardClasses}`}
               >
                 <span className="label-code block">{t("next")} →</span>
                 <span className="font-medium text-foreground">{next.title}</span>

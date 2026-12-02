@@ -97,6 +97,16 @@
       "copyFailed": "Tidak dapat menyalin. Pilih tautan lalu salin secara manual.",
       "error": "Terjadi masalah. Coba lagi.",
       "addToCalendar": "Tambahkan ke kalender"
+    },
+    "sections": {
+      "navLabel": "Di halaman ini",
+      "profile": "Profil",
+      "security": "Keamanan",
+      "appearance": "Tampilan",
+      "calendar": "Kalender",
+      "neutrino": "Neutrino",
+      "data": "Data",
+      "danger": "Zona bahaya"
     }
   }
 }

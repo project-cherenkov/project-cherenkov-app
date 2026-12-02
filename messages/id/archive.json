@@ -11,7 +11,13 @@
       "allPrinciples": "Semua prinsip",
       "allErrorTypes": "Semua jenis kesalahan",
       "clear": "Hapus filter",
-      "tag": "Tag"
+      "tag": "Tag",
+      "sort": "Urutkan",
+      "newest": "Terbaru dulu",
+      "oldest": "Terlama dulu",
+      "removeTag": "Hapus filter tag: {tag}",
+      "principleHelp": "Gagasan yang menjadi dasar sebuah editorial.",
+      "errorTypeHelp": "Jenis kesalahan yang dikoreksi sebuah editorial."
     },
     "empty": "Tidak ada edisi yang cocok dengan filter ini.",
     "count": "{count, plural, other {# edisi}}",
@@ -81,6 +87,8 @@
   "understood": {
     "mark": "Tandai sudah paham",
     "marked": "Sudah paham",
-    "error": "Tidak bisa menyimpan. Coba lagi."
+    "error": "Tidak bisa menyimpan. Coba lagi.",
+    "signInHint": "Masuk untuk mencatat apa yang sudah kamu pahami.",
+    "signIn": "Masuk"
   }
 }

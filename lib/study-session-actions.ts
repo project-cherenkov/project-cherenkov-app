@@ -15,6 +15,8 @@ import {
   type StudySessionInput,
 } from "@/lib/study-session";
 import { parseUnderstoodTarget } from "@/lib/understood";
+import { buildPlannerPageData } from "@/lib/plan-view";
+import { planViewDeps } from "@/lib/plan-db";
 
 export type LogStudySessionResult = LogSessionResult | { ok: false; reason: "unauthenticated" };
 
@@ -90,4 +92,28 @@ export async function setUnderstoodMark(input: {
   await setUnderstood(user.id, target.kind, target.subject, target.slug, understood);
   revalidatePath("/[locale]/planner/progress", "page");
   return { ok: true, understood };
+}
+
+export type TopicStatesResult =
+  | { ok: true; states: Record<string, "known" | "uncertain" | "not_known"> }
+  | { ok: false; reason: "unauthenticated" };
+
+// The signed-in student's own estimate for each topic of one subject, keyed by
+// syllabus topic id, for the quiet chips on the syllabus page. It only reports
+// topics that have an estimate (known, uncertain, not known yet): a topic that
+// has not been checked says nothing rather than saying "unchecked" on every
+// row. The estimate is the planner's own; nothing is added to it here. Only
+// the subject the student is planning for has estimates.
+export async function getTopicStates(subject: string): Promise<TopicStatesResult> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, reason: "unauthenticated" };
+  const data = await buildPlannerPageData(planViewDeps, user.id, new Date(), "en");
+  if (data.state === "needs_settings" || data.settings.subject !== subject) return { ok: true, states: {} };
+  const states: Record<string, "known" | "uncertain" | "not_known"> = {};
+  for (const topic of data.topics) {
+    if (topic.status === "known" || topic.status === "uncertain" || topic.status === "not_known") {
+      states[topic.syllabusTopicId] = topic.status;
+    }
+  }
+  return { ok: true, states };
 }

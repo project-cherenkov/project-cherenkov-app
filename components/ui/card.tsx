@@ -9,7 +9,24 @@ import { cn } from "@/lib/utils";
 // not ask for 3:1 there), unlike a form control (see `Input`).
 export const cardClasses = "rounded-lg border border-border bg-card";
 
-export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn(cardClasses, "p-5", className)} {...props} />,
+// Cards that are a whole link share one hover edge. It was the pastel blue
+// (1.59:1) on syllabus and materials cards and blue-600 on editorial cards;
+// a hover edge is a UI boundary, so it uses the stronger control border.
+export const interactiveCardClasses =
+  "transition-colors hover:border-brand focus-within:border-brand";
+
+export type CardProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Use when the whole card is (or contains) a link. */
+  interactive?: boolean;
+};
+
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, interactive = false, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(cardClasses, "p-5", interactive && interactiveCardClasses, className)}
+      {...props}
+    />
+  ),
 );
 Card.displayName = "Card";

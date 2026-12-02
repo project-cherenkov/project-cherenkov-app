@@ -60,7 +60,7 @@ vi.mock("@/i18n/routing", () => ({
 import { SiteHeader } from "./header";
 
 describe("SiteHeader — session awareness", () => {
-  it("renders Account and GitHub repo link when logged out", () => {
+  it("renders Log in and Sign up ribbons when logged out", () => {
     mockUseSession.mockReturnValue({ data: null });
 
     const html = renderToStaticMarkup(<SiteHeader />);
@@ -72,13 +72,17 @@ describe("SiteHeader — session awareness", () => {
     expect(html).toContain('aria-label="Docs"');
     expect(html.indexOf('href="/docs"')).toBeLessThan(html.indexOf('href="/en/updates"'));
     expect(html).toContain("About");
-    expect(html).toContain('aria-label="GitHub"');
+    // The repository link lives in the footer and the drawer now, not the bar.
+    expect(html).not.toContain('aria-label="GitHub"');
     expect(html).toContain('aria-label="Toggle theme"');
+    // Signed out, the ribbons say what they do. There are two, like signed in,
+    // so the bar does not reflow when the session resolves.
     expect(html).toContain('href="/account"');
-    expect(html).toContain("Account");
+    expect(html).toContain("Log In");
+    expect(html).toContain('href="/signup"');
+    expect(html).toContain("Sign Up");
+    expect(html).not.toContain("Account");
     expect(html).not.toContain("My Plan");
-    expect(html).not.toContain("Log In");
-    expect(html).not.toContain("Sign Up");
   });
 
   it("renders My Plan and Account (not Log Out) when logged in", () => {
@@ -96,7 +100,6 @@ describe("SiteHeader — session awareness", () => {
     expect(html).toContain("Account");
     expect(html).not.toContain("Log Out");
     expect(html).toContain('aria-label="Toggle theme"');
-    expect(html).toContain('aria-label="GitHub"');
     expect(html).not.toContain("Log In");
     expect(html).not.toContain("Sign Up");
   });
@@ -155,5 +158,17 @@ describe("SiteHeader — accessibility", () => {
     expect(html).toContain('<span class="sr-only"> English</span>');
     // The old English-only label must be gone.
     expect(html).not.toContain("Switch language to");
+  });
+
+  it("holds both account slots with invisible placeholders while the session is unknown", () => {
+    mockUseSession.mockReturnValue({ data: null, isPending: true });
+
+    const html = renderToStaticMarkup(<SiteHeader />);
+
+    // No label is guessed, so nothing flips from one state to the other.
+    expect(html).not.toContain("Log In");
+    expect(html).not.toContain("My Plan");
+    expect(html).not.toContain("Account");
+    expect((html.match(/invisible -mt-2 inline-block h-28 w-24/g) ?? []).length).toBe(2);
   });
 });

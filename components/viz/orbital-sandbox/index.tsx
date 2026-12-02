@@ -242,10 +242,16 @@ function drawOrbitEllipse(
 }
 
 function drawStar(ctx: CanvasRenderingContext2D, x: number, y: number) {
-  ctx.fillStyle = themeColors.pinkAlt;
+  // The star is part of the phenomenon, so it is blue (docs/design/colour.md);
+  // pink stays for what the reader moves, the scrub cursor on the light curve.
+  // The pale fill gets a ring in the planet's blue so it holds its edge on the card.
+  ctx.fillStyle = themeColors.blueAlt;
+  ctx.strokeStyle = themeColors.blue;
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(x, y, 9, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
 }
 
 function drawPlanet(ctx: CanvasRenderingContext2D, x: number, y: number) {

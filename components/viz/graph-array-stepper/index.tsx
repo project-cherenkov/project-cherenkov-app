@@ -103,7 +103,7 @@ export function GraphArrayStepper({
                     rx={6}
                     className={
                       isHighlighted
-                        ? "fill-cherenkov-blue stroke-cherenkov-blue-pastel"
+                        ? "fill-cherenkov-blue stroke-cherenkov-blue-700 dark:stroke-cherenkov-blue-pastel"
                         : "fill-card stroke-border-strong"
                     }
                     strokeWidth={isHighlighted ? 2 : 1}

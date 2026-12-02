@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { todayInTimeZone } from "@/lib/osn-stages";
 import { planViewDeps } from "@/lib/plan-db";
 import { DEFAULT_PLANNER_TIMEZONE } from "@/lib/planner-vocab";
+import { PageShell } from "@/components/ui/page-shell";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { loadOpenPlanItems } from "@/lib/study-session-db";
 import { buildPickerSubjects } from "@/lib/syllabus-picker";
@@ -29,7 +30,13 @@ export async function generateMetadata({
   return pageMetadata({ locale, path: "/timer", title: t("title"), description: t("intro") });
 }
 
-export default async function TimerPage() {
+export default async function TimerPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ planItem?: string | string[] }>;
+}) {
+  const query = (await searchParams) ?? {};
+  const requestedPlanItem = Array.isArray(query.planItem) ? query.planItem[0] : query.planItem;
   const [locale, user, t, ts, tp] = await Promise.all([
     getLocale(),
     getCurrentUser(),
@@ -67,14 +74,19 @@ export default async function TimerPage() {
   return (
     <>
       {user ? <PlannerSubnav /> : null}
-      <div className="mx-auto max-w-3xl space-y-10 px-4 py-10 sm:px-6">
+      <PageShell width="app" className="space-y-10 py-10">
         <header>
           <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
           <p className="mt-2 text-foreground/75">{t("intro")}</p>
         </header>
-        <StudyTimer signedIn={Boolean(user)} subjects={subjects} planItems={planItems} />
+        <StudyTimer
+          signedIn={Boolean(user)}
+          subjects={subjects}
+          planItems={planItems}
+          initialPlanItemId={requestedPlanItem}
+        />
         {user ? <ManualSessionForm subjects={subjects} planItems={planItems} /> : null}
-      </div>
+      </PageShell>
     </>
   );
 }

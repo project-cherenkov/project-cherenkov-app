@@ -57,6 +57,20 @@ function writeLocal(prefs: CompanionPrefs) {
   }
 }
 
+// A roaming mascot is a lot to ask of a small touch screen: it can sit over
+// the primary controls. Until the person chooses, ambient motion starts off on
+// coarse pointers and on otherwise. A stored choice always wins.
+function deviceAmbientDefault(): boolean {
+  try {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      return !window.matchMedia("(pointer: coarse)").matches;
+    }
+  } catch {
+    // Fall through to the shared default.
+  }
+  return DEFAULT_COMPANION_PREFS.ambientMotion;
+}
+
 export type PrefsSaveResult = "saved" | "local" | "error";
 
 /**
@@ -77,6 +91,7 @@ export function useCompanionPrefs(signedIn: boolean, initial?: CompanionPrefs) {
       setPrefs((current) => ({
         ...current,
         ...local,
+        ambientMotion: local.ambientMotion ?? deviceAmbientDefault(),
         ...(signedIn ? {
           aiAcknowledged: current.aiAcknowledged,
           aiBannerDismissed: current.aiBannerDismissed,
@@ -84,7 +99,7 @@ export function useCompanionPrefs(signedIn: boolean, initial?: CompanionPrefs) {
         } : {}),
       }));
     } else {
-      setPrefs((current) => ({ ...current, ambientMotion: local.ambientMotion ?? current.ambientMotion, driftSpeed: local.driftSpeed ?? current.driftSpeed }));
+      setPrefs((current) => ({ ...current, ambientMotion: local.ambientMotion ?? deviceAmbientDefault(), driftSpeed: local.driftSpeed ?? current.driftSpeed }));
     }
     if (!signedIn) {
       setPrefs((current) => ({ ...current, name: DEFAULT_COMPANION_PREFS.name, enabled: true }));
@@ -100,7 +115,7 @@ export function useCompanionPrefs(signedIn: boolean, initial?: CompanionPrefs) {
       .then((data: unknown) => {
         if (cancelled || !data) return;
         const localPrefs = readLocal();
-        setPrefs({ ...normalizeCompanionPrefs(data), ambientMotion: localPrefs.ambientMotion ?? DEFAULT_COMPANION_PREFS.ambientMotion, driftSpeed: localPrefs.driftSpeed ?? DEFAULT_COMPANION_PREFS.driftSpeed });
+        setPrefs({ ...normalizeCompanionPrefs(data), ambientMotion: localPrefs.ambientMotion ?? deviceAmbientDefault(), driftSpeed: localPrefs.driftSpeed ?? DEFAULT_COMPANION_PREFS.driftSpeed });
       })
       .catch(() => undefined)
       .finally(() => {

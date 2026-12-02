@@ -416,6 +416,8 @@
     "dataError": "Could not load or change your chat data. Please try again.",
     "dataSignIn": "Sign in to see and manage saved chats.",
     "statusFaq": "mode: FAQ · sends nothing",
-    "statusAi": "mode: AI · text leaves your device"
+    "statusAi": "mode: AI · text leaves your device",
+    "faqLoading": "Loading the FAQ…",
+    "faqLoadError": "The FAQ could not be loaded. Please try again."
   }
 }

@@ -76,6 +76,8 @@
     },
     "subjectTitle": "{subject} olympiad syllabus ({sources})",
     "metaDescription": "What each olympiad subject covers, topic by topic, with the source of every topic and links to materials and editorials.",
-    "metaTitle": "Olympiad syllabus (OSN, IPhO, IOI, IOAA)"
+    "metaTitle": "Olympiad syllabus (OSN, IPhO, IOI, IOAA)",
+    "sectionIndex": "Sections",
+    "onlyWithMaterial": "Only topics with a material"
   }
 }

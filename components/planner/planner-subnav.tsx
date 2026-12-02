@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/routing";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 // Links between the study tools: plan, progress, missed questions and timer
 // (R2-R4). Lives in app/[locale]/planner/layout.tsx so every planner page
@@ -21,7 +22,7 @@ export function PlannerSubnav() {
   // Match LibrarySubnav's desktop offset so the tabs clear the hanging ribbons.
   return (
     <nav aria-label={t("navLabel")} className="border-b border-border min-[960px]:pt-11">
-      <ul className="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-4 font-mono text-xs uppercase tracking-wide sm:px-6">
+      <ul className={`${pageShellClasses("app")} flex gap-1 overflow-x-auto label-caps`}>
         {ITEMS.map((item) => {
           const active =
             item.key === "practice"

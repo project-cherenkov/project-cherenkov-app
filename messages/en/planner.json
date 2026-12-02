@@ -37,7 +37,13 @@
     },
     "ratings": {
       "scaleHelp": "Rate how well you know each topic: 1 = barely know it, 5 = could teach it. Your rating is only a starting guess; quizzes confirm it. Topics you skip are treated as unknown.",
-      "progress": "{rated} of {total} topics rated"
+      "progress": "{rated} of {total} topics rated",
+      "progressLabel": "Topics rated",
+      "setAll": "Set all to…",
+      "setAllAria": "Set every topic in {section}",
+      "decideLater": "Decide later (clear)",
+      "scaleLegend": "Rating for {topic}, from 1 to 5",
+      "ratedValue": "rated {value}"
     },
     "errors": {
       "unauthenticated": "Your session has expired. Please log back in and try again.",
@@ -61,7 +67,10 @@
       "step2": "Step 2: How well do you know each topic?",
       "step2Body": "The plan is mostly revision, so it skips what you already know. Be honest: quizzes will check your ratings.",
       "topicsMissing": "Some planner topics are missing from the database for this subject. Ask an admin to run the seed before submitting ratings.",
-      "generate": "Generate my plan"
+      "generate": "Generate my plan",
+      "stepLabel": "Step {current} of {total}",
+      "step1Name": "Your goal",
+      "step2Name": "Topic ratings"
     },
     "plan": {
       "title": "Your study plan",
@@ -111,7 +120,15 @@
         "uncertain": "Uncertain",
         "not_known": "Not known yet"
       },
-      "datesVerified": "Dates last checked against the organiser: {date}."
+      "datesVerified": "Dates last checked against the organiser: {date}.",
+      "todayCardTitle": "Next up",
+      "todayCardMinutes": "About {minutes} min",
+      "start": "Start",
+      "startAria": "Start the timer for {title}",
+      "weekProgress": "This week",
+      "weekProgressText": "{done} of {total} done",
+      "masteryBarLabel": "Where your topics stand",
+      "allDoneToday": "You are up to date. Nothing is waiting."
     },
     "reason": {
       "confirm_high": "You rated this high. A quick quiz checks it.",

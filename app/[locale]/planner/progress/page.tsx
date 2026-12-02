@@ -27,6 +27,7 @@ import {
 } from "@/lib/study-session-db";
 import { SUBJECTS, isKnownSubject, type Subject } from "@/lib/subjects";
 import { getPlannerSyllabus, getTopicLocation, localize } from "@/lib/syllabus";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 // Private progress views (R4). Everything is derived from what the student
 // did: logged sessions, quiz attempts and their own "understood" marks.
@@ -125,7 +126,7 @@ export default async function ProgressPage({
   const hasAnyData = sessions.length > 0 || attemptTimes.length > 0;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:px-6">
+    <div className={pageShellClasses("app") + " space-y-10 py-10"}>
       <header>
         <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">{t("intro")}</p>

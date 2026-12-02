@@ -83,7 +83,7 @@ export default async function AboutPage({
                 <div className="min-w-0 self-center sm:self-end">
                   <p className="font-semibold text-foreground">{member.name}</p>
                   {member.role && (
-                    <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                    <p className="label-caps text-muted-foreground">
                       {member.role}
                     </p>
                   )}

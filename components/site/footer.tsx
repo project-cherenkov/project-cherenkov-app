@@ -3,18 +3,20 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { formatCommitDate } from "@/lib/last-updated";
 
-const gitHubBase = "https://github.com/project-cherenkov/project-cherenkov-app/blob/main";
+const gitHubRepo = "https://github.com/project-cherenkov/project-cherenkov-app";
+const gitHubBase = `${gitHubRepo}/blob/main`;
 const lastUpdatedAt = process.env.NEXT_PUBLIC_LAST_UPDATED_AT;
 
-const linkClass = "inline-flex min-h-8 items-center underline hover:text-foreground";
+const linkClass = "inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
+  const tTools = useTranslations("studyTools");
   const locale = useLocale();
-  if (!lastUpdatedAt) {
-    throw new Error("NEXT_PUBLIC_LAST_UPDATED_AT is not configured.");
-  }
+  // next.config.mjs already fails the build when it cannot work the date out,
+  // so a missing value here means a misconfigured runtime. The footer then
+  // simply leaves the date line out rather than failing every page.
 
   // The three legal links open GitHub in a new tab. Saying so (visually
   // hidden, but read by screen readers) is WCAG 3.2.5 / technique G201 — a
@@ -31,50 +33,55 @@ export function SiteFooter() {
           Cognitio · Humanitas · <span className="credo-exploratio">Exploratio</span>
         </p>
         <p className="mt-1">{t("madeBy")}</p>
-        <p className="mt-1">
-          {t("lastUpdatedOn")}: {formatCommitDate(lastUpdatedAt, locale)}
-        </p>
+        {lastUpdatedAt ? (
+          <p className="mt-1">
+            {t("lastUpdatedOn")}: {formatCommitDate(lastUpdatedAt, locale)}
+          </p>
+        ) : null}
 
-        <nav
-          aria-label={t("navLabel")}
-          className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-wide"
-        >
-          {/* The main sections, so every one of them is a single hop from any
-              page for crawlers and for people who scrolled to the bottom. */}
-          <Link href="/syllabus" className={linkClass}>
-            {tNav("syllabus")}
-          </Link>
-          <Link href="/materials" className={linkClass}>
-            {tNav("materials")}
-          </Link>
-          <Link href="/archive" className={linkClass}>
-            {tNav("editorials")}
-          </Link>
-          <Link href="/practice" className={linkClass}>
-            {tNav("practice")}
-          </Link>
-          <Link href="/about" className={linkClass}>
-            {tNav("about")}
-          </Link>
-          <Link href="/docs" className={linkClass}>
-            {t("docs")}
-          </Link>
-          <Link href="/updates" className={linkClass}>
-            {t("updates")}
-          </Link>
-          <a href={`${gitHubBase}/LICENSE`} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            {t("license")}
-            {external}
-          </a>
-          <Link href="/terms" className={linkClass}>
-            {t("terms")}
-          </Link>
-          <Link href="/privacy" className={linkClass}>
-            {t("privacy")}
-          </Link>
-          <a href="mailto:projectcherenkov@gmail.com" className={linkClass}>
-            {t("contact")}
-          </a>
+        {/* Three columns from `sm` up instead of one long uppercase row. The
+            main sections stay a single hop from any page. */}
+        <nav aria-label={t("navLabel")} className="mt-6 grid gap-6 text-sm sm:grid-cols-3">
+          <div>
+            <h2 className="label-code">{t("learn")}</h2>
+            <ul className="mt-2 space-y-0.5">
+              <li><Link href="/syllabus" className={linkClass}>{tNav("syllabus")}</Link></li>
+              <li><Link href="/materials" className={linkClass}>{tNav("materials")}</Link></li>
+              <li><Link href="/archive" className={linkClass}>{tNav("editorials")}</Link></li>
+              <li><Link href="/practice" className={linkClass}>{tNav("practice")}</Link></li>
+              <li><Link href="/timer" className={linkClass}>{tTools("timer")}</Link></li>
+              <li><Link href="/docs" className={linkClass}>{t("docs")}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="label-code">{t("project")}</h2>
+            <ul className="mt-2 space-y-0.5">
+              <li><Link href="/about" className={linkClass}>{tNav("about")}</Link></li>
+              <li><Link href="/updates" className={linkClass}>{t("updates")}</Link></li>
+              <li>
+                <a href={gitHubRepo} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {tNav("repo")}
+                  {external}
+                </a>
+              </li>
+              <li>
+                <a href="mailto:projectcherenkov@gmail.com" className={linkClass}>{t("contact")}</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="label-code">{t("legal")}</h2>
+            <ul className="mt-2 space-y-0.5">
+              <li><Link href="/terms" className={linkClass}>{t("terms")}</Link></li>
+              <li><Link href="/privacy" className={linkClass}>{t("privacy")}</Link></li>
+              <li>
+                <a href={`${gitHubBase}/LICENSE`} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {t("license")}
+                  {external}
+                </a>
+              </li>
+            </ul>
+          </div>
         </nav>
       </div>
     </footer>

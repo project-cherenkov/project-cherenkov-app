@@ -42,7 +42,7 @@ export function TimelineEditor({
         type="button"
         className={`rounded-md border px-2 py-1 text-left text-sm ${
           selectedStepIndex === null
-            ? "border-cherenkov-blue-pastel bg-cherenkov-blue/20"
+            ? "border-brand bg-cherenkov-blue/20"
             : "border-border hover:bg-muted"
         }`}
         onClick={() => onSelectStep(null)}
@@ -62,7 +62,7 @@ export function TimelineEditor({
               key={index}
               className={`flex flex-col gap-1 rounded-md border p-2 ${
                 selectedStepIndex === index
-                  ? "border-cherenkov-blue-pastel bg-cherenkov-blue/10"
+                  ? "border-brand bg-cherenkov-blue/10"
                   : "border-border"
               }`}
             >

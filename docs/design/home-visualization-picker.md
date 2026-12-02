@@ -6,7 +6,8 @@ The home hero shows one to three visualizations the visitor chose, one at a time
 
 - A pick is a published editorial that has a visualization, identified by `<subject>/<slug>`. Picks are not grouped or filtered by subject: all three may be astronomy.
 - Signed out, the choice is kept in the browser (`home-viz-picks-v1`). Signed in, it is kept there first and then in the account (`home_viz_picks`, one row per account). On sign-in the account wins when it has a choice; otherwise the choice made on this device is uploaded. "Use the defaults" clears both.
-- New visitors see `DEFAULT_HOME_VIZ_KEYS` in `lib/home-viz-picks.ts`: projectile, eccentric orbit, binary search. An explicit list, not "the newest three", because the newest editorials are not spread across the three subjects. A key that is no longer published is skipped; if none survive, the defaults apply, then the first available.
+- New visitors see `DEFAULT_HOME_VIZ_KEYS` in `lib/home-viz-picks.ts`: celestial coordinates, projectile, binary search. An explicit list, not "the newest three", because the newest editorials are not spread across the three subjects. A key that is no longer published is skipped; if none survive, the defaults apply, then the first available.
+- When at least two picks are available, the active visualization advances to the next pick after 8 seconds without interaction in its stage. Pointer, keyboard, wheel, and touch interaction restarts the timer; manually selecting a different pick also starts a fresh interval.
 - The list is built on the server from `getAllEditorials()` (`lib/home-viz-candidates.ts`) and passed to the client as props. The home page reads no session, so it stays static; the account copy is fetched from `/api/home/viz-picks` after load.
 - Descriptions are the editorials' authored `vizDescription`. Translations carry only title, hook and body, so on `/id` the description and an engine's step notes are English and are marked `lang="en"`.
 

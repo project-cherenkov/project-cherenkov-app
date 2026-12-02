@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signIn } from "@/lib/auth-client";
+import { GoogleIcon } from "@/components/auth/google-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/auth/password-input";
@@ -125,7 +126,7 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
   return (
     <div className="pt-8">
       <h1 className="font-pixel mb-6 text-2xl font-semibold text-foreground">
-        {t("title")}
+        {t("welcome")}
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm">
@@ -179,6 +180,7 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
             disabled={isGooglePending}
             aria-busy={isGooglePending}
           >
+            <GoogleIcon />
             {t("googleButton")}
           </Button>
         </div>

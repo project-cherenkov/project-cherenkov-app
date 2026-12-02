@@ -7,6 +7,9 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { getAccountDetails } from "@/lib/account";
 import { ROLE_LABELS } from "@/lib/account-roles";
 import { Link } from "@/i18n/routing";
+import { buttonVariants } from "@/components/ui/button";
+import { PageShell } from "@/components/ui/page-shell";
+import { ThemeChoice } from "@/components/site/theme-toggle";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { AuthPage } from "@/components/auth/auth-page";
 import { isEmailConfigured } from "@/lib/email";
@@ -81,11 +84,35 @@ export default async function AccountPage() {
   const needsVerifyForEdit = !details.hasEditAccess && !details.emailVerified && editorsMustVerifyEmail() && isAdminEmail(details.email);
   const joined = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(details.createdAt);
 
+  const sectionLinks = [
+    { id: "section-profile", label: t("sections.profile") },
+    { id: "section-security", label: t("sections.security") },
+    { id: "section-appearance", label: t("sections.appearance") },
+    { id: "section-calendar", label: t("sections.calendar") },
+    { id: "section-neutrino", label: t("sections.neutrino") },
+    { id: "section-data", label: t("sections.data") },
+    ...(emailEnabled ? [{ id: "section-danger", label: t("sections.danger") }] : []),
+  ];
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+    <PageShell width="prose" className="py-10">
       <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
 
-      <section className="mt-8" aria-labelledby="settings-account">
+      {/* One long column was a lot to scroll: the page is now sections with a
+          jump list, and deletion closes the page in its own danger zone. */}
+      <nav aria-label={t("sections.navLabel")} className="mt-4">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {sectionLinks.map((entry) => (
+            <li key={entry.id}>
+              <a href={`#${entry.id}`} className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground">
+                {entry.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section id="section-profile" className="mt-8" aria-labelledby="settings-account">
         <h2 id="settings-account" className="heading-section">{tc("sectionAccount")}</h2>
         <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-card">
           <Row label={t("username")} value={details.name} />
@@ -113,57 +140,62 @@ export default async function AccountPage() {
           <Row label={t("memberSince")} value={joined} />
         </dl>
 
-      <PasswordSettings
-        email={details.email}
-        hasPassword={details.providers.includes("credential")}
-        resetEnabled={isEmailConfigured()}
-      />
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link href="/planner" className={buttonVariants({ variant: "outline" })}>
+            {t("goToPlan")}
+          </Link>
+          {details.hasEditAccess ? (
+            <NextLink href="/keystatic" className={buttonVariants({ variant: "outline" })}>
+              {t("openEditor")}
+            </NextLink>
+          ) : null}
+          <SignOutButton />
+        </div>
+      </section>
 
-      {emailEnabled ? (
-        <DeleteAccount email={details.email} hasPassword={details.providers.includes("credential")} />
-      ) : null}
-
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Link
-          href="/planner"
-          className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
-        >
-          {t("goToPlan")}
-        </Link>
-        {details.hasEditAccess ? (
-          <NextLink
-            href="/keystatic"
-            className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
-          >
-            {t("openEditor")}
-          </NextLink>
-        ) : null}
-        <SignOutButton />
+      <div id="section-security">
+        <PasswordSettings
+          email={details.email}
+          hasPassword={details.providers.includes("credential")}
+          resetEnabled={isEmailConfigured()}
+        />
       </div>
 
-        <h3 className="heading-section mt-10 text-lg">{tCal("title")}</h3>
+      <section id="section-appearance" className="mt-12" aria-labelledby="settings-appearance">
+        <h2 id="settings-appearance" className="heading-section">{t("sections.appearance")}</h2>
+        <ThemeChoice className="mt-4" />
+      </section>
+
+      <section id="section-calendar" className="mt-12" aria-labelledby="settings-calendar">
+        <h2 id="settings-calendar" className="heading-section">{tCal("title")}</h2>
         <div className="mt-3">
           <CalendarExport variant="settings" />
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="settings-neutrino">
+      <section id="section-neutrino" className="mt-12" aria-labelledby="settings-neutrino">
         <h2 id="settings-neutrino" className="heading-section">{tc("sectionNeutrino")}</h2>
         <CompanionPreferences signedIn initial={companionPrefs} />
       </section>
 
-      <section className="mt-12" aria-labelledby="settings-data">
+      <section id="section-data" className="mt-12" aria-labelledby="settings-data">
         <h2 id="settings-data" className="heading-section mb-4">{tc("sectionData")}</h2>
         <CompanionData signedIn />
       </section>
-    </div>
+
+      {emailEnabled ? (
+        <div id="section-danger" className="mt-12">
+          <DeleteAccount email={details.email} hasPassword={details.providers.includes("credential")} />
+        </div>
+      ) : null}
+    </PageShell>
   );
 }
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-      <dt className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="label-caps text-muted-foreground">{label}</dt>
       <dd className="break-words text-foreground">{value}</dd>
     </div>
   );

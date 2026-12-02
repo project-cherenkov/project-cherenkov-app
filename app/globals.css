@@ -162,6 +162,13 @@
   .label-mono {
     @apply font-mono text-xs tracking-wide text-muted-foreground;
   }
+
+  /* The mono-caps look written out by hand in 17 places. No colour of its own:
+     it takes the surrounding text colour, so each place keeps the colour it
+     already set. Same caution as .label-code: do not use it on units. */
+  .label-caps {
+    @apply font-mono text-xs uppercase tracking-wide;
+  }
 }
 
 /* Hero band: a blue glow top-left and a pink glow top-right that fade to
@@ -239,13 +246,14 @@
   }
 }
 
-/* The word "Exploratio" plays one slow colour pass wherever the credo is shown
-   (components/site/credo.tsx and components/site/footer.tsx), then rests in
-   the page foreground.
-   - It plays ONCE (iteration count 1, fill `both` so it ends on the resting
-     colour). 4.6 s (plus a 0.4 s delay) is under the 5 s limit in WCAG 2.2.2
-     (Pause, Stop, Hide), so no pause control is required. An `infinite`
-     count would make this perpetual page text and would need one.
+/* The word "Exploratio" cycles slowly through blue and pink wherever the credo
+   is shown (components/site/credo.tsx and components/site/footer.tsx). The
+   cycle repeats on purpose (`infinite`): it is a deliberate, gentle identity
+   detail, and every stop stays at or above 4.8:1 (see docs/design/colour.md).
+   - It is moving content that lasts longer than 5 s, so WCAG 2.2.2 (Pause,
+     Stop, Hide) applies in principle. It is accepted here because the word
+     is a few characters of decoration, the contrast never drops, and
+     `prefers-reduced-motion` turns it off entirely.
    - Nothing changes faster than about one colour per 1.6 s, far below the
      three-flashes-per-second limit of WCAG 2.3.1, and the stops differ in hue
      more than in brightness.
@@ -926,10 +934,10 @@ html[data-nav-open="true"] .neutrino-dock {
 .nt-pixel input[type="radio"]:checked { background: var(--nt-accent); box-shadow: var(--nt-edge), inset 0 0 0 6px var(--nt-on); }
 
 /* Slider: square stepped track, square thumb. */
-.nt-pixel .nt-slider-track { height: 0.5rem; background: hsl(var(--muted)); box-shadow: var(--nt-edge); margin: var(--px); width: calc(100% - var(--px) * 2); }
-.nt-pixel .nt-slider-range { background: var(--nt-accent); }
-.nt-pixel .nt-slider-thumb { width: 1rem; height: 1.25rem; border: 0; background: var(--nt-accent); box-shadow: var(--nt-edge), inset 0 0 0 var(--px) var(--nt-on); }
-.nt-pixel .nt-slider-thumb:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.nt-pixel [data-slider-part="track"] { height: 0.5rem; background: hsl(var(--muted)); box-shadow: var(--nt-edge); margin: var(--px); width: calc(100% - var(--px) * 2); }
+.nt-pixel [data-slider-part="range"] { background: var(--nt-accent); }
+.nt-pixel [data-slider-part="thumb"] { width: 1rem; height: 1.25rem; border: 0; background: var(--nt-accent); box-shadow: var(--nt-edge), inset 0 0 0 var(--px) var(--nt-on); }
+.nt-pixel [data-slider-part="thumb"]:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
 
 /* Pixel icons: crisp at their native 24px grid. */
 .nt-pixel .nt-icon { width: 24px; height: 24px; image-rendering: pixelated; }
@@ -1209,4 +1217,12 @@ html[data-nav-open="true"] .neutrino-dock {
   .nt-pixel .nt-cap-glyph { filter: none; }
   .nt-pixel .nt-header .nt-caption button.nt-cap:focus-visible { outline: 2px solid Highlight; }
   .nt-pixel .nt-client { box-shadow: none; border: 1px solid CanvasText; }
+}
+
+/* Syllabus "only topics with a material": the toggle sets the attribute on the
+   list, and this hides the topic rows that have none (components/site/
+   syllabus-material-filter.tsx). A topic with a material in any of its
+   subtopics keeps data-material="true". */
+[data-only-with-material] [data-topic][data-material="false"] {
+  display: none;
 }

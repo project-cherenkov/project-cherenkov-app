@@ -177,7 +177,7 @@ export default async function EditorialPage({
           metadata above the title, so the first screen was mostly filing
           information. Order now: title, dek, the mistake this fixes, one meta
           row. */}
-      <h1 className="font-pixel mt-4 text-3xl font-bold text-foreground">{text.title}</h1>
+      <h1 className="font-pixel mt-4 text-balance text-3xl font-bold text-foreground">{text.title}</h1>
       <p className="mt-2 text-lg text-foreground/75">{text.hook}</p>
 
       {/* "Filed by the mistake it corrects": the site's differentiator, so it
@@ -238,7 +238,7 @@ export default async function EditorialPage({
         <UnderstoodButton kind="editorial" subject={editorial.subject} slug={editorial.slug} />
       )}
 
-      <div id="editorial-body" className="prose prose-slate mt-8 max-w-none dark:prose-invert">
+      <div id="editorial-body" className="prose prose-cherenkov mt-8 max-w-none">
         {/* EditorialMDX itself decides whether to also render the "forgot
             the tag" visualization fallback, based on the actual rendered
             body — see components/editorial-mdx.tsx (F-05). */}
@@ -251,6 +251,16 @@ export default async function EditorialPage({
         />
       </div>
 
+      {/* The same control again where reading ends, so nobody scrolls back up. */}
+      {!draft && (
+        <UnderstoodButton
+          kind="editorial"
+          subject={editorial.subject}
+          slug={editorial.slug}
+          className="mt-8"
+        />
+      )}
+
       <PracticeLinks links={editorial.practiceLinks} />
 
       <div className="mt-10 flex flex-wrap gap-1.5 border-t border-border pt-6">
@@ -262,7 +272,7 @@ export default async function EditorialPage({
             title={t("filterByTag", { tag })}
             className={`${chipClasses("tag")} inline-flex min-h-6 items-center hover:underline`}
           >
-            {tag}
+            {humanizeSlug(tag)}
           </Link>
         ))}
       </div>

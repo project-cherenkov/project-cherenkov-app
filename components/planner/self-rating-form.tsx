@@ -2,7 +2,10 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { controlClasses } from "@/components/ui/input";
 import { saveTopicSelfRatings } from "@/lib/planner-settings-actions";
 import { generateStudyPlan } from "@/lib/planner-actions";
 import { SELF_RATING_MAX, SELF_RATING_MIN } from "@/lib/planner-vocab";
@@ -37,6 +40,19 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
   }, [topics]);
 
   const ratedCount = Object.keys(ratings).length;
+
+  // "Set all to…" and "Decide later" act on one section at a time, so a long
+  // syllabus is not 100 separate taps. An unrated topic stays "no opinion".
+  function setSection(section: { topics: TopicView[] }, value: number | null) {
+    setRatings((prev) => {
+      const next = { ...prev };
+      for (const topic of section.topics) {
+        if (value === null) delete next[topic.syllabusTopicId];
+        else next[topic.syllabusTopicId] = value;
+      }
+      return next;
+    });
+  }
 
   function submit() {
     setError(null);
@@ -93,44 +109,70 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
       <p className="text-sm text-foreground/75">{t("scaleHelp")}</p>
       {sections.map((section) => (
         <fieldset key={section.name} className="rounded-lg border border-border bg-card p-4">
-          <legend className="px-1 font-mono text-xs uppercase tracking-wide text-muted-foreground">
+          <legend className="px-1 label-caps text-muted-foreground">
             {section.name}
           </legend>
+          <div className="mb-2 flex justify-end">
+            <select
+              aria-label={t("setAllAria", { section: section.name })}
+              className={`${controlClasses} w-auto text-xs`}
+              value=""
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "") return;
+                setSection(section, value === "clear" ? null : Number(value));
+              }}
+            >
+              <option value="">{t("setAll")}</option>
+              {SCALE.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+              <option value="clear">{t("decideLater")}</option>
+            </select>
+          </div>
           <ul className="divide-y divide-border">
             {section.topics.map((topic) => (
               <li key={topic.topicId} className="flex flex-col gap-2 py-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-sm text-foreground">{topic.title}</span>
-                <div role="radiogroup" aria-label={topic.title} className="flex gap-1">
-                  {SCALE.map((value) => {
-                    const selected = ratings[topic.syllabusTopicId] === value;
-                    return (
-                      <button
-                        key={value}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => setRatings((prev) => ({ ...prev, [topic.syllabusTopicId]: value }))}
-                        className={[
-                          "h-9 w-9 rounded-md border text-sm font-medium transition-colors",
-                          selected
-                            ? "border-transparent bg-cherenkov-blue text-cherenkov-ink"
-                            : "border-border text-foreground hover:bg-muted",
-                        ].join(" ")}
+                {/* Native radios: one tab stop per topic and arrow keys come
+                    free. The chosen value shows a fill, an ink outline AND a
+                    check mark, so it never depends on colour alone. */}
+                <div role="radiogroup" aria-label={t("scaleLegend", { topic: topic.title })} className="flex gap-1">
+                  {SCALE.map((value) => (
+                    <label key={value} className="relative cursor-pointer">
+                      <input
+                        type="radio"
+                        name={`rating-${topic.syllabusTopicId}`}
+                        value={value}
+                        checked={ratings[topic.syllabusTopicId] === value}
+                        onChange={() => setRatings((prev) => ({ ...prev, [topic.syllabusTopicId]: value }))}
+                        className="peer sr-only"
+                      />
+                      <span
+                        className="relative flex h-11 w-11 items-center justify-center rounded-md border border-border-strong text-sm font-medium text-foreground transition-colors hover:bg-muted peer-checked:border-2 peer-checked:border-cherenkov-ink peer-checked:bg-cherenkov-blue peer-checked:text-cherenkov-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-checked:[&>svg]:block"
                       >
                         {value}
-                      </button>
-                    );
-                  })}
+                        <Check aria-hidden className="absolute -right-1 -top-1 hidden h-3.5 w-3.5 rounded-full bg-cherenkov-ink p-0.5 text-cherenkov-white" />
+                      </span>
+                    </label>
+                  ))}
                 </div>
               </li>
             ))}
           </ul>
         </fieldset>
       ))}
-      <div className="space-y-2">
-        <p className="text-sm text-foreground/75">
-          {t("progress", { rated: ratedCount, total: topics.length })}
-        </p>
+      {/* Sticky, so on a long syllabus the count and the submit button stay in reach. */}
+      <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-border bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <Progress
+          value={ratedCount}
+          max={topics.length}
+          label={t("progressLabel")}
+          valueText={t("progress", { rated: ratedCount, total: topics.length })}
+          showValue
+        />
         {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
         <Button onClick={submit} disabled={pending}>{submitLabel}</Button>
       </div>

@@ -12,6 +12,9 @@
       "feature": "Fitur",
       "fix": "Perbaikan",
       "notice": "Pemberitahuan"
-    }
+    },
+    "filterLabel": "Tampilkan",
+    "filterAll": "Semua",
+    "permalink": "Tautan ke pembaruan ini: {title}"
   }
 }

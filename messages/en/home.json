@@ -36,6 +36,26 @@
         "cancel": "Cancel",
         "useDefaults": "Use the defaults"
       }
+    },
+    "ctaMyPlan": "Open my plan",
+    "whatsHere": {
+      "heading": "What is here",
+      "syllabus": {
+        "title": "Syllabus",
+        "body": "What each olympiad subject covers, with its sources shown."
+      },
+      "materials": {
+        "title": "Materials",
+        "body": "Short write-ups for each syllabus topic, written as they are ready."
+      },
+      "editorials": {
+        "title": "Editorials",
+        "body": "Full proofs with a visualization, filed by the mistake each one corrects."
+      },
+      "planner": {
+        "title": "Study planner",
+        "body": "A revision plan, quizzes and a study timer built from your own ratings."
+      }
     }
   }
 }

@@ -1,9 +1,14 @@
+// @vitest-environment jsdom
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import messages from "@/messages/en";
 
 let mockLocale = "en";
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 vi.mock("next-intl", () => ({
   useLocale: () => mockLocale,
@@ -63,6 +68,7 @@ const ALL = [
 describe("HomeVisualizations (server render)", () => {
   beforeEach(() => {
     mockLocale = "en";
+    window.localStorage.clear();
   });
 
   const html = () => renderToStaticMarkup(<HomeVisualizations candidates={ALL} />);
@@ -76,6 +82,7 @@ describe("HomeVisualizations (server render)", () => {
     expect(out).not.toContain("Eccentric transit duration</span>");
     expect(out).not.toContain("Why a sidereal day is shorter</span>");
     expect(out.match(/aria-selected="true"/g)).toHaveLength(1);
+    expect(out).toMatch(/id="[^"]+-tab-astronomy-celestial-sphere"[^>]*aria-selected="true"/);
     expect(out.match(/tabindex="0"/g)).toHaveLength(1);
     expect(out.match(/tabindex="-1"/g)).toHaveLength(2);
   });
@@ -85,14 +92,14 @@ describe("HomeVisualizations (server render)", () => {
     const panelId = out.match(/role="tabpanel" id="([^"]+)"/)?.[1];
     expect(panelId).toBeTruthy();
     expect(out.match(new RegExp(`aria-controls="${panelId}"`, "g"))).toHaveLength(3);
-    expect(out).toMatch(/role="tabpanel"[^>]*aria-labelledby="[^"]+-tab-physics-projectile-range-symmetry"/);
+    expect(out).toMatch(/role="tabpanel"[^>]*aria-labelledby="[^"]+-tab-astronomy-celestial-sphere"/);
   });
 
-  it("shows the active pick's description and a link to its editorial", () => {
+  it("shows the active pick's description and links to its material", () => {
     const out = html();
-    expect(out).toContain("Projectile range symmetry: description.");
-    expect(out).toContain('href="/archive/physics/projectile-range-symmetry"');
-    expect(out).toContain("Open the editorial");
+    expect(out).toContain("Celestial Coordinate Systems: description.");
+    expect(out).toContain('href="/materials/astronomy/celestial-sphere"');
+    expect(out).toContain("Open the material");
   });
 
   it("places the active caption before the full-width visualization panel", () => {
@@ -139,6 +146,37 @@ describe("HomeVisualizations (server render)", () => {
     mockLocale = "id";
     const out = html();
     expect(out).toContain('lang="en"');
+  });
+
+  it("advances after 8 seconds without stage interaction and restarts the delay after interaction", async () => {
+    vi.useFakeTimers();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    const activeTab = () => host.querySelector('[role="tab"][aria-selected="true"]');
+
+    try {
+      await act(async () => {
+        root.render(<HomeVisualizations candidates={ALL} />);
+      });
+      expect(activeTab()?.textContent).toContain("Celestial Coordinate Systems");
+
+      act(() => {
+        vi.advanceTimersByTime(7000);
+        host.querySelector('[role="tabpanel"]')!.dispatchEvent(
+          new MouseEvent("pointerdown", { bubbles: true }),
+        );
+      });
+      act(() => vi.advanceTimersByTime(7999));
+      expect(activeTab()?.textContent).toContain("Celestial Coordinate Systems");
+
+      act(() => vi.advanceTimersByTime(1));
+      expect(activeTab()?.textContent).toContain("Projectile range symmetry");
+    } finally {
+      act(() => root.unmount());
+      host.remove();
+      vi.useRealTimers();
+    }
   });
 
   it("leaves the language unmarked when the text is in the page's language", () => {

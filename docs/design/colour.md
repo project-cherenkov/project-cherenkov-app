@@ -51,8 +51,10 @@ blue, and the pink tags lose their contrast.
 Rules for using the palette:
 
 1. Blue is dominant (about 70%), pink is a small highlight (about 30%).
-2. Pastels (`cherenkov-blue`, `cherenkov-pink`, the `-pastel` and `-alt`
-   colors) are fills and glows, never text. For text, links, outlines and
+2. Pastels (`cherenkov-blue`, `cherenkov-pink` and the `-pastel` colors) are
+   fills and glows, never text. (The `-alt` aliases and `offwhite` repeated the
+   `-pastel` and `cream` values under a second name and have been removed:
+   one name per value.) For text, links, outlines and
    active states use `cherenkov-blue-800` or `-900` in light and `cherenkov-
    blue-300` or `-400` in dark.
 3. Keep the reading area calm: no gradients or tints behind article, proof or
@@ -99,10 +101,10 @@ A static search of `components/viz/**`, `components/study/**`, `components/plann
 
 | Where | Pink is used for | Matches the "learner" role? | Suggested follow-up |
 | --- | --- | --- | --- |
-| `trajectory-sandbox`: launch path and legend | The learner's own launch is blue (dashed) and labelled "launch (yours)". The complementary-angle ghost is pink (dotted). | No. The roles are reversed: the learner's choice is blue and the derived complement is pink. | Swap the hues in the canvas and the legend together (learner pink, complement blue). Keep the dashed and dotted line styles so colour is not the only cue. Update tests that name the colours. |
+| `trajectory-sandbox`: launch path and legend | The learner's own launch is blue (dashed) and labelled "launch (yours)". The complementary-angle ghost is pink (dotted). | Was no; done (2026-12). The learner's launch is now pink (dashed) and the derived complement is blue (dotted), in the canvas and the legend together. | None. The dashed and dotted styles are kept so colour is not the only cue. |
 | `trajectory-sandbox`: target band and centre tick | Challenge target, pink fill at 45% alpha plus a `pinkAlt` tick. | Unclear. The editorial sets the target, but it is what the learner aims at. | Decide whether challenge elements count as the phenomenon (blue) or the learner's goal (pink) before changing anything. |
 | `trajectory-sandbox`, `orbital-sandbox`, `composed-scene` slider marker: moving marker | `pinkAlt` fill with a blue-alt stroke. | Partly. A marker the reader moves (slider-bound) fits; a marker that just plays back the phenomenon does not. | Keep for slider-bound markers. For playback-only markers, consider blue when the roles are applied. |
-| `orbital-sandbox`: star | The star is drawn in `pinkAlt`; the planet and orbit are blue. | No. The star is part of the phenomenon. | Consider blue-alt or blue for the star; keep pink for the scrub cursor on the light curve. |
+| `orbital-sandbox`: star | The star is drawn in `pinkAlt`; the planet and orbit are blue. | Was no; done (2026-12). The star is now `blueAlt` with a blue ring; the planet is unchanged. | None. Pink stays for the scrub cursor on the light curve. |
 | `orbital-sandbox`: light-curve scrub cursor | `pinkAlt` vertical line at the reader's playback position. | Yes. It is the position the reader chose. | None. |
 | `blackbody-spectrum-comparison`: Rayleigh-Jeans curve | `--viz-secondary` (deeper pink in light, pastel pink in dark) for the classical curve; Planck is blue (`--brand`). | No. The classical curve is not learner-controlled. Pink here means "second series". | Either document `--viz-secondary` as "second series" in this file, or reassign it. Low priority. Contrast is already noted in `app/globals.css`. |
 | `composed-scene`: element templates | Most templates default to blue, blue-alt or grid. The quadratic-curve template defaults to pink. `COLOR_OPTIONS` offers blue, blue-alt, pink, pink-alt and grid. | Mostly yes. The exception is the quadratic curve, which usually draws the phenomenon. | Consider a blue default for the quadratic curve, and pink for slider-bound elements. Existing content may rely on the current default, so check it first. |
@@ -126,7 +128,7 @@ Both were redone for the home hero and header. Figures were computed with the WC
 | Humanitas | pink-700 `#AA1835` | pink-200 `#F3CED5` | light 6.7 / 5.8 / 5.7; dark 11.1 / 5.5 / 9.5 |
 | Exploratio (resting) | ink `#0B2436` | pink-50 `#FAF5F6` | light 14.7 / 12.7 / 12.5; dark 14.7 / 7.3 / 12.6 |
 
-Dark Humanitas uses pink-200, not pink-300: pink-300 is 3.8:1 on the dark blue glow peak, which fails for 14px text. Exploratio's resting colour is the contrary of the page, which is the page's own foreground, and then it plays one 4.6 s pass through blue and pink. Every stop, and every blend between stops, stays at or above 4.8:1 in light and 5.1:1 in dark at the glow peaks.
+Dark Humanitas uses pink-200, not pink-300: pink-300 is 3.8:1 on the dark blue glow peak, which fails for 14px text. Exploratio's resting colour is the contrary of the page, which is the page's own foreground, and then it cycles through blue and pink on a repeating 4.6 s loop (deliberately endless, and off under `prefers-reduced-motion`). Every stop, and every blend between stops, stays at or above 4.8:1 in light and 5.1:1 in dark at the glow peaks.
 
 **Nav ribbons (`app/globals.css`, "Nav ribbons").** Colours are CSS variables set per theme and per state.
 
@@ -142,3 +144,12 @@ Justifications for the changes (the roles table above is a working convention, a
 - `#F9DCE3` (new, between pink-100 and pink-200) is the current-page tint: the learner's place in the site. Pale pink cannot define a shape on this pale pink page, so the saturated pink-500 rim does that work.
 - Pink on the current page reverses the "blue for active states" convention above. It is justified by the learner role ("where you are") and by proportion: one pink ribbon instead of four all-pink-trimmed ones lowers total pink and helps the 70/30 balance.
 - Pink-300 on the dark ribbon is the lightest pink that keeps 4.5:1 against the blue-900 fill; pink-400 is about 3.0:1.
+
+## `--highlight`
+
+`--highlight` is a CSS variable (pink, `348 79% 81%`), not a Tailwind colour.
+It is used by the celestial sphere explorer's own colour table
+(`components/viz/celestial-sphere-explorer/colors.ts`), where it draws the Sun,
+always ringed in the foreground colour, and it is defined in both themes in
+`app/globals.css` for that reason. It is a pale fill and never text or a line
+on a light card (about 1.9:1).

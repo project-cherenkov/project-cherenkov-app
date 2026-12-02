@@ -68,7 +68,7 @@ export function Solution({ children }: { children?: ReactNode }) {
         <span className="hidden group-open:inline">{t("hideSolution")}</span>
       </summary>
       {/* Back to prose styling inside the disclosure. */}
-      <div className="prose prose-slate mt-4 max-w-none dark:prose-invert">{children}</div>
+      <div className="prose prose-cherenkov mt-4 max-w-none">{children}</div>
     </details>
   );
 }

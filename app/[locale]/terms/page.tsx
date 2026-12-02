@@ -4,6 +4,7 @@ import Markdown from "react-markdown";
 
 import { readLegalDoc } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo-metadata";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 export async function generateMetadata({
   params,
@@ -29,8 +30,8 @@ export default async function TermsPage({
   setRequestLocale(locale);
   const source = await readLegalDoc("terms", locale);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <article className="prose prose-slate max-w-none dark:prose-invert">
+    <div className={pageShellClasses("prose") + " py-10"}>
+      <article className="prose prose-cherenkov max-w-none">
         <Markdown>{source}</Markdown>
       </article>
     </div>

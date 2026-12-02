@@ -12,6 +12,7 @@ import { pageMetadata } from "@/lib/seo-metadata";
 import { SUBJECTS } from "@/lib/subjects";
 import { getTopicLocation, localize } from "@/lib/syllabus";
 import { controlClasses } from "@/components/ui/input";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 // "Review my misses" (R2): the questions the student got wrong, newest first,
 // with a way to retry each one. Private and per-user, so dynamic and noindex.
@@ -90,7 +91,7 @@ export default async function ReviewPage({
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
+    <div className={pageShellClasses("app") + " space-y-8 py-10"}>
       <header>
         <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">{t("intro")}</p>

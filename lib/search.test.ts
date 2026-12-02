@@ -174,3 +174,20 @@ describe("buildSearchIndex with subtopics", () => {
     expect(index.find((e) => e.id === "material:informatics/merge")?.keywords).toContain("Merge sort");
   });
 });
+
+describe("buildSearchIndex: editorial dates", () => {
+  it("carries the publish date on an editorial, so the empty search state can suggest the newest", () => {
+    const withDate: SearchSources = {
+      ...sources,
+      editorials: sources.editorials.map((editorial) => ({ ...editorial, publishedAt: "2026-10-01" })),
+    };
+    const entry = buildSearchIndex(withDate, "en").find((candidate) => candidate.kind === "editorial");
+    expect(entry?.date).toBe("2026-10-01");
+  });
+
+  it("leaves the date out when the source has none", () => {
+    const entry = buildSearchIndex(sources, "en").find((candidate) => candidate.kind === "editorial");
+    expect(entry && "date" in entry).toBe(false);
+  });
+});
+

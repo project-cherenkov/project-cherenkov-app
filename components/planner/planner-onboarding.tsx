@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
+import { PageShell } from "@/components/ui/page-shell";
+import { Stepper } from "@/components/ui/stepper";
 import { SettingsForm } from "./settings-form";
 import { SelfRatingForm } from "./self-rating-form";
 import type { PlannerPageData } from "@/lib/plan-view";
@@ -15,9 +17,16 @@ export function PlannerOnboarding({ data }: { data: Data }) {
   const router = useRouter();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6">
+    <PageShell width="app" className="space-y-8 py-10">
       <header>
         <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
+        <Stepper
+          className="mt-4 max-w-xs"
+          current={data.state === "needs_settings" ? 1 : 2}
+          total={2}
+          label={(current, total) => t("stepLabel", { current, total })}
+          steps={[t("step1Name"), t("step2Name")]}
+        />
       </header>
 
       {data.state === "needs_settings" ? (
@@ -47,6 +56,6 @@ export function PlannerOnboarding({ data }: { data: Data }) {
           </section>
         </>
       )}
-    </div>
+    </PageShell>
   );
 }

@@ -76,6 +76,8 @@
     },
     "subjectTitle": "Silabus olimpiade {subject} ({sources})",
     "metaDescription": "Cakupan tiap bidang olimpiade, topik demi topik, lengkap dengan sumber tiap topik dan tautan ke materi dan editorial.",
-    "metaTitle": "Silabus olimpiade (OSN, IPhO, IOI, IOAA)"
+    "metaTitle": "Silabus olimpiade (OSN, IPhO, IOI, IOAA)",
+    "sectionIndex": "Bagian",
+    "onlyWithMaterial": "Hanya topik yang sudah ada materinya"
   }
 }

@@ -20,12 +20,12 @@ describe("PasswordInput", () => {
     const input = host.querySelector("input")!;
     const toggle = host.querySelector("button")!;
     expect(input.type).toBe("password");
-    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    expect(toggle.hasAttribute("aria-pressed")).toBe(false);
     expect(toggle.getAttribute("aria-label")).toBe("showPassword");
 
     act(() => toggle.click());
     expect(input.type).toBe("text");
-    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    expect(toggle.hasAttribute("aria-pressed")).toBe(false);
     expect(toggle.getAttribute("aria-label")).toBe("hidePassword");
 
     act(() => root.unmount());

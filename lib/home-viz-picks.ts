@@ -14,8 +14,8 @@ export const MAX_HOME_VIZ_PICKS = 3;
 // editorials are not spread across them. A key that is no longer published is
 // skipped (see resolveHomeVizPicks), so renaming or unpublishing is safe.
 export const DEFAULT_HOME_VIZ_KEYS: readonly string[] = [
-  "physics/projectile-range-symmetry",
   "astronomy/celestial-sphere",
+  "physics/projectile-range-symmetry",
   "informatics/binary-search-on-answer",
 ];
 

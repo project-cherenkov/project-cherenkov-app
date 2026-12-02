@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/routing";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { fillFlavour, pickFragment } from "@/lib/error-flavour";
 
 export interface ErrorStateProps {
@@ -137,7 +137,7 @@ export function ErrorState({
           {ctaHref ? (
             <Link
               href={ctaHref}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-cherenkov-blue px-4 py-2 text-sm font-medium text-cherenkov-ink transition-colors hover:bg-cherenkov-blue-pastel focus-visible:outline-none"
+              className={buttonVariants()}
             >
               {ctaLabel}
             </Link>

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/routing";
+import { pageShellClasses } from "@/components/ui/page-shell";
 
 // Shared by the Library sections (syllabus, materials, editorials, practice). It
 // is a plain link bar — <nav> + aria-current — not an ARIA tablist: each tab
@@ -31,7 +32,7 @@ export function LibrarySubnav() {
   // drawer, so no extra space is needed.
   return (
     <nav aria-label={t("librarySections")} className="border-b border-border min-[960px]:pt-11">
-      <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 font-mono text-xs uppercase tracking-wide sm:px-6">
+      <ul className={`${pageShellClasses("wide")} flex gap-1 overflow-x-auto label-caps`}>
         {TABS.map(({ href, labelKey }) => {
           const active = isTabActive(pathname, href);
           return (

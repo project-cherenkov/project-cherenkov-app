@@ -14,6 +14,7 @@ import { isComposedSceneConfig } from "./composed-scene/types";
 import { isProgrammableSceneConfig } from "./programmable-scene/types";
 import { hasStage, isCelestialSphereExplorerConfig, isStageId } from "./celestial-sphere-explorer/types";
 import { NearViewport } from "./shared/near-viewport";
+import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "./placeholder-heights";
 
 // Each engine is its own dynamic import (ssr: false — they're all
 // canvas/SVG + browser APIs like ResizeObserver) so an editorial page only
@@ -22,28 +23,28 @@ import { NearViewport } from "./shared/near-viewport";
 // than loading them globally").
 const GraphArrayStepper = dynamic(
   () => import("./graph-array-stepper").then((m) => m.GraphArrayStepper),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="graph-array-stepper" /> },
 );
 const TrajectorySandbox = dynamic(
   () => import("./trajectory-sandbox").then((m) => m.TrajectorySandbox),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="trajectory-sandbox" /> },
 );
 const OrbitalSandbox = dynamic(
   () => import("./orbital-sandbox").then((m) => m.OrbitalSandbox),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="orbital-sandbox" /> },
 );
 const BlackbodySpectrumComparison = dynamic(
   () =>
     import("./blackbody-spectrum-comparison").then((m) => m.BlackbodySpectrumComparison),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="blackbody-spectrum-comparison" /> },
 );
 const RelativePeriodSandbox = dynamic(
   () => import("./relative-period-sandbox").then((m) => m.RelativePeriodSandbox),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="relative-period-sandbox" /> },
 );
 const ComposedScene = dynamic(
   () => import("./composed-scene").then((m) => m.ComposedScene),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="composed-scene" /> },
 );
 // PROG-006: this dynamic import is what keeps Blockly (a large,
 // authoring-only dependency, pulled in transitively by
@@ -52,17 +53,18 @@ const ComposedScene = dynamic(
 // reader's editorial-page chunk for this engine never reaches it either.
 const ProgrammableScene = dynamic(
   () => import("./programmable-scene").then((m) => m.ProgrammableScene),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="programmable-scene" /> },
 );
 
 // One component serves every placement of the celestial sphere, so all
 // placements on a page share this one downloaded chunk.
 const CelestialSphereExplorer = dynamic(
   () => import("./celestial-sphere-explorer").then((m) => m.CelestialSphereExplorer),
-  { ssr: false, loading: () => <VizSkeleton /> },
+  { ssr: false, loading: () => <VizSkeleton engine="celestial-sphere-explorer" /> },
 );
 
 type VizEditorial = Pick<Editorial, "vizConfig">;
+
 
 // One bordered card holds the sliders, the canvas and the playback controls,
 // so the reader sees a single instrument rather than three loose pieces. The
@@ -211,7 +213,7 @@ function VizEngineBase({
   }
 }
 
-function VizSkeleton() {
+function VizSkeleton({ engine }: { engine?: string }) {
   const t = useTranslations("viz");
   // The engines are client-only (ssr: false), so this placeholder is all the
   // server renders — and all a screen reader finds until the chunk arrives.
@@ -219,7 +221,9 @@ function VizSkeleton() {
     <div
       role="status"
       aria-busy="true"
-      className="flex h-64 w-full animate-pulse items-center justify-center rounded-md border border-border bg-muted"
+      className={`flex w-full animate-pulse items-center justify-center rounded-md border border-border bg-muted ${
+        (engine && VIZ_PLACEHOLDER_HEIGHT[engine]) || VIZ_PLACEHOLDER_DEFAULT
+      }`}
     >
       <span className="sr-only">{t("loading")}</span>
     </div>

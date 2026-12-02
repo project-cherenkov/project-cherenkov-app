@@ -36,6 +36,26 @@
         "cancel": "Batal",
         "useDefaults": "Pakai pilihan awal"
       }
+    },
+    "ctaMyPlan": "Buka rencanaku",
+    "whatsHere": {
+      "heading": "Isi situs ini",
+      "syllabus": {
+        "title": "Silabus",
+        "body": "Cakupan tiap bidang olimpiade, lengkap dengan sumbernya."
+      },
+      "materials": {
+        "title": "Materi",
+        "body": "Tulisan ringkas untuk tiap topik silabus, ditambah seiring selesai."
+      },
+      "editorials": {
+        "title": "Editorial",
+        "body": "Pembuktian lengkap dengan visualisasi, dikelompokkan menurut kesalahan yang dikoreksi."
+      },
+      "planner": {
+        "title": "Perencana belajar",
+        "body": "Rencana revisi, kuis, dan timer belajar yang disusun dari penilaianmu sendiri."
+      }
     }
   }
 }

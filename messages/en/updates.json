@@ -12,6 +12,9 @@
       "feature": "Feature",
       "fix": "Fix",
       "notice": "Notice"
-    }
+    },
+    "filterLabel": "Show",
+    "filterAll": "All",
+    "permalink": "Link to this update: {title}"
   }
 }

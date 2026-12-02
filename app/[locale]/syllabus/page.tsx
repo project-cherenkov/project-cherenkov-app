@@ -6,6 +6,8 @@ import { pageMetadata } from "@/lib/seo-metadata";
 import { getAllEditorials, getAllMaterials } from "@/lib/content";
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi } from "@/lib/syllabus";
+import { pageShellClasses } from "@/components/ui/page-shell";
+import { interactiveCardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -34,7 +36,7 @@ export default async function SyllabusIndexPage({
   const editorials = getAllEditorials();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div className={pageShellClasses("wide") + " py-10"}>
       <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
       <h1 className="font-pixel mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-foreground/75">{t("description")}</p>
@@ -47,10 +49,10 @@ export default async function SyllabusIndexPage({
             <Link
               key={syllabus.subject}
               href={`/syllabus/${syllabus.subject}`}
-              className="group flex flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-cherenkov-blue-pastel"
+              className={`group flex flex-col rounded-lg border border-border bg-card p-5 ${interactiveCardClasses}`}
             >
               <span className="label-code text-cherenkov-blue-800 dark:text-cherenkov-blue-pastel">
-                {syllabus.subject}
+                {t(`subjects.${syllabus.subject}`)}
               </span>
               <h2 className="mt-2 text-xl font-semibold text-foreground group-hover:underline">
                 {t(`subjects.${syllabus.subject}`)}
@@ -67,11 +69,11 @@ export default async function SyllabusIndexPage({
                 </p>
               ) : (
                 <>
-                  <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-xs text-foreground">
-                    <dd>{t("counts.topics", { count: coverage.topicCount })}</dd>
-                    <dd>{t("counts.materials", { count: coverage.materialCount })}</dd>
-                    <dd>{t("counts.editorials", { count: coverage.editorialCount })}</dd>
-                  </dl>
+                  <ul className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-xs text-foreground">
+                    <li>{t("counts.topics", { count: coverage.topicCount })}</li>
+                    <li>{t("counts.materials", { count: coverage.materialCount })}</li>
+                    <li>{t("counts.editorials", { count: coverage.editorialCount })}</li>
+                  </ul>
                   <div
                     className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
                     role="img"

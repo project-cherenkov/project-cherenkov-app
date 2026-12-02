@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/routing";
 import { useSession } from "@/lib/auth-client";
 import { VizEngine } from "@/components/viz/viz-engine";
+import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "@/components/viz/placeholder-heights";
 import { HomeVizChooser } from "@/components/site/home-viz-chooser";
 import { useHomeVizPicks } from "@/components/site/use-home-viz-picks";
 import type { HomeVizCandidate } from "@/lib/home-viz-candidates";
@@ -30,12 +31,33 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [interactionVersion, setInteractionVersion] = useState(0);
+  // Picks the visitor has opened. Only these are mounted: an engine nobody has
+  // looked at is not downloaded or run. Once opened a pick stays mounted (and
+  // hidden when inactive) so it keeps its slider state.
+  const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
 
   const byKey = new Map(candidates.map((candidate) => [candidate.key, candidate]));
   const pickKeys = resolveHomeVizPicks(saved, [...byKey.keys()]);
   const picks = pickKeys.map((key) => byKey.get(key)!);
   const activeIndex = Math.max(0, pickKeys.indexOf(activeKey ?? ""));
   const active = picks[activeIndex];
+  const pickSignature = pickKeys.join("|");
+  const nextKey = pickKeys.length > 1 ? pickKeys[(activeIndex + 1) % pickKeys.length] : undefined;
+
+  const activeKeyNow = active?.key;
+  useEffect(() => {
+    if (!activeKeyNow) return;
+    setVisited((previous) => (previous.has(activeKeyNow) ? previous : new Set(previous).add(activeKeyNow)));
+  }, [activeKeyNow]);
+
+  useEffect(() => {
+    if (!ready || !nextKey) return;
+    const timeout = window.setTimeout(() => {
+      setActiveKey(nextKey);
+    }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [interactionVersion, nextKey, pickSignature, ready]);
 
   if (!active) return null;
 
@@ -65,6 +87,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
   }
 
   function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    setInteractionVersion((version) => version + 1);
     setTouchStart(event.changedTouches[0]?.clientX ?? null);
   }
 
@@ -199,31 +222,34 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
         aria-labelledby={tabId(active.key)}
         aria-busy={!ready}
         className="mt-3 min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-2"
+        onPointerDown={() => setInteractionVersion((version) => version + 1)}
+        onKeyDown={() => setInteractionVersion((version) => version + 1)}
+        onWheel={() => setInteractionVersion((version) => version + 1)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        {/* All the picks (at most three) are mounted in ONE grid cell and the
-            inactive ones are hidden, so the stage is always as tall as the
-            tallest pick and does not change height as the visitor switches
-            (the layout shift fixed in docs/reviews/audit-2026-10-31.md). This
-            is not optional: the engines differ a lot in height. Measured in a
-            browser at 1280 px: projectile and binary search 596 px, eccentric
-            orbit 599, blackbody 827, sidereal day 1190. A hidden engine keeps
-            its slider state, so switching back finds it as it was.
-
-            STAGE_MIN_HEIGHT: the floor below is the loaded height of the three
-            default picks. A visitor whose picks are taller still sees one jump
-            when the engines replace their skeletons. */}
-        <div className="grid min-h-[34rem] min-w-0 sm:min-h-[33rem]">
+        {/* Only the picks the visitor has opened are mounted. The active one
+            is in the normal flow, so the stage is as tall as THAT pick rather
+            than as tall as the tallest of all of them (the old arrangement
+            left up to ~600 px of empty space under a short pick, because the
+            sidereal-day engine is 1190 px against 596 px for projectile
+            range). Any pick opened earlier stays mounted but out of the flow
+            (absolute, invisible, inert), so it keeps its slider state and is
+            still measurable by its ResizeObserver. Each engine's placeholder
+            holds that engine's measured loaded height, so the page does not
+            jump when it arrives; switching picks can change the stage height,
+            which is a change the visitor asked for. */}
+        <div className="relative min-w-0">
           {picks.map((candidate, index) => {
             const isActive = index === activeIndex;
+            if (!isActive && !visited.has(candidate.key)) return null;
             return (
               <div
                 key={candidate.key}
                 inert={!isActive}
                 aria-hidden={isActive ? undefined : true}
-                className={`col-start-1 row-start-1 flex min-w-0 flex-col [&>div:last-child]:grow ${
-                  isActive ? "" : "invisible"
+                className={`flex min-w-0 flex-col [&>div:last-child]:grow ${
+                  isActive ? "" : "pointer-events-none invisible absolute inset-x-0 top-0"
                 }`}
               >
                 <h3 lang={titleLang(candidate)} className="text-lg font-semibold text-foreground">
@@ -238,7 +264,9 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="animate-pulse rounded-lg border border-border bg-card"
+                    className={`animate-pulse rounded-lg border border-border bg-card ${
+                      VIZ_PLACEHOLDER_HEIGHT[candidate.vizConfig.discriminant] ?? VIZ_PLACEHOLDER_DEFAULT
+                    }`}
                   />
                 )}
               </div>

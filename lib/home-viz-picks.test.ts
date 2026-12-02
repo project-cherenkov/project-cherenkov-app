@@ -45,8 +45,8 @@ describe("resolveHomeVizPicks", () => {
     expect(resolveHomeVizPicks(["physics/gone", D], available)).toEqual([D]);
   });
   it("falls back to the defaults when no saved pick survives", () => {
-    expect(resolveHomeVizPicks(["physics/gone"], available)).toEqual([A, B, C]);
-    expect(resolveHomeVizPicks(null, available)).toEqual([A, B, C]);
+    expect(resolveHomeVizPicks(["physics/gone"], available)).toEqual([B, A, C]);
+    expect(resolveHomeVizPicks(null, available)).toEqual([B, A, C]);
   });
   it("falls back to the first available when the defaults are gone too", () => {
     expect(resolveHomeVizPicks(null, [D, "physics/new"])).toEqual([D, "physics/new"]);

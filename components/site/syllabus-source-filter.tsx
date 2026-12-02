@@ -61,7 +61,7 @@ export function SyllabusSourceFilter({
   }, [selected, targetId, locale]);
 
   const buttonClass = (active: boolean) =>
-    `inline-flex min-h-11 items-center rounded-md border px-3 font-mono text-xs uppercase tracking-wide ${
+    `inline-flex min-h-11 items-center rounded-md border px-3 label-caps ${
       active
         ? "border-border-strong bg-muted text-foreground"
         : "border-border text-foreground hover:bg-muted"

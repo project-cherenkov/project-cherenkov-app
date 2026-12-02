@@ -61,7 +61,7 @@ export function DocsNav({ sections }: { sections: DocsNavSection[] }) {
         <NavList sections={sections} />
       </nav>
       <details className="rounded-md border border-border lg:hidden">
-        <summary className="flex min-h-11 cursor-pointer items-center px-4 font-mono text-xs uppercase tracking-wide">
+        <summary className="flex min-h-11 cursor-pointer items-center px-4 label-caps">
           {t("browse")}
         </summary>
         <nav aria-label={t("navLabel")} className="border-t border-border p-4">
