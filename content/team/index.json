@@ -30,8 +30,10 @@
       ]
     },
     {
-      "name": "A6cenna",
+      "name": "Sofwan",
       "role": "Informatics Content Editor",
+      "bioEn": "I am a Grade 11 student preparing for OSN Informatics through competitive programming with C++.\n\nMy objective is simple: sharpen my algorithmic thinking, strengthen my computer science fundamentals, and learn how reliable software systems are built.\n\n```\nUnderstand.\nDesign.\nTest.\nImplement.\n```",
+      "personalContact": "sofwanthoriqn10@gmail.com",
       "personalContacts": [
         {
           "label": "GitHub",
@@ -41,13 +43,21 @@
       ]
     },
     {
-      "name": "MintLen15",
+      "name": "Syafiq",
       "role": "Frontend Designer",
+      "bioEn": "mbantul",
+      "bioId": "mbantul",
+      "personalContact": "akunke2syafiqfirdaus@gmail.com",
       "personalContacts": [
         {
           "label": "GitHub",
           "href": "https://github.com/sy4f1qf1rd4ws",
           "value": "GitHub"
+        },
+        {
+          "label": "Fishtank",
+          "href": "https://yasinesfishtank.my.id/",
+          "value": "Fishtank"
         }
       ]
     },
