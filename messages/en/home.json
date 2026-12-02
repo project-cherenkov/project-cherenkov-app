@@ -19,6 +19,11 @@
       "previous": "Previous visualization",
       "next": "Next visualization",
       "of": "of",
+      "pause": "Pause automatic rotation",
+      "resume": "Resume automatic rotation",
+      "rotationPaused": "Automatic rotation paused.",
+      "rotationResumed": "Automatic rotation resumed.",
+      "reducedMotionNote": "Automatic rotation is off because your device asks for reduced motion.",
       "picks": {
         "title": "Your picks",
         "tablistLabel": "Your chosen visualizations",

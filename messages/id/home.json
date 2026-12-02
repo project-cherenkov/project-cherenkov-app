@@ -19,6 +19,11 @@
       "previous": "Visualisasi sebelumnya",
       "next": "Visualisasi berikutnya",
       "of": "dari",
+      "pause": "Jeda pergantian otomatis",
+      "resume": "Lanjutkan pergantian otomatis",
+      "rotationPaused": "Pergantian otomatis dijeda.",
+      "rotationResumed": "Pergantian otomatis dilanjutkan.",
+      "reducedMotionNote": "Pergantian otomatis mati karena perangkatmu meminta gerakan yang dikurangi.",
       "picks": {
         "title": "Pilihanmu",
         "tablistLabel": "Visualisasi yang kamu pilih",

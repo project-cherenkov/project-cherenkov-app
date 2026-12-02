@@ -70,11 +70,11 @@ export function UpdatesBell({
       onClick={() => markUpdatesRead(session?.user?.id, latestUpdateDate)}
       aria-label={hasUnread ? `${t("updates")}: ${t("unreadUpdates")}` : t("updates")}
       title={t("updates")}
-      className={`relative h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground ${className}`}
+      className={`relative h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground ${className}`}
     >
       <Bell className="h-4 w-4" aria-hidden />
       {hasUnread ? (
-        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-danger" aria-hidden />
+        <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-danger" aria-hidden />
       ) : null}
     </Link>
   );

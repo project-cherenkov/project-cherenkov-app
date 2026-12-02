@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type TouchEvent } from "react";
+import { Pause, Play } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/routing";
@@ -16,12 +17,35 @@ import { resolveHomeVizPicks } from "@/lib/home-viz-picks";
 // one at a time. On wide screens the picker and its caption share the top row
 // with the hero text, and the stage spans the full row below.
 //
+// The stage is a frame of fixed height with its own scrolling, so swapping one
+// visualization for another (by hand or by the rotation) never changes the
+// height of the page: the engines range from about 600 px to 1200 px tall, and
+// before the frame existed the whole page jumped by that difference every
+// eight seconds. The rotation also follows WCAG 2.2.2 (Pause, Stop, Hide): it
+// can be paused, it stops while the pointer or keyboard focus is on the
+// picker or the stage, and it never starts for visitors who ask for reduced
+// motion.
+//
 // The picks come from `candidates`, built on the server from published
 // editorials and materials (lib/home-viz-candidates.ts), so nothing here keeps
 // its own copy of a visualization's configuration.
 //
 // Every pick is mounted at once and the inactive ones are hidden; the reason
 // is in the comment above the stage.
+
+// The three round buttons beside the picker. 44 px square (WCAG 2.5.5); they
+// were 40 px.
+const STEP_BUTTON =
+  "inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted";
+
+// The stage frame. A fixed height (the smaller of 46 rem and 85% of the
+// window, never under 26 rem) with its own scrolling, so the page does not
+// change height when the visualization does. The frame is the tab panel and is
+// focusable so keyboard users can scroll it; `overflow-clip` on the inner
+// wrapper keeps the hidden, already-opened picks from adding to what scrolls.
+const STAGE_FRAME =
+  "mt-3 h-[46rem] max-h-[85vh] min-h-[26rem] min-w-0 overflow-auto rounded-lg border border-border bg-background/70 p-3 [scrollbar-gutter:stable] sm:p-4 lg:col-span-2 lg:col-start-1 lg:row-start-2";
+
 export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidate[] }) {
   const t = useTranslations("home.visualizations");
   const locale = useLocale();
@@ -32,6 +56,17 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [interactionVersion, setInteractionVersion] = useState(0);
+  // The rotation. `paused` is the visitor's own choice; `hovering` and
+  // `focusWithin` hold it still while they are looking at or using the picker
+  // or the stage; `reducedMotion` keeps it off altogether.
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  // Read out only after something the visitor did, never for the rotation:
+  // a live region that spoke every eight seconds would talk over a screen
+  // reader's own reading.
+  const [status, setStatus] = useState("");
   // Picks the visitor has opened. Only these are mounted: an engine nobody has
   // looked at is not downloaded or run. Once opened a pick stays mounted (and
   // hidden when inactive) so it keeps its slider state.
@@ -52,12 +87,23 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
   }, [activeKeyNow]);
 
   useEffect(() => {
-    if (!ready || !nextKey) return;
+    if (typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(query.matches);
+    const onChange = () => setReducedMotion(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  const rotating = ready && Boolean(nextKey) && !paused && !hovering && !focusWithin && !reducedMotion;
+
+  useEffect(() => {
+    if (!rotating || !nextKey) return;
     const timeout = window.setTimeout(() => {
       setActiveKey(nextKey);
     }, 8000);
     return () => window.clearTimeout(timeout);
-  }, [interactionVersion, nextKey, pickSignature, ready]);
+  }, [interactionVersion, nextKey, pickSignature, rotating]);
 
   if (!active) return null;
 
@@ -65,10 +111,42 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
   const tabId = (key: string) => `${baseId}-tab-${key.replace("/", "-")}`;
   const panelId = `${baseId}-panel`;
 
+  // Every change the visitor makes goes through here, so it is the one place
+  // that announces it.
   function select(index: number) {
-    const next = picks[(index + picks.length) % picks.length];
-    if (next) setActiveKey(next.key);
+    const position = (index + picks.length) % picks.length;
+    const next = picks[position];
+    if (!next) return;
+    setActiveKey(next.key);
+    setStatus(`${next.title}: ${position + 1} ${t("of")} ${picks.length}`);
   }
+
+  function togglePaused() {
+    const next = !paused;
+    setPaused(next);
+    setStatus(t(next ? "rotationPaused" : "rotationResumed"));
+  }
+
+  // Held still while the pointer is over, or focus is inside, the picker or the
+  // stage. Blur only counts when focus really leaves (relatedTarget is outside).
+  const hold = {
+    onPointerEnter: () => setHovering(true),
+    onPointerLeave: () => setHovering(false),
+    // Only keyboard focus holds the rotation. A mouse click also focuses a
+    // button, and the hover rule already covers the pointer.
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      let keyboard = true;
+      try {
+        keyboard = (event.target as HTMLElement).matches(":focus-visible");
+      } catch {
+        // An older browser without :focus-visible: treat all focus as keyboard focus.
+      }
+      if (keyboard) setFocusWithin(true);
+    },
+    onBlur: (event: FocusEvent<HTMLElement>) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusWithin(false);
+    },
+  };
 
   // Arrow keys move focus between the tabs; Enter or Space (a button's own
   // behaviour) selects. Switching mounts an engine, so it is not done on focus.
@@ -110,6 +188,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
       <section
         aria-labelledby={`${baseId}-picks-heading`}
         className="min-w-0 lg:col-start-2 lg:row-start-1"
+        {...hold}
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -132,10 +211,27 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
           </div>
           {picks.length > 1 && (
             <div className="flex items-center gap-2">
+              {/* WCAG 2.2.2: anything that moves by itself for more than five
+                  seconds needs a way to stop it. The label says what the
+                  button will do, so it needs no pressed state. */}
+              <button
+                type="button"
+                onClick={togglePaused}
+                disabled={reducedMotion}
+                className={`${STEP_BUTTON} disabled:cursor-not-allowed disabled:opacity-50`}
+                aria-label={t(paused ? "resume" : "pause")}
+                title={reducedMotion ? t("reducedMotionNote") : t(paused ? "resume" : "pause")}
+              >
+                {paused || reducedMotion ? (
+                  <Play className="h-4 w-4" aria-hidden />
+                ) : (
+                  <Pause className="h-4 w-4" aria-hidden />
+                )}
+              </button>
               <button
                 type="button"
                 onClick={() => select(activeIndex - 1)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-lg text-foreground hover:bg-muted"
+                className={`${STEP_BUTTON} text-lg`}
                 aria-label={t("previous")}
               >
                 <span aria-hidden="true">←</span>
@@ -143,7 +239,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
               <button
                 type="button"
                 onClick={() => select(activeIndex + 1)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-lg text-foreground hover:bg-muted"
+                className={`${STEP_BUTTON} text-lg`}
                 aria-label={t("next")}
               >
                 <span aria-hidden="true">→</span>
@@ -175,7 +271,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
                 aria-selected={selected}
                 aria-controls={panelId}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActiveKey(candidate.key)}
+                onClick={() => select(index)}
                 className={[
                   "min-h-11 w-44 shrink-0 rounded-md border px-3 py-2 text-left transition-colors lg:w-0 lg:flex-1",
                   selected
@@ -196,8 +292,10 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
         </div>
 
         {/* The caption stays with the picker on wide screens, before the
-            full-width stage. */}
-        <div className="mt-3 text-sm lg:mt-3">
+            full-width stage. It reserves room for the longest caption (four
+            lines, and the link), so a longer or shorter description does not
+            move the stage or the page below it. */}
+        <div className="mt-3 min-h-[10.5rem] text-sm lg:min-h-[8.5rem]">
           {active.description && (
             <p lang={descLang(active)} className="max-w-prose leading-snug text-foreground/80">
               {active.description}
@@ -221,7 +319,11 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
         id={panelId}
         aria-labelledby={tabId(active.key)}
         aria-busy={!ready}
-        className="mt-3 min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-2"
+        // Focusable on purpose: a scrollable region with nothing focusable at
+        // its top could not be scrolled from the keyboard otherwise.
+        tabIndex={0}
+        className={STAGE_FRAME}
+        {...hold}
         onPointerDown={() => setInteractionVersion((version) => version + 1)}
         onKeyDown={() => setInteractionVersion((version) => version + 1)}
         onWheel={() => setInteractionVersion((version) => version + 1)}
@@ -230,16 +332,16 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
       >
         {/* Only the picks the visitor has opened are mounted. The active one
             is in the normal flow, so the stage is as tall as THAT pick rather
-            than as tall as the tallest of all of them (the old arrangement
-            left up to ~600 px of empty space under a short pick, because the
-            sidereal-day engine is 1190 px against 596 px for projectile
-            range). Any pick opened earlier stays mounted but out of the flow
-            (absolute, invisible, inert), so it keeps its slider state and is
+            than as tall as the tallest of all of them (the sidereal-day engine
+            is 1190 px against 596 px for projectile range). That height is
+            inside the fixed-height frame above, so a taller pick scrolls in
+            the frame instead of pushing the page. Any pick opened earlier
+            stays mounted but out of the flow (absolute, invisible, inert,
+            clipped by this wrapper), so it keeps its slider state and is
             still measurable by its ResizeObserver. Each engine's placeholder
-            holds that engine's measured loaded height, so the page does not
-            jump when it arrives; switching picks can change the stage height,
-            which is a change the visitor asked for. */}
-        <div className="relative min-w-0">
+            holds that engine's measured loaded height, so the frame's
+            content does not jump when the engine arrives. */}
+        <div className="relative min-w-0 overflow-clip">
           {picks.map((candidate, index) => {
             const isActive = index === activeIndex;
             if (!isActive && !visited.has(candidate.key)) return null;
@@ -264,7 +366,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
                 ) : (
                   <div
                     aria-hidden="true"
-                    className={`animate-pulse rounded-lg border border-border bg-card ${
+                    className={`animate-pulse motion-reduce:animate-none rounded-lg border border-border bg-card ${
                       VIZ_PLACEHOLDER_HEIGHT[candidate.vizConfig.discriminant] ?? VIZ_PLACEHOLDER_DEFAULT
                     }`}
                   />
@@ -275,7 +377,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
         </div>
 
         <p role="status" className="sr-only">
-          {`${active.title}: ${activeIndex + 1} ${t("of")} ${picks.length}`}
+          {status}
         </p>
       </div>
     </div>

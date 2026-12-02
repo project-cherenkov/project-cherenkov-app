@@ -39,7 +39,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       size="icon"
       onClick={toggle}
       aria-label={t("toggleTheme")}
-      className={`h-10 w-10 rounded-md text-muted-foreground hover:bg-card hover:text-foreground sm:h-11 sm:w-11 ${className}`}
+      className={`h-11 w-11 rounded-md text-muted-foreground hover:bg-card hover:text-foreground ${className}`}
     >
       {isDark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
     </Button>

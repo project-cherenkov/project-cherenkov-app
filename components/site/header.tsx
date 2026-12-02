@@ -251,7 +251,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
               href="/docs"
               aria-label={t("docs")}
               title={t("docs")}
-              className="hidden h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex"
+              className="hidden h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex"
             >
               <FileText className="h-4 w-4" aria-hidden />
             </Link>

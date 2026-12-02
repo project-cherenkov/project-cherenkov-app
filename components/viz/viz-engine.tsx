@@ -221,7 +221,7 @@ function VizSkeleton({ engine }: { engine?: string }) {
     <div
       role="status"
       aria-busy="true"
-      className={`flex w-full animate-pulse items-center justify-center rounded-md border border-border bg-muted ${
+      className={`flex w-full animate-pulse motion-reduce:animate-none items-center justify-center rounded-md border border-border bg-muted ${
         (engine && VIZ_PLACEHOLDER_HEIGHT[engine]) || VIZ_PLACEHOLDER_DEFAULT
       }`}
     >

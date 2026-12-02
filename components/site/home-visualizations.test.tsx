@@ -83,7 +83,9 @@ describe("HomeVisualizations (server render)", () => {
     expect(out).not.toContain("Why a sidereal day is shorter</span>");
     expect(out.match(/aria-selected="true"/g)).toHaveLength(1);
     expect(out).toMatch(/id="[^"]+-tab-astronomy-celestial-sphere"[^>]*aria-selected="true"/);
-    expect(out.match(/tabindex="0"/g)).toHaveLength(1);
+    // One tab is in the tab order, and so is the scrollable stage frame (the
+    // tab panel), which has to be focusable to be scrolled from the keyboard.
+    expect(out.match(/role="tab"[^>]*tabindex="0"/g)).toHaveLength(1);
     expect(out.match(/tabindex="-1"/g)).toHaveLength(2);
   });
 
@@ -181,5 +183,130 @@ describe("HomeVisualizations (server render)", () => {
 
   it("leaves the language unmarked when the text is in the page's language", () => {
     expect(html()).not.toContain("lang=");
+  });
+
+  it("puts the stage in a fixed-height frame that scrolls and can be focused", () => {
+    const panel = html().match(/<div role="tabpanel"[^>]*>/)?.[0] ?? "";
+    expect(panel).toContain('tabindex="0"');
+    expect(panel).toContain("h-[46rem]");
+    expect(panel).toContain("overflow-auto");
+    // Taller picks scroll inside the frame; they never grow the page.
+    expect(panel).toContain("max-h-[85vh]");
+  });
+
+  it("clips the picks that are mounted but hidden, so they cannot add scrolling", () => {
+    expect(html()).toContain("overflow-clip");
+  });
+
+  it("offers a pause button, and steps of 44 px", () => {
+    const out = html();
+    expect(out).toContain('aria-label="Pause automatic rotation"');
+    expect(out).not.toContain("h-10 w-10");
+    expect(out.match(/h-11 w-11/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("has an empty live region until the visitor does something", () => {
+    expect(html()).toMatch(/<p role="status" class="sr-only"><\/p>/);
+  });
+});
+
+describe("HomeVisualizations (rotation)", () => {
+  async function mount() {
+    vi.useFakeTimers();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(<HomeVisualizations candidates={ALL} />);
+    });
+    return {
+      host,
+      activeTitle: () => host.querySelector('[role="tab"][aria-selected="true"]')?.textContent ?? "",
+      stop: () => {
+        act(() => root.unmount());
+        host.remove();
+        vi.useRealTimers();
+        // @ts-expect-error the stub is removed again
+        delete window.matchMedia;
+      },
+    };
+  }
+
+  beforeEach(() => {
+    mockLocale = "en";
+    window.localStorage.clear();
+  });
+
+  it("stops while the visitor has paused it, and goes on when they resume", async () => {
+    const view = await mount();
+    try {
+      const toggle = () =>
+        view.host.querySelector<HTMLButtonElement>('button[aria-label$="automatic rotation"]')!;
+      act(() => toggle().click());
+      expect(toggle().getAttribute("aria-label")).toBe("Resume automatic rotation");
+      expect(view.host.querySelector('[role="status"]')?.textContent).toBe("Automatic rotation paused.");
+      act(() => vi.advanceTimersByTime(30000));
+      expect(view.activeTitle()).toContain("Celestial Coordinate Systems");
+
+      act(() => toggle().click());
+      act(() => vi.advanceTimersByTime(8000));
+      expect(view.activeTitle()).toContain("Projectile range symmetry");
+    } finally {
+      view.stop();
+    }
+  });
+
+  it("holds still while the pointer is over the stage", async () => {
+    const view = await mount();
+    try {
+      const panel = view.host.querySelector('[role="tabpanel"]')!;
+      act(() => {
+        panel.dispatchEvent(new MouseEvent("pointerover", { bubbles: true }));
+      });
+      act(() => vi.advanceTimersByTime(30000));
+      expect(view.activeTitle()).toContain("Celestial Coordinate Systems");
+
+      act(() => {
+        panel.dispatchEvent(new MouseEvent("pointerout", { bubbles: true }));
+      });
+      act(() => vi.advanceTimersByTime(8000));
+      expect(view.activeTitle()).toContain("Projectile range symmetry");
+    } finally {
+      view.stop();
+    }
+  });
+
+  it("never rotates when the device asks for reduced motion, and says why", async () => {
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("prefers-reduced-motion"),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    const view = await mount();
+    try {
+      act(() => vi.advanceTimersByTime(60000));
+      expect(view.activeTitle()).toContain("Celestial Coordinate Systems");
+      const toggle = view.host.querySelector<HTMLButtonElement>('button[aria-label$="automatic rotation"]')!;
+      expect(toggle.disabled).toBe(true);
+      expect(toggle.title).toContain("reduced motion");
+    } finally {
+      view.stop();
+    }
+  });
+
+  it("announces a change the visitor makes, but not the rotation", async () => {
+    const view = await mount();
+    try {
+      const status = () => view.host.querySelector('[role="status"]')?.textContent;
+      act(() => vi.advanceTimersByTime(8000));
+      expect(view.activeTitle()).toContain("Projectile range symmetry");
+      expect(status()).toBe("");
+
+      act(() => view.host.querySelector<HTMLButtonElement>('button[aria-label="Next visualization"]')!.click());
+      expect(status()).toMatch(/: 3 of 3$/);
+    } finally {
+      view.stop();
+    }
   });
 });

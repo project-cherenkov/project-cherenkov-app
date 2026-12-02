@@ -120,7 +120,7 @@ A static search of `components/viz/**`, `components/study/**`, `components/plann
 
 Both were redone for the home hero and header. Figures were computed with the WCAG 2.x relative-luminance formula against the page and against the hero glow at full strength ("peak": light blue `#CDEAF7`, light pink `#F8DEE3`, dark blue `#235771`, dark pink `#3B273D`). They have not been checked in a browser.
 
-**Credo (`components/site/credo.tsx`).** The motto, one word per role, replaces the old counts line.
+**Credo (`components/site/credo.tsx`).** The motto, one word per role, replaces the old counts line. It sits directly under the hero line (it first closed the hero, below the visualization). The peak figures below are the worst case anywhere in the hero, so the move changes none of them.
 
 | Word | Light | Dark | Lowest ratio (page / blue peak / pink peak) |
 |---|---|---|---|

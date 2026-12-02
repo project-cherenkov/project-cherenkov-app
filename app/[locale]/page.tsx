@@ -63,6 +63,10 @@ export default async function HomePage({
               <h1 lang="en" className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                 {t("heroTitle")}
               </h1>
+              {/* The credo sits directly under the hero line, where it reads as
+                  the line's signature. It used to close the hero, below the
+                  visualization, so its position moved whenever the stage did. */}
+              <Credo className="mt-3" />
               <p className="mt-4 max-w-xl text-lg text-foreground/80">{t("heroBody")}</p>
 
               {/* One primary and one secondary action. Syllabus, Docs and About
@@ -85,8 +89,6 @@ export default async function HomePage({
                 while its visualization stage spans the full row below. */}
             <HomeVisualizations candidates={vizCandidates} />
           </div>
-          {/* The credo closes the hero rather than competing with the headline. */}
-          <Credo className="mt-8" />
         </div>
       </section>
 
