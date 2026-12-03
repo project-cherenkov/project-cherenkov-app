@@ -32,9 +32,8 @@
       ]
     },
     {
-      "name": "A6cenna",
+      "name": "Sofwan",
       "role": "Informatics Content Editor",
-      "roleId": "Editor Konten Informatika",
       "personalContacts": [
         {
           "label": "GitHub",
@@ -44,14 +43,18 @@
       ]
     },
     {
-      "name": "MintLen15",
+      "name": "Syafiq",
       "role": "Frontend Designer",
-      "roleId": "Desainer Frontend",
       "personalContacts": [
         {
           "label": "GitHub",
           "href": "https://github.com/sy4f1qf1rd4ws",
           "value": "GitHub"
+        },
+        {
+          "label": "Fishtank",
+          "href": "https://yasinesfishtank.my.id/",
+          "value": "Fishtank"
         }
       ]
     },
