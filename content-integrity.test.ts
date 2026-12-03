@@ -257,6 +257,25 @@ describe("docs integrity", () => {
   });
 });
 
+// A translation's step notes must line up with the original's steps, one entry
+// per step, and exist only where the original has notes to translate.
+function expectNotesLineUp(label: string, config: { discriminant: string; value?: unknown }, notes: string[] | undefined) {
+  const steps =
+    config.discriminant === "graph-array-stepper"
+      ? ((config.value as { steps: { note?: string }[] }).steps ?? [])
+      : [];
+  const hasNotes = steps.some((step) => step.note);
+  if (!hasNotes) {
+    expect(notes, `${label}: has no step notes to translate`).toBeUndefined();
+    return;
+  }
+  expect(notes, `${label}: vizNotes`).toBeDefined();
+  expect(notes!.length, `${label}: one vizNotes entry per step`).toBe(steps.length);
+  steps.forEach((step, index) => {
+    if (step.note) expect(notes![index], `${label}: note for step ${index + 1}`).toBeTruthy();
+  });
+}
+
 describe("translations and updates", () => {
   it("every editorial and material translation has an original with the same subject and slug", () => {
     for (const t of editorialTranslations) {
@@ -271,6 +290,47 @@ describe("translations and updates", () => {
         `material translation ${t.subject}/${t.slug}.${t.locale}`,
       ).toBe(true);
     }
+  });
+
+  // Reader-facing text that lives in the original's frontmatter (the caption
+  // and the step notes) has to be translated with it, or a translated page
+  // would show English captions and notes (lib/viz-text.ts).
+  it("every translation carries the visualization text its original has", () => {
+    for (const t of editorialTranslations) {
+      const original = allEditorials.find((e) => e.subject === t.subject && e.slug === t.slug)!;
+      const label = `editorial translation ${t.subject}/${t.slug}.${t.locale}`;
+      if (original.vizDescription !== undefined) expect(t.vizDescription, `${label}: vizDescription`).toBeTruthy();
+      else expect(t.vizDescription, `${label}: has no caption to translate`).toBeUndefined();
+      expectNotesLineUp(label, original.vizConfig, t.vizNotes);
+    }
+    for (const t of materialTranslations) {
+      const original = allMaterials.find((m) => m.subject === t.subject && m.slug === t.slug)!;
+      expectNotesLineUp(`material translation ${t.subject}/${t.slug}.${t.locale}`, original.vizConfig, t.vizNotes);
+    }
+  });
+
+  it("every published editorial, material, update and documentation page exists in Indonesian", () => {
+    const hasId = (language: string, translations: { locale: string }[]) =>
+      language === "id" || translations.some((t) => t.locale === "id");
+    for (const e of allEditorials) {
+      if (e.status !== "published" || e.tags.includes("fixture")) continue;
+      const versions = editorialTranslations.filter((t) => t.subject === e.subject && t.slug === e.slug);
+      expect(hasId(e.language, versions), `editorial ${e.subject}/${e.slug}`).toBe(true);
+    }
+    for (const m of allMaterials) {
+      if (m.status !== "published") continue;
+      const versions = materialTranslations.filter((t) => t.subject === m.subject && t.slug === m.slug);
+      expect(hasId(m.language, versions), `material ${m.subject}/${m.slug}`).toBe(true);
+    }
+    for (const u of updates.filter((entry) => entry.isOriginal)) {
+      expect(
+        updates.some((entry) => entry.slug === u.slug && entry.locale === "id") || u.locale === "id",
+        `update ${u.slug}`,
+      ).toBe(true);
+    }
+    const docsRoot = join(root, "content", "docs");
+    const idDocs = new Set(readdirSync(join(docsRoot, "id")));
+    for (const name of readdirSync(join(docsRoot, "en"))) expect(idDocs.has(name), `docs/${name}`).toBe(true);
   });
 
   it("every update has exactly one original with a date and a type, and no orphan translation", () => {

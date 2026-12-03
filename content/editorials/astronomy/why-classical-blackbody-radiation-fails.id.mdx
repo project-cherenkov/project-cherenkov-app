@@ -1,0 +1,163 @@
+---
+title: "Mengapa hukum Rayleigh–Jeans memprediksi katastrofe ultraviolet"
+hook: "Logam yang dipanaskan bergeser dari merah suram ke oranye lalu putih ketika suhunya naik. Apa yang diprediksi teori klasik pada panjang gelombang yang lebih pendek lagi, dan apakah prediksi itu bisa dipercaya?"
+vizDescription: "Pada 6000 K spektrum Planck memuncak di sekitar 483 nm dan menurun pada panjang gelombang pendek, sedangkan kurva Rayleigh–Jeans terus naik tanpa batas ketika panjang gelombang mengecil."
+---
+
+## Masalahnya
+
+Sepotong logam yang dipanaskan sampai berpijar bisa tampak merah suram,
+lalu oranye, dan hampir putih ketika suhunya naik. Spektrumnya berubah
+saat ia makin panas. Apa yang akan diprediksi fisika klasik jika kita
+mengikuti rumus radiasinya menuju panjang gelombang yang makin pendek?
+Apakah radiansi yang diprediksi tetap berhingga, atau terus bertambah
+tanpa batas?
+
+Sebelum melihat kurvanya, prediksikan apa yang seharusnya terjadi di
+ujung panjang gelombang pendek. Sebuah rumus bisa menggambarkan sebagian
+spektrum dengan baik dan tetap gagal bila diperluas melampaui kondisi
+tempat ia berlaku. Apa yang terjadi di sini?
+
+## Gagasannya
+
+Hukum Rayleigh–Jeans adalah prediksi klasik untuk radiasi dalam
+kesetimbangan termal. Hukum ini memberi setiap *moda* radiasi, yaitu pola
+gelombang tersendiri yang muat di dalam sebuah rongga, energi rata-rata
+yang sama: sekitar $kT$, dengan $k$ konstanta Boltzmann dan $T$ suhu.
+Pada frekuensi yang lebih tinggi, tersedia lebih banyak moda. Jika setiap
+moda mendapat energi rata-rata yang sama, teori klasik memprediksi
+radiasi yang makin banyak ketika panjang gelombang makin pendek, tanpa
+batas atas yang berhingga. Prediksi yang lepas kendali ini disebut
+katastrofe ultraviolet. Ini adalah kegagalan asumsi klasik pada frekuensi
+tinggi, bukan keluaran energi tak hingga yang sungguh-sungguh dari benda
+panas.
+
+Beralihlah antara hukum Rayleigh–Jeans, hukum Planck, dan kedua kurva
+sekaligus. Geser penggeser suhu untuk melihat di mana kedua hukum
+sepakat dan di mana keduanya berpisah. Sumbu mendatar adalah panjang
+gelombang pada skala logaritmik dari 100 nm sampai 100.000 nm; sumbu
+tegak adalah radiansi spektral per satuan panjang gelombang. Grafiknya
+berhenti di 100 nm, jadi tidak menunjukkan limit panjang gelombang nol.
+
+<Interactive />
+
+<Solution>
+
+## Argumen lengkap
+
+Untuk memodelkan radiasi, tinjau rongga tertutup yang dindingnya dijaga
+pada suhu tetap. Setelah radiasi dan dinding mencapai kesetimbangan
+termal, spektrumnya adalah spektrum benda hitam ideal. *Benda hitam*
+adalah benda ideal yang menyerap semua radiasi yang datang dan
+memancarkan radiasi yang hanya ditentukan oleh suhunya. Misalkan $T$
+adalah suhu mutlaknya dalam kelvin, dan $\lambda$ panjang gelombang dalam
+meter. Radiansi spektral per satuan panjang gelombang, $B_\lambda$,
+mengukur daya yang dipancarkan per satuan luas, per selang panjang
+gelombang, dan per satuan sudut ruang. (Sudut ruang mengukur seberapa
+lebar sebuah kerucut arah.) Satuan SI-nya adalah
+$\mathrm{W\,m^{-3}\,sr^{-1}}$.
+
+Hukum Planck memberikan spektrumnya:
+
+$$
+B_\lambda(T)=\frac{2hc^2}{\lambda^5}\frac{1}{e^{hc/(\lambda kT)}-1}.
+$$
+
+Di sini $h$ adalah konstanta Planck, $c$ laju cahaya dalam vakum, dan $k$
+konstanta Boltzmann. Definisikan besaran tak berdimensi (bilangan murni
+tanpa satuan)
+
+$$
+x=\frac{hc}{\lambda kT}.
+$$
+
+Pada panjang gelombang panjang, $x$ jauh lebih kecil daripada satu.
+Eksponensialnya kemudian dapat didekati dengan dua suku pertamanya:
+$e^x\approx 1+x$. Karena itu, $e^x-1\approx x$. Substitusi pendekatan ini
+ke hukum Planck memberikan
+
+$$
+\begin{aligned}
+B_\lambda(T)&\approx \frac{2hc^2}{\lambda^5}\frac{1}{x}\\
+&=\frac{2hc^2}{\lambda^5}\frac{\lambda kT}{hc}\\
+&=\frac{2ckT}{\lambda^4}.
+\end{aligned}
+$$
+
+Inilah hukum Rayleigh–Jeans dalam bentuk panjang gelombang. Penurunannya
+juga menunjukkan kapan hukum itu berlaku: ia mensyaratkan
+$hc/(\lambda kT)\ll 1$, sehingga hanya menggambarkan ujung panjang
+gelombang panjang dari spektrum.
+
+Katastrofe ultraviolet muncul ketika batas ini diabaikan. Radiansi total
+diperoleh dengan menjumlahkan (mengintegralkan) radiansi spektral pada
+seluruh panjang gelombang. Jika ungkapan Rayleigh–Jeans berlaku di
+mana-mana, ketergantungannya pada panjang gelombang membuat integralnya
+sebanding dengan
+
+$$
+\int_0^\infty \lambda^{-4}\,d\lambda.
+$$
+
+Perkenalkan batas bawah panjang gelombang yang positif $\epsilon$,
+panjang gelombang terkecil yang kita sepakati untuk disertakan. Integral
+dari $\epsilon$ sampai tak hingga adalah
+
+$$
+\int_\epsilon^\infty \lambda^{-4}\,d\lambda
+=\left[-\frac{1}{3\lambda^3}\right]_\epsilon^\infty
+=\frac{1}{3\epsilon^3}.
+$$
+
+Ketika $\epsilon$ mendekati nol, ungkapan ini bertambah tanpa batas.
+Jadi ekstrapolasi klasik memprediksi radiansi total yang tak hingga.
+Kesalahannya adalah memakai pendekatan itu pada panjang gelombang pendek,
+tempat syaratnya $hc/(\lambda kT)\ll 1$ tidak terpenuhi.
+
+Hukum Planck menghindari penyimpangan ini. Pada panjang gelombang pendek,
+$x$ jauh lebih besar daripada satu, sehingga $e^x-1\approx e^x$.
+Spektrumnya kemudian berperilaku sebagai
+
+$$
+B_\lambda(T)\approx \frac{2hc^2}{\lambda^5}e^{-hc/(\lambda kT)}.
+$$
+
+Penekanan eksponensial mengalahkan faktor $\lambda^{-5}$ ketika $\lambda$
+mendekati nol, sehingga radiansi spektral menuju nol. Pada panjang
+gelombang panjang, hukum Planck mendekati ungkapan Rayleigh–Jeans, yang
+ekor $\lambda^{-4}$-nya menurun cukup cepat sehingga luas di bawahnya
+sampai tak hingga berhingga. Spektrum Planck karenanya memiliki integral
+yang berhingga pada seluruh panjang gelombang.
+
+Perubahan fisisnya adalah kuantisasi energi. Model Planck mengizinkan
+energi dipertukarkan hanya dalam kuanta berukuran $h\nu$, dengan
+$\nu=c/\lambda$. Dalam kesetimbangan termal, energi termal rata-rata
+sebuah moda osilator terkuantisasi, di atas energi titik nolnya (energi
+minimum yang selalu dimiliki osilator kuantum), adalah
+$h\nu/[e^{h\nu/(kT)}-1]$. Ketika $h\nu$ jauh lebih besar daripada skala
+energi termal $kT$, moda itu hampir tidak pernah tereksitasi, karena
+okupansi termalnya tertekan secara eksponensial. Ekipartisi klasik
+justru memberi setiap moda energi rata-rata yang sama, $kT$, berapa pun
+frekuensinya. Asumsi itulah sumber kelebihan pada frekuensi tinggi.
+
+Spektrum Planck yang terintegralkan berhingga dan sebanding dengan
+pangkat empat suhu. Dalam notasi *Fundamental Astronomy*, intensitas
+totalnya adalah $B(T)=AT^4$, dengan $A=2\pi^4k^4/(15c^2h^3)$. Untuk
+radiasi benda hitam isotropik (sama ke segala arah), fluks yang
+dipancarkan adalah $F=\pi B(T)=\sigma T^4$, dengan $\sigma$ konstanta
+Stefan–Boltzmann. Inilah hukum Stefan–Boltzmann.
+
+**Di mana argumen ini berlaku.** Penurunan ini mengasumsikan benda hitam
+ideal dalam kesetimbangan termal. Bintang yang sebenarnya dan benda panas
+lain bukan benda hitam sempurna, meskipun spektrum kontinunya sering
+dapat didekati dengan spektrum benda hitam. Visualisasi memakai spektrum
+ideal dan selang panjang gelombang yang berhingga. Ia memperlihatkan
+penyimpangan lewat kurva Rayleigh–Jeans yang naik, tetapi tidak bisa
+menggambar limit panjang gelombang nol itu sendiri.
+
+</Solution>
+
+## Bacaan lanjutan
+
+Karttunen dkk. (ed.), *Fundamental Astronomy*, edisi ke-6, Bab 5, Bagian
+5.1 dan 5.7, terutama hlm. 103 dan 111–113.

@@ -8,7 +8,7 @@ import { SyllabusMaterialFilter } from "@/components/site/syllabus-material-filt
 import { SyllabusToggleAll } from "@/components/site/syllabus-toggle-all";
 import { TopicStateChip, TopicStateProvider } from "@/components/site/topic-state";
 import { Link } from "@/i18n/routing";
-import { getAllEditorials, getAllMaterials } from "@/lib/content";
+import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial } from "@/lib/content";
 import { buildSubjectCoverage, type EditorialRef, type MaterialRef, type SectionEntry } from "@/lib/library";
 import {
   describeTopicCoverage,
@@ -72,7 +72,11 @@ export default async function SubjectSyllabusPage({
   if (!syllabus) notFound();
 
   const t = await getTranslations("syllabus");
-  const coverage = buildSubjectCoverage(syllabus, getAllMaterials(), getAllEditorials());
+  const coverage = buildSubjectCoverage(
+    syllabus,
+    getAllMaterials().map((material) => localizeMaterial(material, locale)),
+    getAllEditorials().map((editorial) => localizeEditorial(editorial, locale)),
+  );
   const theory = coverage.sections.filter((entry) => entry.section.part === "theory");
   const practical = coverage.sections.filter((entry) => entry.section.part === "practical");
 

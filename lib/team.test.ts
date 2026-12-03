@@ -15,7 +15,7 @@ vi.mock("@keystatic/core/reader", () => {
   };
 });
 
-import { getTeam, resolveMemberBio } from "./team";
+import { getTeam, resolveMemberBio, resolveTeamText } from "./team";
 import { createReader } from "@keystatic/core/reader";
 
 describe("lib/team — getTeam", () => {
@@ -147,5 +147,15 @@ describe("lib/team — resolveMemberBio", () => {
 
   it("returns an empty string when neither bio is populated", () => {
     expect(resolveMemberBio({ bioEn: "", bioId: "" }, "id")).toBe("");
+  });
+});
+
+describe("lib/team — resolveTeamText", () => {
+  it("picks the reader's language and falls back to whichever is filled in", () => {
+    expect(resolveTeamText("id", "Frontend Designer", "Desainer Frontend")).toBe("Desainer Frontend");
+    expect(resolveTeamText("en", "Frontend Designer", "Desainer Frontend")).toBe("Frontend Designer");
+    expect(resolveTeamText("id", "Frontend Designer", undefined)).toBe("Frontend Designer");
+    expect(resolveTeamText("en", undefined, "Desainer Frontend")).toBe("Desainer Frontend");
+    expect(resolveTeamText("id", undefined, undefined)).toBeUndefined();
   });
 });

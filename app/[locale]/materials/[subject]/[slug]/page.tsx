@@ -10,7 +10,16 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { Link } from "@/i18n/routing";
-import { getAllEditorials, getAllMaterials, getMaterial, isDraftMaterial, resolveMaterialText } from "@/lib/content";
+import {
+  getAllEditorials,
+  getAllMaterials,
+  getMaterial,
+  isDraftMaterial,
+  localizeEditorial,
+  localizeMaterial,
+  resolveMaterialText,
+} from "@/lib/content";
+import { resolveMaterialViz } from "@/lib/viz-text";
 import { isEditorRequest } from "@/lib/editor-access";
 import { buildSubjectCoverage, findCoverageEntry, getSectionNeighbours } from "@/lib/library";
 import { getSyllabus, getTopicLocation, localize, topicAnchor } from "@/lib/syllabus";
@@ -79,12 +88,17 @@ export default async function MaterialPage({
   const draft = material.status === "draft";
   // The visitor's language where a translation exists, else the original.
   const { text, isFallback } = resolveMaterialText(material, locale);
+  const viz = resolveMaterialViz(material, text);
 
   const t = await getTranslations("materials");
   const tSite = await getTranslations("site");
   const ts = await getTranslations("syllabus");
   const location = getTopicLocation(subject, material.topic);
-  const coverage = buildSubjectCoverage(syllabus, getAllMaterials(), getAllEditorials());
+  const coverage = buildSubjectCoverage(
+    syllabus,
+    getAllMaterials().map((m) => localizeMaterial(m, locale)),
+    getAllEditorials().map((e) => localizeEditorial(e, locale)),
+  );
   // `material.topic` may name a topic or one of its subtopics. Editorials
   // listed under a material are the ones attached to that exact id.
   const match = findCoverageEntry(coverage, material.topic);
@@ -179,7 +193,11 @@ export default async function MaterialPage({
         )}
 
         <div className="prose prose-cherenkov mt-8 max-w-none">
-          <MaterialMDX code={text.body} vizConfig={material.vizConfig} />
+          <MaterialMDX
+            code={text.body}
+            vizConfig={viz.config}
+            contentLang={viz.lang === text.locale ? undefined : viz.lang}
+          />
         </div>
 
         {!draft && (

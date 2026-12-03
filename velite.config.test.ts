@@ -94,8 +94,9 @@ describe("velite.config publishedAt guard — real content", () => {
     const matter = (await import("gray-matter")).default;
 
     const root = join(__dirname, "content/editorials");
-    const files = readdirSync(root, { recursive: true, encoding: "utf-8" }).filter((entry) =>
-      entry.toString().endsWith(".mdx"),
+    // Originals only: a translation (`<slug>.id.mdx`) has no publishedAt of its own.
+    const files = readdirSync(root, { recursive: true, encoding: "utf-8" }).filter(
+      (entry) => entry.toString().endsWith(".mdx") && !/\.[a-z]{2}\.mdx$/.test(entry.toString()),
     );
 
     // Only guards against the glob silently matching nothing; the number of

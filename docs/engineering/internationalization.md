@@ -1,6 +1,6 @@
 # Internationalization (UI strings)
 
-Written 2026-11-16. How the interface strings are stored, loaded and checked. This is the source of truth for the message files; it is not about translating editorials, materials or `content/docs` pages (see the root `README.md`, section VI-b, for those) or syllabus names (stored in the syllabus data itself).
+Written 2026-11-16. How the interface strings are stored, loaded and checked. This is the source of truth for the message files; it is not about the translated files for editorials, materials or `content/docs` pages (the section "Translated content" below and the root `README.md`, section VI-b) or syllabus names (stored in the syllabus data itself).
 
 Code wins. If this file disagrees with `messages/`, `i18n/` or the two message tests, the code is right and this file should be corrected.
 
@@ -53,6 +53,22 @@ Name a file after the feature, not the time it was written. The early `phase2` a
 - `messages-parity.test.ts`: `en` and `id` have the same files, the same keys, no empty strings and matching ICU placeholders; no JSON file repeats an object key; no namespace appears in two files; every file reaches the merged catalogue; `loadMessages` serves both locales.
 - `messages-namespaces.test.ts`: every literal namespace passed to `useTranslations` or `getTranslations` exists in both locales.
 - TypeScript: `messages/index.ts` types the `id` catalogue against the `en` shape, so a missing top-level namespace in `id` fails `pnpm typecheck`.
+
+## Translated content
+
+Editorials, materials, updates and `content/docs` pages are translated as files, not message keys (README section VI-b). An editorial or material translation is `<slug>.id.mdx` next to the original and carries only text:
+
+- `title`, `hook` (`summary` for a material) and the body, as before;
+- `vizDescription` (editorials): the visualization's one-sentence caption, which lives in the original's frontmatter;
+- `vizNotes`: the step notes of a `graph-array-stepper`, one entry per step in order.
+
+`lib/viz-text.ts` picks them. It is all or nothing: a translation that supplies every piece of visualization text its original has replaces it, and anything less leaves the original's text, marked with its own language, so a page never mixes the two. `content-integrity.test.ts` fails when a translation is missing a piece, when `vizNotes` does not line up with the steps, and when a published editorial, material, update or docs page has no Indonesian version.
+
+Lists, cards, links, the search index and the Open Graph image show the translated title and hook through `localizeEditorial` and `localizeMaterial` in `lib/content.ts`, so a translated item is not listed under its English title.
+
+Team roles and the contact label on the About page have optional Indonesian fields (`roleId`, `labelId`), filled in Keystatic; the English text is used while they are blank.
+
+Not translated: the quiz bank (`content/quiz`, English only), the draft programmable-scene fixture, and the repository's own `docs/` folder and README.
 
 ## Pitfalls
 

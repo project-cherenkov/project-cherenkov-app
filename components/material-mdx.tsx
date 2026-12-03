@@ -25,9 +25,12 @@ import { VizEngine } from "@/components/viz/viz-engine";
 export function MaterialMDX({
   code,
   vizConfig,
+  contentLang,
 }: {
   code: string;
   vizConfig: Material["vizConfig"];
+  /** Language of the step notes, when it is not the page's. */
+  contentLang?: string;
 }) {
   const t = useTranslations("materials");
   const Component = useMDXComponent(code);
@@ -42,7 +45,7 @@ export function MaterialMDX({
       const stage = props.stage === undefined ? undefined : String(props.stage);
       return (
         <div className="not-prose my-8">
-          <VizEngine editorial={{ vizConfig }} stage={stage} />
+          <VizEngine editorial={{ vizConfig }} stage={stage} contentLang={contentLang} />
         </div>
       );
     }
@@ -55,11 +58,11 @@ export function MaterialMDX({
         {hasViz && !embedsInteractive && (
           <div className="not-prose my-8">
             <p className="label-code mb-2 text-warning">{t("vizFallbackNotice")}</p>
-            <VizEngine editorial={{ vizConfig }} />
+            <VizEngine editorial={{ vizConfig }} contentLang={contentLang} />
           </div>
         )}
         {tree}
       </>
     );
-  }, [Component, vizConfig, t]);
+  }, [Component, vizConfig, contentLang, t]);
 }

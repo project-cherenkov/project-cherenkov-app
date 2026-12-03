@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Link } from "@/i18n/routing";
 import { humanizeSlug } from "@/lib/utils";
-import { getAllEditorials, getEditorial, isDraftEditorial, resolveEditorialText } from "@/lib/content";
+import { getAllEditorials, getEditorial, isDraftEditorial, localizeEditorial, resolveEditorialText } from "@/lib/content";
+import { resolveEditorialViz } from "@/lib/viz-text";
 import { isEditorRequest } from "@/lib/editor-access";
 import { EditorialMDX } from "@/components/editorial-mdx";
 import { EditorialCard } from "@/components/site/editorial-card";
@@ -99,6 +100,7 @@ export default async function EditorialPage({
   const draft = editorial.status === "draft";
   // The visitor's language where a translation exists, else the original.
   const { text, isFallback } = resolveEditorialText(editorial, locale);
+  const viz = resolveEditorialViz(editorial, text);
 
   // Other editorials that share the principle or the error type first, then
   // the same subject; two at most. Only published ones (the default list).
@@ -244,10 +246,12 @@ export default async function EditorialPage({
             body — see components/editorial-mdx.tsx (F-05). */}
         <EditorialMDX
           code={text.body}
-          vizConfig={editorial.vizConfig}
-          // The caption is written in the original's language, so it is not
-          // shown beside a translated body.
-          vizDescription={text.locale === editorial.language ? editorial.vizDescription : undefined}
+          vizConfig={viz.config}
+          // The caption and the step notes are in the translation's language
+          // when it supplies them; otherwise both are the original's, and
+          // `contentLang` marks them so a screen reader switches voice.
+          vizDescription={viz.description}
+          contentLang={viz.lang === text.locale ? undefined : viz.lang}
         />
       </div>
 
@@ -284,7 +288,7 @@ export default async function EditorialPage({
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((item) => (
-              <EditorialCard key={`${item.subject}-${item.slug}`} editorial={item} />
+              <EditorialCard key={`${item.subject}-${item.slug}`} editorial={localizeEditorial(item, locale)} />
             ))}
           </div>
         </section>

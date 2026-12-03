@@ -173,6 +173,11 @@ const editorialTranslations = defineCollection({
     .object({
       title: s.string().max(120),
       hook: s.string().max(280),
+      // The visualization caption and the step notes live in the original's
+      // frontmatter, so a translation carries its own (lib/viz-text.ts).
+      // `vizNotes` lines up with the original's steps by position.
+      vizDescription: s.string().max(400).optional(),
+      vizNotes: s.array(s.string().max(400)).optional(),
       body: s.mdx(),
       slug: s.path(),
     })
@@ -189,6 +194,8 @@ const materialTranslations = defineCollection({
     .object({
       title: s.string().max(120),
       summary: s.string().max(280),
+      // Step notes, as for editorials (lib/viz-text.ts).
+      vizNotes: s.array(s.string().max(400)).optional(),
       body: s.mdx(),
       slug: s.path(),
     })

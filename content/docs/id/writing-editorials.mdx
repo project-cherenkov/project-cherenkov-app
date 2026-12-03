@@ -1,0 +1,110 @@
+---
+title: "Menulis sebuah editorial"
+description: "Cara menambahkan editorial atau materi: lokasi berkas, bidang frontmatter, MDX dan matematika, serta tempat visualisasi ditaruh."
+section: contributing
+order: 10
+updatedAt: "2026-10-11"
+---
+
+Editorial dan materi adalah berkas MDX biasa yang di-commit ke repositori. Konten tidak memakai basis data. Berkas di bawah `content/` dikompilasi saat build.
+
+## Lokasi berkas
+
+- Editorial: `content/editorials/<subject>/<slug>.mdx`
+- Materi: `content/materials/<subject>/<slug>.mdx`
+
+`<subject>` adalah `informatics`, `physics`, atau `astronomy`. Slug pada URL berasal dari nama berkas, bukan judul, sehingga mengganti judul tidak pernah mengubah URL yang sudah terbit.
+
+## Frontmatter editorial
+
+| Bidang | Catatan |
+| --- | --- |
+| `title` | Hingga 120 karakter. |
+| `subject` | Harus sama dengan folder tempat berkas berada. |
+| `hook` | Hingga 280 karakter. Satu kalimat yang membuat orang ingin terus membaca. |
+| `tags` | Label pendek huruf kecil. |
+| `principle` | Gagasan umum yang diajarkan editorial ini. Teks bebas dengan sengaja. |
+| `errorType` | Opsional. Kesalahan spesifik yang dikoreksinya. Teks bebas. |
+| `vizConfig` | Mesin visualisasi mana yang dipakai, beserta konfigurasinya. |
+| `publishedAt` | Tanggal ISO, 2020 atau lebih baru. Tanggal yang lebih awal ditolak sebagai data placeholder. |
+| `updatedAt` | Tanggal ISO opsional untuk pembaruan editorial atau visualisasi terakhir. Kembali ke `publishedAt` bila dihilangkan. |
+| `status` | `published` (bawaan) atau `draft`. Editorial draf hanya terlihat oleh penyunting dan disembunyikan dari orang lain. |
+| `author` | Siapa yang menulisnya. |
+| `syllabusTopic` | Opsional. Id topik, atau id subtopik, dari silabus bidang yang sama. |
+| `practiceLinks` | Opsional. Daftar `{ title, url, checkedOn }` untuk soal latihan di situs lain (misalnya TLX). `url` harus `https://`. Lihat di bawah. |
+
+Isi tulisan adalah semua yang ada setelah frontmatter, ditulis dalam Markdown/MDX.
+
+## Matematika
+
+Pakai `$...$` untuk matematika sebaris dan `$$...$$` untuk matematika tampilan. Keduanya dikompilasi menjadi HTML KaTeX statis saat build.
+
+## Menempatkan visualisasi
+
+Taruh `<Interactive />` pada barisnya sendiri di tempat visualisasi harus muncul, biasanya di antara gagasan dan bukti lengkap. Jika kamu lupa, visualisasi tetap dirender, hanya saja setelah hook dengan pemberitahuan kecil, sehingga sebuah editorial tidak pernah terbit tanpa visualisasi.
+
+## Menyembunyikan solusi sampai pembaca memintanya
+
+Bungkus solusi atau bukti yang dikerjakan dengan `<Solution>` pada baris tersendiri, dengan satu baris kosong setelah tag pembuka dan sebelum tag penutup:
+
+```mdx
+<Solution>
+
+## Bukti lengkap
+
+...
+
+</Solution>
+```
+
+Secara bawaan semua orang melihat teks lengkapnya. Pembaca bisa menyalakan "Try it first" (disimpan hanya di peramban mereka), lalu solusi melipat di balik kontrol "Show solution". Setiap `<Solution>` harus ditutup, dan `pnpm test` memeriksanya.
+
+## Tautan latihan
+
+Pakai `practiceLinks` untuk menunjuk soal milik pihak lain. Hanya tautan: jangan menyalin pernyataan soal. Isi `checkedOn` dengan hari terakhir kamu membuka tautan itu. Setelah 180 hari halaman menandai tautan sebagai mungkin sudah pindah, jadi periksa ulang dan perbarui tanggalnya.
+
+## Memilih mesin visualisasi
+
+Setel `vizConfig.discriminant` ke salah satu dari `graph-array-stepper`, `trajectory-sandbox`, `orbital-sandbox`, `blackbody-spectrum-comparison`, `relative-period-sandbox`, `composed-scene`, atau `programmable-scene`. Lima yang pertama dikonfigurasi di frontmatter. Dua yang terakhir dibangun secara visual di [pembangun adegan](/docs/scene-builder). Salin dari contoh nyata berikut:
+
+- `content/editorials/informatics/binary-search-on-answer.mdx` untuk `graph-array-stepper`
+- `content/editorials/physics/projectile-range-symmetry.mdx` untuk `trajectory-sandbox`
+- `content/editorials/astronomy/eccentric-transit-duration.mdx` untuk `orbital-sandbox`
+- `content/editorials/astronomy/why-classical-blackbody-radiation-fails.mdx` untuk `blackbody-spectrum-comparison`
+- `content/editorials/astronomy/why-a-sidereal-day-is-shorter.mdx` untuk `relative-period-sandbox`
+
+## Menambahkan tantangan pada trajectory sandbox
+
+`trajectory-sandbox` bisa mengajukan soal, tidak hanya menyediakan penggeser. Tambahkan `challenge` opsional di samping `speedRange` dan `angleRange` pada `vizConfig.value`:
+
+```yaml
+challenge:
+  prompt: "Land the ball on the marker. Use $R = v^2 \\sin 2\\theta / g$ to plan your launch."
+  target: { rangeM: 60, toleranceM: 2 }
+  hint: "Two different angles reach the same range."
+  successNote: "That is the symmetry behind this editorial."
+```
+
+`prompt`, `hint`, dan `successNote` adalah Markdown dengan matematika `$...$`. Pembaca mengatur sebuah lontaran, menekan Play, dan ketika penerbangan berakhir halaman memeriksa apakah pendaratannya berada dalam `toleranceM` dari `rangeM`. Setelah dua kali meleset, petunjuk muncul. Percobaan dihitung hanya di peramban pembaca.
+
+Halaman menolak membangun tantangan yang tidak mungkin dimenangkan. `rangeM` dan `toleranceM` harus bilangan positif, dan harus ada pengaturan yang benar-benar bisa dihasilkan penggeser (dalam langkah bulat 1 m/s dan 1°, di dalam `speedRange` dan `angleRange`, atau bawaannya 5 sampai 40 m/s dan 5° sampai 85°) yang mendarat di dalam toleransi. Jika tidak ada, visualisasi menampilkan kesalahan konfigurasi. Periksa target baru dengan `pnpm test`, atau buka halamannya.
+
+Keystatic belum mengenal `challenge`, sehingga editorial yang memilikinya tidak bisa dibuka di formulir Keystatic (batas yang sama seperti adegan terprogram). Sunting di berkasnya.
+
+## Materi
+
+Materi lebih pendek dan tanpa nama penulis. Ia punya `title`, `subject`, `topic` (id topik atau id subtopik silabus), `summary` (hingga 280 karakter), dan isi. Paling banyak satu materi per topik atau subtopik. Visualisasi bersifat opsional: setel `vizConfig` dengan cara yang sama seperti editorial (tiga mesin pertama; pembangun adegan hanya menulis editorial) dan taruh `<Interactive />` di tempat yang sesuai. Dengan `discriminant: none`, atau tanpa `vizConfig` sama sekali, materi tidak punya visualisasi. Lihat `content/materials/informatics/binary-search.mdx` sebagai contoh.
+
+## Memeriksa pekerjaanmu
+
+Jalankan `pnpm generate` untuk memvalidasi frontmatter dan `pnpm test` untuk memeriksa bahwa setiap materi dan editorial menunjuk topik silabus yang nyata. Jangan pernah mengganti `id` topik atau subtopik silabus. Ubah `name`-nya saja.
+
+## Bahasa
+
+Sebuah editorial atau materi ditulis dalam satu bahasa, yang ditentukan oleh bidang opsional `language` (`en` secara bawaan). Untuk menerjemahkannya, tambahkan berkas di sebelahnya bernama `<slug>.id.mdx` (atau `.en.mdx`) yang hanya memuat `title`, `hook` (`summary` untuk materi), dan isi yang sudah diterjemahkan. Pembaca dalam bahasa itu mendapat terjemahannya; yang lain melihat aslinya disertai pemberitahuan. Kamu tidak pernah mematikan pemberitahuan itu secara manual: ia muncul hanya selama terjemahannya belum ada.
+
+Dua teks lain yang dibaca pembaca berada di frontmatter berkas asli, sehingga terjemahan membawa salinannya sendiri. `vizDescription` (editorial) adalah keterangan satu kalimat untuk visualisasi. `vizNotes` adalah daftar catatan langkah pada `graph-array-stepper`, satu entri per langkah dengan urutan yang sama, dengan string kosong untuk langkah yang tidak punya catatan. Terjemahan harus menyertakan masing-masing yang dimiliki berkas asli, dan `pnpm test` memeriksanya, agar halaman terjemahan tidak pernah mencampur kedua bahasa.
+
+## Menyunting di peramban
+
+Kamu juga bisa menulis dan menyunting konten di peramban. Lihat [Menyunting dengan Keystatic](/docs/editing-with-keystatic).

@@ -33,13 +33,20 @@ const KNOWN_UNREPRESENTABLE_SLUGS: Record<string, string[]> = {
   informaticsEditorials: ["programmable-scene-fixture"],
 };
 
+// Translation files (`<slug>.id.mdx`) sit beside their originals and Keystatic's
+// `*` path cannot exclude them, so its collection lists them as extra entries
+// ("binary-search-on-answer.id"). They carry only translated text, so they
+// cannot satisfy the original's schema; Keystatic does not manage them (README
+// section VII). The round-trip checks are about originals, so they skip them.
+export const isTranslationSlug = (slug: string) => /\.[a-z]{2}$/.test(slug);
+
 async function readAllExceptKnownLimitations(
   collectionName: "astronomyEditorials" | "physicsEditorials" | "informaticsEditorials",
 ) {
   const collection = reader.collections[collectionName];
   const slugs = await collection.list();
   const skip = new Set(KNOWN_UNREPRESENTABLE_SLUGS[collectionName] ?? []);
-  const readableSlugs = slugs.filter((slug) => !skip.has(slug));
+  const readableSlugs = slugs.filter((slug) => !skip.has(slug) && !isTranslationSlug(slug));
   const entries = await Promise.all(readableSlugs.map((slug) => collection.readOrThrow(slug)));
   return { slugs, readableSlugs, entries };
 }
@@ -68,6 +75,12 @@ describe("keystatic.config — reader round-trip against real content", () => {
     expect(entries).toHaveLength(readableSlugs.length);
   });
 
+  it("documents (rather than silently passing on) that translation files show up as unreadable entries", async () => {
+    const slugs = await reader.collections.informaticsEditorials.list();
+    expect(slugs).toContain("binary-search-on-answer.id");
+    await expect(reader.collections.informaticsEditorials.readOrThrow("binary-search-on-answer.id")).rejects.toThrow();
+  });
+
   it("documents (rather than silently passing on) the known programmable-scene limitation", async () => {
     await expect(
       reader.collections.informaticsEditorials.readOrThrow("programmable-scene-fixture"),
@@ -82,7 +95,7 @@ describe("keystatic.config — materials round-trip against real content", () =>
     "%s reads every real material without throwing",
     async (name) => {
       const collection = reader.collections[name];
-      const slugs = await collection.list();
+      const slugs = (await collection.list()).filter((slug) => !isTranslationSlug(slug));
       const entries = await Promise.all(slugs.map((slug) => collection.readOrThrow(slug)));
       expect(entries).toHaveLength(slugs.length);
     },

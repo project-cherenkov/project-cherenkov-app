@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 
 import { MissCard, type MissCardData } from "@/components/planner/miss-card";
 import { getCurrentUser } from "@/lib/auth-guard";
-import { getAllEditorials, getAllMaterials } from "@/lib/content";
+import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial } from "@/lib/content";
 import { buildMissEntries, filterMisses, parseMissFilters } from "@/lib/misses";
 import { loadMissData } from "@/lib/misses-db";
 import { pageMetadata } from "@/lib/seo-metadata";
@@ -51,8 +51,8 @@ export default async function ReviewPage({
   const all = buildMissEntries(events, questions);
   const shown = filterMisses(all, filters, new Date());
 
-  const materials = getAllMaterials();
-  const editorials = getAllEditorials();
+  const materials = getAllMaterials().map((material) => localizeMaterial(material, locale));
+  const editorials = getAllEditorials().map((editorial) => localizeEditorial(editorial, locale));
 
   const cards: MissCardData[] = shown.map((entry) => {
     const q = entry.question;

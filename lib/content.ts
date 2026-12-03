@@ -156,12 +156,17 @@ export interface EditorialText extends LanguageVersion {
   title: string;
   hook: string;
   body: string;
+  /** Visualization caption in this language, when the version has one (lib/viz-text.ts). */
+  vizDescription?: string;
+  /** Step notes in this language, lined up with the original's steps. */
+  vizNotes?: string[];
 }
 
 export interface MaterialText extends LanguageVersion {
   title: string;
   summary: string;
   body: string;
+  vizNotes?: string[];
 }
 
 export interface ResolvedText<T extends LanguageVersion> {
@@ -184,7 +189,15 @@ export function resolveEditorialText(
   };
   const translations: EditorialText[] = editorialTranslations
     .filter((t) => t.subject === editorial.subject && t.slug === editorial.slug)
-    .map((t) => ({ locale: t.locale, isOriginal: false, title: t.title, hook: t.hook, body: t.body }));
+    .map((t) => ({
+      locale: t.locale,
+      isOriginal: false,
+      title: t.title,
+      hook: t.hook,
+      body: t.body,
+      vizDescription: t.vizDescription,
+      vizNotes: t.vizNotes,
+    }));
   const versions = [original, ...translations];
   const picked = pickVersion(versions, locale)!;
   return { text: picked.version, isFallback: picked.isFallback, locales: versions.map((v) => v.locale) };
@@ -203,8 +216,28 @@ export function resolveMaterialText(
   };
   const translations: MaterialText[] = materialTranslations
     .filter((t) => t.subject === material.subject && t.slug === material.slug)
-    .map((t) => ({ locale: t.locale, isOriginal: false, title: t.title, summary: t.summary, body: t.body }));
+    .map((t) => ({
+      locale: t.locale,
+      isOriginal: false,
+      title: t.title,
+      summary: t.summary,
+      body: t.body,
+      vizNotes: t.vizNotes,
+    }));
   const versions = [original, ...translations];
   const picked = pickVersion(versions, locale)!;
   return { text: picked.version, isFallback: picked.isFallback, locales: versions.map((v) => v.locale) };
+}
+
+// A copy of the item whose title and hook (or summary) are in the visitor's
+// language where a translation exists. Lists, cards, links and the search
+// index use these, so a translated item is not shown by its English title.
+export function localizeEditorial(editorial: Editorial, locale: string): Editorial {
+  const { text } = resolveEditorialText(editorial, locale);
+  return text.isOriginal ? editorial : { ...editorial, title: text.title, hook: text.hook };
+}
+
+export function localizeMaterial(material: Material, locale: string): Material {
+  const { text } = resolveMaterialText(material, locale);
+  return text.isOriginal ? material : { ...material, title: text.title, summary: text.summary };
 }

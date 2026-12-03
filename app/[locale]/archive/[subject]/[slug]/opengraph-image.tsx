@@ -1,4 +1,4 @@
-import { getAllEditorials, getEditorial } from "@/lib/content";
+import { getAllEditorials, getEditorial, localizeEditorial } from "@/lib/content";
 import { OG_SIZE, renderOgImage } from "@/lib/og-image";
 import en from "@/messages/en";
 import id from "@/messages/id";
@@ -18,7 +18,8 @@ export default async function Image({
 }) {
   const { locale, subject, slug } = await params;
   const messages = locale === "id" ? id : en;
-  const editorial = getEditorial(subject, slug);
+  const original = getEditorial(subject, slug);
+  const editorial = original ? localizeEditorial(original, locale) : undefined;
   const subjectName =
     (messages.syllabus.subjects as Record<string, string>)[subject] ?? subject;
   return renderOgImage({

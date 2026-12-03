@@ -1,0 +1,99 @@
+---
+title: "Binary search pada jawaban: mengapa predikatnya harus monoton"
+hook: "Kamu punya 20 pertanyaan ya/tidak untuk menebak sebuah bilangan tersembunyi dari 1 sampai 1.000.000. Bagaimana mungkin jawaban sesedikit itu cukup?"
+vizDescription: "Untuk nilai predikat [0, 0, 0, 0, 1, 1, 1, 1], pencarian lower bound memeriksa indeks 4, 2, dan 3, lalu mengembalikan indeks 4, yaitu posisi true pertama."
+vizNotes:
+  - "Jendela [0, 8): P(4) = 1 (true), jadi posisi true pertama berada di indeks 4 atau sebelumnya. Atur hi = 4; batas atas 8 hanya berada tepat di luar larik."
+  - "Jendela [0, 4): P(2) = 0 (false), jadi posisi true pertama berada setelah indeks 2. Atur lo = 3."
+  - "Jendela [3, 4): P(3) = 0 (false), jadi atur lo = 4."
+  - "Jendela [4, 4) kosong. Indeks 4 adalah posisi true pertama, sehingga pencarian mengembalikan 4."
+---
+
+## Masalahnya
+
+Seorang pembawa acara memilih bilangan bulat dari 1 sampai 1.000.000. Kamu
+hanya boleh mengajukan pertanyaan ya-atau-tidak. Bisakah kamu selalu
+menemukan bilangan itu dalam paling banyak 20 pertanyaan? Ada
+$2^{20}=1.048.576$ kemungkinan urutan jawaban, jadi jumlah hasil yang
+mungkin sudah cukup besar. Tetapi pertanyaan seperti apa yang
+mempersempit kemungkinan secara andal?
+
+Sekarang bayangkan versi yang kurang lazim: mencari kecepatan terkecil
+yang memungkinkan sebuah mobil menyelesaikan balapan dalam batas waktu
+tertentu. Tidak ada larik terurut yang bisa dicari. Struktur apa yang
+membuat strategi membagi dua tetap mungkin dilakukan?
+
+## Gagasannya
+
+Binary search membutuhkan sebuah *predikat*: pertanyaan ya-atau-tidak
+$P(i)$ untuk setiap indeks kandidat $i$. Untuk $n$ kandidat, indeksnya
+berjalan dari 0 sampai $n-1$. Predikat itu harus *monoton*, artinya
+ketika indeks bertambah, jawabannya berubah paling banyak satu kali, dari
+false menjadi true. Barisannya bisa tampak seperti
+$F,F,F,F,T,T,T,T$. Binary search menemukan batas antara kedua daerah
+itu.
+
+Larik terurut adalah contoh yang sudah akrab. Untuk indeks pertama tempat
+$a_i \ge \text{target}$, definisikan $P(i)$ bernilai true tepat ketika
+$a_i \ge \text{target}$. Keterurutan menjamin bahwa begitu syaratnya
+terpenuhi, ia tetap terpenuhi. Namun larik bukan keharusan. Jika sebuah
+mobil bisa menyelesaikan balapan tepat waktu pada satu kecepatan, setiap
+kecepatan yang lebih tinggi juga bisa, asalkan syarat lainnya tetap.
+Pola false-ke-true yang sama muncul saat menguji kandidat kecepatan atau
+anggaran.
+
+Nilai yang ditampilkan memakai $0$ untuk false dan $1$ untuk true.
+Telusuri pencarian lower bound langkah demi langkah dan perhatikan
+bagaimana interval menutup di sekitar posisi true pertama. Intervalnya
+setengah terbuka: batas kirinya termasuk, batas kanannya tidak.
+
+<Interactive />
+
+<Solution>
+
+## Bukti lengkap
+
+**Klaim.** Jika $P$ monoton pada indeks $0$ sampai $n-1$, pencarian lower
+bound setengah terbuka mengembalikan indeks pertama tempat $P$ bernilai
+true, atau mengembalikan $n$ jika $P$ tidak pernah true.
+
+**Invarian.** Di awal setiap iterasi, setiap indeks sebelum $lo$ bernilai
+false, setiap indeks dari $hi$ dan seterusnya bernilai true, dan batas
+$b$ (indeks true pertama, atau $n$ jika tidak ada) berada dalam rentang
+tertutup $[lo, hi]$. Jendela pencariannya sendiri setengah terbuka,
+$[lo, hi)$.
+
+**Kasus dasar.** Pada awalnya $lo=0$ dan $hi=n$. Tidak ada indeks sebelum
+$lo$ maupun pada atau setelah $hi$, dan batas $b$ pasti berada di antara
+0 dan $n$. Jadi invarian berlaku.
+
+**Langkah induktif.** Selama $lo < hi$, pilih
+$mid=lo+\lfloor(hi-lo)/2\rfloor$. Indeks ini berada di dalam jendela
+setengah terbuka.
+
+- Jika $P(mid)$ true, kemonotonan berarti setiap indeks pada atau setelah
+  $mid$ bernilai true. Batas true pertama karenanya tidak lebih besar
+  dari $mid$. Atur $hi=mid$, sehingga $mid$ tetap menjadi kemungkinan
+  batas.
+- Jika $P(mid)$ false, setiap indeks pada atau sebelum $mid$ bernilai
+  false. Batas true pertama pasti lebih besar dari $mid$, atau sama
+  dengan $n$ jika tidak ada indeks true. Atur $lo=mid+1$.
+
+Kedua pembaruan menjaga invarian. Pada kasus true, $mid$ tetap menjadi
+kandidat jawaban, sedangkan pada kasus false ia disingkirkan.
+
+**Terminasi.** Setiap iterasi mengurangi lebar $hi-lo$ menjadi paling
+banyak setengah dari nilai sebelumnya, dibulatkan ke bawah, sehingga
+perulangan berjalan $O(\log n)$ langkah. Ketika $lo=hi$, jendela
+pencarian kosong dan invarian memaksa $b=lo$. Mengembalikan $lo$
+karenanya memberikan indeks true pertama, atau $n$ bila tidak ada indeks
+yang true.
+$\blacksquare$
+
+**Di mana ini gagal dalam praktik.** Jika sebuah predikat berubah dari
+false ke true lalu kembali ke false, tidak ada satu batas pun yang bisa
+ditemukan binary search. Fakta bahwa nilai kandidat terurut secara
+numerik tidak membuat predikat atasnya menjadi monoton. Periksa pola
+kebenarannya sebelum memakai pencarian ini.
+
+</Solution>

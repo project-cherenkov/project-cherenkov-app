@@ -1,0 +1,237 @@
+---
+title: "Sistem Koordinat Langit"
+summary: "Bacalah posisi di langit dalam koordinat ekuator, horizontal, dan ekliptika, lihat dari mana tiap sistem mengukur, dan konversikan di antaranya untuk lintang pengamat dan waktu sideris lokal tertentu."
+---
+
+## Apa itu sistem koordinat
+
+Hadaplah ke selatan dari Jawa Tengah dan tunggu sampai Sirius melintasi
+meridian. Ia lewat sekitar $10^\circ$ dari zenitmu. Seorang teman di
+$30^\circ$ lintang utara melihat bintang yang sama pada tinggi $43^\circ$.
+Katalog bintang mencatatnya pada asensio rekta $6^\mathrm{h}45^\mathrm{m}$
+dan deklinasi $-16{,}7^\circ$, dan almanak planet memberinya bujur
+ekliptika $104^\circ$ dan lintang ekliptika $-39{,}6^\circ$. Bintang yang
+sama punya tiga alamat karena tiap sistem mengukur dari lingkaran yang
+berbeda.
+
+Setiap sistem koordinat langit dibangun dengan cara yang sama. Ia
+memerlukan sebuah lingkaran besar acuan yang membagi langit menjadi dua
+belahan, sebuah titik nol pada lingkaran itu, dan arah penghitungan. Satu
+koordinat adalah sudut di sepanjang lingkaran dari titik nol. Koordinat
+lainnya adalah sudut di atas atau di bawah lingkaran. Sistem-sistem itu
+berbeda dalam lingkaran yang dipilih, dan pilihan itulah yang menentukan
+pada apa tiap sistem melekat.
+
+| | Ekuator | Horizontal | Ekliptika |
+| --- | --- | --- | --- |
+| Lingkaran acuan | Ekuator langit | Horizon | Ekliptika |
+| Kutub | Kutub langit | Zenit dan nadir | Kutub ekliptika |
+| Titik nol | Ekuinoks vernal $\gamma$ | Titik utara | Ekuinoks vernal $\gamma$ |
+| Sepanjang lingkaran | Asensio rekta $\alpha$, ke timur, 0j sampai 24j | Azimut $A$, dari utara melalui timur, 0° sampai 360° | Bujur $\lambda$, ke timur, 0° sampai 360° |
+| Di luar lingkaran | Deklinasi $\delta$, dari −90° sampai +90° | Tinggi $a$, dari −90° sampai +90° | Lintang $\beta$, dari −90° sampai +90° |
+| Melekat pada | Sumbu rotasi Bumi, sehingga bintang mempertahankan nilainya | Tanah tempat pengamat, sehingga nilainya berubah saat langit berputar | Orbit Bumi, sehingga Matahari tetap berada pada lingkaran |
+| Kegunaan khas | Katalog bintang, lingkaran penyetel teleskop | Ke mana harus memandang sekarang | Matahari, Bulan, dan planet |
+
+Pada penampil di bawah, beralihlah di antara ketiga lingkaran acuan dan
+lihat sepasang busur mana yang dipakai untuk mengukur alamat bintang.
+
+<Interactive stage="overview" />
+
+## Ekuator: asensio rekta dan deklinasi
+
+Sumbu rotasi Bumi menunjuk ke kutub utara langit, dan ekuator langit
+berada $90^\circ$ darinya. Deklinasi $\delta$ adalah sudut ke utara atau
+selatan ekuator, mirip lintang. Asensio rekta $\alpha$ adalah sudut di
+sepanjang ekuator, diukur ke timur dari ekuinoks vernal $\gamma$, titik
+tempat Matahari memotong ekuator menuju utara sekitar 20 Maret.
+
+Asensio rekta ditulis dalam jam karena langit berputar $360^\circ$ dalam
+24 jam sideris. Satu jam adalah $15^\circ$, dan satu menit asensio rekta
+adalah $15'$ busur. Nilai $\alpha$ dan $\delta$ sebuah bintang tidak
+berubah ketika langit berputar, itulah sebabnya katalog mencatatnya.
+Semua koordinat dalam materi ini merujuk pada ekuator dan ekuinoks
+J2000.0.
+
+Atur deklinasi ke 0 derajat dan bintang jatuh di ekuator. Dorong ke 90
+derajat dan setiap asensio rekta mendarat di titik yang sama, sehingga
+asensio rekta tidak bernilai di sana.
+
+<Interactive stage="equatorial" />
+
+## Horizontal: azimut dan tinggi
+
+Horizon adalah lingkaran besar yang berjarak $90^\circ$ dari zenit, titik
+tepat di atas kepala. Tinggi $a$ adalah sudut di atas horizon, dari
+$-90^\circ$ di nadir sampai $+90^\circ$ di zenit, sehingga tinggi negatif
+berarti benda itu berada di bawah horizon. Jarak zenit adalah
+$z = 90^\circ - a$. Azimut $A$ dimulai dari titik utara dan bertambah
+melalui timur ($90^\circ$), selatan ($180^\circ$), dan barat ($270^\circ$).
+
+Meridian adalah lingkaran besar yang melalui zenit dan kedua kutub
+langit. Sudut jam $H$ sebuah bintang adalah sudut ke barat di sepanjang
+ekuator dari meridian ke lingkaran jam bintang itu, yaitu lingkaran besar
+yang melalui bintang dan kedua kutub langit. Waktu sideris lokal
+$\theta$ adalah asensio rekta meridian, sehingga
+
+$$H = \theta - \alpha.$$
+
+Di sini $\theta$ cukup diberikan. Sebuah bintang berada di meridian ketika
+$H = 0$.
+
+Karena $\theta$ bertambah $15^\circ$ setiap jam sideris, $H$ ikut
+bertambah dan bintang bergerak di sepanjang lingkaran dengan deklinasi
+tetap, yaitu lingkaran hariannya. Lintang pengamat $\varphi$ menentukan
+bagaimana lingkaran itu terletak terhadap horizon. Kutub utara langit
+berada pada tinggi $\varphi$, yang bernilai negatif di belahan Bumi
+selatan, sehingga dari Jawa ia berada tepat di bawah horizon utara. Di
+ekuator, lingkaran harian berdiri tegak, dan di kutub lingkaran itu
+sejajar dengan horizon.
+
+Di meridian, bintang dengan deklinasi $\delta$ mencapai tinggi
+$90^\circ - \lvert \varphi - \delta \rvert$. Bagi pengamat di utara
+($\varphi > 0$), bintang tidak pernah terbenam ketika
+$\delta > 90^\circ - \varphi$ dan tidak pernah terbit ketika
+$\delta < -(90^\circ - \varphi)$. Bagi pengamat di selatan, tukar dulu
+tanda $\delta$ dan $\varphi$.
+
+Majukan waktu sideris dan bintang berjalan di sepanjang lingkaran
+hariannya. Ubah lintang dan kemiringan lingkaran itu terhadap horizon
+ikut berubah, sementara kutub langit tetap berada pada tinggi yang sama
+dengan lintang.
+
+<Interactive stage="horizontal" />
+
+## Ekliptika: bujur dan lintang
+
+Ekliptika adalah lintasan semu Matahari di antara bintang-bintang selama
+setahun, yaitu bidang orbit Bumi yang dilihat di langit. Ia miring
+terhadap ekuator langit sebesar kemiringan ekliptika
+$\varepsilon \approx 23{,}44^\circ$. Kedua lingkaran berpotongan di
+ekuinoks vernal $\gamma$ dan di titik yang berlawanan, ekuinoks musim
+gugur. Matahari terjauh dari ekuator pada titik balik Matahari, tempat
+$\delta = \pm\varepsilon$. Kutub ekliptika berjarak $\varepsilon$ dari
+kutub langit, dan kutub utara ekliptika berada di $\alpha = 18^\mathrm{h}$,
+$\delta = 90^\circ - \varepsilon$.
+
+Bujur ekliptika $\lambda$ diukur ke timur di sepanjang ekliptika dari
+$\gamma$, dan lintang ekliptika $\beta$ adalah sudut ke utara atau
+selatannya. Matahari memiliki $\beta \approx 0$, dan $\lambda$-nya
+bertambah sekitar $360^\circ / 365{,}2422 = 0{,}9856^\circ$ per hari.
+Bulan dan planet tetap dekat dengan ekliptika, sehingga lintangnya kecil.
+Itu menjadikannya kisi yang wajar bagi Tata Surya.
+
+Asensio rekta dan bujur hanya sama pada $0^\circ$, $90^\circ$,
+$180^\circ$, dan $270^\circ$. Di antara titik-titik itu, langkah yang
+sama di sepanjang ekliptika tidak menghasilkan langkah yang sama di
+sepanjang ekuator. Pada $\lambda = 45^\circ$ Matahari berada di
+$\alpha = 42{,}5^\circ$, $\delta = 16{,}3^\circ$.
+
+Geser Matahari di sepanjang ekliptika dan bandingkan asensio rektanya
+dengan bujurnya. Keduanya cocok hanya di keempat titik yang ditandai.
+Kontrol kemiringan ekliptika mengatur kemiringan ekliptika, dan pada nol
+kedua lingkaran berimpit.
+
+<Interactive stage="ecliptic" />
+
+## Hasil utama
+
+Misalkan $\varphi$ lintang pengamat, $H = \theta - \alpha$ sudut jam, dan
+$\varepsilon$ kemiringan ekliptika. Dari ekuator ke horizontal:
+
+$$
+\begin{aligned}
+\sin a &= \sin\varphi \sin\delta + \cos\varphi \cos\delta \cos H \\
+\cos a \sin A &= -\cos\delta \sin H \\
+\cos a \cos A &= \sin\delta \cos\varphi - \cos\delta \sin\varphi \cos H
+\end{aligned}
+$$
+
+Baris pertama adalah hukum kosinus bola untuk segitiga yang dibentuk
+zenit, kutub langit, dan bintang. Sisi-sisinya $90^\circ - \varphi$,
+$90^\circ - \delta$, dan $90^\circ - a$, dan sudutnya di kutub adalah $H$.
+Dari ekuator ke ekliptika:
+
+$$
+\begin{aligned}
+\sin\beta &= \sin\delta \cos\varepsilon - \cos\delta \sin\varepsilon \sin\alpha \\
+\cos\beta \cos\lambda &= \cos\delta \cos\alpha \\
+\cos\beta \sin\lambda &= \sin\delta \sin\varepsilon + \cos\delta \sin\alpha \cos\varepsilon
+\end{aligned}
+$$
+
+Konversi sebaliknya memakai persamaan yang sama dengan $\varepsilon$
+diganti $-\varepsilon$ dan kedua pasang koordinat ditukar. Dalam setiap
+kasus, ambil sudut di sepanjang lingkaran dari dua persamaan terakhir
+dengan arctangen dua argumen, agar kuadrannya benar. Tambahkan
+$360^\circ$ jika hasilnya negatif.
+
+## Contoh terkerjakan
+
+Konversikan posisi J2000 Sirius, $\alpha = 6^\mathrm{h}45^\mathrm{m}09^\mathrm{s}$
+dan $\delta = -16^\circ 42' 58''$, ke koordinat ekliptika. Lalu cari di
+mana ia berdiri bagi pengamat pada $\varphi = -7^\circ$ ketika waktu
+sideris lokal $3^\mathrm{h}00^\mathrm{m}$.
+
+Dalam derajat, $\alpha = 6{,}7525 \times 15 = 101{,}2875^\circ$ dan
+$\delta = -16{,}7161^\circ$. Dengan $\varepsilon = 23{,}44^\circ$,
+persamaan ekliptika memberikan $\sin\beta = -0{,}2639 - 0{,}3736 = -0{,}6375$,
+sehingga $\beta = -39{,}61^\circ$. Untuk bujurnya,
+$\cos\beta \sin\lambda = 0{,}7473$ dan $\cos\beta \cos\lambda = -0{,}1875$,
+yang menempatkan $\lambda = 104{,}08^\circ$ di kuadran kedua.
+
+Untuk posisi horizontal, $\theta = 3^\mathrm{h} = 45^\circ$, sehingga
+$H = 45^\circ - 101{,}2875^\circ = -56{,}29^\circ$. Tanda negatif
+menempatkan bintang di timur meridian. Lalu $\sin a = 0{,}5627$, sehingga
+$a = 34{,}24^\circ$. Juga $\cos a \sin A = 0{,}7967$ dan
+$\cos a \cos A = -0{,}2207$, sehingga $A = 105{,}48^\circ$, yaitu arah
+timur-tenggara.
+
+Tiga pemeriksaan menempatkan hasil ini dalam konteks. Ketika
+$\theta = \alpha$, pada $6^\mathrm{h}45^\mathrm{m}$, bintang berada di
+meridian pada tinggi $90^\circ - \lvert -7^\circ + 16{,}72^\circ \rvert = 80{,}28^\circ$,
+tepat di selatan. Itulah pengamatan pembukanya: Sirius lewat sekitar
+$10^\circ$ dari zenit. Menetapkan $a = 0$ pada persamaan pertama
+memberikan $\cos H = -\tan\varphi \tan\delta$, sehingga bintang terbit pada
+$H = -92{,}11^\circ$. Itu terjadi pada $\theta \approx 0^\mathrm{h}37^\mathrm{m}$,
+pada azimut $106{,}85^\circ$ dari $\cos A = \sin\delta / \cos\varphi$. Ia
+terbenam pada $\theta \approx 12^\mathrm{h}54^\mathrm{m}$ dan tetap berada
+di atas horizon selama 12,28 jam sideris.
+
+Pilih Sirius, atur lintang ke $-7^\circ$ dan waktu sideris ke
+$3^\mathrm{h}00^\mathrm{m}$, lalu bandingkan angka pada layar dengan
+contoh terkerjakan. Setelah itu majukan waktu sideris dan lihat angka
+mana yang berubah.
+
+<Interactive stage="compare" />
+
+## Jebakan umum
+
+- Azimut di sini dimulai dari utara dan bertambah melalui timur. Beberapa
+  buku memulainya dari selatan, jadi periksa konvensinya sebelum memakai
+  rumus atau kunci jawaban.
+- Sudut jam bertambah ke barat dan asensio rekta bertambah ke timur,
+  itulah sebabnya $H = \theta - \alpha$ dan bukan sebaliknya.
+- Asensio rekta dalam jam harus dikalikan 15 sebelum dimasukkan ke sinus
+  atau kosinus.
+- Waktu sideris lokal bukan waktu jam. Ia maju $24^\mathrm{h}$ dalam satu
+  hari sideris, yang sekitar empat menit lebih pendek daripada hari
+  Matahari.
+- Arcsin hanya mengembalikan sudut dari $-90^\circ$ sampai $90^\circ$.
+  Pakai arctangen dua argumen untuk $A$, $\alpha$, dan $\lambda$.
+- Lintang bernilai negatif di belahan Bumi selatan. Menghilangkan tandanya
+  menempatkan kutub langit di sisi horizon yang salah.
+- Beberapa koordinat tidak terdefinisi: asensio rekta di kutub langit,
+  azimut di zenit dan nadir, dan bujur di kutub ekliptika.
+- Koordinat di sini memakai ekuinoks J2000. Presesi menggeser ekuinoks
+  sekitar $50''$ per tahun, kira-kira $0{,}4^\circ$ sejak J2000. Itu cukup
+  kecil untuk diabaikan pada kebanyakan soal bergaya olimpiade tetapi
+  tidak untuk mengarahkan teleskop. Tinggi yang dipakai bersifat geometris,
+  karena refraksi atmosfer mengangkat benda di horizon sekitar setengah
+  derajat.
+
+## Bacaan lanjutan
+
+Karttunen dkk., *Fundamental Astronomy*, edisi ke-6, Bab 2, hlm. 11–50;
+khususnya Bagian 2.3, hlm. 16; Bagian 2.4, hlm. 16–17; Bagian 2.5,
+hlm. 17–20; Bagian 2.7, hlm. 21–22; Bagian 2.8, hlm. 22; dan Bagian 2.9,
+hlm. 22–26.

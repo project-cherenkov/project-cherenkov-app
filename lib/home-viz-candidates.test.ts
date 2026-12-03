@@ -70,4 +70,17 @@ describe("getHomeVizCandidates", () => {
   it("gives the Indonesian page the same candidates", () => {
     expect(getHomeVizCandidates("id").map((c) => c.key)).toEqual(candidates.map((c) => c.key));
   });
+
+  it("gives an Indonesian reader the translated title, caption and language", () => {
+    const id = getHomeVizCandidates("id").find((c) => c.key === "astronomy/celestial-sphere");
+    expect(id).toBeDefined();
+    expect(id!.titleLang).toBe("id");
+    expect(id!.title).toBe("Sistem Koordinat Langit");
+    expect(id!.descriptionLang).toBe("id");
+    expect(id!.description).toContain("Bacalah posisi");
+
+    const en = getHomeVizCandidates("en").find((c) => c.key === "astronomy/celestial-sphere");
+    expect(en!.descriptionLang).toBe("en");
+    expect(en!.description).toContain("Read a position");
+  });
 });

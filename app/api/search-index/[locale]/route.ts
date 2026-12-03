@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { routing } from "@/i18n/routing";
-import { getAllEditorials, getAllMaterials } from "@/lib/content";
+import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial } from "@/lib/content";
 import { getDocPages } from "@/lib/docs";
 import { buildSearchIndex } from "@/lib/search";
 import { getAllSyllabi } from "@/lib/syllabus";
@@ -27,8 +27,10 @@ export async function GET(
     {
       // Implementation fixtures (tagged "fixture") are not content a reader
       // should be sent to, same rule as the sitemap's.
-      editorials: getAllEditorials().filter((e) => !e.tags.includes("fixture")),
-      materials: getAllMaterials(),
+      editorials: getAllEditorials()
+        .filter((e) => !e.tags.includes("fixture"))
+        .map((e) => localizeEditorial(e, locale)),
+      materials: getAllMaterials().map((m) => localizeMaterial(m, locale)),
       docs: getDocPages(locale).map(({ doc }) => ({
         slug: doc.slug,
         title: doc.title,

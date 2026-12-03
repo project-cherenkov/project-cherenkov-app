@@ -28,10 +28,13 @@ export function EditorialMDX({
   code,
   vizConfig,
   vizDescription,
+  contentLang,
 }: {
   code: string;
   /** One-sentence result of the visualization, shown as its caption. */
   vizDescription?: string;
+  /** Language of the caption and step notes, when it is not the page's. */
+  contentLang?: string;
 } & VizEditorial) {
   const t = useTranslations("editorial");
   const Component = useMDXComponent(code);
@@ -40,7 +43,7 @@ export function EditorialMDX({
     function Interactive() {
       return (
         <div className="not-prose my-8">
-          <VizEngine editorial={{ vizConfig }} description={vizDescription} />
+          <VizEngine editorial={{ vizConfig }} description={vizDescription} contentLang={contentLang} />
         </div>
       );
     }
@@ -72,11 +75,11 @@ export function EditorialMDX({
             {forgotToEmbedTag && (
               <p className="label-code mb-2 text-warning">{t("vizFallbackNotice")}</p>
             )}
-            <VizEngine editorial={{ vizConfig }} description={vizDescription} />
+            <VizEngine editorial={{ vizConfig }} description={vizDescription} contentLang={contentLang} />
           </div>
         )}
         {tree}
       </>
     );
-  }, [Component, vizConfig, vizDescription, t]);
+  }, [Component, vizConfig, vizDescription, contentLang, t]);
 }

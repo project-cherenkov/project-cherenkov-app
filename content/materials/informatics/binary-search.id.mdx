@@ -1,0 +1,79 @@
+---
+title: "Binary search"
+summary: "Bagi dua ruang pencarian di setiap langkah: invarian yang membuatnya benar, dan jebakan selisih satu."
+vizNotes:
+  - "Cari indeks pertama dengan a[i] ≥ 10. Jendelanya [lo, hi) = [0, 8); hi = 8 berada satu sel setelah sel terakhir, jadi tidak digambar. mid = 0 + (8 − 0)/2 = 4, dan a[4] = 10 ≥ 10, sehingga jawabannya ada di mid atau sebelumnya: hi = 4."
+  - "Jendela [0, 4). mid = 2, dan a[2] = 6 < 10, jadi setiap indeks sampai 2 terlalu kecil: lo = 3."
+  - "Jendela [3, 4). mid = 3, dan a[3] = 8 < 10, jadi indeks 3 juga terlalu kecil: lo = 4."
+  - "lo = hi = 4, jadi jendelanya kosong dan kedua fakta bertemu. Jawabannya lo = 4: a[4] = 10 adalah nilai pertama yang ≥ 10."
+---
+
+## Apa yang dilakukannya
+
+Binary search berguna ketika sebuah daftar atau rentang kandidat terlalu
+besar untuk diperiksa satu per satu. Dengan $n$ kandidat, ia menemukan
+indeks pertama yang memenuhi suatu syarat monoton dalam $O(\log n)$
+langkah, sekitar 20 pemeriksaan untuk satu juta kandidat.
+
+Diberikan larik terurut $a_0 \le a_1 \le \dots \le a_{n-1}$ dan sebuah
+nilai $x$, binary search menemukan indeks pertama $i$ dengan $a_i \ge x$
+(atau melaporkan $n$ jika tidak ada) dengan membuang separuh kandidat
+yang tersisa berulang kali.
+
+## Invariannya
+
+Pertahankan jendela setengah terbuka $[lo, hi)$ dan pegang dua fakta:
+
+- setiap indeks sebelum $lo$ memiliki $a_i < x$;
+- setiap indeks dari $hi$ dan seterusnya memiliki $a_i \ge x$.
+
+Dalam pseudokode ini, `/` berarti pembagian bilangan bulat (dibulatkan ke
+bawah); indeksnya tidak negatif.
+
+```text
+lo = 0
+hi = n
+while lo < hi:
+    mid = lo + (hi - lo) / 2
+    if a[mid] < x:
+        lo = mid + 1      # a[0..mid] semuanya < x
+    else:
+        hi = mid          # a[mid..] semuanya >= x
+return lo                 # indeks pertama dengan a[i] >= x
+```
+
+Saat perulangan berakhir, $lo = hi$, sehingga kedua fakta bertemu: semua
+yang sebelum $lo$ bernilai $< x$ dan semua dari $lo$ dan seterusnya
+bernilai $\ge x$. Itulah jawabannya.
+
+Telusuri satu kali jalannya pada larik kecil di bawah. Penunjuk memperlihatkan
+posisi $lo$, $mid$, dan $hi$; $hi = n$ berada satu sel setelah sel
+terakhir, jadi baru digambar setelah ia bergeser ke dalam larik.
+
+<Interactive />
+
+## Contoh terkerjakan
+
+Perhatikan larik $[2,4,6,8,10,12,14,16]$ dan cari nilai pertama yang
+paling sedikit 10. Jendela awalnya $[0,8)$. Titik tengahnya indeks 4,
+bernilai 10, sehingga batas atas pindah ke 4. Pada $[0,4)$, titik
+tengahnya indeks 2, bernilai 6, sehingga batas bawah pindah ke 3.
+Jendela terakhir $[3,4)$: indeks 3 berisi 8, sehingga batas bawah pindah
+ke 4. Jendela kini kosong di $[4,4)$, dan algoritma mengembalikan indeks
+4. Nilai di sana 10, dan nilai sebelumnya 8, jadi itulah nilai pertama
+yang paling sedikit 10.
+
+## Mengapa cepat
+
+Setiap langkah memperkecil $hi - lo$ setidaknya setengahnya, sehingga
+perulangan berjalan $O(\log n)$ kali, bukan $O(n)$.
+
+## Jebakan umum
+
+- Overflow. Tulis `lo + (hi - lo) / 2`, bukan `(lo + hi) / 2`.
+- Perulangan tak berujung. `lo = mid` (tanpa `+ 1`) bisa macet ketika
+  `hi = lo + 1`. Setiap kali `mid` sudah disingkirkan, geser batasnya
+  *melewati* `mid`.
+- Mencampur konvensi. Pilih setengah terbuka $[lo, hi)$ atau tertutup
+  $[lo, hi]$ dan tetaplah memakainya, karena syarat perulangan dan kedua
+  pembaruan berubah bersamaan.

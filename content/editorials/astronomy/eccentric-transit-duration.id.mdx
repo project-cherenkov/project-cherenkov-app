@@ -1,0 +1,108 @@
+---
+title: "Mengapa orbit eksentrik menghasilkan transit yang tidak seragam"
+hook: "Dua planet memerlukan waktu yang sama untuk mengorbit sebuah bintang dan berukuran sama relatif terhadap bintangnya, tetapi salah satunya melintasi piringan bintang dalam waktu yang lebih singkat. Apa yang bisa menjelaskan perbedaannya?"
+vizDescription: "Pada model yang sejajar dengan periapsis ini, menaikkan eksentrisitas dari 0 menjadi 0,8 mempersempit penurunan transit hingga 20% dari lebarnya pada orbit lingkaran."
+---
+
+## Masalahnya
+
+Bayangkan membandingkan dua planet yang mengitari bintang yang sama.
+Keduanya memiliki periode orbit yang sama dan rasio ukuran planet
+terhadap bintang yang sama. Keduanya melintasi piringan bintang tepat di
+tengah, sehingga tali busur transitnya serupa. Yang satu mengikuti orbit
+lingkaran; yang lain mengikuti orbit *eksentrik* dan melintas di depan
+bintang di dekat periapsis, titik terdekatnya ke bintang. Apakah transit
+keduanya berlangsung selama waktu yang sama? Buatlah prediksi sebelum
+membaca lebih lanjut. Transit adalah penurunan cahaya bintang ketika
+sebuah planet melintasi piringan bintang.
+
+## Gagasannya
+
+Planet pada orbit eksentrik tidak bergerak dengan laju tetap. Ia bergerak
+paling cepat di periapsis (titik terdekatnya ke bintang) dan paling
+lambat di apoapsis (titik terjauhnya). Itulah hukum kedua Kepler: garis
+dari bintang ke planet menyapu luas yang sama dalam selang waktu yang
+sama.
+
+Bayangkan sebuah mobil melintasi jembatan dengan panjang tertentu.
+Semakin cepat mobilnya, semakin singkat penyeberangannya. Piringan
+bintang adalah jembatannya. Jika transit terjadi di dekat periapsis,
+planet bergerak cepat dan melintas dengan cepat. Di dekat apoapsis ia
+bergerak lambat, sehingga penyeberangan yang sama memakan waktu lebih
+lama.
+
+Kotak simulasi di bawah mencakup kasus paling sederhana, yaitu transit
+yang sejajar dengan periapsis. Satu nilai eksentrisitas menentukan bentuk
+orbit sekaligus kurva cahaya (grafik kecerahan terhadap waktu) di
+bawahnya. Naikkan eksentrisitas dan penurunan cahayanya menyempit. Model
+ini memisahkan penyejajaran tersebut dan tidak mencakup semua geometri
+transit yang mungkin.
+
+<Interactive />
+
+<Solution>
+
+## Bukti lengkap
+
+**Pengaturan.** Misalkan $e$ menyatakan eksentrisitas orbit. Menurut
+definisi, anomali rata-rata $M$ bertambah seragam terhadap waktu:
+$M = nt$. Di sini $n = 2\pi/T$ adalah gerak rata-rata dan $T$ adalah
+periode orbit. Anggap $M$ sebagai jarum jam yang berjalan stabil,
+sedangkan posisi dan laju planet yang sebenarnya berubah-ubah. Persamaan
+Kepler menghubungkan $M$ dengan anomali eksentrik $E$, sudut yang
+menentukan posisi planet pada orbitnya:
+
+$$M = E - e\sin E \implies \frac{dM}{dE} = 1 - e\cos E$$
+
+**Konvensi pemodelan.** Kita memperlakukan transit sebagai planet yang
+melintasi jendela anomali eksentrik tetap $[-\Delta E, \Delta E]$ yang
+berpusat di periapsis ($E = 0$). Ini penyederhanaan yang dipilih agar
+pengaruh laju orbit terlihat jelas. Transit sentral pada bintang kecil
+yang sebenarnya lebih tepat didekati dengan tali busur fisik tetap
+melintasi piringan bintang. Jendela sudutnya berubah menurut jarak planet
+dari bintang. Simulasi di atas memakai jendela anomali eksentrik tetap,
+bukan model tali busur tetap itu.
+
+**Durasi.** Karena $M$ seragam terhadap waktu, waktu yang dihabiskan
+antara $E=-\Delta E$ dan $E=\Delta E$ adalah:
+
+$$\Delta t = \frac{\Delta M}{n} = \frac{1}{n}\int_{-\Delta E}^{\Delta E} (1 - e\cos E)\, dE$$
+
+Untuk $\Delta E$ kecil, $\cos E \approx 1$ di seluruh jendela, sehingga:
+
+$$\Delta t \approx \frac{2\Delta E(1-e)}{n} = \frac{\Delta E (1-e)\, T}{\pi} \qquad \blacksquare$$
+
+**Cakupan faktor linear.** Faktor $1-e$ milik konvensi anomali eksentrik
+tetap ini. Ia bukan penskalaan yang lazim untuk transit sentral pada
+bintang kecil yang sebenarnya. Untuk tali busur fisik tetap di periapsis,
+misalkan $D_p$ adalah durasi transit dan $D_c$ durasi untuk orbit
+lingkaran dengan sumbu semi-mayor dan tali busur yang sama. Rasio
+keduanya dalam pendekatan ini adalah
+
+$$
+\frac{D_p}{D_c} = \sqrt{\frac{1-e}{1+e}}.
+$$
+
+Pada $e=0{,}8$, model ini memberikan $0{,}20$, sedangkan pendekatan
+tali busur tetap memberikan $0{,}33$. Keduanya memprediksi transit di
+periapsis yang lebih singkat ketika eksentrisitas naik, tetapi bentuk
+fungsinya berbeda. Faktor linear pada model ini tidak boleh dibaca
+sebagai hukum umum durasi transit.
+
+**Konsekuensi.** Di dekat periapsis, planet bergerak lebih cepat dan
+melintasi tali busur tertentu lebih singkat. Di dekat apoapsis, ia
+bergerak lebih lambat, sehingga transit berlangsung lebih lama menurut
+pendekatan tali busur tetap yang bersesuaian.
+
+**Di mana ini gagal dalam praktik.** Kesalahan yang menjadi kategori
+editorial ini, yaitu mengira laju orbit konstan, sebenarnya dua kesalahan
+yang saling menumpuk. Pertama, lupa bahwa laju berubah di sepanjang orbit
+eksentrik sama sekali. Kedua, bahkan setelah mengakuinya, menganggap
+*transit* pasti terjadi di periapsis. Sistem transit yang sebenarnya bisa
+memiliki argumen periapsis berapa pun (sudut yang menentukan letak
+periapsis terhadap garis pandang kita), dan durasinya bergantung pada
+keduanya. Simulasi ini mengunci penyejajaran pada periapsis untuk
+memisahkan pengaruh eksentrisitas. Jangan terapkan faktor yang sejajar
+dengan periapsis ini ketika argumen periapsis sistem tidak diketahui.
+
+</Solution>

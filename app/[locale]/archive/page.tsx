@@ -6,7 +6,7 @@ import { ArchiveFilters } from "@/components/site/archive-filters";
 import { EditorialCard } from "@/components/site/editorial-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Link } from "@/i18n/routing";
-import { filterEditorials, getArchiveFacets } from "@/lib/content";
+import { filterEditorials, getArchiveFacets, localizeEditorial } from "@/lib/content";
 import { isEditorRequest } from "@/lib/editor-access";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { pageShellClasses } from "@/components/ui/page-shell";
@@ -55,10 +55,11 @@ export default async function ArchivePage({
   const facets = getArchiveFacets(params, { includeDrafts });
   const filtered = filterEditorials(params, { includeDrafts });
   // Newest first unless asked otherwise (?sort=oldest).
-  const results =
+  const results = (
     params.sort === "oldest"
       ? [...filtered].sort((a, b) => +new Date(a.publishedAt) - +new Date(b.publishedAt))
-      : filtered;
+      : filtered
+  ).map((editorial) => localizeEditorial(editorial, locale));
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>

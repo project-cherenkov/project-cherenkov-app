@@ -1,0 +1,134 @@
+---
+title: "Mengapa hari sideris lebih pendek daripada hari Matahari rata-rata"
+hook: "Bumi berputar satu kali relatif terhadap bintang-bintang dalam sekitar 23 jam 56 menit, namun jam kita menghitung hari sebagai 24 jam. Putaran yang mana yang sebenarnya diukur oleh jam?"
+vizDescription: "Bumi berputar satu kali relatif terhadap bintang dalam sekitar 23 j 56 mnt; karena ia juga bergeser sekitar 1° di sepanjang orbitnya setiap hari, Bumi harus berputar sedikit lebih jauh agar Matahari kembali ke tempat yang sama, sehingga hari Matahari menjadi sekitar 4 menit lebih panjang."
+---
+
+## Masalahnya
+
+Satu putaran Bumi relatif terhadap bintang-bintang yang jauh memakan
+waktu sekitar 23 jam, 56 menit, dan 4 detik. Namun hari pada jam kita
+berlangsung 24 jam. Jika Bumi sudah menyelesaikan satu putaran relatif
+terhadap bintang sebelum hari pada jam berakhir, apa sebenarnya yang
+diukur jam? Apakah satu hari selalu berarti satu putaran penuh?
+Pikirkan dengan apa sebuah meridian yang ditandai akan sejajar: bintang
+yang jauh, atau Matahari. Acuan mana yang menentukan waktu jam biasa?
+
+## Gagasannya
+
+Bayangkan sebuah garis di Bumi dari Kutub Utara ke Kutub Selatan (sebuah
+meridian), lalu tanyakan kapan garis itu kembali menunjuk ke arah yang
+sama. Diukur terhadap bintang-bintang yang jauh, itu memerlukan satu
+rotasi sideris. Tetapi Bumi tidak diam di satu tempat saat berputar. Ia
+juga bergerak di sepanjang orbitnya mengelilingi Matahari. Jadi ketika
+meridian telah berputar penuh 360 derajat relatif terhadap bintang, arah
+ke Matahari sudah berubah sedikit. Meridian itu belum menghadap Matahari.
+Bumi harus berputar sedikit lebih jauh sebelum Matahari kembali berada di
+atasnya.
+
+Jam menunjukkan hal yang sama. Jarum menit berputar cepat dan jarum jam
+merayap maju. Setelah jarum menit menyelesaikan satu putaran penuh, ia
+belum menyusul jarum jam, sehingga harus berjalan sedikit lebih jauh.
+Putaran Bumi adalah jarum menit. Arah ke Matahari, yang bergeser pelan
+terhadap bintang ketika Bumi mengorbit, adalah jarum jam.
+
+Putaran tambahan itu muncul karena planet yang berputar sama diukur
+terhadap dua acuan yang berbeda. Hari sideris memakai bintang. Hari
+Matahari memakai posisi semu Matahari di langit. Hari Matahari yang
+sebenarnya berubah-ubah sedikit panjangnya sepanjang tahun, sehingga hari
+24 jam adalah rata-rata, yaitu hari Matahari rata-rata. Akibatnya,
+bintang yang sama mencapai meridian sekitar 3 menit 56 detik lebih awal
+menurut jam pada setiap malam berikutnya.
+
+Dalam visualisasi, anggap bintang sebagai latar yang tetap dan perhatikan
+Bumi bergerak di sepanjang orbitnya sementara meridian yang ditandai
+berputar. Bandingkan saat meridian menunjuk ke bintang yang sama lagi
+dengan saat ia menghadap Matahari lagi.
+
+<Interactive />
+
+<Solution>
+
+## Penurunan lengkap
+
+Rencananya adalah membandingkan dua laju putar: putaran Bumi, dan
+putaran arah ke Matahari yang lebih lambat. Kita bertanya kapan selisih
+keduanya berjumlah satu putaran penuh.
+
+Misalkan $P$ adalah periode orbit sideris Bumi mengelilingi Matahari,
+dalam hari. Misalkan $\tau_*$ adalah periode rotasi sideris Bumi, dalam
+hari, dan $\tau$ adalah hari Matahari rata-rata, juga dalam hari.
+Anggap rotasi prograd (Bumi berputar searah dengan orbitnya), orbit
+lingkaran, dan kecepatan sudut rata-rata konstan (laju putar rata-rata
+yang tetap). Perlakukan arah bintang-bintang yang jauh sebagai tetap
+selama selang waktu singkat ini. Kecepatan sudut di bawah diukur dalam
+radian per hari, dengan satu putaran penuh sebesar $2\pi$ radian.
+
+Rotasi Bumi memutarnya dengan laju sudut
+
+$$
+\omega_* = \frac{2\pi}{\tau_*}.
+$$
+
+Sementara itu, gerak orbit Bumi mengubah arah dari Bumi ke Matahari
+dengan laju
+
+$$
+\omega_{\mathrm{orb}} = \frac{2\pi}{P}.
+$$
+
+Matahari kembali berada di atas meridian yang sama ketika meridian itu
+telah unggul satu putaran penuh atas arah ke Matahari. Dalam satu hari
+Matahari rata-rata, ini memberikan
+
+$$
+(\omega_* - \omega_{\mathrm{orb}})\tau = 2\pi.
+$$
+
+Substitusikan laju sudutnya dan bagi dengan $2\pi\tau$ untuk memperoleh
+
+$$
+\boxed{\frac{1}{\tau} = \frac{1}{\tau_*} - \frac{1}{P}}.
+$$
+
+Susun ulang untuk mendapatkan periode rotasi sideris:
+
+$$
+\frac{1}{\tau_*} = \frac{1}{\tau} + \frac{1}{P}.
+$$
+
+Untuk Bumi, ambil $\tau=1\,\mathrm{d}$ dan $P=365{,}2564\,\mathrm{d}$.
+Maka
+
+$$
+\tau_* = \frac{1}{1+1/365{,}2564}\,\mathrm{d}
+       \approx 0{,}99726967\,\mathrm{d}.
+$$
+
+Mengubah selang ini ke jam memberikan sekitar
+$23\,\mathrm{h}\ 56\,\mathrm{min}\ 4{,}10\,\mathrm{s}$ waktu Matahari
+rata-rata. Ini sesuai dengan nilai hari sideris yang tertera dalam
+*Fundamental Astronomy*. Dalam satu hari, Bumi bergeser sekitar
+$360^\circ/365{,}2564 \approx 0{,}9856^\circ$ di sepanjang orbitnya. Bumi
+berputar sekitar $15^\circ$ setiap jam, sehingga ia memerlukan kira-kira
+4 menit tambahan untuk memutar sudut ekstra itu. Itulah selisih antara
+hari 24 jam dan hari sideris.
+
+**Bagian yang disederhanakan model.** Penurunan ini memakai kecepatan
+sudut rata-rata dan orbit lingkaran. Orbit Bumi yang sebenarnya sedikit
+elips, dan gerak semu Matahari di sepanjang ekliptika (lintasan
+tahunannya di antara bintang-bintang) tidak seragam. Karena kedua hal
+itu, hari Matahari semu tidak persis 24 jam setiap hari. Nilai 24 jam di
+sini adalah hari Matahari rata-rata yang dipakai untuk penentuan waktu
+sehari-hari. *Fundamental Astronomy* juga mendefinisikan waktu sideris
+dengan lebih tepat, memakai titik musim semi (ekuinoks Maret) sebagai
+acuan, yaitu titik di langit tempat Matahari memotong ekuator langit pada
+bulan Maret. Gambaran bintang tetap di atas adalah versi geometris
+pengantarnya.
+
+</Solution>
+
+## Bacaan lanjutan
+
+Karttunen dkk., *Fundamental Astronomy*, edisi ke-6, Bagian 2.13,
+hlm. 34–36, dan Tabel C.4, hlm. 479.

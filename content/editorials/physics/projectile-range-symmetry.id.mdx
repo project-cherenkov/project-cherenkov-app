@@ -1,0 +1,82 @@
+---
+title: "Simetri jangkauan proyektil: mengapa 30° dan 60° mendarat di tempat yang sama"
+hook: "Dua sudut lontar yang berbeda bisa mendarat tepat di tempat yang sama, padahal kedua lintasannya tampak sangat berbeda."
+vizDescription: "Diluncurkan dengan laju 20 m/s, proyektil pada 30° dan pada 60° sama-sama mendarat sekitar 35 m jauhnya, tetapi lintasan 60° naik sekitar tiga kali lebih tinggi dan bertahan di udara sekitar 1,7 kali lebih lama."
+---
+
+## Masalahnya
+
+Lemparkan sebuah bola dari tanah datar dengan laju tertentu. Mungkinkah
+dua sudut lontar yang berbeda menempatkannya di titik jatuh yang sama?
+Buatlah prediksi sebelum membuka penggeser. Jika mungkin, apakah kedua
+lintasan juga mencapai tinggi maksimum yang sama dan berlangsung selama
+waktu yang sama, atau bagian gerak itu berbeda? Lalu bandingkan lontaran
+pada $30°$ dan $60°$ dengan laju tetap $20\,\mathrm{m/s}$. Anggap tanah
+datar, ketinggian lontar dan ketinggian jatuh sama, dan tidak ada
+hambatan udara.
+
+## Gagasannya
+
+Mulailah dari apa yang berubah ketika lontaran dimiringkan. Lemparan yang
+landai mengirim bola ke depan dengan cepat tetapi hanya membuatnya
+bertahan sebentar di udara. Lemparan yang curam memberinya laju maju yang
+lebih kecil tetapi membuatnya bertahan lebih lama di udara. Jangkauan
+adalah laju maju dikalikan waktu di udara. Untuk dua sudut komplementer
+(sudut yang jumlahnya 90 derajat), pertambahan waktu persis mengimbangi
+penurunan laju maju, sehingga jarak horizontalnya sama.
+
+Jangkauan yang sama tidak berarti lintasan yang sama. Lemparan yang lebih
+curam mencapai titik yang lebih tinggi dan bertahan lebih lama di udara,
+meskipun mendarat pada jarak yang sama. Inilah mengapa lintasannya
+penting ketika soal menanyakan ketinggian atau waktu terbang, bukan hanya
+titik jatuhnya.
+
+Geser penggeser sudut ke bawah dan ke atas $45°$. Penanda jangkauan
+berimpit untuk pasangan komplementer, tetapi *bentuk* lintasannya
+berbeda. Busur yang rendah dan landai serta busur yang tinggi dan curam
+mencapai titik yang sama lewat jalan yang sangat berbeda.
+
+<Interactive />
+
+<Solution>
+
+## Bukti lengkap
+
+**Pengaturan.** Laju lontar $v_0$, sudut lontar $\theta$, tanpa hambatan
+udara, tanah datar. Di sini $g$ adalah besar percepatan gravitasi. Posisi
+horizontal $x$ dan ketinggian $y$ pada waktu $t$ adalah:
+
+$$x(t) = v_0 \cos\theta \cdot t, \qquad y(t) = v_0 \sin\theta \cdot t - \tfrac{1}{2} g t^2$$
+
+**Waktu terbang.** Proyektil mendarat ketika $y(t) = 0$ untuk $t > 0$
+(solusi $t = 0$ adalah saat peluncuran itu sendiri):
+
+$$t = 0 \quad\text{atau}\quad t = \frac{2 v_0 \sin\theta}{g}$$
+
+sehingga waktu terbang yang tidak nol adalah $T = \dfrac{2 v_0 \sin\theta}{g}$.
+
+**Jangkauan.** Substitusikan $T$ ke dalam $x(t)$:
+
+$$R(\theta) = v_0 \cos\theta \cdot T = \frac{2 v_0^2 \sin\theta\cos\theta}{g} = \frac{v_0^2 \sin(2\theta)}{g}$$
+
+dengan memakai identitas sudut ganda $2\sin\theta\cos\theta = \sin(2\theta)$.
+
+**Simetri.** Bandingkan $R(\theta)$ dan $R(90° - \theta)$:
+
+$$R(90° - \theta) = \frac{v_0^2 \sin\big(2(90° - \theta)\big)}{g} = \frac{v_0^2 \sin(180° - 2\theta)}{g}$$
+
+dan karena $\sin(180° - x) = \sin(x)$ untuk sembarang $x$:
+
+$$\sin(180° - 2\theta) = \sin(2\theta) \implies R(90° - \theta) = R(\theta) \qquad \blacksquare$$
+
+**Di mana ini gagal dalam praktik.** Kesalahan yang menjadi kategori
+editorial ini, yaitu menganggap jangkauan yang sama berarti lintasan yang
+sama, muncul setiap kali sebuah soal menanyakan *gerakannya sendiri*
+(tinggi maksimum, waktu terbang, laju vertikal saat menumbuk) dan bukan
+hanya tempat mendaratnya. Besaran-besaran itu tidak simetris terhadap
+$\theta \leftrightarrow 90° - \theta$: tinggi maksimum sebanding dengan
+$\sin^2\theta$, yang berbeda untuk sudut komplementer kecuali
+$\theta = 45°$. Kotak simulasi di atas menampilkan seluruh busurnya, bukan
+hanya titik akhirnya, sehingga kamu bisa melihatnya.
+
+</Solution>

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Link } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo-metadata";
-import { getAllEditorials, getAllMaterials } from "@/lib/content";
+import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial } from "@/lib/content";
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
@@ -35,8 +35,8 @@ export default async function MaterialsIndexPage({
   setRequestLocale(locale);
   const t = await getTranslations("materials");
   const ts = await getTranslations("syllabus");
-  const materials = getAllMaterials();
-  const editorials = getAllEditorials();
+  const materials = getAllMaterials().map((material) => localizeMaterial(material, locale));
+  const editorials = getAllEditorials().map((editorial) => localizeEditorial(editorial, locale));
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>

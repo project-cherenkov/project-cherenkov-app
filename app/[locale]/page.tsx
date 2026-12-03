@@ -5,7 +5,7 @@ import { Link } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
 import { EditorialCard } from "@/components/site/editorial-card";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getRecentEditorials } from "@/lib/content";
+import { getRecentEditorials, localizeEditorial } from "@/lib/content";
 import { getHomeVizCandidates } from "@/lib/home-viz-candidates";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
@@ -40,7 +40,7 @@ export default async function HomePage({
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const tSite = await getTranslations("site");
-  const recent = getRecentEditorials();
+  const recent = getRecentEditorials().map((editorial) => localizeEditorial(editorial, locale));
   const vizCandidates = getHomeVizCandidates(locale);
 
   return (

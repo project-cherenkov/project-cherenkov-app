@@ -103,6 +103,8 @@ Run `pnpm generate` to validate frontmatter and `pnpm test` to check that every 
 
 An editorial or material is written in one language, set by the optional `language` field (`en` by default). To translate it, add a file next to it named `<slug>.id.mdx` (or `.en.mdx`) holding only the translated `title`, `hook` (`summary` for a material) and body. Readers in that language get the translation; everyone else sees the original with a notice. You never switch the notice off by hand: it appears only while the translation is missing.
 
+Two more pieces of reader-facing text live in the original's frontmatter, so a translation carries its own copy of them. `vizDescription` (editorials) is the visualization's one-sentence caption. `vizNotes` is the list of step notes of a `graph-array-stepper`, one entry per step in the same order, with an empty string for a step that has no note. A translation must supply each of these that the original has, and `pnpm test` checks it, so that a translated page never mixes the two languages.
+
 ## Editing in the browser
 
 You can also write and edit content in the browser. See [Editing with Keystatic](/docs/editing-with-keystatic).

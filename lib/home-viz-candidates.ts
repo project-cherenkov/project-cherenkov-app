@@ -6,6 +6,7 @@ import {
   type Subject,
 } from "@/lib/content";
 import { isHomeVizKey } from "@/lib/home-viz-picks";
+import { resolveEditorialViz, resolveMaterialViz } from "@/lib/viz-text";
 
 // What the home hero can show: every published editorial or material that has
 // a visualization. Built on the server and passed to the client picker as
@@ -19,7 +20,7 @@ export interface HomeVizCandidate {
   /** In the page's language when the content has a translation, else the original's. */
   title: string;
   titleLang: string;
-  /** The authored description or summary, in its original language. */
+  /** The description or summary, in `descriptionLang` (the translation's language when it has one). */
   description?: string;
   descriptionLang: string;
   vizConfig: ReturnType<typeof getAllEditorials>[number]["vizConfig"];
@@ -30,6 +31,7 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
     .filter((editorial) => editorial.vizConfig.discriminant !== "none")
     .map((editorial) => {
       const { text } = resolveEditorialText(editorial, locale);
+      const viz = resolveEditorialViz(editorial, text);
       return {
         key: `${editorial.subject}/${editorial.slug}`,
         kind: "editorial",
@@ -37,9 +39,9 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
         slug: editorial.slug,
         title: text.title,
         titleLang: text.locale,
-        description: editorial.vizDescription,
-        descriptionLang: editorial.language,
-        vizConfig: editorial.vizConfig,
+        description: viz.description,
+        descriptionLang: viz.lang,
+        vizConfig: viz.config,
       };
     });
 
@@ -47,6 +49,7 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
     .filter((material) => material.vizConfig.discriminant !== "none")
     .map((material) => {
       const { text } = resolveMaterialText(material, locale);
+      const viz = resolveMaterialViz(material, text);
       return {
         key: `${material.subject}/${material.slug}`,
         kind: "material",
@@ -54,9 +57,9 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
         slug: material.slug,
         title: text.title,
         titleLang: text.locale,
-        description: material.summary,
-        descriptionLang: material.language,
-        vizConfig: material.vizConfig,
+        description: viz.description,
+        descriptionLang: viz.lang,
+        vizConfig: viz.config,
       };
     });
 

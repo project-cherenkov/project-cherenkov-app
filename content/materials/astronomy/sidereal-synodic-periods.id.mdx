@@ -1,0 +1,123 @@
+---
+title: "Periode Sideris dan Sinodis"
+summary: "Bedakan periode yang diukur terhadap acuan langit yang jauh dari periode yang diukur terhadap acuan yang bergerak, turunkan hubungan keduanya, dan hitung waktu berulangnya konfigurasi planet."
+---
+
+## Apa yang diukur
+
+Jupiter mencapai oposisi, tampak berlawanan arah dengan Matahari di
+langit Bumi, kira-kira setiap 399 hari. Padahal satu kali mengorbit
+memerlukan hampir 11,9 tahun Bumi. Apa yang menentukan selang berulang
+yang jauh lebih singkat ini?
+
+*Periode sideris* adalah waktu yang diperlukan sebuah benda untuk
+menyelesaikan satu rotasi atau revolusi relatif terhadap acuan langit
+yang jauh. Periode ini menggambarkan gerak benda itu sendiri terhadap
+latar langit. *Periode sinodis* adalah waktu antara dua kali kembalinya
+konfigurasi relatif yang sama, dilihat dari sebuah benda atau arah
+acuan yang dipilih. Periode ini bergantung pada gerak kedua benda yang
+terlibat.
+
+Kedua periode ini menjawab pertanyaan yang berbeda. Periode sideris
+bertanya kapan sebuah benda kembali ke orientasi yang sama relatif
+terhadap langit yang jauh. Periode sinodis bertanya kapan geometri di
+antara benda-benda yang bergerak itu berulang. Misalnya, selang antara
+dua oposisi berturut-turut sebuah planet adalah periode sinodisnya
+relatif terhadap Bumi. Untuk rotasi Bumi, pengulangan terhadap Matahari
+yang bersesuaian adalah hari Matahari rata-rata.
+
+## Hasil utama
+
+Untuk dua planet, misalkan $P_1$ dan $P_2$ adalah periode orbit sideris
+rata-ratanya, dengan $P_1<P_2$ sehingga benda 1 adalah planet dalam.
+Kecepatan sudut rata-ratanya adalah $2\pi/P_1$ dan $2\pi/P_2$. Planet
+dalam menyusul satu revolusi penuh terhadap planet luar selama satu
+periode sinodis $S$. Pakai satuan waktu yang sama untuk semua periode,
+biasanya hari. Perpindahan sudut relatif selama $S$ adalah satu putaran
+penuh:
+
+$$
+\left(\frac{2\pi}{P_1}-\frac{2\pi}{P_2}\right)S=2\pi.
+$$
+
+Membagi dengan $2\pi S$ memberikan
+
+$$
+\boxed{\frac{1}{S}=\frac{1}{P_1}-\frac{1}{P_2}}.
+$$
+
+Untuk urutan sembarang, pakai besar kecepatan sudut relatifnya:
+
+$$
+S=\frac{1}{\left|1/P_1-1/P_2\right|}.
+$$
+
+Gagasan yang sama berlaku untuk rotasi planet relatif terhadap Matahari.
+Untuk planet yang berotasi prograd, misalkan $\tau_*$ adalah periode
+rotasi siderisnya, $P$ periode orbitnya, dan $\tau$ hari Matahari
+rata-ratanya, semuanya diukur dalam hari. Ketiganya memenuhi
+
+$$
+\frac{1}{\tau}=\frac{1}{\tau_*}-\frac{1}{P}.
+$$
+
+Untuk rotasi retrograd, kecepatan sudut relatifnya justru dijumlahkan:
+
+$$
+\frac{1}{\tau}=\frac{1}{\tau_*}+\frac{1}{P}.
+$$
+
+Bumi memperlihatkan perbedaannya. Hari siderisnya sekitar 23 jam,
+56 menit, dan 4 detik, sedangkan hari Matahari rata-ratanya 24 jam. Bumi
+maju di sepanjang orbitnya sambil berputar, sehingga ia harus berputar
+sedikit lebih dari 360 derajat relatif terhadap bintang sebelum Matahari
+kembali ke meridian yang sama. Hari Matahari semu yang sebenarnya
+berubah-ubah sedikit; 24 jam merujuk pada hari Matahari rata-rata.
+
+Dalam visualisasi, bandingkan Bumi dan Jupiter. Ubah salah satu periode
+siderisnya, lalu perhatikan sudut relatif kembali ke nilai awalnya.
+Prinsip kecepatan sudut relatif yang sama berlaku untuk rotasi planet
+dan Matahari; editorial [Mengapa hari sideris lebih pendek daripada hari Matahari rata-rata](/editorials/astronomy/why-a-sidereal-day-is-shorter)
+menelaah kasus itu untuk Bumi.
+
+<Interactive />
+
+## Contoh terkerjakan
+
+Hitung selang antara oposisi Jupiter yang berturut-turut, memakai
+periode orbit sideris Bumi $P_E=365{,}2564\,\mathrm{d}$ dan periode orbit
+sideris Jupiter $P_J=4330{,}6\,\mathrm{d}$. Karena Bumi adalah planet
+dalam,
+
+$$
+\begin{aligned}
+\frac{1}{S}
+&=\frac{1}{365{,}2564}-\frac{1}{4330{,}6},\\
+S&\approx 398{,}901\,\mathrm{d}.
+\end{aligned}
+$$
+
+Periode sinodisnya karenanya sekitar $398{,}9$ hari. Ini lebih pendek
+daripada periode orbit sideris Jupiter karena Bumi mengelilingi Matahari
+searah dan lama-kelamaan menyusul bujur orbit Jupiter.
+
+## Jebakan umum
+
+- Memakai periode orbit sideris sebuah planet ketika soal menanyakan
+  selang antara oposisi atau konjungsi yang berulang.
+- Lupa bahwa periode sinodis bergantung pada kecepatan sudut relatif,
+  bukan pada kecepatan sudut salah satu benda saja.
+- Mengurangkan kebalikan periode tanpa memeriksa benda mana yang bergerak
+  lebih cepat, atau tidak memakai nilai mutlak ketika urutannya tidak
+  ditentukan.
+- Menganggap setiap hari Matahari semu tepat 24 jam. Hari jam 24 jam
+  adalah hari Matahari rata-rata.
+- Mengacaukan periode rotasi sideris Bumi dengan periode orbit siderisnya
+  mengelilingi Matahari. Yang pertama adalah rotasi skala hari; yang
+  kedua adalah revolusi skala tahun.
+
+## Bacaan lanjutan
+
+Karttunen dkk., *Fundamental Astronomy*, edisi ke-6, Bagian 2.13,
+hlm. 34–36; Bagian 7.2, hlm. 143–145; Contoh 7.1, hlm. 175–176; Tabel
+C.4 dan C.11, hlm. 479 dan 482.

@@ -16,6 +16,8 @@ export interface PersonalContactLink {
 export interface TeamMember {
   name: string;
   role?: string;
+  /** The role in Indonesian; optional, the English role is shown when it is blank. */
+  roleId?: string;
   bioEn: string;
   bioId: string;
   photoUrl: string | null;
@@ -26,6 +28,8 @@ export interface TeamMember {
 export interface ProfessionalContact {
   email: string;
   label?: string;
+  /** The label in Indonesian; optional, the English label is shown when it is blank. */
+  labelId?: string;
 }
 
 export interface TeamData {
@@ -49,6 +53,18 @@ export function resolveMemberBio(
   return primary || member.bioEn || member.bioId || "";
 }
 
+// A short text that exists in English and, optionally, in Indonesian (a role,
+// a contact label). Falls back to whichever is filled in, like the bio above,
+// so a member is never shown without a role because one language is blank.
+export function resolveTeamText(
+  locale: string,
+  english: string | undefined,
+  indonesian: string | undefined,
+): string | undefined {
+  const primary = locale === "id" ? indonesian : english;
+  return primary || english || indonesian || undefined;
+}
+
 export async function getTeam(): Promise<TeamData> {
   const team = await reader.singletons.team.read();
   if (!team) {
@@ -60,6 +76,7 @@ export async function getTeam(): Promise<TeamData> {
       ? {
           email: team.professionalContact.email,
           label: team.professionalContact.label || undefined,
+          labelId: (team.professionalContact as { labelId?: string }).labelId || undefined,
         }
       : undefined;
 
@@ -88,6 +105,7 @@ export async function getTeam(): Promise<TeamData> {
     return {
       name: m.name,
       role: m.role || undefined,
+      roleId: (m as { roleId?: string }).roleId || undefined,
       bioEn: m.bioEn || "",
       bioId: m.bioId || "",
       photoUrl: m.photoUrl || null,

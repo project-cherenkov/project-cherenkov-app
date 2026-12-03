@@ -1,0 +1,41 @@
+---
+title: "Berkontribusi dan melaporkan masalah"
+description: "Cara melaporkan bug atau kesalahan isi, mengusulkan perbaikan, atau menyumbang kode dan tulisan untuk Project Cherenkov."
+section: contributing
+order: 40
+updatedAt: "2026-10-11"
+---
+
+Project Cherenkov dibangun secara terbuka dan berlisensi MIT. Setiap editorial adalah berkas yang dilacak git, sehingga riwayat setiap perubahan bersifat publik.
+
+## Melaporkan masalah
+
+- Untuk kesalahan pada editorial, materi, atau silabus, buka isu di GitHub atau kirim email ke proyek ini, dengan menyebutkan halaman mana dan apa yang salah.
+- Untuk visualisasi yang tidak berperilaku semestinya, sertakan alamat halaman, peramban dan perangkatmu, serta apa yang kamu lakukan sesaat sebelumnya.
+- Untuk masalah aksesibilitas, beri tahu kami apa yang kamu pakai (pembaca layar, hanya papan ketik, zoom, perangkat sakelar) dan apa yang menghalangi. Laporan aksesibilitas diperlakukan sebagai bug.
+
+Alamat kontak proyek dan tautan repositori ada di kaki situs dan di halaman Tentang.
+
+## Berkontribusi
+
+- Menulis: baca [Menulis sebuah editorial](/docs/writing-editorials) dan buka pull request dengan berkas `.mdx` baru.
+- Menerjemahkan: string antarmuka berada di `messages/en/` dan `messages/id/`, satu berkas JSON per area fitur dengan nama berkas dan kunci yang sama di keduanya. Halaman dokumentasi berada di `content/docs/<locale>/`. Untuk menerjemahkannya, tambahkan berkas dengan nama yang sama di bawah `content/docs/id/`.
+- Kode: tumpukan teknologinya Next.js, TypeScript, dan Tailwind. Jalankan `pnpm install`, lalu `pnpm dev`. Jalankan `pnpm lint`, `pnpm typecheck`, dan `pnpm test` sebelum membuka pull request.
+
+## Pertanyaan yang sering diajukan
+
+### Apakah saya perlu akun untuk membaca editorial?
+
+Tidak. Membaca, silabus, materi, dan visualisasi tidak pernah memerlukan akun.
+
+### Mengapa setiap editorial punya visualisasi?
+
+Visualisasi adalah cara gagasan itu dijelajahi. Editorial tanpa visualisasi yang berfungsi dianggap sebagai kesalahan isi dan ditandai di halamannya.
+
+### Mengapa prinsip dan jenis kesalahan berupa teks bebas?
+
+Kosakatanya masih menetap, dan mengetatkannya terlalu dini akan memaksa editorial masuk ke kategori yang belum cocok.
+
+### Di mana dokumentasi pengembang?
+
+Variabel lingkungan, catatan penerapan, dan dokumen arsitektur ada di folder `docs/` pada repositori di GitHub. Dokumen-dokumen itu tidak diterbitkan di situs.

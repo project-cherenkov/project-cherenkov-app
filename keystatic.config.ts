@@ -876,6 +876,10 @@ export default config({
             label: "Label",
             description: "Optional label, e.g. 'General & press inquiries'.",
           }),
+          labelId: fields.text({
+            label: "Label (Indonesian)",
+            description: "Optional. Shown on the Indonesian site; the English label is used when this is blank.",
+          }),
         }),
         members: fields.array(
           fields.object({
@@ -883,6 +887,10 @@ export default config({
             role: fields.text({
               label: "Role",
               description: "e.g. Founder, Astronomy",
+            }),
+            roleId: fields.text({
+              label: "Role (Indonesian)",
+              description: "Optional. Shown on the Indonesian site; the English role is used when this is blank.",
             }),
             bioEn: fields.text({ label: "Bio (English)", multiline: true }),
             bioId: fields.text({ label: "Bio (Indonesian)", multiline: true }),

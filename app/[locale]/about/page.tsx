@@ -3,7 +3,7 @@ import { MemberPhoto } from "@/components/site/member-photo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Link } from "@/i18n/routing";
-import { getTeam, resolveMemberBio } from "@/lib/team";
+import { getTeam, resolveMemberBio, resolveTeamText } from "@/lib/team";
 import { pageMetadata } from "@/lib/seo-metadata";
 
 export async function generateMetadata({
@@ -82,9 +82,9 @@ export default async function AboutPage({
                 />
                 <div className="min-w-0 self-center sm:self-end">
                   <p className="font-semibold text-foreground">{member.name}</p>
-                  {member.role && (
+                  {resolveTeamText(locale, member.role, member.roleId) && (
                     <p className="label-caps text-muted-foreground">
-                      {member.role}
+                      {resolveTeamText(locale, member.role, member.roleId)}
                     </p>
                   )}
                 </div>
@@ -129,8 +129,10 @@ export default async function AboutPage({
       <h2 className="heading-section mt-10">{t("contactHeading")}</h2>
       {professionalContact?.email ? (
         <div className="mt-2">
-          {professionalContact.label ? (
-            <p className="text-foreground/80">{professionalContact.label}</p>
+          {resolveTeamText(locale, professionalContact.label, professionalContact.labelId) ? (
+            <p className="text-foreground/80">
+              {resolveTeamText(locale, professionalContact.label, professionalContact.labelId)}
+            </p>
           ) : null}
           <a
             href={`mailto:${professionalContact.email}`}

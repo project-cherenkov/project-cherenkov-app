@@ -1,0 +1,38 @@
+---
+title: "Pembangun adegan"
+description: "Bangun visualisasi interaktif tanpa menulis kode: adegan tersusun dari bentuk dan penggeser, atau adegan terprogram dari blok."
+section: contributing
+order: 30
+updatedAt: "2026-10-11"
+---
+
+Pembangun adegan memungkinkanmu membuat visualisasi secara visual, tanpa menulis frontmatter dengan tangan. Ia berada di `/keystatic/scene-builder` dan hanya terbuka bagi penyunting. Pilih Engine di bagian atas.
+
+## Adegan tersusun
+
+Adegan tersusun dirakit dari pustaka elemen yang bisa dipakai ulang:
+
+| Elemen | Apa yang digambar |
+| --- | --- |
+| Lingkaran, persegi panjang | Bentuk berisi. |
+| Garis, panah | Garis di antara dua titik, dengan kepala panah bila diinginkan. |
+| Label teks | Teks tampilan biasa. |
+| Kurva | Kurva linear, kuadratik, dan sinus, atau poligaris melalui 2 sampai 4 titik. |
+| Penanda penggeser | Penanda yang dimaksudkan untuk digerakkan oleh penggeser. |
+| Larik dengan penunjuk | Larik kecil dengan penunjuk bernama dan sel yang disorot. |
+
+Kamu bisa menambahkan hingga 12 elemen, mengikat penggeser atau sakelar ke parameter sebuah elemen, dan menambahkan hingga 20 langkah. Setiap langkah punya catatan opsional (Markdown dan matematika didukung) dan hanya mendaftar parameter yang berubah.
+
+## Adegan terprogram
+
+Adegan terprogram adalah program kecil yang dibangun dari blok. Ia bisa memakai variabel, perbandingan, percabangan, dan perulangan terbatas, membaca waktu yang berlalu atau nilai penggeser, dan menghasilkan elemen yang sama dengan yang dipakai adegan tersusun.
+
+Program berjalan di dalam kotak pasir. Ia tidak bisa menjalankan kode sembarang, perulangannya dibatasi, dan setiap bingkai punya anggaran kerja tetap. Jika program melampaui anggaran, bingkai terakhir yang selesai tetap tampil di layar disertai pemberitahuan.
+
+## Memulai visualisasi baru
+
+Pakai tombol "+ New visualization" di layar Keystatic mana pun. Tombol itu menanyakan bidang, slug, judul, dan mesin, membuat editorial draf yang ditandai dengan jelas, dan membuka pembangun padanya. Draf itu perlu diselesaikan sebelum diterbitkan.
+
+## Menyimpan
+
+"Save to editorial" hanya menulis ulang pengaturan visualisasi editorial dan tidak menyentuh teks serta bidang lainnya. Dalam mode GitHub, ia membuat commit ke cabang baru dan tidak membukakan pull request untukmu. Penyimpanan pertama dalam mode GitHub memerlukan otorisasi GitHub satu kali. Jika kamu melihat "GitHub authorization required", ikuti langkah di `docs/engineering/scene-builder-github-auth.md` pada repositori.
