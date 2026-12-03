@@ -34,6 +34,9 @@
     {
       "name": "Sofwan",
       "role": "Informatics Content Editor",
+      "roleId": "Editor Konten Informatika",
+      "bioEn": "I am a Grade 11 student preparing for OSN Informatics through competitive programming with C++.\n\nMy objective is simple: sharpen my algorithmic thinking, strengthen my computer science fundamentals, and learn how reliable software systems are built.\n\n```\nUnderstand.\nDesign.\nTest.\nImplement.\n```",
+      "personalContact": "sofwanthoriqn10@gmail.com",
       "personalContacts": [
         {
           "label": "GitHub",
@@ -45,6 +48,10 @@
     {
       "name": "Syafiq",
       "role": "Frontend Designer",
+      "roleId": "Desainer Frontend",
+      "bioEn": "mbantul",
+      "bioId": "mbantul",
+      "personalContact": "akunke2syafiqfirdaus@gmail.com",
       "personalContacts": [
         {
           "label": "GitHub",
