@@ -281,7 +281,7 @@ export function articleJsonLd(input: {
   path: string;
   headline: string;
   description: string;
-  author: string;
+  author: string | string[];
   publishedAt: string;
   modifiedAt?: string;
   keywords?: string[];
@@ -297,6 +297,11 @@ export function articleJsonLd(input: {
   authorType?: "Person" | "Organization";
 }): JsonLdObject {
   const url = localizedUrl(input.locale, input.path);
+  const authors = (Array.isArray(input.author) ? input.author : [input.author]).map((name) => ({
+    "@type": input.authorType ?? "Person",
+    name,
+    ...(input.authorUrl ? { url: input.authorUrl } : {}),
+  }));
   return {
     "@context": "https://schema.org",
     "@type": input.type ?? "Article",
@@ -310,11 +315,7 @@ export function articleJsonLd(input: {
     datePublished: input.publishedAt,
     dateModified: input.modifiedAt ?? input.publishedAt,
     ...(input.image ? { image: [input.image] } : {}),
-    author: {
-      "@type": input.authorType ?? "Person",
-      name: input.author,
-      ...(input.authorUrl ? { url: input.authorUrl } : {}),
-    },
+    author: authors.length === 1 ? authors[0] : authors,
     publisher: { "@id": ORGANIZATION_ID, "@type": "Organization", name: input.siteName },
     ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(", ") } : {}),
     ...(input.section ? { articleSection: input.section } : {}),
@@ -332,12 +333,12 @@ export function articleJsonLd(input: {
  */
 export function isIndexableEditorial(editorial: {
   tags: readonly string[];
-  author: string;
+  authors: readonly string[];
   status?: string;
 }): boolean {
   return (
     editorial.status !== "draft" &&
     !editorial.tags.includes("fixture") &&
-    !/^PLACEHOLDER\b/i.test(editorial.author.trim())
+    !editorial.authors.some((author) => /^PLACEHOLDER\b/i.test(author.trim()))
   );
 }

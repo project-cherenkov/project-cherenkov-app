@@ -1,0 +1,9 @@
+{
+  "pdfExport": {
+    "download": "Unduh PDF",
+    "preparing": "Menyiapkan PDF…",
+    "hint": "Membuka jendela cetak peramban: pilih “Simpan sebagai PDF” sebagai tujuannya. Visualisasi disimpan sebagaimana tampilannya saat ini.",
+    "source": "Sumber: {url}",
+    "staticNote": "Visualisasi pada PDF ini adalah gambar diam dari tampilannya saat PDF dibuat. Buka halaman sumber untuk menggeser penggeser dan memutarnya."
+  }
+}

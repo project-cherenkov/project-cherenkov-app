@@ -8,7 +8,11 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("#content", () => {
   const read = (name: string) =>
     JSON.parse(readFileSync(path.resolve(process.cwd(), ".velite", name), "utf8"));
-  return { editorials: read("editorials.json"), materials: read("materials.json") };
+  return {
+    editorials: read("editorials.json"),
+    materials: read("materials.json"),
+    visualizations: read("visualizations.json"),
+  };
 });
 
 import {
@@ -56,12 +60,12 @@ describe("published / draft visibility", () => {
   });
 
   it("a draft editorial is never indexable, whatever its author", () => {
-    expect(isIndexableEditorial({ tags: [], author: "Renee", status: "draft" })).toBe(false);
-    expect(isIndexableEditorial({ tags: [], author: "Renee", status: "published" })).toBe(true);
+    expect(isIndexableEditorial({ tags: [], authors: ["Renee"], status: "draft" })).toBe(false);
+    expect(isIndexableEditorial({ tags: [], authors: ["Renee"], status: "published" })).toBe(true);
   });
 
-  it("the binary search editorial is authored by A6cenna", () => {
+  it("the binary search editorial is authored by Sofwan", () => {
     const editorial = getAllEditorials().find((e) => e.slug === "binary-search-on-answer");
-    expect(editorial?.author).toBe("A6cenna");
+    expect(editorial?.authors).toEqual(["Sofwan"]);
   });
 });

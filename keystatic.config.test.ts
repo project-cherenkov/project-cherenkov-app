@@ -1,3 +1,7 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import matter from "gray-matter";
 import { describe, expect, it } from "vitest";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "./keystatic.config";
@@ -181,5 +185,50 @@ describe("keystatic.config — quiz questions round-trip against real content", 
       expect(schema.questionType.defaultValue()).toBe("single_choice");
       expect(Object.keys(schema)).toEqual(expect.arrayContaining(["choices", "statements", "numericAnswer", "author", "source"]));
     }
+  });
+});
+
+// A page that points at a library visualization — `vizConfig: { discriminant:
+// library, value: { slug } }` — must open in Keystatic's own form, for an
+// editorial and for a material (materials gain a scene authoring path this
+// way). Built from a real file's frontmatter in a temp project, so the real
+// content folder is not touched.
+describe("keystatic.config — library visualization reference", () => {
+  function readerFor(kind: "editorials" | "materials", subject: string, realFile: string, slug: string) {
+    const root = mkdtempSync(join(tmpdir(), "keystatic-lib-"));
+    const dir = join(root, "content", kind, subject);
+    mkdirSync(dir, { recursive: true });
+    const real = matter(readFileSync(join(process.cwd(), "content", kind, subject, realFile), "utf8"));
+    const data = { ...real.data, vizConfig: { discriminant: "library", value: { slug: "two-circles" } } };
+    writeFileSync(join(dir, `${slug}.mdx`), matter.stringify(real.content, data));
+    return { root, reader: createReader(root, keystaticConfig) };
+  }
+
+  it("reads an editorial whose vizConfig is a library reference", async () => {
+    const { root, reader: r } = readerFor("editorials", "informatics", "binary-search-on-answer.mdx", "uses-library");
+    try {
+      const entry = await r.collections.informaticsEditorials.readOrThrow("uses-library");
+      expect(entry.vizConfig.discriminant).toBe("library");
+      expect((entry.vizConfig.value as { slug: string }).slug).toBe("two-circles");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("reads a material whose vizConfig is a library reference", async () => {
+    const { root, reader: r } = readerFor("materials", "informatics", "binary-search.mdx", "uses-library");
+    try {
+      const entry = await r.collections.informaticsMaterials.readOrThrow("uses-library");
+      expect(entry.vizConfig.discriminant).toBe("library");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("offers \"Library visualization\" among the engine choices", () => {
+    const field = keystaticConfig.collections!.informaticsEditorials.schema.vizConfig as unknown as {
+      discriminant: { options: { value: string; label: string }[] };
+    };
+    expect(field.discriminant.options).toContainEqual({ label: "Library visualization", value: "library" });
   });
 });

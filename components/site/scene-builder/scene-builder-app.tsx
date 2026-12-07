@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ComposedScene } from "@/components/viz/composed-scene";
 import { isComposedSceneConfig } from "@/components/viz/composed-scene/types";
@@ -9,6 +9,7 @@ import { ProgrammableScene } from "@/components/viz/programmable-scene";
 import { isProgrammableSceneConfig } from "@/components/viz/programmable-scene/types";
 import type { ProgramNode } from "@/components/viz/programmable-scene/types";
 import { isKnownSubject, SUBJECTS } from "@/lib/subjects";
+import { isValidVizSlug, isValidVizTitle } from "@/lib/viz-library-slug";
 import { buildGithubAuthorizeUrl, isGithubAuthRequiredError } from "@/lib/scene-builder-oauth-client";
 import {
   addControl,
@@ -16,6 +17,7 @@ import {
   addStep,
   clearStepOverrideElement,
   createEmptyDraft,
+  draftFromConfig,
   isAtElementCap,
   isAtStepCap,
   moveStep,
@@ -170,6 +172,121 @@ function EngineSelect({
   );
 }
 
+type SaveTarget = "library" | "editorial";
+
+// Where "Save" writes. "library" (the default for a bare visit) saves a
+// standalone content/visualizations/<slug>.json and involves no editorial at
+// all; "editorial" is the original behavior (write into an existing
+// editorial's vizConfig frontmatter), kept so links that already carry
+// ?subject=&slug= keep working.
+function SaveTargetSelect({
+  target,
+  onChange,
+}: {
+  target: SaveTarget;
+  onChange: (target: SaveTarget) => void;
+}) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-4 text-sm">
+      <span className="label-code text-foreground/75">Save to</span>
+      <label className="flex items-center gap-1.5">
+        <input
+          type="radio"
+          name="scene-builder-target"
+          value="library"
+          checked={target === "library"}
+          onChange={() => onChange("library")}
+        />
+        Visualization library
+      </label>
+      <label className="flex items-center gap-1.5">
+        <input
+          type="radio"
+          name="scene-builder-target"
+          value="editorial"
+          checked={target === "editorial"}
+          onChange={() => onChange("editorial")}
+        />
+        An existing editorial
+      </label>
+    </div>
+  );
+}
+
+function TargetLibraryFields({
+  title,
+  slug,
+  subject,
+  existing,
+  onTitleChange,
+  onSlugChange,
+  onSubjectChange,
+}: {
+  title: string;
+  slug: string;
+  subject: string;
+  /** True when this opened a saved visualization: the slug is its identity and cannot change. */
+  existing: boolean;
+  onTitleChange: (value: string) => void;
+  onSlugChange: (value: string) => void;
+  onSubjectChange: (value: string) => void;
+}) {
+  return (
+    <div className="rounded-md border border-dashed border-border-strong p-3 text-sm">
+      <p className="label-code mb-2 text-foreground/75">Library visualization</p>
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Title</span>
+          <input
+            type="text"
+            placeholder="A short, descriptive title"
+            className="rounded-md border border-border-strong bg-transparent px-2 py-1"
+            value={title}
+            onChange={(e) => onTitleChange(e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Slug</span>
+          <input
+            type="text"
+            placeholder="binary-search-walkthrough"
+            disabled={existing}
+            className="rounded-md border border-border-strong bg-transparent px-2 py-1 disabled:opacity-60"
+            value={slug}
+            onChange={(e) => onSlugChange(e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Subject (optional)</span>
+          <select
+            className="rounded-md border border-border-strong bg-transparent px-2 py-1"
+            value={subject}
+            onChange={(e) => onSubjectChange(e.target.value)}
+          >
+            <option value="">None</option>
+            {SUBJECTS.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {existing
+          ? "Editing a saved visualization — saving replaces it. "
+          : "Saved as its own file; no editorial is created. "}
+        To show it on a page, set that editorial&apos;s or material&apos;s visualization engine to
+        &ldquo;Library visualization&rdquo; and enter this slug.{" "}
+        <Link href="/keystatic/scene-builder/library" className="underline">
+          Browse the library
+        </Link>
+        .
+      </p>
+    </div>
+  );
+}
+
 // The scene builder is reached from a specific editorial's Keystatic entry
 // (A-1: it "carries subject+slug as context"), so subject/slug arrive as
 // query params when available; the inline fields below are the fallback
@@ -179,22 +296,65 @@ export function SceneBuilderApp({
   initialSubject,
   initialSlug,
   initialEngine,
+  initialTarget = "editorial",
+  initialTitle,
+  initialSaved,
 }: {
   initialSubject?: string;
   initialSlug?: string;
   initialEngine?: "composed-scene" | "programmable-scene";
+  // Defaults to "editorial" so the component behaves exactly as before for any
+  // caller that does not pass it; the page passes "library" for a bare visit.
+  initialTarget?: SaveTarget;
+  initialTitle?: string;
+  /** An already-saved library visualization to open for editing. */
+  initialSaved?: { engine: "composed-scene" | "programmable-scene"; config: unknown };
 }) {
   const [subject, setSubject] = useState(
     initialSubject && isKnownSubject(initialSubject) ? initialSubject : "",
   );
   const [slug, setSlug] = useState(initialSlug ?? "");
+  const savedEngine = initialSaved?.engine;
   const [engine, setEngine] = useState<"composed-scene" | "programmable-scene">(
-    initialEngine ?? "composed-scene",
+    savedEngine ?? initialEngine ?? "composed-scene",
   );
-  const [draft, setDraft] = useState<SceneBuilderDraft>(createEmptyDraft());
+  // Opening a saved visualization pre-fills the draft from it. A saved config
+  // that no longer passes its guard (hand-edited, or from an older schema)
+  // falls back to an empty draft rather than crashing the page.
+  const [draft, setDraft] = useState<SceneBuilderDraft>(() =>
+    savedEngine === "composed-scene" && isComposedSceneConfig(initialSaved?.config)
+      ? draftFromConfig(initialSaved.config)
+      : createEmptyDraft(),
+  );
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null);
   const [selectedStepIndex, setSelectedStepIndex] = useState<number | null>(null);
-  const [program, setProgram] = useState<ProgramNode>({ kind: "sequence", body: [] });
+  const [program, setProgram] = useState<ProgramNode>(() =>
+    savedEngine === "programmable-scene" && isProgrammableSceneConfig(initialSaved?.config)
+      ? initialSaved.config.program
+      : { kind: "sequence", body: [] },
+  );
+  const [target, setTarget] = useState<SaveTarget>(initialTarget);
+  const [vizTitle, setVizTitle] = useState(initialTitle ?? "");
+  // The block editor cannot load a saved program into its workspace yet, so
+  // for a saved programmable scene the preview shows the saved program while
+  // the (empty) workspace is separate; building any block replaces it.
+  const savedProgramNotLoadable = savedEngine === "programmable-scene";
+  // BlockEditor reports an EMPTY program the moment it mounts (like any
+  // controlled input reporting its initial value). For a saved program that
+  // would silently overwrite it in state before the author did anything, so
+  // that first empty report is ignored until the author has actually built
+  // something. Stable identity (useCallback) because BlockEditor only ever
+  // registers the onChange it was first given.
+  const programEditedRef = useRef(false);
+  const handleProgramChange = useCallback(
+    (next: ProgramNode) => {
+      const isEmpty = next.kind === "sequence" && next.body.length === 0;
+      if (savedProgramNotLoadable && !programEditedRef.current && isEmpty) return;
+      programEditedRef.current = true;
+      setProgram(next);
+    },
+    [savedProgramNotLoadable],
+  );
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -210,7 +370,10 @@ export function SceneBuilderApp({
   // use (NFR-1) — what's valid to save here is defined by one function,
   // not reimplemented as separate "can I save" UI logic.
   const isValidConfig = isComposedSceneConfig(publishable);
-  const targetReady = isKnownSubject(subject) && slug.trim().length > 0;
+  const targetReady =
+    target === "library"
+      ? isValidVizTitle(vizTitle) && isValidVizSlug(slug.trim())
+      : isKnownSubject(subject) && slug.trim().length > 0;
 
   const programmableConfig = useMemo(
     () => ({ canvas: PROGRAMMABLE_SCENE_CANVAS, program }),
@@ -242,11 +405,27 @@ export function SceneBuilderApp({
     setSaveMessage(null);
     setNeedsGithubAuth(false);
     try {
-      const res = await fetch("/api/scene-builder", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, slug: slug.trim(), vizConfig: configToSave, engine }),
-      });
+      const res =
+        target === "library"
+          ? await fetch("/api/scene-builder/visualizations", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                slug: slug.trim(),
+                title: vizTitle.trim(),
+                engine,
+                config: configToSave,
+                ...(isKnownSubject(subject) ? { subject } : {}),
+                // Replace only when the builder opened a saved visualization;
+                // otherwise the server refuses to overwrite an existing slug.
+                overwrite: initialSaved !== undefined,
+              }),
+            })
+          : await fetch("/api/scene-builder", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ subject, slug: slug.trim(), vizConfig: configToSave, engine }),
+            });
       const data = await res.json();
       if (!res.ok) {
         setSaveStatus("error");
@@ -258,7 +437,9 @@ export function SceneBuilderApp({
       setSaveMessage(
         data.mode === "github"
           ? `Committed to a new branch: ${data.branch}. Open a pull request on GitHub to publish it.`
-          : "Saved to the local content file.",
+          : target === "library"
+            ? `Saved to content/visualizations/${slug.trim()}.json.`
+            : "Saved to the local content file.",
       );
     } catch {
       setSaveStatus("error");
@@ -266,22 +447,52 @@ export function SceneBuilderApp({
     }
   }
 
+  const saveLabel = target === "library" ? "Save to library" : "Save to editorial";
+  const targetHint =
+    target === "library"
+      ? "Give it a title and a valid slug (lowercase words joined by hyphens) above to enable saving."
+      : "Choose a subject and slug above to enable saving.";
+  const targetFields =
+    target === "library" ? (
+      <TargetLibraryFields
+        title={vizTitle}
+        slug={slug}
+        subject={subject}
+        existing={initialSaved !== undefined}
+        onTitleChange={setVizTitle}
+        onSlugChange={setSlug}
+        onSubjectChange={setSubject}
+      />
+    ) : (
+      <TargetEditorialFields
+        subject={subject}
+        slug={slug}
+        onSubjectChange={setSubject}
+        onSlugChange={setSlug}
+      />
+    );
+  const targetSelect = <SaveTargetSelect target={target} onChange={setTarget} />;
+
   if (engine === "programmable-scene") {
     return (
       <div>
+        {targetSelect}
         <EngineSelect engine={engine} onChange={setEngine} />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
           <div className="flex flex-col gap-4">
-            <TargetEditorialFields
-              subject={subject}
-              slug={slug}
-              onSubjectChange={setSubject}
-              onSlugChange={setSlug}
-            />
+            {targetFields}
+
+            {savedProgramNotLoadable && (
+              <p className="rounded-md border border-dashed border-border-strong p-3 text-xs text-muted-foreground">
+                This saved program can&apos;t be loaded into the block editor yet, so the workspace
+                below starts empty. The preview shows the saved program, and saving without
+                touching the blocks keeps it unchanged; adding blocks replaces it.
+              </p>
+            )}
 
             <div className="rounded-md border border-border p-3">
               <p className="label-code mb-2 text-foreground/75">Program</p>
-              <BlockEditor controls={[]} onChange={setProgram} />
+              <BlockEditor controls={[]} onChange={handleProgramChange} />
             </div>
 
             <div className="rounded-md border border-border p-3">
@@ -302,12 +513,10 @@ export function SceneBuilderApp({
                 disabled={!targetReady || !isProgramValid || saveStatus === "saving"}
                 onClick={() => void handleSave()}
               >
-                {saveStatus === "saving" ? "Saving…" : "Save to editorial"}
+                {saveStatus === "saving" ? "Saving…" : saveLabel}
               </Button>
               {!targetReady && (
-                <p className="text-xs text-muted-foreground">
-                  Choose a subject and slug above to enable saving.
-                </p>
+                <p className="text-xs text-muted-foreground">{targetHint}</p>
               )}
               {targetReady && !isProgramValid && (
                 <p className="text-xs text-muted-foreground">
@@ -326,7 +535,7 @@ export function SceneBuilderApp({
             {isProgramValid && (
               <details className="rounded-md border border-border p-3 text-xs">
                 <summary className="label-code cursor-pointer text-foreground/75">
-                  Compiled program (for reference — Save to editorial above writes this for you)
+                  Compiled program (for reference — the Save button above writes this for you)
                 </summary>
                 <pre className="mt-2 overflow-x-auto whitespace-pre-wrap font-mono">
                   {JSON.stringify(program, null, 2)}
@@ -348,6 +557,7 @@ export function SceneBuilderApp({
 
   return (
     <div>
+      {targetSelect}
       <EngineSelect engine={engine} onChange={setEngine} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr_320px]">
         <aside className="flex flex-col gap-6">
@@ -364,12 +574,7 @@ export function SceneBuilderApp({
         </aside>
 
         <div className="flex flex-col gap-4">
-          <TargetEditorialFields
-            subject={subject}
-            slug={slug}
-            onSubjectChange={setSubject}
-            onSlugChange={setSlug}
-          />
+          {targetFields}
 
           <div className="rounded-md border border-border p-3">
             <p className="label-code mb-2 text-foreground/75">Preview</p>
@@ -412,12 +617,10 @@ export function SceneBuilderApp({
               disabled={!targetReady || !isValidConfig || saveStatus === "saving"}
               onClick={() => void handleSave()}
             >
-              {saveStatus === "saving" ? "Saving…" : "Save to editorial"}
+              {saveStatus === "saving" ? "Saving…" : saveLabel}
             </Button>
             {!targetReady && (
-              <p className="text-xs text-muted-foreground">
-                Choose a subject and slug above to enable saving.
-              </p>
+              <p className="text-xs text-muted-foreground">{targetHint}</p>
             )}
             {targetReady && !isValidConfig && (
               <p className="text-xs text-muted-foreground">

@@ -79,7 +79,7 @@ export function TryFirstToggle() {
   const t = useTranslations("editorial");
   const tryFirst = useTryFirst();
   return (
-    <label className="not-prose mb-6 flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">
+    <label className="not-prose mb-6 flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm print:hidden">
       <input
         type="checkbox"
         checked={tryFirst}

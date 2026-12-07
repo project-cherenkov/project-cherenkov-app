@@ -1,4 +1,4 @@
-import { editorialTranslations, materialTranslations, updates, editorials as allEditorials, materials as allMaterials } from "./.velite";
+import { editorialTranslations, materialTranslations, updates, visualizations, editorials as allEditorials, materials as allMaterials } from "./.velite";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
@@ -7,6 +7,9 @@ import { describe, expect, it } from "vitest";
 import { isBlackbodySpectrumComparisonConfig } from "./components/viz/blackbody-spectrum-comparison/types";
 import { isRelativePeriodSandboxConfig } from "./components/viz/relative-period-sandbox/types";
 import { isGraphArrayStepperConfig } from "./components/viz/graph-array-stepper/types";
+import { isComposedSceneConfig } from "./components/viz/composed-scene/types";
+import { isProgrammableSceneConfig } from "./components/viz/programmable-scene/types";
+import { isValidVizSlug } from "./lib/viz-library-slug";
 import { isCelestialSphereExplorerConfig, stagesOf, type CelestialSphereExplorerConfig } from "./components/viz/celestial-sphere-explorer/types";
 import { checkPlacements, findInteractiveTags } from "./lib/interactive-placements";
 import { isSafePracticeUrl } from "./lib/practice-links";
@@ -153,6 +156,44 @@ describe("editorials ↔ visualization integrity", () => {
         expect(isBlackbodySpectrumComparisonConfig(viz.value)).toBe(true);
       });
     }
+  }
+});
+
+// The visualization library (content/visualizations/*.json). Editorials and
+// materials point at an entry by slug; a typo or a deleted file would not fail
+// the Velite build — the page would just show "visualization missing" — so
+// this is the guard, same reasoning as the syllabus-topic checks above.
+describe("visualization library integrity", () => {
+  const slugs = new Set(visualizations.map((v) => v.slug));
+
+  it("every library file has a valid slug", () => {
+    for (const v of visualizations) expect(isValidVizSlug(v.slug), v.slug).toBe(true);
+  });
+
+  for (const v of visualizations) {
+    it(`${v.slug} has a config its engine accepts`, () => {
+      if (v.engine === "composed-scene") expect(isComposedSceneConfig(v.config)).toBe(true);
+      if (v.engine === "programmable-scene") expect(isProgrammableSceneConfig(v.config)).toBe(true);
+      if (v.engine === "graph-array-stepper") expect(isGraphArrayStepperConfig(v.config)).toBe(true);
+      if (v.engine === "relative-period-sandbox") expect(isRelativePeriodSandboxConfig(v.config)).toBe(true);
+      if (v.engine === "blackbody-spectrum-comparison") expect(isBlackbodySpectrumComparisonConfig(v.config)).toBe(true);
+      if (v.engine === "celestial-sphere-explorer") expect(isCelestialSphereExplorerConfig(v.config)).toBe(true);
+    });
+  }
+
+  const referencing = [
+    ...allEditorials.map((e) => ({ kind: "editorial", id: `${e.subject}/${e.slug}`, status: e.status, config: e.vizConfig })),
+    ...allMaterials.map((m) => ({ kind: "material", id: `${m.subject}/${m.slug}`, status: m.status, config: m.vizConfig })),
+  ].filter((item) => item.config.discriminant === "library");
+
+  for (const item of referencing) {
+    it(`${item.kind} ${item.id} references a library visualization that exists`, () => {
+      // Read straight from the value (not via lib/viz-library, which needs the
+      // "#content" alias that this file avoids by importing ./.velite directly).
+      const slug = (item.config.value as { slug?: unknown }).slug;
+      expect(typeof slug, "a library reference needs a string value.slug").toBe("string");
+      expect(slugs.has(slug as string), `no content/visualizations/${slug}.json`).toBe(true);
+    });
   }
 });
 

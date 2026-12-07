@@ -7,8 +7,8 @@
   "members": [
     {
       "name": "Renee",
-      "role": "Lead Developer, Astronomy & Physics Content Editor, Fullstack Engineer",
-      "roleId": "Pengembang Utama, Editor Konten Astronomi & Fisika, Insinyur Fullstack",
+      "role": "Lead Developer, Main Astronomy Content Editor, Fullstack Engineer",
+      "roleId": "Pengembang Utama, Editor Konten Astronomi Utama, Insinyur Fullstack",
       "bioEn": "I am Renee Astraea, an aspiring astrophysicist and independent developer interested in applying computational methods to astronomical research. My interests include astronomical data analysis, scientific software, statistical methods, and the use of programming to investigate physical phenomena.\n\nMy projects explore ways to make scientific information and technology more accessible. For example, Taraka Sutra is an astronomy application that resolves alternative catalogue identifiers to retrieve information across astronomical databases. \n\nBeyond science and software, I write about philosophy, particularly questions concerning the mind, identity, and the foundations of knowledge. My portfolio brings these interests together through project case studies, technical documentation, and independent writing.\n\nThough I am legally known as Raden Bagus Narendra Tsaqiif Aryasuta Maldini, I operate professionally and academically as Renee Astraea.",
       "bioId": "Saya Renee Astraea, seorang calon astrofisikawan dan pengembang independen yang tertarik menerapkan metode komputasi dalam penelitian astronomi. Minat saya meliputi analisis data astronomi, perangkat lunak ilmiah, metode statistik, serta penggunaan pemrograman untuk meneliti fenomena fisika.\n\nProyek-proyek saya mengeksplorasi cara agar informasi ilmiah dan teknologi menjadi lebih mudah diakses. Sebagai contoh, Taraka Sutra adalah aplikasi astronomi yang menyelaraskan pengenal katalog alternatif untuk mengambil informasi dari berbagai basis data astronomi. \n\nDi luar sains dan perangkat lunak, saya juga menulis tentang filsafat, khususnya persoalan yang berkaitan dengan pikiran, identitas, dan fondasi pengetahuan. Portofolio saya menyatukan berbagai minat ini melalui studi kasus proyek, dokumentasi teknis, dan tulisan-tulisan independen.\n\nMeskipun secara hukum dikenal sebagai Raden Bagus Narendra Tsaqiif Aryasuta Maldini, saya berkarya secara profesional maupun akademis dengan nama Renee Astraea.",
       "photoUrl": "https://cvdoq7tn2xg9wrme.public.blob.vercel-storage.com/team/1793719796988-logo.png",
@@ -33,15 +33,20 @@
     },
     {
       "name": "Sofwan",
-      "role": "Informatics Content Editor",
-      "roleId": "Editor Konten Informatika",
-      "bioEn": "I am a Grade 11 student preparing for OSN Informatics through competitive programming with C++.\n\nMy objective is simple: sharpen my algorithmic thinking, strengthen my computer science fundamentals, and learn how reliable software systems are built.\n\n```\nUnderstand.\nDesign.\nTest.\nImplement.\n```",
+      "role": "Main Informatics Content Editor",
+      "roleId": "Editor Konten Informatika Utama",
+      "bioEn": "I am a Grade 12 student preparing for OSN Informatics through competitive programming with C++.\n\nMy objective is simple: sharpen my algorithmic thinking, strengthen my computer science fundamentals, and learn how reliable software systems are built.\n\n```\nUnderstand.\nDesign.\nTest.\nImplement.\n```",
       "personalContact": "sofwanthoriqn10@gmail.com",
       "personalContacts": [
         {
           "label": "GitHub",
           "href": "https://github.com/a6cenna",
           "value": "GitHub"
+        },
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/sof1thoriq/",
+          "value": "Instagram"
         }
       ]
     },
@@ -62,6 +67,26 @@
           "label": "Fishtank",
           "href": "https://yasinesfishtank.my.id/",
           "value": "Fishtank"
+        },
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/syafiqfirdaws/",
+          "value": "Instagram"
+        }
+      ]
+    },
+    {
+      "name": "Rifki",
+      "role": "Main Physics Content Editor",
+      "roleId": "Editor Konten Fisika Utama",
+      "bioEn": "",
+      "bioId": "",
+      "personalContact": "",
+      "personalContacts": [
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/rrf.q2/",
+          "value": "Instagram"
         }
       ]
     },

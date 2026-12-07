@@ -284,3 +284,28 @@ export function toPublishableConfig(draft: SceneBuilderDraft): ComposedSceneConf
   if (draft.steps.length > 0) config.steps = draft.steps;
   return config;
 }
+
+// The inverse of toPublishableConfig: turns a saved ComposedSceneConfig back
+// into an editable draft, so the builder can open an existing library
+// visualization instead of only ever starting from empty. `nextSeq` is
+// restored to one past the highest `el<N>` / `ctrl<N>` already in use (they
+// share one counter, see addElement/addControl), so new ids can never collide
+// with a loaded one.
+export function draftFromConfig(config: ComposedSceneConfig): SceneBuilderDraft {
+  let highest = 0;
+  const ids = [
+    ...config.elements.map((el) => el.id),
+    ...(config.controls ?? []).map((c) => c.id),
+  ];
+  for (const id of ids) {
+    const match = /^(?:el|ctrl)(\d+)$/.exec(id);
+    if (match) highest = Math.max(highest, Number(match[1]));
+  }
+  return {
+    canvas: config.canvas,
+    elements: config.elements,
+    controls: config.controls ?? [],
+    steps: config.steps ?? [],
+    nextSeq: highest + 1,
+  };
+}

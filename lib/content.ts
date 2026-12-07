@@ -11,6 +11,7 @@ import {
 } from "#content";
 
 import { pickVersion, type LanguageVersion } from "@/lib/content-language";
+import { resolveVizConfig } from "@/lib/viz-library";
 
 export type Subject = Editorial["subject"];
 
@@ -117,7 +118,8 @@ function uniqueSorted(values: string[]): string[] {
 // silently render nothing, treat "none" as a flagged content error the UI
 // surfaces instead of hiding.
 export function hasMissingViz(editorial: Editorial): boolean {
-  return editorial.vizConfig.discriminant === "none";
+  // Resolved first, so a library reference that points nowhere counts as missing.
+  return resolveVizConfig(editorial.vizConfig).discriminant === "none";
 }
 
 // --- Materials (topic-by-topic syllabus breakdowns) -------------------------

@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { AdminFloatingLinks } from "./admin-floating-links";
 import { fontVariableClasses } from "@/lib/fonts";
+import { loadMessages } from "@/messages";
 import "../globals.css";
 
 // Wraps every /keystatic/* route — the dashboard and every collection/
@@ -30,14 +32,24 @@ import "../globals.css";
 // locale — see app/[locale]/layout.tsx). It therefore renders <html>/<body>
 // and the same theme provider + fonts the old shared root did. The admin UI
 // is English-only, so lang="en" is accurate here, not a fallback.
-export default function KeystaticSectionLayout({ children }: { children: ReactNode }) {
+export default async function KeystaticSectionLayout({ children }: { children: ReactNode }) {
+  // /keystatic is excluded from next-intl's locale middleware, so nothing
+  // above this layout supplies an intl context. The scene builder's live
+  // preview (ComposedScene / ProgrammableScene / PlaybackControls) calls
+  // useTranslations("viz"); without a provider that throws on first render,
+  // which surfaces as "Application error: a client-side exception" the
+  // moment an element is added. Provide only the `viz` namespace, in
+  // English (the admin UI is English-only).
+  const messages = await loadMessages("en");
   return (
     <html lang="en" suppressHydrationWarning className={fontVariableClasses}>
       <body className="font-sans bg-background text-foreground antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-          <AdminFloatingLinks />
-        </ThemeProvider>
+        <NextIntlClientProvider locale="en" messages={{ viz: messages.viz }}>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            {children}
+            <AdminFloatingLinks />
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

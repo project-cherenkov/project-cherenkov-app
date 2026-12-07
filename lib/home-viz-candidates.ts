@@ -63,5 +63,9 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
       };
     });
 
-  return [...editorials, ...materials].filter((candidate) => isHomeVizKey(candidate.key));
+  // Filtered again AFTER resolution: a library reference passes the checks
+  // above (it is not "none") but resolves to "none" if its target is gone.
+  return [...editorials, ...materials]
+    .filter((candidate) => candidate.vizConfig.discriminant !== "none")
+    .filter((candidate) => isHomeVizKey(candidate.key));
 }

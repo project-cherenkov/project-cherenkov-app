@@ -11,7 +11,9 @@ import { EditorialMDX } from "@/components/editorial-mdx";
 import { EditorialCard } from "@/components/site/editorial-card";
 import { EditorialContents } from "@/components/site/editorial-contents";
 import { chipClasses } from "@/components/ui/chip";
+import { PdfDownloadButton } from "@/components/site/pdf-download-button";
 import { PracticeLinks } from "@/components/site/practice-links";
+import { PrintFooter, PrintHeader } from "@/components/site/print-provenance";
 import { TranslationNotice } from "@/components/site/translation-notice";
 import { UnderstoodButton } from "@/components/understood-button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -81,7 +83,7 @@ export async function generateMetadata({
     article: {
       publishedTime: editorial.publishedAt,
       modifiedTime: editorial.updatedAt ?? editorial.publishedAt,
-      authors: [editorial.author],
+      authors: editorial.authors,
       tags: editorial.tags,
       section: editorial.subject,
     },
@@ -125,8 +127,9 @@ export default async function EditorialPage({
   const tSyllabus = await getTranslations("syllabus");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 xl:grid xl:max-w-[67rem] xl:grid-cols-[minmax(0,48rem)_14rem] xl:justify-center xl:gap-12 xl:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 xl:grid xl:max-w-[67rem] xl:grid-cols-[minmax(0,48rem)_14rem] xl:justify-center xl:gap-12 xl:px-6 print:!block print:!max-w-none print:!p-0">
     <article lang={text.locale} className="min-w-0">
+      <PrintHeader url={localizedUrl(locale, `/archive/${subject}/${slug}`)} />
       {isIndexableEditorial(editorial) && !isFallback && (
         <JsonLd
           data={[
@@ -139,7 +142,7 @@ export default async function EditorialPage({
               path: `/archive/${subject}/${slug}`,
               headline: text.title,
               description: text.hook,
-              author: editorial.author,
+              author: editorial.authors,
               publishedAt: editorial.publishedAt,
               modifiedAt: editorial.updatedAt ?? editorial.publishedAt,
               keywords: editorial.tags,
@@ -152,7 +155,7 @@ export default async function EditorialPage({
           ]}
         />
       )}
-      <Link href="/archive" className="label-code inline-flex min-h-11 items-center hover:text-foreground">
+      <Link href="/archive" className="label-code inline-flex min-h-11 items-center hover:text-foreground print:hidden">
         ← {t("backToArchive")}
       </Link>
 
@@ -219,7 +222,7 @@ export default async function EditorialPage({
         </span>
         <span>
           {t.rich("byAuthorLink", {
-            author: editorial.author,
+            author: editorial.authors[0] ?? "",
             link: (chunks) => (
               <Link
                 href="/about#team"
@@ -232,12 +235,21 @@ export default async function EditorialPage({
         </span>
       </p>
 
-      <EditorialContents bodyId="editorial-body" variant="jump" />
+      <PdfDownloadButton
+        documentTitle={`${text.title} · ${tSite("name")}`}
+        className="mt-4"
+      />
+
+      <div className="print:hidden">
+        <EditorialContents bodyId="editorial-body" variant="jump" />
+      </div>
 
       {/* Progress is only recorded for published pages (the study-session
           action validates against the public list), so draft pages omit it. */}
       {!draft && (
-        <UnderstoodButton kind="editorial" subject={editorial.subject} slug={editorial.slug} />
+        <div className="print:hidden">
+          <UnderstoodButton kind="editorial" subject={editorial.subject} slug={editorial.slug} />
+        </div>
       )}
 
       <div id="editorial-body" className="prose prose-cherenkov mt-8 max-w-none">
@@ -257,15 +269,28 @@ export default async function EditorialPage({
 
       {/* The same control again where reading ends, so nobody scrolls back up. */}
       {!draft && (
-        <UnderstoodButton
-          kind="editorial"
-          subject={editorial.subject}
-          slug={editorial.slug}
-          className="mt-8"
-        />
+        <div className="print:hidden">
+          <UnderstoodButton
+            kind="editorial"
+            subject={editorial.subject}
+            slug={editorial.slug}
+            className="mt-8"
+          />
+        </div>
       )}
 
       <PracticeLinks links={editorial.practiceLinks} />
+
+      <section className="mt-10 grid gap-4 border-t border-border pt-6 sm:grid-cols-2" aria-label={t("creditsHeading")}>
+        <div>
+          <h2 className="label-code text-muted-foreground">{t("authorsLabel")}</h2>
+          <p className="mt-1 text-sm text-foreground">{editorial.authors.join(", ")}</p>
+        </div>
+        <div>
+          <h2 className="label-code text-muted-foreground">{t("coAuthorsLabel")}</h2>
+          <p className="mt-1 text-sm text-foreground">{editorial.coAuthors.length ? editorial.coAuthors.join(", ") : "—"}</p>
+        </div>
+      </section>
 
       <div className="mt-10 flex flex-wrap gap-1.5 border-t border-border pt-6">
         <span className="label-code mr-1">{t("sections.tags")}:</span>
@@ -282,7 +307,7 @@ export default async function EditorialPage({
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mt-10 border-t border-border pt-6">
+        <section aria-labelledby="related-heading" className="mt-10 border-t border-border pt-6 print:hidden">
           <h2 id="related-heading" className="heading-section">
             {t("relatedHeading")}
           </h2>
@@ -293,8 +318,9 @@ export default async function EditorialPage({
           </div>
         </section>
       )}
+      <PrintFooter hasVisualization={viz.config.discriminant !== "none"} />
     </article>
-    <aside className="hidden xl:block xl:pt-16">
+    <aside className="hidden xl:block xl:pt-16 print:!hidden">
       <EditorialContents bodyId="editorial-body" variant="rail" />
     </aside>
     </div>

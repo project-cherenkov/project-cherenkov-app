@@ -8,6 +8,7 @@ import companion from "./companion.json";
 import docs from "./docs.json";
 import home from "./home.json";
 import legal from "./legal.json";
+import pdfExport from "./pdf-export.json";
 import planner from "./planner.json";
 import quiz from "./quiz.json";
 import studyTools from "./study-tools.json";
@@ -28,6 +29,7 @@ export default defineCatalogue(
   docs,
   home,
   legal,
+  pdfExport,
   planner,
   quiz,
   studyTools,

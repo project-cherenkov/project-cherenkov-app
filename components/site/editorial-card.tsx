@@ -74,7 +74,7 @@ export function EditorialCard({
       )}
 
       <p className="mt-auto pt-4 text-xs text-foreground/75">
-        {t("byAuthor", { author: editorial.author })}
+        {t("byAuthor", { author: editorial.authors[0] ?? "" })}
       </p>
     </Link>
   );

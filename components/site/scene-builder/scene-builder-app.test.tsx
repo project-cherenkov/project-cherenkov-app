@@ -18,8 +18,8 @@ vi.mock("next-intl", () => ({
 // This checks for React's actual serialized boolean attribute (`disabled=""`)
 // within the button's own opening tag only.
 function isSaveButtonDisabled(html: string): boolean {
-  const match = html.match(/<button([^>]*)>\s*(?:Saving…|Save to editorial)/);
-  if (!match) throw new Error("Save to editorial button not found in rendered output");
+  const match = html.match(/<button([^>]*)>\s*(?:Saving…|Save to editorial|Save to library)/);
+  if (!match) throw new Error("Save button not found in rendered output");
   return /\bdisabled=""/.test(match[1] ?? "");
 }
 
@@ -112,5 +112,104 @@ describe("SceneBuilderApp — engine select (PROG-005)", () => {
     const html = renderToStaticMarkup(<SceneBuilderApp initialEngine="programmable-scene" />);
     expect(html).not.toContain('data-testid="composed-scene-canvas"');
     expect(html).not.toContain("No timeline steps yet");
+  });
+});
+
+// Option C: a visualization can be saved on its own, with no editorial.
+describe("SceneBuilderApp — saving to the visualization library", () => {
+  const savedComposed = {
+    engine: "composed-scene" as const,
+    config: {
+      canvas: { widthPx: 320, heightPx: 200 },
+      elements: [{ id: "el1", templateId: "shape-circle", params: { x: 60, y: 60, radius: 20, color: "blue" } }],
+    },
+  };
+
+  it("asks for a title and slug (not a subject and an editorial) and offers the library link", () => {
+    const html = renderToStaticMarkup(<SceneBuilderApp initialTarget="library" />);
+    expect(html).toContain("Library visualization");
+    expect(html).toContain("Subject (optional)");
+    expect(html).toContain("Browse the library");
+    expect(html).not.toContain("Target editorial");
+    expect(html).toContain("no editorial is created");
+  });
+
+  it("offers both save targets, with the requested one selected", () => {
+    const html = renderToStaticMarkup(<SceneBuilderApp initialTarget="library" />);
+    expect(html).toMatch(/<input type="radio" name="scene-builder-target"[^>]*checked[^>]*value="library"/);
+    expect(html).toMatch(/<input type="radio" name="scene-builder-target"[^>]*value="editorial"/);
+  });
+
+  it("disables Save until there is a valid title, slug and at least one element", () => {
+    const empty = renderToStaticMarkup(<SceneBuilderApp initialTarget="library" />);
+    expect(isSaveButtonDisabled(empty)).toBe(true);
+    expect(empty).toContain("Give it a title and a valid slug");
+
+    // Title + slug filled in, but no element yet -> still not saveable.
+    const noElements = renderToStaticMarkup(
+      <SceneBuilderApp initialTarget="library" initialTitle="Two circles" initialSlug="two-circles" />,
+    );
+    expect(isSaveButtonDisabled(noElements)).toBe(true);
+    expect(noElements).toContain("Add at least one element to enable saving.");
+  });
+
+  it("enables Save for a programmable scene once title and slug are valid", () => {
+    const html = renderToStaticMarkup(
+      <SceneBuilderApp initialTarget="library" initialEngine="programmable-scene" initialTitle="Walk" initialSlug="walk" />,
+    );
+    expect(html).toContain("Save to library");
+    expect(isSaveButtonDisabled(html)).toBe(false);
+  });
+
+  it("keeps Save disabled for an invalid slug", () => {
+    const html = renderToStaticMarkup(
+      <SceneBuilderApp initialTarget="library" initialEngine="programmable-scene" initialTitle="Walk" initialSlug="Not A Slug" />,
+    );
+    expect(isSaveButtonDisabled(html)).toBe(true);
+  });
+
+  it("opens a saved composed scene for editing: elements loaded, live preview shown, slug locked", () => {
+    const html = renderToStaticMarkup(
+      <SceneBuilderApp initialTarget="library" initialTitle="Two circles" initialSlug="two-circles" initialSaved={savedComposed} />,
+    );
+    expect(html).toContain("Editing a saved visualization");
+    expect(html).toContain('data-testid="composed-scene-canvas"');
+    expect(html).not.toContain("Add at least one element to see a preview.");
+    expect(html).toMatch(/<input[^>]*disabled=""[^>]*value="two-circles"|<input[^>]*value="two-circles"[^>]*disabled=""/);
+    expect(isSaveButtonDisabled(html)).toBe(false);
+  });
+
+  it("opens a saved programmable scene in programmable mode, with a note that blocks cannot be loaded", () => {
+    const html = renderToStaticMarkup(
+      <SceneBuilderApp
+        initialTarget="library"
+        initialTitle="Walk"
+        initialSlug="walk"
+        initialSaved={{
+          engine: "programmable-scene",
+          config: { canvas: { widthPx: 320, heightPx: 200 }, program: { kind: "sequence", body: [] } },
+        }}
+      />,
+    );
+    expect(html).toMatch(/<input type="radio" name="scene-builder-engine"[^>]*checked[^>]*value="programmable-scene"/);
+    expect(html).toContain("can&#x27;t be loaded into the block editor yet");
+  });
+
+  it("falls back to an empty draft, not a crash, when the saved config no longer passes its guard", () => {
+    const html = renderToStaticMarkup(
+      <SceneBuilderApp
+        initialTarget="library"
+        initialTitle="Old"
+        initialSlug="old"
+        initialSaved={{ engine: "composed-scene", config: { canvas: "bad", elements: 5 } }}
+      />,
+    );
+    expect(html).toContain("Add at least one element to see a preview.");
+  });
+
+  it("does not show the library note in editorial mode", () => {
+    const html = renderToStaticMarkup(<SceneBuilderApp initialTarget="editorial" />);
+    expect(html).toContain("Target editorial");
+    expect(html).not.toContain("Browse the library");
   });
 });

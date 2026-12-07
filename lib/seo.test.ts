@@ -216,8 +216,8 @@ describe("Article JSON-LD details", () => {
 
 describe("isIndexableEditorial", () => {
   it("excludes implementation fixtures and placeholder-author stubs", () => {
-    expect(isIndexableEditorial({ tags: ["fixture"], author: "Ada" })).toBe(false);
-    expect(isIndexableEditorial({ tags: [], author: "PLACEHOLDER Author Name" })).toBe(false);
-    expect(isIndexableEditorial({ tags: ["binary-search"], author: "Ada" })).toBe(true);
+    expect(isIndexableEditorial({ tags: ["fixture"], authors: ["Ada"] })).toBe(false);
+    expect(isIndexableEditorial({ tags: [], authors: ["PLACEHOLDER Author Name"] })).toBe(false);
+    expect(isIndexableEditorial({ tags: ["binary-search"], authors: ["Ada"] })).toBe(true);
   });
 });

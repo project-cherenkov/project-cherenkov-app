@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
+import { VIZ_PREPARE_EVENT } from "@/lib/pdf-export";
 import { NearViewport } from "./near-viewport";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -59,6 +60,23 @@ describe("NearViewport", () => {
   it("mounts at once where IntersectionObserver does not exist", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     act(() => root.render(<NearViewport><p>child</p></NearViewport>));
+    expect(container.textContent).toContain("child");
+  });
+  it("mounts the children when the PDF export asks every placement to mount", () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor() {}
+        observe() {}
+        disconnect() {}
+      },
+    );
+    act(() => root.render(<NearViewport><p>child</p></NearViewport>));
+    expect(container.textContent).not.toContain("child");
+
+    act(() => {
+      window.dispatchEvent(new Event(VIZ_PREPARE_EVENT));
+    });
     expect(container.textContent).toContain("child");
   });
 });

@@ -1226,3 +1226,95 @@ html[data-nav-open="true"] .neutrino-dock {
 [data-only-with-material] [data-topic][data-material="false"] {
   display: none;
 }
+
+/* Print and "Download PDF" (lib/pdf-export.ts, components/site/pdf-download-button.tsx).
+
+   Applies only to pages that offer the export: the button sets
+   data-print-doc on <html> while it is mounted. Chrome (the header, footer,
+   side lists, buttons and the Neutrino companion) is taken out with Tailwind's
+   `print:hidden` where it is rendered; this block holds what a utility class
+   cannot say.
+
+   The script switches the page to the light theme before printing, so these
+   rules do not repeat the colour tokens. */
+
+/* A still copy of a canvas. Present only between the start and the end of a
+   print; invisible on screen. */
+.print-snapshot {
+  display: none;
+}
+
+@page {
+  margin: 16mm 14mm;
+}
+
+@media print {
+  html[data-print-doc] body {
+    background: #fff;
+  }
+
+  /* The canvas is replaced by its still copy: the print layout resizes the
+     canvas, and every engine clears and redraws it when that happens. */
+  html[data-print-doc] canvas[data-print-frozen] {
+    display: none !important;
+  }
+
+  html[data-print-doc] .print-snapshot {
+    display: block;
+    max-width: 100%;
+    break-inside: avoid;
+  }
+
+  html[data-print-doc] .print-snapshot-text {
+    font-style: italic;
+  }
+
+  /* A visualization that was still loading, and its controls: neither means
+     anything on paper. Sliders stay, because their position and label show the
+     parameters of the picture. */
+  html[data-print-doc] [data-viz-frame] [aria-busy="true"],
+  html[data-print-doc] [data-viz-frame] button {
+    display: none !important;
+  }
+
+  /* An engine that had not loaded when the PDF was made would leave an empty
+     bordered box; its caption and the text around it stay. */
+  html[data-print-doc] [data-viz-frame]:has([aria-busy="true"]) {
+    display: none !important;
+  }
+
+  /* Browsers drop backgrounds when printing; the sliders' tracks and the
+     visualization's card are backgrounds. */
+  html[data-print-doc] [data-viz-frame] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none;
+  }
+
+  /* "Try it first" solutions are opened for the PDF; the Show/Hide label that
+     toggled them has no use on paper. */
+  html[data-print-doc] article details > summary {
+    display: none;
+  }
+
+  html[data-print-doc] article h1,
+  html[data-print-doc] article h2,
+  html[data-print-doc] article h3,
+  html[data-print-doc] article h4 {
+    break-after: avoid;
+  }
+
+  html[data-print-doc] article figure,
+  html[data-print-doc] article pre,
+  html[data-print-doc] article table,
+  html[data-print-doc] article blockquote,
+  html[data-print-doc] article .katex-display {
+    break-inside: avoid;
+  }
+
+  html[data-print-doc] article p,
+  html[data-print-doc] article li {
+    orphans: 3;
+    widows: 3;
+  }
+}

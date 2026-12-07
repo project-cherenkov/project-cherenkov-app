@@ -1,0 +1,9 @@
+{
+  "pdfExport": {
+    "download": "Download PDF",
+    "preparing": "Preparing PDF…",
+    "hint": "Opens your browser's print window: choose “Save as PDF” as the destination. The visualization is saved as it looks right now.",
+    "source": "Source: {url}",
+    "staticNote": "The visualization in this PDF is a still image of how it looked when the PDF was made. Open the source page to move the sliders and play it."
+  }
+}

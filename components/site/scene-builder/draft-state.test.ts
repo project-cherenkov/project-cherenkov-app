@@ -6,6 +6,7 @@ import {
   addStep,
   clearStepOverrideElement,
   createEmptyDraft,
+  draftFromConfig,
   isAtElementCap,
   isAtStepCap,
   moveStep,
@@ -258,5 +259,53 @@ describe("end-to-end draft -> publishable config", () => {
     expect(config.elements).toHaveLength(2);
     expect(config.steps).toHaveLength(2);
     expect(config.controls).toHaveLength(1);
+  });
+});
+
+describe("draftFromConfig — opening a saved scene for editing", () => {
+  function richDraft() {
+    let d = createEmptyDraft();
+    d = addElement(d, "shape-circle"); // el1
+    d = addElement(d, "shape-arrow"); // el2
+    d = addControl(d, "el1", "radius", "Radius"); // ctrl3
+    d = addStep(d);
+    d = setStepOverrideParam(d, 0, "el1", "x", 120);
+    d = updateStepNote(d, 0, "First step");
+    return d;
+  }
+
+  it("round-trips: toPublishableConfig(draftFromConfig(config)) equals the config", () => {
+    const config = toPublishableConfig(richDraft());
+    expect(isComposedSceneConfig(config)).toBe(true);
+    expect(toPublishableConfig(draftFromConfig(config))).toEqual(config);
+  });
+
+  it("restores nextSeq past every el<N> and ctrl<N> in use, so new ids cannot collide", () => {
+    const loaded = draftFromConfig(toPublishableConfig(richDraft()));
+    expect(loaded.nextSeq).toBe(4);
+
+    const withNew = addElement(loaded, "shape-line");
+    const ids = [...withNew.elements.map((e) => e.id), ...withNew.controls.map((c) => c.id)];
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(withNew.elements.at(-1)?.id).toBe("el4");
+  });
+
+  it("gives always-present arrays for a static scene saved without controls or steps", () => {
+    const loaded = draftFromConfig({
+      canvas: { widthPx: 320, heightPx: 200 },
+      elements: [{ id: "el1", templateId: "shape-circle", params: {} }],
+    });
+    expect(loaded.controls).toEqual([]);
+    expect(loaded.steps).toEqual([]);
+    expect(loaded.nextSeq).toBe(2);
+  });
+
+  it("starts the counter at 1 for an element-less config and ignores ids that are not el<N>/ctrl<N>", () => {
+    expect(draftFromConfig({ canvas: { widthPx: 320, heightPx: 200 }, elements: [] }).nextSeq).toBe(1);
+    const odd = draftFromConfig({
+      canvas: { widthPx: 320, heightPx: 200 },
+      elements: [{ id: "hand-written", templateId: "shape-circle", params: {} }],
+    });
+    expect(odd.nextSeq).toBe(1);
   });
 });

@@ -173,7 +173,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur overflow-visible">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur overflow-visible print:hidden">
       <div className="mx-auto flex h-11 max-w-5xl items-center justify-between gap-2 px-3 py-3.5 sm:gap-3 sm:px-6 overflow-visible">
         <Link href="/" className="flex items-center gap-2 z-10 shrink-0">
           <BrandMark className="h-6 w-6 text-cherenkov-blue-700 dark:text-cherenkov-blue-pastel" />

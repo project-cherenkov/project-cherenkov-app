@@ -11,6 +11,16 @@ vi.mock("#content", () => {
     materials: read("materials.json"),
     editorialTranslations: read("editorialTranslations.json"),
     materialTranslations: read("materialTranslations.json"),
+    // A library visualization the tests below reference; the real folder is
+    // empty until someone saves one.
+    visualizations: [
+      {
+        slug: "fixture-scene",
+        title: "Fixture scene",
+        engine: "composed-scene",
+        config: { canvas: { widthPx: 320, heightPx: 200 }, elements: [] },
+      },
+    ],
   };
 });
 
@@ -73,5 +83,43 @@ describe("resolveMaterialViz", () => {
     expect(viz.lang).toBe("id");
     expect(viz.description).toBe(text.summary);
     expect((viz.config.value as { steps: { note: string }[] }).steps[3]!.note).toContain("jendelanya kosong");
+  });
+});
+
+describe("library references", () => {
+  const libraryRef = (slug: string) => ({ discriminant: "library" as const, value: { slug } });
+
+  it("resolves an editorial's reference to the library visualization's engine and config", () => {
+    const editorial = { ...binary(), vizConfig: libraryRef("fixture-scene") };
+    const { text } = resolveEditorialText(editorial, "en");
+    const viz = resolveEditorialViz(editorial, text);
+    expect(viz.config).toEqual({
+      discriminant: "composed-scene",
+      value: { canvas: { widthPx: 320, heightPx: 200 }, elements: [] },
+    });
+    // The caption still comes from the editorial, not the library entry.
+    expect(viz.description).toBe(editorial.vizDescription);
+  });
+
+  it("resolves a material's reference too (materials gain a scene authoring path)", () => {
+    const material = { ...binaryMaterial(), vizConfig: libraryRef("fixture-scene") };
+    const { text } = resolveMaterialText(material, "id");
+    const viz = resolveMaterialViz(material, text);
+    expect(viz.config.discriminant).toBe("composed-scene");
+    expect(viz.description).toBe(text.summary);
+  });
+
+  it("a translated page referencing a library scene has no step notes to swap, so it takes the translation", () => {
+    const editorial = { ...binary(), vizConfig: libraryRef("fixture-scene") };
+    const { text } = resolveEditorialText(editorial, "id");
+    const viz = resolveEditorialViz(editorial, text);
+    expect(viz.lang).toBe("id");
+    expect(viz.config.discriminant).toBe("composed-scene");
+  });
+
+  it("a reference to a visualization that does not exist resolves to \"none\"", () => {
+    const editorial = { ...binary(), vizConfig: libraryRef("not-in-the-library") };
+    const { text } = resolveEditorialText(editorial, "en");
+    expect(resolveEditorialViz(editorial, text).config.discriminant).toBe("none");
   });
 });

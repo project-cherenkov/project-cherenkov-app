@@ -13,6 +13,8 @@ vi.mock("#content", () => {
     materials: read("materials.json"),
     editorialTranslations: read("editorialTranslations.json"),
     materialTranslations: read("materialTranslations.json"),
+    // Resolved when a page references a library visualization (lib/viz-library.ts).
+    visualizations: read("visualizations.json"),
   };
 });
 import { getAllEditorials, getAllMaterials } from "@/lib/content";

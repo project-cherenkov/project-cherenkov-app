@@ -20,6 +20,7 @@ import { GET as quizList } from "./keystatic/quiz-questions/route";
 import { PATCH as quizPatch } from "./keystatic/quiz-questions/[id]/route";
 import { POST as sceneSave } from "./scene-builder/route";
 import { POST as sceneNew } from "./scene-builder/new/route";
+import { POST as sceneViz } from "./scene-builder/visualizations/route";
 import { GET as oauthStart } from "./scene-builder/github-oauth/start/route";
 import { GET as oauthCallback } from "./scene-builder/github-oauth/callback/route";
 import { isEditorRequest } from "@/lib/editor-access";
@@ -46,6 +47,7 @@ describe("editor routes deny an unverified admin-email account", () => {
     ["PATCH /api/keystatic/quiz-questions/[id]", () => quizPatch(post(), { params: Promise.resolve({ id: "x" }) })],
     ["POST /api/scene-builder", () => sceneSave(post())],
     ["POST /api/scene-builder/new", () => sceneNew(post())],
+    ["POST /api/scene-builder/visualizations", () => sceneViz(post())],
     ["GET /api/scene-builder/github-oauth/start", () => oauthStart(get())],
     ["GET /api/scene-builder/github-oauth/callback", () => oauthCallback(get())],
   ];

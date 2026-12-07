@@ -4,10 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { MaterialMDX } from "@/components/material-mdx";
 import { MaterialNav, type MaterialNavSection } from "@/components/site/material-nav";
+import { PdfDownloadButton } from "@/components/site/pdf-download-button";
+import { PrintFooter, PrintHeader } from "@/components/site/print-provenance";
 import { TranslationNotice } from "@/components/site/translation-notice";
 import { UnderstoodButton } from "@/components/understood-button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedUrl } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { Link } from "@/i18n/routing";
 import {
@@ -130,8 +132,8 @@ export default async function MaterialPage({
     }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-      <aside className="mb-6 lg:mb-0">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 print:!block print:!max-w-none print:!p-0">
+      <aside className="mb-6 lg:mb-0 print:hidden">
         <MaterialNav
           sections={navSections}
           labels={{
@@ -141,14 +143,15 @@ export default async function MaterialPage({
           }}
         />
       </aside>
-      <article lang={text.locale} className="min-w-0 max-w-3xl">
+      <article lang={text.locale} className="min-w-0 max-w-3xl print:max-w-none">
+        <PrintHeader url={localizedUrl(locale, `/materials/${subject}/${slug}`)} />
         <JsonLd
           data={breadcrumbJsonLd(locale, [
             { name: t("title"), path: "/materials" },
             { name: text.title },
           ])}
         />
-        <Link href="/materials" className="label-code inline-flex min-h-11 items-center hover:text-foreground">
+        <Link href="/materials" className="label-code inline-flex min-h-11 items-center hover:text-foreground print:hidden">
           ← {t("backToMaterials")}
         </Link>
 
@@ -188,8 +191,14 @@ export default async function MaterialPage({
 
         <h1 className="font-pixel mt-3 text-3xl font-bold text-foreground">{text.title}</h1>
         <p className="mt-2 text-lg text-foreground/75">{text.summary}</p>
+        <PdfDownloadButton
+          documentTitle={`${text.title} · ${tSite("name")}`}
+          className="mt-4"
+        />
         {!draft && (
-          <UnderstoodButton kind="material" subject={material.subject} slug={material.slug} />
+          <div className="print:hidden">
+            <UnderstoodButton kind="material" subject={material.subject} slug={material.slug} />
+          </div>
         )}
 
         <div className="prose prose-cherenkov mt-8 max-w-none">
@@ -201,16 +210,18 @@ export default async function MaterialPage({
         </div>
 
         {!draft && (
-          <UnderstoodButton
-            kind="material"
-            subject={material.subject}
-            slug={material.slug}
-            className="mt-8"
-          />
+          <div className="print:hidden">
+            <UnderstoodButton
+              kind="material"
+              subject={material.subject}
+              slug={material.slug}
+              className="mt-8"
+            />
+          </div>
         )}
 
         {related.length > 0 && (
-          <section className="mt-10 border-t border-border pt-6">
+          <section className="mt-10 border-t border-border pt-6 print:hidden">
             <h2 className="heading-section mb-3">{t("relatedEditorials")}</h2>
             <ul className="space-y-2">
               {related.map((editorial) => (
@@ -230,7 +241,7 @@ export default async function MaterialPage({
         {(previous || next) && (
           <nav
             aria-label={t("sectionNav")}
-            className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-2"
+            className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-2 print:hidden"
           >
             {previous ? (
               <Link
@@ -254,6 +265,7 @@ export default async function MaterialPage({
             )}
           </nav>
         )}
+        <PrintFooter hasVisualization={viz.config.discriminant !== "none"} />
       </article>
     </div>
   );

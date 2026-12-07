@@ -4,101 +4,47 @@ import { type FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { SUBJECTS } from "@/lib/subjects";
-import { buildGithubAuthorizeUrl, isGithubAuthRequiredError } from "@/lib/scene-builder-oauth-client";
+import { isValidVizSlug, isValidVizTitle, slugifyTitle } from "@/lib/viz-library-slug";
 
 type SceneEngine = "composed-scene" | "programmable-scene";
 
-function slugify(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-// The "start fresh" counterpart to editing an existing editorial's scene:
-// posts to /api/scene-builder/new (lib/scene-builder-create.ts), which
-// creates a minimal, placeholder-filled stub editorial, then sends the
-// author straight into the scene builder for it, pre-targeted via query
-// params — the same A-1 "carries subject+slug as context" idea
-// app/keystatic/scene-builder/page.tsx already uses for editorials that
-// exist, extended to cover the moment before one does. This replaces the
-// previous only option: create a full editorial by hand in Keystatic's own
-// form, then copy its subject and slug into the scene-builder URL
-// yourself.
+// "New visualization": names a standalone library visualization and opens the
+// scene builder for it. Unlike the previous version of this form it writes
+// NOTHING: no placeholder editorial, no branch, no pull request. The file
+// (content/visualizations/<slug>.json) is only created when the author presses
+// "Save to library" in the builder, so abandoning the form leaves no trace.
 //
-// Slug validation is deliberately NOT duplicated here — isValidSlug lives
-// in lib/scene-builder-write.ts, which imports node:fs/promises at module
-// scope and so can't be pulled into a client bundle. The slugify() above is
-// just a convenience default; the server is the single source of truth for
-// what counts as valid, and its rejection reason (if any) is shown as-is.
+// An editorial is attached later and separately: set its visualization engine
+// to "Library visualization" and enter the slug. Slug validity is checked here
+// only to enable the button; the server (lib/scene-builder-viz-write.ts) stays
+// the authority, and refuses to overwrite a slug that already exists.
 export function NewVisualizationForm() {
   const router = useRouter();
-  const [subject, setSubject] = useState("");
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
+  const [subject, setSubject] = useState("");
   const [engine, setEngine] = useState<SceneEngine>("composed-scene");
-  const [status, setStatus] = useState<"idle" | "creating" | "error">("idle");
-  const [error, setError] = useState<string | null>(null);
-  // BUG FIX: previously this error rendered as dead-end text — the message
-  // itself says to "visit /api/scene-builder/github-oauth/start", but
-  // nothing made that a link, so a contributor without that URL memorized
-  // was stuck. Detect the specific 401 both /new and /route.ts (save) share
-  // and, only for that one, offer a real link back to this same form.
-  const [needsGithubAuth, setNeedsGithubAuth] = useState(false);
 
-  const effectiveSlug = slugTouched ? slug : slugify(title);
-  const canSubmit = subject.length > 0 && title.trim().length > 0 && effectiveSlug.length > 0;
+  const effectiveSlug = slugTouched ? slug : slugifyTitle(title);
+  const slugOk = isValidVizSlug(effectiveSlug);
+  const canSubmit = isValidVizTitle(title) && slugOk;
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!canSubmit || status === "creating") return;
-    setStatus("creating");
-    setError(null);
-    setNeedsGithubAuth(false);
-    try {
-      const res = await fetch("/api/scene-builder/new", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, slug: effectiveSlug, title: title.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setStatus("error");
-        setError(data.error ?? "Couldn't create the new visualization.");
-        setNeedsGithubAuth(isGithubAuthRequiredError(data.error));
-        return;
-      }
-      router.push(
-        `/keystatic/scene-builder?subject=${encodeURIComponent(subject)}&slug=${encodeURIComponent(effectiveSlug)}&engine=${engine}`,
-      );
-    } catch {
-      setStatus("error");
-      setError("Couldn't create the new visualization — network error.");
-    }
+    if (!canSubmit) return;
+    const query = new URLSearchParams({
+      target: "library",
+      slug: effectiveSlug,
+      title: title.trim(),
+      engine,
+    });
+    if (subject) query.set("subject", subject);
+    router.push(`/keystatic/scene-builder?${query.toString()}`);
   }
 
   return (
     <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-4">
-      <label className="flex flex-col gap-1">
-        <span className="text-xs text-muted-foreground">Subject</span>
-        <select
-          className="rounded-md border border-border-strong bg-transparent px-2 py-1"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-        >
-          <option value="" disabled>
-            Choose a subject…
-          </option>
-          {SUBJECTS.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </label>
-
       <label className="flex flex-col gap-1">
         <span className="text-xs text-muted-foreground">Title</span>
         <input
@@ -114,7 +60,7 @@ export function NewVisualizationForm() {
         <span className="text-xs text-muted-foreground">Slug</span>
         <input
           type="text"
-          placeholder="binary-search-on-answer"
+          placeholder="binary-search-walkthrough"
           className="rounded-md border border-border-strong bg-transparent px-2 py-1"
           value={effectiveSlug}
           onChange={(e) => {
@@ -124,8 +70,27 @@ export function NewVisualizationForm() {
         />
       </label>
       <p className="-mt-2 text-xs text-muted-foreground">
-        Filled in from the title until you edit it directly.
+        Filled in from the title until you edit it directly. Lowercase words joined by hyphens.
+        {effectiveSlug.length > 0 && !slugOk && (
+          <span className="text-danger"> That is not a valid slug yet.</span>
+        )}
       </p>
+
+      <label className="flex flex-col gap-1">
+        <span className="text-xs text-muted-foreground">Subject (optional)</span>
+        <select
+          className="rounded-md border border-border-strong bg-transparent px-2 py-1"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+        >
+          <option value="">None</option>
+          {SUBJECTS.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <div className="flex items-center gap-4 text-sm">
         <span className="label-code text-foreground/75">Engine</span>
@@ -151,26 +116,9 @@ export function NewVisualizationForm() {
         </label>
       </div>
 
-      <Button type="submit" disabled={!canSubmit || status === "creating"}>
-        {status === "creating" ? "Creating…" : "Create and open the scene builder"}
+      <Button type="submit" disabled={!canSubmit}>
+        Open the scene builder
       </Button>
-      {status === "error" && error && (
-        <div className="text-sm text-danger">
-          <p>{error}</p>
-          {needsGithubAuth && (
-            <a
-              className="font-medium underline underline-offset-2 hover:no-underline"
-              href={buildGithubAuthorizeUrl(
-                typeof window !== "undefined"
-                  ? window.location.pathname + window.location.search
-                  : "/keystatic/scene-builder/new",
-              )}
-            >
-              Authorize with GitHub, then come back and try again
-            </a>
-          )}
-        </div>
-      )}
     </form>
   );
 }

@@ -1,5 +1,6 @@
 import type { Editorial, Material } from "#content";
 import type { EditorialText, MaterialText } from "@/lib/content";
+import { resolveVizConfig } from "@/lib/viz-library";
 
 // The reader-facing words that live in an item's frontmatter rather than its
 // body: an editorial's visualization caption (`vizDescription`) and the notes
@@ -60,19 +61,22 @@ export function localizeVizConfig(config: VizConfig, notes: readonly string[] | 
 // text the original has, or the original's text is shown as it is (and marked
 // with its own language), so a page never mixes the two.
 export function resolveEditorialViz(editorial: Editorial, text: EditorialText): ResolvedViz {
+  // A `library` reference becomes the referenced visualization's real engine +
+  // config here, before step notes or anything else looks at it.
+  const baseConfig = resolveVizConfig(editorial.vizConfig);
   const original: ResolvedViz = {
-    config: editorial.vizConfig,
+    config: baseConfig,
     description: editorial.vizDescription,
     lang: editorial.language,
   };
   if (text.isOriginal) return original;
   const needsDescription = editorial.vizDescription !== undefined;
-  const needsNotes = stepNoteCount(editorial.vizConfig) > 0;
+  const needsNotes = stepNoteCount(baseConfig) > 0;
   if ((needsDescription && text.vizDescription === undefined) || (needsNotes && text.vizNotes === undefined)) {
     return original;
   }
   return {
-    config: localizeVizConfig(editorial.vizConfig, text.vizNotes),
+    config: localizeVizConfig(baseConfig, text.vizNotes),
     description: text.vizDescription ?? editorial.vizDescription,
     lang: text.locale,
   };
@@ -81,11 +85,12 @@ export function resolveEditorialViz(editorial: Editorial, text: EditorialText): 
 // A material's caption is its summary, which every translation has, so only
 // the step notes can be missing.
 export function resolveMaterialViz(material: Material, text: MaterialText): ResolvedViz {
-  const original: ResolvedViz = { config: material.vizConfig, description: material.summary, lang: material.language };
+  const baseConfig = resolveVizConfig(material.vizConfig);
+  const original: ResolvedViz = { config: baseConfig, description: material.summary, lang: material.language };
   if (text.isOriginal) return original;
-  if (stepNoteCount(material.vizConfig) > 0 && text.vizNotes === undefined) return original;
+  if (stepNoteCount(baseConfig) > 0 && text.vizNotes === undefined) return original;
   return {
-    config: localizeVizConfig(material.vizConfig, text.vizNotes),
+    config: localizeVizConfig(baseConfig, text.vizNotes),
     description: text.summary,
     lang: text.locale,
   };

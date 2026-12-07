@@ -133,7 +133,7 @@ function vizConfigConditional(
 ) {
   const sceneHint =
     kind === "material"
-      ? "The scene builder only writes editorials, so this engine cannot be authored for a material yet. Pick another engine."
+      ? 'The scene builder writes editorials directly, so for a material build the scene in the visualization library (/keystatic/scene-builder/new) and pick "Library visualization" here instead.'
       : null;
   return fields.conditional(
     fields.select({
@@ -147,6 +147,7 @@ function vizConfigConditional(
         { label: "Composed scene", value: "composed-scene" },
         { label: "Programmable scene", value: "programmable-scene" },
         { label: "Celestial sphere explorer", value: "celestial-sphere-explorer" },
+        { label: "Library visualization", value: "library" },
         { label: "None", value: "none" },
       ],
       defaultValue: "none",
@@ -156,8 +157,10 @@ function vizConfigConditional(
       // the concrete scene builder URL.
       description:
         sceneHint ??
-        `For "Composed scene" or "Programmable scene", build the scene at ` +
-          `/keystatic/scene-builder?subject=${subject}&slug=<this editorial's slug> ` +
+        `To reuse a standalone visualization, pick "Library visualization" and enter its slug ` +
+          `(build one at /keystatic/scene-builder/new; no editorial is created for it). ` +
+          `For "Composed scene" or "Programmable scene" built specifically for this ` +
+          `editorial, use /keystatic/scene-builder?subject=${subject}&slug=<this editorial's slug> ` +
           `instead of setting fields here.`,
     }),
     {
@@ -336,6 +339,27 @@ function vizConfigConditional(
             `for now (see PROG-004 in git history).`,
         },
       ),
+      // A reference to a standalone visualization in content/visualizations/.
+      // Resolved to that visualization's real engine + config at read time
+      // (lib/viz-library.ts); a slug that matches nothing shows the "visualization
+      // missing" notice and fails content-integrity.test.ts. Not a select of the
+      // existing slugs: this config also runs in the browser, where it cannot
+      // read the content folder, so the library page lists the valid slugs.
+      library: fields.object({
+        slug: fields.text({
+          label: "Visualization slug",
+          description:
+            "The slug of a visualization in the library, e.g. binary-search-walkthrough. " +
+            "Browse them at /keystatic/scene-builder/library.",
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+              message: "Lowercase words joined by hyphens.",
+            },
+          },
+        }),
+      }),
       // Per-stage presets, one object per stage. Every field is optional on
       // disk (the engine fills defaults, see celestial-sphere-explorer/types.ts),
       // and the engine's type guard is the real validation. Saving from this
@@ -431,7 +455,16 @@ function editorialSchema(subject: "astronomy" | "physics" | "informatics") {
     // Optional; mirrors the optional `updatedAt` in velite.config.ts so editorials
     // that carry it can still be opened and saved in Keystatic.
     updatedAt: fields.date({ label: "Updated at" }),
-    author: fields.text({ label: "Author", validation: { isRequired: true } }),
+    authors: fields.array(fields.text({ label: "Author name", validation: { isRequired: true } }), {
+      label: "Authors",
+      description: "Add one or more main authors. The first name appears on editorial cards.",
+      itemLabel: (props) => props.value || "Author",
+    }),
+    coAuthors: fields.array(fields.text({ label: "Co-author name", validation: { isRequired: true } }), {
+      label: "Co-authors",
+      description: "Optional. Add one or more co-authors.",
+      itemLabel: (props) => props.value || "Co-author",
+    }),
     // Optional link into the syllabus. Written as "" when unset; velite.config.ts
     // normalises that back to undefined.
     syllabusTopic: fields.select({

@@ -1,6 +1,6 @@
 import { s } from "velite";
 import { describe, expect, it } from "vitest";
-import { vizEngines, MIN_PUBLISHED_YEAR } from "./velite.config";
+import { vizEngines, libraryVizEngines, MIN_PUBLISHED_YEAR } from "./velite.config";
 
 // Schema-level check for SCENE-002's only change to this file (the
 // vizEngines tuple) — a full `pnpm generate` build-time check against a
@@ -47,6 +47,10 @@ describe("velite.config vizEngines", () => {
 
   it("rejects a value outside the enum", () => {
     expect(schema.safeParse("not-a-real-engine").success).toBe(false);
+  });
+
+  it("accepts library, the reference to a standalone visualization", () => {
+    expect(schema.safeParse("library").success).toBe(true);
   });
 });
 
@@ -108,5 +112,20 @@ describe("velite.config publishedAt guard — real content", () => {
       const year = new Date(data.publishedAt).getUTCFullYear();
       expect(year).toBeGreaterThanOrEqual(MIN_PUBLISHED_YEAR);
     }
+  });
+});
+
+// The engines a library visualization may use are every real engine, listed
+// once more as a literal tuple (s.enum needs a non-empty tuple type, which a
+// .filter() of vizEngines cannot give it). This keeps the two lists in
+// lockstep: adding an engine to vizEngines without adding it here fails.
+describe("velite.config libraryVizEngines", () => {
+  it("is vizEngines minus \"none\" and \"library\", in the same order", () => {
+    expect([...libraryVizEngines]).toEqual(vizEngines.filter((e) => e !== "none" && e !== "library"));
+  });
+
+  it("cannot itself point at the library or at nothing", () => {
+    expect(libraryVizEngines as readonly string[]).not.toContain("library");
+    expect(libraryVizEngines as readonly string[]).not.toContain("none");
   });
 });

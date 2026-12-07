@@ -115,7 +115,9 @@ export default async function LocaleLayout({
               </main>
               <SiteFooter />
             </div>
-            <InPageNeutrino />
+            <div className="print:hidden">
+              <InPageNeutrino />
+            </div>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -33,7 +33,29 @@ export const vizEngines = [
   "composed-scene",
   "programmable-scene",
   "celestial-sphere-explorer",
+  // A reference to a standalone visualization in content/visualizations/
+  // (value: { slug }). Resolved to the referenced visualization's real
+  // engine + config before anything renders (lib/viz-library.ts), so no
+  // engine ever sees this discriminant.
+  "library",
   "none",
+] as const;
+
+// The engines a standalone library visualization can use: every real engine,
+// but not "none" (nothing to store) and not "library" (a library entry
+// pointing at another library entry would need cycle handling for no gain).
+// A literal tuple (not a .filter()) because s.enum needs a non-empty tuple
+// type; velite.config.test.ts asserts it stays equal to vizEngines minus
+// those two, so a new engine cannot be added to one list and forgotten here.
+export const libraryVizEngines = [
+  "graph-array-stepper",
+  "trajectory-sandbox",
+  "orbital-sandbox",
+  "blackbody-spectrum-comparison",
+  "relative-period-sandbox",
+  "composed-scene",
+  "programmable-scene",
+  "celestial-sphere-explorer",
 ] as const;
 
 const subjects = ["informatics", "physics", "astronomy"] as const;
@@ -91,7 +113,8 @@ const editorials = defineCollection({
           message: `publishedAt "${value}" is before ${MIN_PUBLISHED_YEAR} — looks like placeholder/test data, not a real publish date.`,
         })),
       updatedAt: s.isodate().optional(),
-      author: s.string(),
+      authors: s.array(s.string()).default([]),
+      coAuthors: s.array(s.string()).default([]),
       // Optional link into the syllabus (a topic id from lib/syllabus). Empty
       // string is what Keystatic writes for "none", so normalise it away.
       syllabusTopic: s
@@ -160,6 +183,38 @@ const materials = defineCollection({
       const slug = data.slug.split("/").pop() as string;
       return { ...data, slug, url: `/materials/${data.subject}/${slug}` };
     }),
+});
+
+// Visualization library: a visualization that exists on its own, in
+// content/visualizations/<slug>.json, instead of inside one editorial's
+// frontmatter. Editorials and materials reference one with
+// `vizConfig: { discriminant: library, value: { slug } }`; that reference is
+// resolved at read time (lib/viz-library.ts), so inline vizConfig keeps
+// working exactly as before and one visualization can serve many pages.
+//
+// Deliberately NO status field: a library entry is invisible to readers until a
+// page references it, and that page has its own draft/published status, so a
+// second lifecycle would only add a way for a published page to break.
+// `config` is checked by the engine's own guard (at render, and for every
+// committed file in content-integrity.test.ts), same as inline vizConfig.value.
+const visualizations = defineCollection({
+  name: "Visualization",
+  pattern: "visualizations/**/*.json",
+  schema: s
+    .object({
+      title: s.string().max(120),
+      // Optional: a reusable visualization need not belong to one subject.
+      subject: s.enum(subjects).optional(),
+      engine: s.enum(libraryVizEngines),
+      config: s.record(s.string(), s.unknown()),
+      // Derived from the file path, same as editorials.
+      slug: s.path(),
+    })
+    .transform((data) => ({
+      ...data,
+      // content/visualizations/foo.json -> "foo"
+      slug: data.slug.split("/").pop() as string,
+    })),
 });
 
 // Translations of an editorial or material. Only the reader-facing text is
@@ -294,7 +349,7 @@ const docs = defineCollection({
 
 export default defineConfig({
   root: "content",
-  collections: { editorials, materials, editorialTranslations, materialTranslations, updates, docs },
+  collections: { editorials, materials, visualizations, editorialTranslations, materialTranslations, updates, docs },
   mdx: {
     // $inline$ and $$display$$ math in editorial prose compiles to static
     // KaTeX HTML at build time — no client JS, no reflow (spec §3's reason

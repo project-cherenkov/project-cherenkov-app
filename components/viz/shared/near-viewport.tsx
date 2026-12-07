@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import { VIZ_PREPARE_EVENT } from "@/lib/pdf-export";
+
 // Mounts its children only once the placeholder is near the viewport, then
 // keeps them mounted. A material can place one engine several times; without
 // this every placement would build its state and start measuring on page load.
@@ -40,6 +42,15 @@ export function NearViewport({
     observer.observe(node);
     return () => observer.disconnect();
   }, [near, rootMargin]);
+
+  // The PDF export asks every waiting placement to mount, so none is an empty
+  // box in the file (lib/pdf-export.ts).
+  useEffect(() => {
+    if (near) return;
+    const mountNow = () => setNear(true);
+    window.addEventListener(VIZ_PREPARE_EVENT, mountNow);
+    return () => window.removeEventListener(VIZ_PREPARE_EVENT, mountNow);
+  }, [near]);
 
   if (near) return <>{children}</>;
   return (
