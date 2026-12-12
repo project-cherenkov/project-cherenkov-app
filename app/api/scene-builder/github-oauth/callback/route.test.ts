@@ -28,7 +28,7 @@ describe("GET /api/scene-builder/github-oauth/callback — requires authenticati
   });
 });
 
-// F-01 regression: the successful, authenticated path was previously
+// Regression: the successful, authenticated path was previously
 // untested entirely. This confirms the completed callback never redirects
 // off-site even when the stored GITHUB_RETURN_TO_COOKIE request cookie is a
 // backslash-based origin-check bypass (`/\evil.example`).

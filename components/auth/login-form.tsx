@@ -15,16 +15,16 @@ import { isSafeReturnTo } from "@/lib/safe-redirect";
 export interface LoginFormProps {
   // Server-computed (GOOGLE_CLIENT_ID isn't a NEXT_PUBLIC_* var, so this
   // Client Component can't read it itself) — same graceful-degradation
-  // pattern already used for Keystatic's GitHub OAuth (spec §5).
+  // pattern already used for Keystatic's GitHub OAuth.
   googleEnabled: boolean;
   // Server-computed like googleEnabled: the "Forgot password?" link only shows
   // when the deployment can actually send the reset email (see lib/email.ts).
   resetEnabled?: boolean;
 }
 
-// AUTH-002. Failure handling (spec §6): Better Auth's own per-field error
+// Failure handling: Better Auth's own per-field error
 // is surfaced inline, verbatim, when the server actually returns one.
-// AUTH-003 adds the two failure modes that previously showed nothing at
+// Beyond that, this handles the two failure modes that previously showed nothing at
 // all: a thrown (not returned) exception from either sign-in call, and a
 // failed Google OAuth round trip — see lib/auth-error-messages.ts for why
 // each is classified into a specific, translated message rather than one

@@ -1,4 +1,4 @@
-// The study timer's state machine (R3). Pure: no DOM, no clock — every
+// The study timer's state machine. Pure: no DOM, no clock — every
 // function takes `now` (epoch ms), so it can be tested exactly.
 //
 // Design rules, each one is a way a naive timer goes wrong:

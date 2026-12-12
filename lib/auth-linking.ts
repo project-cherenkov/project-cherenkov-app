@@ -1,4 +1,4 @@
-// T3. Pre-registration takeover guard.
+// Pre-registration takeover guard.
 //
 // The attack: someone registers victim@x.com by password. The address is never
 // verified (signing in works without it), but the row exists. Later the real

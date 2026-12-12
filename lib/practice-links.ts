@@ -1,4 +1,4 @@
-// External practice links on editorials (R7), e.g. problems on TLX. LINKS
+// External practice links on editorials, e.g. problems on TLX. LINKS
 // ONLY: the problem statements stay on the other site (they belong to its
 // organisers), and each link carries a "checked on" date so a dead or moved
 // link is visible instead of silently rotting.

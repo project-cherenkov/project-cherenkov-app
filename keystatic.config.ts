@@ -42,14 +42,14 @@ function celestialStagePreset(stage: (typeof CELESTIAL_STAGES)[number]) {
   });
 }
 
-// Mirrors velite.config.ts field-for-field (spec §11 CMS-002). If either
+// Mirrors velite.config.ts field-for-field. If either
 // schema changes, the other must change with it — there is no automated
-// sync between them (flagged as a MEDIUM risk in the architect spec, §9).
+// sync between them (a known MEDIUM risk).
 // keystatic.config.test.ts is the automated check that catches drift going
 // forward: it constructs a real reader against this config and asserts it
-// can read every real content/editorials/**/*.mdx file (CH-01).
+// can read every real content/editorials/**/*.mdx file.
 //
-// CH-01 (architect audit round 1): this file's `vizConfig` field previously
+// This file's `vizConfig` field previously
 // diverged from velite.config.ts's actual schema — velite.config.ts
 // requires `vizConfig: { discriminant: <engine>, value: {...} }`, but this
 // file bound `vizConfig` directly to a flat superset-of-fields object and
@@ -57,13 +57,13 @@ function celestialStagePreset(stage: (typeof CELESTIAL_STAGES)[number]) {
 // mismatch made Keystatic's reader reject every real editorial ("Key on
 // object value 'discriminant' is not allowed"), confirmed live against the
 // repository's own content. The stale in-code claim that this was already
-// verified via a "CMS-007 round-trip check" was wrong — it was not; the
+// verified via a "round-trip check" was wrong — it was not; the
 // real check is keystatic.config.test.ts, added alongside this fix.
 //
 // Fix: `vizConfig` is now itself `fields.object({ discriminant, value })`,
 // structurally matching velite.config.ts one-to-one — `discriminant` is a
 // plain nested fields.select() matching every real content file.
-// Everything else below (decisions #2–#5) still matches the original spec
+// Everything else below still matches the original design
 // as written.
 //
 //   2. Three separate collections (one per subject), each hardcoded to its
@@ -80,12 +80,12 @@ function celestialStagePreset(stage: (typeof CELESTIAL_STAGES)[number]) {
 //      taxonomy is still an open question (velite.config.ts's own comment).
 //   5. vizConfig.discriminant's select includes "none" as a legal value,
 //      matching velite.config.ts today, even though it is flagged there as
-//      conflicting with spec §1. Not this task's call to resolve.
+//      conflicting with the project brief. Not resolved here.
 //
-// CH-03 (found via a live report that informaticsEditorials — and the
+// A live report showed that informaticsEditorials — and the
 // other two subject collections — still showed every engine's fields,
 // physics/astronomy included, regardless of subject or the chosen
-// discriminant): CH-01's original fix shipped `vizConfig.value` as ONE
+// discriminant. The original fix shipped `vizConfig.value` as ONE
 // flat fields.object() superset covering all three scalar engines' fields
 // as optional siblings (graph-array-stepper's array/steps AND
 // trajectory-sandbox's gravity/initial AND orbital-sandbox's eccentricity/
@@ -151,7 +151,7 @@ function vizConfigConditional(
         { label: "None", value: "none" },
       ],
       defaultValue: "none",
-      // SCENE-009 / PROG-004, carried over from the old outer-object
+      // Carried over from the old outer-object
       // description (see git history): composed-scene/programmable-scene
       // aren't authored here — see each branch's own placeholder below for
       // the concrete scene builder URL.
@@ -313,7 +313,7 @@ function vizConfigConditional(
       }),
 
       // Placeholder branches: neither shape fits a fixed Keystatic field
-      // set (see the CH-03 comment above) — both are authored visually
+      // set (see the comment above) — both are authored visually
       // instead, at the same scene builder tool. Opening an EXISTING
       // editorial that already uses one of these two discriminants still
       // fails to load in this form today, same as before this fix; new
@@ -336,7 +336,7 @@ function vizConfigConditional(
             `Build this at /keystatic/scene-builder?subject=${subject}&slug=<slug>. ` +
             `The builder validates and previews the program but does not yet write it ` +
             `back automatically, so copy its compiled output into vizConfig.value by hand ` +
-            `for now (see PROG-004 in git history).`,
+            `for now.`,
         },
       ),
       // A reference to a standalone visualization in content/visualizations/.
@@ -392,16 +392,16 @@ function vizConfigConditional(
 
 // Shared frontmatter fields, identical across all three subject collections
 // except for the hardcoded `subject` literal baked into each collection's
-// path/slug, per decision #2.
+// path/slug, as described above.
 //
-// BUGFIX (found via the CMS-007 round-trip check): every real MDX file has
+// BUGFIX (found via the round-trip check): every real MDX file has
 // a literal `subject: <value>` key, required by velite.config.ts's
 // `subject: s.enum(subjects)`. Without `subject` declared here at all,
 // Keystatic's reader rejected every existing editorial: "Key on object
 // value 'subject' is not allowed". Declaring it as a fields.select() with
 // exactly one fixed option per collection lets the schema accept the key
 // while still making it structurally uneditable to any other value —
-// preserving decision #2's actual goal.
+// preserving the goal of separate per-subject collections.
 function editorialSchema(subject: "astronomy" | "physics" | "informatics") {
   return {
     subject: fields.select({
@@ -432,7 +432,7 @@ function editorialSchema(subject: "astronomy" | "physics" | "informatics") {
       label: "Tags",
       itemLabel: (props) => props.value || "Tag",
     }),
-    // Free-text on purpose — see decision #4 above and the identical
+    // Free-text on purpose — see item 4 above and the identical
     // comment in velite.config.ts. Do not convert to fields.select.
     principle: fields.text({
       label: "Principle",
@@ -495,7 +495,7 @@ function editorialSchema(subject: "astronomy" | "physics" | "informatics") {
         itemLabel: (props) => props.fields.title.value || "Practice link",
       },
     ),
-    // Explicit, author-set slug — see decision #3. Velite derives its own
+    // Explicit, author-set slug — see item 3 above. Velite derives its own
     // slug from the filename, so this must match the MDX filename exactly;
     // Keystatic uses it as the collection's itemSlug source below.
     slug: fields.slug({
@@ -513,7 +513,7 @@ function editorialSchema(subject: "astronomy" | "physics" | "informatics") {
 }
 
 // Materials: unsigned, topic-by-topic syllabus breakdowns. Same per-subject
-// collection pattern as editorials (decision #2) so a folder/frontmatter
+// collection pattern as editorials (item 2 above) so a folder/frontmatter
 // subject mismatch is structurally impossible. `topic` is a <select> built
 // from lib/syllabus, so authors can't mistype a topic id — the one way a
 // material could silently detach from the syllabus.
@@ -550,7 +550,7 @@ function materialSchema(subject: "astronomy" | "physics" | "informatics") {
       multiline: true,
       validation: { isRequired: true, length: { max: 280 } },
     }),
-    // Optional visualization (R1). Same shape as an editorial's; "None" is a
+    // Optional visualization. Same shape as an editorial's; "None" is a
     // normal choice here, unlike for editorials. Place <Interactive /> in the
     // body where it belongs; if you forget, it renders above the body.
     vizConfig: vizConfigConditional(subject, "material"),
@@ -756,7 +756,7 @@ export default config({
   storage: useGithubStorage
     ? {
         kind: "github",
-        // CMS-006 / GATHER-001 item 7 — resolved: the real repo is
+        // The real repo is
         // project-cherenkov/project-cherenkov-app. The env var still
         // takes precedence (so a fork or a differently-named deploy
         // isn't stuck pointing at this one), but the fallback is now a
@@ -885,7 +885,7 @@ export default config({
     }),
   },
   singletons: {
-    // BLOB-002 (team-photo path). The about page today renders team bios as
+    // The about page today renders team bios as
     // a single static i18n string with no per-person structure — this adds
     // that structure. Photos are NOT stored as a Keystatic image field
     // (which would write into git/local storage): the actual file upload

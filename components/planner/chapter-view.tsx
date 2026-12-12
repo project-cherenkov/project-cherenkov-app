@@ -33,8 +33,8 @@ function statusLabel(status: TopicStatus, labels: ChapterViewLabels): string {
   }
 }
 
-// PLANNER-003. Deep-links to the Phase 1 archive via editorialHref rather
-// than duplicating editorial content (spec §4) — editorialHref is null when
+// Deep-links to the Phase 1 archive via editorialHref rather
+// than duplicating editorial content — editorialHref is null when
 // the topic has no linked editorial yet (lib/db/schema.ts's topics.editorialSlug
 // is nullable).
 export function ChapterView({

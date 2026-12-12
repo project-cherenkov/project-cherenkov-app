@@ -41,10 +41,10 @@ function passwordChangedNotice(email: string): Promise<void> {
   );
 }
 
-// AUTH-001. Lazily constructed for the same reason lib/db's `db` export is
+// Lazily constructed for the same reason lib/db's `db` export is
 // a Proxy rather than an eager client: this module is imported transitively
 // by middleware.ts (via lib/auth-guard.ts), and Phase 1's own build must
-// keep succeeding with zero env vars (spec §2). Constructing Better Auth
+// keep succeeding with zero env vars. Constructing Better Auth
 // eagerly at module load would read BETTER_AUTH_SECRET/GOOGLE_CLIENT_ID at
 // import time instead of call time — this instead follows the same
 // call-time-env-read idiom lib/admin-guard.ts already uses for
@@ -65,7 +65,7 @@ function getAuth(): Auth {
       schema,
     }),
     secret: process.env.BETTER_AUTH_SECRET,
-    // T13: on a Vercel Preview deployment this is the preview's own host, so
+    // On a Vercel Preview deployment this is the preview's own host, so
     // emailed links stay on the preview; everywhere else it is BETTER_AUTH_URL
     // exactly as before (lib/auth-base-url.ts).
     baseURL: resolveAuthBaseUrl(process.env),
@@ -73,7 +73,7 @@ function getAuth(): Auth {
     // no other providers.
     emailAndPassword: {
       enabled: true,
-      // D1 = Option B: signing in does NOT require a verified address. What
+      // Signing in does NOT require a verified address. What
       // verification gates is anything privileged (lib/admin-guard.ts
       // isVerifiedAdmin). requireEmailVerification stays unset on purpose.
       //
@@ -83,20 +83,20 @@ function getAuth(): Auth {
       ...(emailEnabled
         ? {
             resetPasswordTokenExpiresIn: 60 * 60,
-            // T4: a reset must end every session that was open under the old
+            // A reset must end every session that was open under the old
             // password, otherwise whoever had the account keeps it.
             revokeSessionsOnPasswordReset: true,
             sendResetPassword: async ({ user, url }: { user: { email: string }; url: string }) => {
               await deliver(user.email, resetPasswordEmail(url), "reset");
             },
-            // T5: tell the owner the password changed. No password, no token.
+            // Tell the owner the password changed. No password, no token.
             onPasswordReset: async ({ user }: { user: { email: string } }) => {
               await passwordChangedNotice(user.email);
             },
           }
         : {}),
     },
-    // T1: verification mail. Only when email is configured; without it signup
+    // Verification mail. Only when email is configured; without it signup
     // works exactly as before and nothing asks for verification.
     ...(emailEnabled
       ? {
@@ -118,15 +118,14 @@ function getAuth(): Auth {
             google: {
               clientId: process.env.GOOGLE_CLIENT_ID,
               clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-              // Standard minimal scope (AUTH-001 requirement) — decision #2
-              // (only email + name collected/displayed) doesn't need
-              // anything beyond this.
+              // Standard minimal scope: only email + name are collected/displayed,
+              // so nothing beyond this is needed.
               scope: ["openid", "email", "profile"],
             },
           }
         : undefined,
     account: {
-      // T3. "email-password" used to be listed as a trusted provider. Signup
+      // "email-password" used to be listed as a trusted provider. Signup
       // does not verify the address, so trusting it was the setup for a
       // pre-registration takeover; in 1.4.22 the entry has no effect on the
       // OAuth paths anyway. "google" is no longer trusted either: Google now
@@ -150,7 +149,7 @@ function getAuth(): Auth {
         },
       },
     },
-    // T11: self-serve deletion, only with email (the confirmation is a link
+    // Self-serve deletion, only with email (the confirmation is a link
     // sent to the account address). Better Auth deletes the user row; the
     // planner, quiz, study-session and companion rows go with it by cascade.
     ...(emailEnabled
@@ -171,9 +170,9 @@ function getAuth(): Auth {
           },
         }
       : {}),
-    // T7: database-backed limits that hold across serverless instances.
+    // Database-backed limits that hold across serverless instances.
     rateLimit: authRateLimitOptions(),
-    // T5: change-password has no callback option, so notify from an after hook.
+    // Change-password has no callback option, so notify from an after hook.
     // The endpoint's own JSON answer carries the user; failures are skipped.
     ...(emailEnabled
       ? {

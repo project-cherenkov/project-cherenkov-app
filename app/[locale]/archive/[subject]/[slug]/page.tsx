@@ -26,7 +26,7 @@ import {
 } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
 // Imported here, not in app/globals.css — KaTeX's CSS should only ship to
-// pages that actually render math (Non-Functional Requirements §8).
+// pages that actually render math.
 import "katex/dist/katex.min.css";
 
 // Published editorials resolve for everyone. An draft one resolves only for
@@ -255,7 +255,7 @@ export default async function EditorialPage({
       <div id="editorial-body" className="prose prose-cherenkov mt-8 max-w-none">
         {/* EditorialMDX itself decides whether to also render the "forgot
             the tag" visualization fallback, based on the actual rendered
-            body — see components/editorial-mdx.tsx (F-05). */}
+            body — see components/editorial-mdx.tsx. */}
         <EditorialMDX
           code={text.body}
           vizConfig={viz.config}

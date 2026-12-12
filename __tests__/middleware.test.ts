@@ -6,7 +6,7 @@ function makeRequest(pathname: string): NextRequest {
   return new NextRequest(new URL(pathname, "http://localhost:3000"));
 }
 
-// AUTH-002 required test (spec §8): "unauthenticated request to /id/planner
+// Required test: "unauthenticated request to /id/planner
 // and /en/planner/informatics/anything both redirect to the matching-locale
 // /login, never 200."
 //
@@ -74,7 +74,7 @@ describe("middleware — /planner requires auth", () => {
   });
 });
 
-// SCENE-003 required test (spec §11): "/api/scene-builder" joins the
+// Required test: "/api/scene-builder" joins the
 // existing admin-surface gate, matching "/keystatic" and "/api/team-photo"'s
 // existing behavior exactly — a production build with no
 // KEYSTATIC_GITHUB_CLIENT_ID set 404s the whole write surface.
@@ -106,7 +106,7 @@ describe("middleware — admin surface gate covers /api/scene-builder", () => {
   it("lets /api/scene-builder through (not a 404) once KEYSTATIC_GITHUB_CLIENT_ID and KEYSTATIC_SECRET are both set", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("KEYSTATIC_GITHUB_CLIENT_ID", "test-client-id");
-    // CH-03 (architect audit round 1): isAdminSurfaceEnabled() now also
+    // isAdminSurfaceEnabled() now also
     // requires KEYSTATIC_SECRET once KEYSTATIC_GITHUB_CLIENT_ID is set —
     // see lib/admin-guard.ts and lib/admin-guard.test.ts.
     vi.stubEnv("KEYSTATIC_SECRET", "test-secret");
@@ -115,7 +115,7 @@ describe("middleware — admin surface gate covers /api/scene-builder", () => {
     expect(response?.status).not.toBe(404);
   });
 
-  it("still 404s /api/scene-builder in production when KEYSTATIC_GITHUB_CLIENT_ID is set but KEYSTATIC_SECRET is not (CH-03)", async () => {
+  it("still 404s /api/scene-builder in production when KEYSTATIC_GITHUB_CLIENT_ID is set but KEYSTATIC_SECRET is not", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("KEYSTATIC_GITHUB_CLIENT_ID", "test-client-id");
     vi.stubEnv("KEYSTATIC_SECRET", "");

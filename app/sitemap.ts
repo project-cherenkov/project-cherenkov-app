@@ -15,7 +15,7 @@ import {
   localizedUrl,
 } from "@/lib/seo";
 
-// DEPLOYMENT-READINESS ADDITION, not part of the original spec — no
+// Added for deployment readiness — no
 // sitemap existed at all. Generated from the same Velite-backed content
 // query every page already uses (lib/content.ts), so it can never drift
 // out of sync with what's actually published; nothing here is hand-

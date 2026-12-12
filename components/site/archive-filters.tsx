@@ -131,8 +131,7 @@ function FilterSelect({
       <span className="label-code">{label}</span>
       {help ? <span className="text-xs text-muted-foreground">{help}</span> : null}
       {/* Native <select> on purpose — best touch target + keyboard support
-          on mobile for free, no custom listbox to maintain (spec §7/§8:
-          mobile-first, touch-friendly, keyboard-operable). */}
+          on mobile for free, no custom listbox to maintain (mobile-first, touch-friendly, keyboard-operable). */}
       <Select
         value={value}
         onChange={(e) => onChange(e.target.value)}

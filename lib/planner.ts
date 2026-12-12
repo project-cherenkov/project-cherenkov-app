@@ -11,10 +11,10 @@ export interface AttemptRecord {
   attemptedAt: Date | string;
 }
 
-// PLANNER-001. Decision #5: status is derived from the MOST RECENT attempt
+// Decision #5: status is derived from the MOST RECENT attempt
 // only, never the best score ever achieved — a later, worse retake can move
-// a topic from `done` back to `in_progress` (spec §6 boundary case). Pure
-// and DB-free so §8's required test ("[0.9, 0.5] in that order -> in
+// a topic from `done` back to `in_progress` (boundary case). Pure
+// and DB-free so the required test ("[0.9, 0.5] in that order -> in
 // progress; [0.5, 0.9] -> done") needs no database.
 export function deriveStatusFromAttempts(
   attempts: AttemptRecord[],
@@ -45,10 +45,10 @@ export interface TopicWithStatus {
   status: TopicStatus;
 }
 
-// PLANNER-001 constraint: this module is the single source of truth for
+// Constraint: this module is the single source of truth for
 // deriving topic status from quiz_attempts — no other file (planner pages,
 // plan-generation, quiz UI) queries quiz_attempts directly for status
-// purposes (spec §6). Decision #6: progress is computed at read time, not
+// purposes. Decision #6: progress is computed at read time, not
 // stored in a separate mutable table.
 export async function getTopicStatus(
   userId: string,
@@ -101,7 +101,7 @@ export async function getAllProgress(
     }));
 }
 
-// PLANNER-003 route lookup: the final URL segment is a topic UUID. The route
+// Route lookup: the final URL segment is a topic UUID. The route
 // keeps its existing `[chapter]` folder for URL compatibility, but never
 // resolves by `topics.chapter`, which is a free-text display label and may
 // legitimately collide between editorials.
@@ -140,10 +140,10 @@ export interface UserPlan {
   items: PlanItemWithTopic[];
 }
 
-// Backs the planner overview page (PLANNER-003): whether the user has a
-// study_plans row yet (decision: no plan -> "generate your plan" prompt,
-// not an error and not a silently-empty page — spec §6), and if so, each
-// plan_item joined with its topic and PLANNER-001's derived status.
+// Backs the planner overview page: whether the user has a
+// study_plans row yet (no plan -> "generate your plan" prompt,
+// not an error and not a silently-empty page), and if so, each
+// plan_item joined with its topic and its derived status.
 export async function getUserPlan(userId: string): Promise<UserPlan> {
   const [plan] = await db
     .select()

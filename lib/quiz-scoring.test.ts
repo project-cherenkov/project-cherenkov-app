@@ -44,7 +44,7 @@ function makeFakeDeps(answerKeys: QuizQuestionForScoring[]) {
   return { deps, inserted, responses, calls, onAttemptRecorded };
 }
 
-// QUIZ-001 required test (spec §8): "submit a Server Action call with a
+// Required test: "submit a Server Action call with a
 // forged high score / manipulated payload shape; assert the stored
 // quiz_attempts.score is computed from correct_choice_index, ignoring any
 // client-sent score field."
@@ -90,7 +90,7 @@ describe("submitQuizAttemptCore — forged score is ignored", () => {
     expect(inserted[0]?.score).toBeCloseTo(2 / 3);
   });
 
-  it("calls onAttemptRecorded after a valid submission (PLANNER-002 completed_at sync hook)", async () => {
+  it("calls onAttemptRecorded after a valid submission (completed_at sync hook)", async () => {
     const { deps, onAttemptRecorded } = makeFakeDeps(ANSWER_KEYS);
 
     await submitQuizAttemptCore(deps, "user-1", {
@@ -102,7 +102,7 @@ describe("submitQuizAttemptCore — forged score is ignored", () => {
   });
 });
 
-// spec §6 partial-failure / validation requirements.
+// Partial-failure / validation requirements.
 describe("scoreAnswers — validation and partial submissions", () => {
   it("rejects an answer with an unknown questionId", () => {
     const { scored, invalid } = scoreAnswers(ANSWER_KEYS, [

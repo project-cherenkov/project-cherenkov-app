@@ -17,7 +17,7 @@ describe("isAdminEmail", () => {
   });
 });
 
-// CH-03 (architect audit round 1): a deployment that sets
+// A deployment that sets
 // KEYSTATIC_GITHUB_CLIENT_ID (enabling GitHub-mode admin access) but omits
 // KEYSTATIC_SECRET must NOT have the admin surface reachable — otherwise
 // every signed OAuth-state/GitHub-token cookie in
@@ -56,7 +56,7 @@ describe("isAdminSurfaceEnabled", () => {
     expect(isAdminSurfaceEnabled()).toBe(true);
   });
 });
-// T2: the allow-list matches an ADDRESS, and anyone can register any address, so
+// The allow-list matches an ADDRESS, and anyone can register any address, so
 // an editor only counts once that address is verified.
 describe("isVerifiedAdmin", () => {
   afterEach(() => {

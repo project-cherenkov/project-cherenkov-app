@@ -13,7 +13,7 @@ import {
 
 const RANGE: [number, number] = [5, 85];
 
-describe("launch handle geometry (R2)", () => {
+describe("launch handle geometry", () => {
   it("the launch origin is the bottom-left padding corner and does not depend on any scale", () => {
     expect(launchOrigin()).toEqual({ x: PADDING_PX, y: CANVAS_HEIGHT - PADDING_PX });
   });

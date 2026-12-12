@@ -1,4 +1,4 @@
-﻿// CH-07 (architect audit round 1): content-based image validation via
+﻿// Content-based image validation via
 // magic-byte signatures, extracted from route.ts so it can be exported for
 // unit tests without conflicting with Next.js's strict set of allowed Route
 // export names (only HTTP-verb handlers and a handful of config fields are

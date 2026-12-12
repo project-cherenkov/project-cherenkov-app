@@ -6,9 +6,9 @@ type Database = ReturnType<typeof drizzle<typeof schema>>;
 
 let cached: Database | null = null;
 
-// DB-001 constraint: must not throw at import time when DATABASE_URL is
-// unset — Phase 1's own build has to keep succeeding with zero env vars
-// (spec §2). The Neon client / Drizzle instance is only actually
+// Constraint: must not throw at import time when DATABASE_URL is
+// unset — Phase 1's own build has to keep succeeding with zero env vars.
+// The Neon client / Drizzle instance is only actually
 // constructed the first time a caller reads a property off `db` (i.e. the
 // first real query), not when this module is loaded.
 function getDb(): Database {

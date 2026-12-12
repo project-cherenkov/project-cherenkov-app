@@ -6,7 +6,7 @@ import * as SliderPrimitive from "@radix-ui/react-slider";
 import { cn } from "@/lib/utils";
 
 // Touch-friendly by default via Radix (pointer events, not hover) — meets
-// the "nothing that depends on hover" rule in spec §7 for the viz sliders.
+// the "nothing that depends on hover" rule for the viz sliders.
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {

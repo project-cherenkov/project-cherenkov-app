@@ -40,11 +40,11 @@ type SaveStatus = "idle" | "saving" | "done" | "error";
 
 // A programmable-scene program's own default canvas — matches
 // content/editorials/informatics/programmable-scene-fixture.mdx's own
-// canvas size (PROG-004), so a program built here previews at the same
+// canvas size, so a program built here previews at the same
 // size it'll actually render at once copied into that kind of file.
 const PROGRAMMABLE_SCENE_CANVAS = { widthPx: 320, heightPx: 200 };
 
-// Shared by both engines' branches below — pulled out (PROG-004/005) so
+// Shared by both engines' branches below — pulled out so
 // adding the second engine didn't mean duplicating this markup; the
 // composed-scene branch's rendered output is unchanged by this extraction
 // (same JSX, same classes, same text), which is what keeps
@@ -132,9 +132,8 @@ function SaveError({ error, needsGithubAuth }: { error: string; needsGithubAuth:
   );
 }
 
-// PROG-005: the engine-select step this repository didn't yet have (see
-// this feature's implementation report — the architect's spec assumed one
-// already existed here, routing to palette/inspector/timeline; this file
+// The engine-select step this repository didn't yet have (the
+// original plan assumed one already existed here, routing to palette/inspector/timeline; this file
 // was actually hardcoded to composed-scene, so this toggle — and the
 // conditional branch below it — is new, not a modification of an existing
 // routing point).
@@ -288,7 +287,7 @@ function TargetLibraryFields({
 }
 
 // The scene builder is reached from a specific editorial's Keystatic entry
-// (A-1: it "carries subject+slug as context"), so subject/slug arrive as
+// (it "carries subject+slug as context"), so subject/slug arrive as
 // query params when available; the inline fields below are the fallback
 // for reaching the tool directly, and let an author retarget a scene
 // they're iterating on without leaving the page.
@@ -367,7 +366,7 @@ export function SceneBuilderApp({
 
   const publishable = useMemo(() => toPublishableConfig(draft), [draft]);
   // Re-runs the exact same guard the write-back route and the reader page
-  // use (NFR-1) — what's valid to save here is defined by one function,
+  // use — what's valid to save here is defined by one function,
   // not reimplemented as separate "can I save" UI logic.
   const isValidConfig = isComposedSceneConfig(publishable);
   const targetReady =
@@ -387,7 +386,7 @@ export function SceneBuilderApp({
     if (newest) setSelectedElementId(newest.id);
   }
 
-  // Generalized (PROG-005 follow-up) to cover both engines: previously
+  // Generalized to cover both engines: previously
   // this always sent `publishable` (composed-scene only) and the
   // programmable-scene branch below never called it at all — its "Save to
   // editorial" button was hard-disabled instead. isValidForSave/configToSave

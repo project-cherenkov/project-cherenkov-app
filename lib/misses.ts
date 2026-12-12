@@ -1,4 +1,4 @@
-// "Review my misses" (R2): turns the student's answer history into a list of
+// "Review my misses": turns the student's answer history into a list of
 // the questions they have got wrong, and whether each one is resolved yet.
 // Pure: no database, no clock (callers pass `now`). The real reads live in
 // lib/misses-db.ts.

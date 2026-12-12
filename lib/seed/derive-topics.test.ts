@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { deriveTopicsFromEditorials, type EditorialLike } from "./derive-topics";
 
-// DB-002 required test: "unit test that the seed derivation logic produces
+// Required test: "unit test that the seed derivation logic produces
 // one topics row per real editorial file found."
 describe("deriveTopicsFromEditorials", () => {
   it("produces exactly one topic per editorial", () => {

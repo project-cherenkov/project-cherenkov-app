@@ -2,20 +2,20 @@ import { s } from "velite";
 import { describe, expect, it } from "vitest";
 import { vizEngines, libraryVizEngines, MIN_PUBLISHED_YEAR } from "./velite.config";
 
-// Schema-level check for SCENE-002's only change to this file (the
+// Schema-level check for the only change to this file (the
 // vizEngines tuple) — a full `pnpm generate` build-time check against a
 // composed-scene fixture file was also run manually during implementation
-// (see the implementation report) and passed; this test keeps that
+// and passed; this test keeps that
 // coverage exercised on every run without needing a committed fixture MDX
 // file just for the test.
-// Schema-level check for SCENE-002's only change to this file (the
+// Schema-level check for the only change to this file (the
 // vizEngines tuple) — a full `pnpm generate` build-time check against a
 // composed-scene fixture file was also run manually during implementation
-// (see the implementation report) and passed; this test keeps that
+// and passed; this test keeps that
 // coverage exercised on every run without needing a committed fixture MDX
 // file just for the test.
 //
-// PROG-004 added "programmable-scene" to the same tuple, the same way.
+// "programmable-scene" was later added to the same tuple, the same way.
 describe("velite.config vizEngines", () => {
   const schema = s.enum(vizEngines);
 
@@ -54,14 +54,14 @@ describe("velite.config vizEngines", () => {
   });
 });
 
-// F-04: two junk editorials (content/editorials/astronomy/dsadas.mdx and
+// Two junk editorials (content/editorials/astronomy/dsadas.mdx and
 // content/editorials/physics/apaya.mdx, both now deleted) shipped with
 // `publishedAt` values in the years 0011 and 0031. This guard turns an
 // implausible publishedAt into a build-time failure instead of a silent
 // merge. Isolated here the same way the vizEngines tests above isolate
 // their sub-schema, since s.path()/s.mdx() need Velite's own file-context
 // metadata and can't be exercised via a bare .safeParse() call.
-describe("velite.config publishedAt guard (F-04)", () => {
+describe("velite.config publishedAt guard", () => {
   const publishedAtSchema = s
     .isodate()
     .refine((value) => new Date(value).getUTCFullYear() >= MIN_PUBLISHED_YEAR, (value) => ({

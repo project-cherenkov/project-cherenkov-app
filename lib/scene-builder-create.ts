@@ -41,7 +41,7 @@ function isoDateOnly(date: Date): string {
 // scene builder overwrites this key entirely on first save regardless (see
 // applyVizConfig in scene-builder-write.ts), and "none" is the one
 // discriminant every branch of Keystatic's own main-form vizConfig field
-// can still render (SCENE-009's composed-scene/programmable-scene branches
+// can still render (the composed-scene/programmable-scene branches
 // are empty-object placeholders there) — so the stub stays editable in
 // Keystatic's own form too, right up until a real scene is saved into it.
 function buildStubFrontmatter(subject: Subject, title: string, publishedAt: string): string {

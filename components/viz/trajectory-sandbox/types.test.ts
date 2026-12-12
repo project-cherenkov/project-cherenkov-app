@@ -30,7 +30,7 @@ describe("isTrajectorySandboxConfig", () => {
   });
 });
 
-// ARCH-001 / TICKET-02 required test: an unrecognized physicsType must not
+// Required test: an unrecognized physicsType must not
 // pass the guard — previously it did, and crashed TrajectorySandbox's
 // non-null PHYSICS_FUNCTIONS lookup at render time.
 describe("isTrajectorySandboxConfig", () => {
@@ -50,7 +50,7 @@ describe("isTrajectorySandboxConfig", () => {
     );
   });
 
-  // ROBUST-001 / TICKET-03: gravity must be positive — index.tsx divides
+  // Gravity must be positive — index.tsx divides
   // by it to compute flightTime.
   it("rejects zero gravity", () => {
     expect(isTrajectorySandboxConfig({ ...VALID, gravity: 0 })).toBe(false);
@@ -74,11 +74,11 @@ describe("isTrajectorySandboxConfig", () => {
   });
 });
 
-// R3 (docs/design/visualization-interactions.md): the optional `challenge` field.
+// The optional `challenge` field.
 // Default ranges are speed 5..40 m/s, angle 5..85°, g = 9.8, so the furthest
 // reachable landing is about 40² · sin(90°) / 9.8 ≈ 163 m and the nearest
 // about 5² · sin(10°) / 9.8 ≈ 0.44 m.
-describe("isTrajectorySandboxConfig — challenge (R3)", () => {
+describe("isTrajectorySandboxConfig — challenge", () => {
   const challenge = {
     prompt: "Land the ball on the **target**.",
     target: { rangeM: 40, toleranceM: 2 },

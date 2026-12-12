@@ -1,4 +1,4 @@
-// "Try it first" preference (R5): a reader may opt in to having worked
+// "Try it first" preference: a reader may opt in to having worked
 // solutions and proofs collapsed until they ask for them. OPT-IN, never the
 // default: rigorous proofs are the product, and experienced readers should get
 // them immediately. The choice lives only in this browser's localStorage; it

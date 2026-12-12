@@ -5,7 +5,7 @@ import { isValidElement, type ReactNode } from "react";
 // `Solution` component passed in via `components`). Shared by the editorial
 // and material renderers so "was the tag actually used?" has one definition.
 // (It replaced a search of the compiled source text for the word
-// "Interactive", which also matched ordinary prose — finding F-05.)
+// "Interactive", which also matched ordinary prose.)
 export function usesMarker(node: ReactNode, marker: unknown): boolean {
   if (node == null || typeof node === "boolean") return false;
   if (Array.isArray(node)) return node.some((child) => usesMarker(child, marker));

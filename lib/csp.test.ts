@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CSP_HEADER_NAME, buildContentSecurityPolicy } from "./csp.mjs";
 
-describe("content security policy (T12, report-only)", () => {
+describe("content security policy (report-only)", () => {
   it("is sent under the Report-Only header name", () => {
     expect(CSP_HEADER_NAME).toBe("Content-Security-Policy-Report-Only");
   });

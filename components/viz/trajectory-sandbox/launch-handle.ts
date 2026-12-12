@@ -1,4 +1,4 @@
-// Geometry for the draggable launch-angle handle (R2,
+// Geometry for the draggable launch-angle handle (see
 // docs/design/visualization-interactions.md). Pure functions, no React, so the
 // drawing code, the handle element and the tests all share one definition.
 //

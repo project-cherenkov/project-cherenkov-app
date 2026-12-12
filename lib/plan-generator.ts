@@ -54,12 +54,12 @@ function daysBetween(startIso: string, endIso: string): number {
   return Math.round((end - start) / 86_400_000);
 }
 
-// PLANNER-002, Plan generation Option A (predetermined). Pure and
+// Plan generation, predetermined (Option A). Pure and
 // deterministic: the same (topics, targetExamDate, today) always produces
-// the same output (spec §8 determinism test) — no randomness, no reliance
+// the same output (determinism test) — no randomness, no reliance
 // on wall-clock time beyond the explicit `today` parameter.
 //
-// Boundary case (spec §6, §8 compression test): if the window between
+// Boundary case (compression test): if the window between
 // `today` and `targetExamDate` is shorter than the topic count — including
 // `targetExamDate` being today or in the past — every topic is still
 // scheduled, compressed onto however many days actually exist. The window
@@ -90,7 +90,7 @@ export function generatePlanItems(
 
 // ---------------------------------------------------------------------------
 // Generate/regenerate orchestration, dependency-injected for testability
-// (same pattern as lib/quiz-scoring.ts's submitQuizAttemptCore) — lets §8's
+// (same pattern as lib/quiz-scoring.ts's submitQuizAttemptCore) — lets the
 // regeneration test run against an in-memory fake instead of a live
 // database.
 // ---------------------------------------------------------------------------

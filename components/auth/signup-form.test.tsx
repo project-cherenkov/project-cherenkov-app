@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// T1 (D1 = Option B). Sign-up still signs the person in and goes to the planner,
+// Sign-up still signs the person in and goes to the planner,
 // but the verification link the server emails must land on the locale-prefixed
 // confirmation page, so signUp.email has to be given that callbackURL.
 const { push, signUpEmail } = vi.hoisted(() => ({

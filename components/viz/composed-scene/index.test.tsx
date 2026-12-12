@@ -12,7 +12,7 @@ vi.mock("next-intl", () => ({
 import { ComposedScene, resolveElementParams } from "./index";
 import type { ComposedSceneConfig, SceneControl, SceneStep } from "./types";
 
-describe("resolveElementParams (SCENE-005 acceptance criteria)", () => {
+describe("resolveElementParams (acceptance criteria)", () => {
   const baseParams = { x: 10, y: 20, radius: 5 };
 
   it("returns the base params unchanged when there is no step and no bound control", () => {
@@ -24,7 +24,7 @@ describe("resolveElementParams (SCENE-005 acceptance criteria)", () => {
     const result = resolveElementParams("el-1", baseParams, step, undefined, {});
 
     expect(result).toEqual({ x: 10, y: 20, radius: 99 });
-    // Base params object itself must be untouched (SCENE-005: "without
+    // Base params object itself must be untouched ("without
     // mutating base params permanently").
     expect(baseParams).toEqual({ x: 10, y: 20, radius: 5 });
   });
@@ -87,7 +87,7 @@ function multiTemplateConfig(): ComposedSceneConfig {
   };
 }
 
-describe("ComposedScene — static render (SCENE-005)", () => {
+describe("ComposedScene — static render", () => {
   it("renders a config with 2+ different templates without throwing, including its canvas, controls, and playback UI", () => {
     const html = renderToStaticMarkup(<ComposedScene config={multiTemplateConfig()} />);
 

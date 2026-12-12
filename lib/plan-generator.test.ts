@@ -15,7 +15,7 @@ const FIVE_TOPICS: PlanTopic[] = [
   { id: "t5", subject: "informatics", order: 4 },
 ];
 
-// spec §8 required test: "Plan generation is deterministic and even —
+// Required test: "Plan generation is deterministic and even —
 // fixed topic list + fixed exam date -> assert the same plan_items output
 // on repeated runs; assert every topic appears exactly once."
 describe("generatePlanItems — determinism and even distribution", () => {
@@ -65,7 +65,7 @@ describe("generatePlanItems — determinism and even distribution", () => {
   });
 });
 
-// spec §8 required test: "Compressed plan on a short window — exam date
+// Required test: "Compressed plan on a short window — exam date
 // closer than topic count -> plan still contains every topic, no thrown
 // error."
 describe("generatePlanItems — compressed-window boundary case", () => {
@@ -141,7 +141,7 @@ function makeFakePlanStore() {
   return { deps, plans, items, completedTopicIds };
 }
 
-// spec §8 required test: "Regeneration overwrites, doesn't duplicate —
+// Required test: "Regeneration overwrites, doesn't duplicate —
 // generate, then regenerate with a different exam date -> exactly one
 // study_plans row and a fresh plan_items set for that user."
 describe("generateOrRegeneratePlanCore — regeneration semantics", () => {

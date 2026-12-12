@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// T-03 regression: lib/quiz-actions.ts's transaction-mode plan-completion
+// Regression: lib/quiz-actions.ts's transaction-mode plan-completion
 // path used to reimplement "most-recent-attempt >= threshold" inline, with
 // the threshold hardcoded as 0.8 instead of importing MASTERY_THRESHOLD
 // from lib/planner.ts. It now calls deriveStatusFromAttempts directly, so
@@ -145,7 +145,7 @@ function answersWithScore(correctCount: number) {
   }));
 }
 
-describe("submitQuizAttempt — transaction-mode completion path uses MASTERY_THRESHOLD (T-03)", () => {
+describe("submitQuizAttempt — transaction-mode completion path uses MASTERY_THRESHOLD", () => {
   it("rejects topics outside the public planner syllabus", async () => {
     fixture.topic = null;
     fixture.user = null;
@@ -198,7 +198,7 @@ describe("submitQuizAttempt — transaction-mode completion path uses MASTERY_TH
     expect(fixture.markCompleteCalls).toBe(0);
   });
 
-  // The actual F-03 regression case: a hardcoded `0.8` in quiz-actions.ts
+  // The actual regression case: a hardcoded `0.8` in quiz-actions.ts
   // would happen to still pass the two cases above. This is the case that
   // would only fail if MASTERY_THRESHOLD were ever changed in
   // lib/planner.ts without a matching change here — proving quiz-actions.ts

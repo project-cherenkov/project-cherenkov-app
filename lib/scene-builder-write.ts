@@ -12,7 +12,7 @@ export type SceneEngine = "composed-scene" | "programmable-scene";
 // (binary-search-on-answer, projectile-range-symmetry, ...). Rejecting
 // anything else here is what keeps `subject`/`slug` safe to interpolate
 // into a filesystem path below — no ".", "/", or "\" can ever reach
-// path.join (R1: "validate subject/slug strictly ... before it ever
+// path.join ("validate subject/slug strictly ... before it ever
 // touches a file path").
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -84,7 +84,7 @@ export interface WriteSceneConfigDeps {
 // empirically against the three real cited editorials (see
 // scene-builder-write.test.ts's round-trip suite) before writing this:
 // gray-matter's stringify reproduces the body byte-for-byte and every
-// other frontmatter key deep-equal (NFR-3 / R2).
+// other frontmatter key deep-equal.
 //
 // `engine` decides the discriminant, generalizing what used to be a
 // hardcoded "composed-scene" so the same function serves both engines —
@@ -166,7 +166,7 @@ async function writeGithub(
     };
   }
 
-  // Branch-per-save (R2/§7): "if the commit fails after the blob-SHA
+  // Branch-per-save: "if the commit fails after the blob-SHA
   // fetch succeeds, nothing should be written" holds naturally here —
   // everything up to and including branch creation is either read-only or
   // just points a new ref at the *existing* base commit; the repository's
@@ -199,7 +199,7 @@ async function writeGithub(
 }
 
 // Same storage-mode signal keystatic.config.ts already uses to pick
-// between LocalConfig and GitHubConfig (Decision B: "reuse the same
+// between LocalConfig and GitHubConfig ("reuse the same
 // already-configured KEYSTATIC_GITHUB_* env vars Keystatic itself reads"),
 // so the write-back route and Keystatic's own admin UI never disagree
 // about which mode the app is running in.

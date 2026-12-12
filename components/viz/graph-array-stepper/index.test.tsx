@@ -21,7 +21,7 @@ function configWithNote(note: string): GraphArrayStepperConfig {
   };
 }
 
-describe("GraphArrayStepper — step note rendering (MD-001)", () => {
+describe("GraphArrayStepper — step note rendering", () => {
   it("renders Markdown bold and KaTeX math in the step note, not literal markup", () => {
     const html = renderToStaticMarkup(
       <GraphArrayStepper config={configWithNote("**bold** and $O(\\log n)$")} />,

@@ -29,7 +29,7 @@ interface PlaybackControlsProps {
   playDisabledReason?: string;
 }
 
-// Shared by all three viz engines (spec §7: "playback controls
+// Shared by all three viz engines ("playback controls
 // (play/pause/step/scrub)") so the control surface feels identical whether
 // you're stepping through a DP table or scrubbing a projectile's flight.
 export function PlaybackControls({

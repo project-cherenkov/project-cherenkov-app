@@ -4,7 +4,7 @@ import { isEmailConfigured } from "@/lib/email";
 // Keystatic admin UI, its API route, and the team-photo upload path — is
 // reachable at all.
 //
-// DEPLOYMENT-READINESS FIX, not part of the original spec: local-storage
+// Deployment-readiness fix: local-storage
 // Keystatic (the default when KEYSTATIC_GITHUB_CLIENT_ID isn't set — see
 // keystatic.config.ts) has no authentication of its own. That's fine in
 // `pnpm dev` (only the person running the dev server can reach it), but on
@@ -26,7 +26,7 @@ import { isEmailConfigured } from "@/lib/email";
 // wrong for your situation (e.g. you want local-storage mode reachable on
 // a preview deploy), override by setting KEYSTATIC_GITHUB_CLIENT_ID, or
 // relax this function — don't route around it silently.
-// CH-03 (architect audit round 1): lib/scene-builder-oauth.ts's `secret()`
+// lib/scene-builder-oauth.ts's `secret()`
 // silently fell back to a hardcoded, publicly-known string
 // ("dev-insecure-scene-builder-secret") whenever KEYSTATIC_SECRET was
 // unset, and nothing enforced that KEYSTATIC_SECRET was actually set once

@@ -5,7 +5,7 @@
 // logic lives in its own module with no Node-only imports rather than
 // inside lib/scene-builder-oauth.ts itself).
 //
-// F-01 / F-02 fix: the previous check at both call sites was
+// Fix: the previous check at both call sites was
 // `value.startsWith("/") && !value.startsWith("//")`, which accepts values
 // like `/\evil.example`. Browsers (and `new URL(value, origin)`) treat a
 // leading backslash the same as a leading slash, so `/\evil.example`

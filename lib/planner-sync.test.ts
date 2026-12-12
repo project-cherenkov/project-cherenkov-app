@@ -19,7 +19,7 @@ function makeFakeDeps(overrides: Partial<PlanSyncDeps> = {}) {
   return { deps, planItemStore, markComplete };
 }
 
-// spec §8 required test: "submitting a passing quiz attempt sets the linked
+// Required test: "submitting a passing quiz attempt sets the linked
 // plan_items.completed_at; no code path sets it manually." This exercises
 // the sync function that lib/quiz-actions.ts calls right after recording a
 // passing attempt.

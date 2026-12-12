@@ -35,7 +35,7 @@ function isAdminSurfacePath(pathname: string): boolean {
   );
 }
 
-// AUTH-002: the study-planner "gated surface", alongside (not replacing)
+// The study-planner "gated surface", alongside (not replacing)
 // ADMIN_SURFACE_PREFIXES above. Every /[locale]/planner path except the legacy
 // practice URL (redirected to its new public route below) requires a session.
 const PLANNER_GATED_PREFIXES = ["/planner"];
@@ -68,7 +68,7 @@ function isLegacyPracticePath(pathname: string): boolean {
   return stripLocalePrefix(pathname).rest === "/planner/practice";
 }
 
-// DEPLOYMENT-READINESS FIX, not part of the original spec: previously this
+// Deployment-readiness fix: previously this
 // file only ran next-intl's locale middleware, with /api and /keystatic
 // excluded from its matcher entirely (comment below explains why they stay
 // excluded from locale-prefixing specifically). That left nothing at all
@@ -88,7 +88,7 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Every other /api route (/api/auth/** as of AUTH-001, plus the two
+  // Every other /api route (/api/auth/**, plus the two
   // admin-surface ones above) stays excluded from locale-prefixing, exactly
   // as before.
   if (pathname.startsWith("/api")) {
@@ -105,8 +105,8 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(practiceUrl);
   }
 
-  // AUTH-002: planner-auth branch. Redirect, don't render partial data and
-  // don't 404 (spec §2, §5, §6) — checked before intlMiddleware so a bare
+  // Planner-auth branch. Redirect, don't render partial data and
+  // don't 404 — checked before intlMiddleware so a bare
   // /planner request (no locale prefix yet) is caught in the same pass as a
   // locale-prefixed one, in one redirect instead of two.
   if (isPlannerPath(pathname)) {
@@ -132,7 +132,7 @@ export const config = {
   // Run on every route except Next internals and static files. /api and
   // /keystatic used to be excluded here too (the admin shell must load at
   // /keystatic directly, not get locale-prefixed to /id/keystatic or
-  // /en/keystatic — spec §11 CMS-004); they're included now so the
+  // /en/keystatic); they're included now so the
   // admin-surface gate above can run on them, and the function itself
   // routes them away from intlMiddleware before any locale logic applies.
   matcher: ["/((?!_next|_vercel|.*\\..*).*)"],

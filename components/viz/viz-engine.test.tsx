@@ -137,7 +137,7 @@ describe("VizEngine dispatch", () => {
     expect(html).toContain("vizConfigError");
   });
 
-  // PROG-004: the fifth engine, added the same way composed-scene (the
+  // The fifth engine, added the same way composed-scene (the
   // fourth) was — see this file's own comments above, unchanged, for why
   // renderToStaticMarkup can't observe the engine's own DOM here.
   it("renders VizConfigError, not the engine or VizMissing, for an invalid programmable-scene config", () => {

@@ -26,7 +26,7 @@ import { isEditorRequest } from "@/lib/editor-access";
 import { buildSubjectCoverage, findCoverageEntry, getSectionNeighbours } from "@/lib/library";
 import { getSyllabus, getTopicLocation, localize, topicAnchor } from "@/lib/syllabus";
 // Imported here, not globally — KaTeX's CSS only ships to pages that render
-// math (Non-Functional Requirements §8), same as the editorial page.
+// math, same as the editorial page.
 import "katex/dist/katex.min.css";
 import { interactiveCardClasses } from "@/components/ui/card";
 
@@ -107,7 +107,7 @@ export default async function MaterialPage({
   const related = match?.subtopic?.editorials ?? match?.topic.editorials ?? [];
   const { previous, next } = getSectionNeighbours(coverage, material.topic);
 
-  // Chapter sidebar, in syllabus order (R1). Practical sections carry no
+  // Chapter sidebar, in syllabus order. Practical sections carry no
   // linkable topics, so only sections with topics appear. Subtopics nest
   // under their topic.
   const hrefOf = (entry: { material?: { subject: string; slug: string } }) =>

@@ -25,7 +25,7 @@ export interface SceneControl {
 }
 
 export interface SceneStep {
-  /** Markdown + KaTeX, per A-4 — rendered via components/viz/shared/markdown-text.tsx. */
+  /** Markdown + KaTeX — rendered via components/viz/shared/markdown-text.tsx. */
   note?: string;
   // Sparse per-element overrides for this step — only changed params need
   // to be listed, same authoring ergonomics as graph-array-stepper's
@@ -35,17 +35,15 @@ export interface SceneStep {
 
 export interface ComposedSceneConfig {
   canvas: { widthPx: number; heightPx: number };
-  elements: SceneElement[]; // capped, see MAX_ELEMENTS below (A-3)
+  elements: SceneElement[]; // capped, see MAX_ELEMENTS below
   controls?: SceneControl[];
-  steps?: SceneStep[]; // capped, see MAX_STEPS below (A-3); omitted = static scene
+  steps?: SceneStep[]; // capped, see MAX_STEPS below; omitted = static scene
 }
 
-// A-3: soft caps enforced by this guard (not just a UI suggestion, per
-// spec §9 risk R4's required mitigation), keeping the generic interpreter's
+// Soft caps enforced by this guard (not just a UI suggestion), keeping the generic interpreter's
 // performance predictable without hand-tuning per scene the way the three
 // fixed engines are each hand-tuned today. Exported so the scene builder UI
-// (SCENE-007) can disable "add" once a draft hits the cap, per spec §6's
-// boundary-case requirement, without duplicating the numbers.
+// can disable "add" once a draft hits the cap, without duplicating the numbers.
 export const MAX_ELEMENTS = 12;
 export const MAX_STEPS = 20;
 
@@ -78,7 +76,7 @@ function paramValueValid(value: unknown, spec: ParamSpec): boolean {
 // own (possibly partial) base params and a SceneStep's sparse per-element
 // overrides with one function, since both are "some subset of this
 // template's params, each one valid if present." Missing keys are not an
-// error here; ComposedScene (SCENE-005) falls back to each param's
+// error here; ComposedScene falls back to each param's
 // declared `default` at render time, mirroring how graph-array-stepper's
 // `pointers` can list any subset of named pointers.
 function paramsMatchSchema(
@@ -118,7 +116,7 @@ export function isComposedSceneConfig(
   }
 
   if (!Array.isArray(config.elements)) return false;
-  // Empty behaviour (spec §6): zero elements is a valid *draft* inside the
+  // Empty behaviour: zero elements is a valid *draft* inside the
   // builder, but is rejected here — matching graph-array-stepper's
   // "steps must have length > 0" precedent — so a composed-scene editorial
   // can never end up published broken/empty.

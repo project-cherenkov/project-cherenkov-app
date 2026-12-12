@@ -27,7 +27,7 @@ export interface MaterialNavLabels {
   comingSoon: string;
 }
 
-// Chapter sidebar for a material page (R1). Follows the syllabus order.
+// Chapter sidebar for a material page. Follows the syllabus order.
 // Topics without a material are shown greyed with "coming soon" rather than
 // hidden: that is honest about how much of the syllabus is covered, and it
 // shows a student where the gaps are. (Hiding them is a one-line change here

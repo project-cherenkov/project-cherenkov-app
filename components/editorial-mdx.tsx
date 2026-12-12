@@ -17,11 +17,10 @@ type VizEditorial = Pick<Editorial, "vizConfig">;
 // map here — inside a "use client" module — we avoid that constraint.
 //
 // This component also owns the "author forgot to place <Interactive/>"
-// fallback decision (moved here from the page, per F-05 — see usesMarker
+// fallback decision (moved here from the page — see usesMarker
 // above). Contributors place <Interactive /> in their MDX body wherever it
-// belongs in the hook → problem → idea → interactive → proof flow (spec
-// §5). Since the site's own rule is that no editorial ships without one
-// (spec §1, "non-negotiable"), a forgotten tag shouldn't silently mean no
+// belongs in the hook → problem → idea → interactive → proof flow. Since the site's own rule is that no editorial ships
+// without one ("non-negotiable"), a forgotten tag shouldn't silently mean no
 // visualization — fall back to rendering it right before the body instead
 // of hiding the gap.
 export function EditorialMDX({
@@ -58,7 +57,7 @@ export function EditorialMDX({
     // directly below (`{tree}`), so the body is only evaluated once.
     const tree = Component({ components: { Interactive, Solution } }) as ReactNode;
     const embedsInteractive = usesMarker(tree, Interactive);
-    // R5: offer the "try it first" switch only on pages that have a solution
+    // Offer the "try it first" switch only on pages that have a solution
     // to hide.
     const hasSolution = usesMarker(tree, Solution);
     // Split into two cases so we don't show two overlapping warnings: a

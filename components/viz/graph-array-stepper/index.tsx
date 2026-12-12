@@ -29,7 +29,7 @@ export function GraphArrayStepper({
   const [width, setWidth] = useState(320);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Canvas-that-scales-to-container-width, SVG flavor (spec §7: mobile-first,
+  // Canvas-that-scales-to-container-width, SVG flavor (mobile-first,
   // must not overflow small screens).
   useEffect(() => {
     const el = containerRef.current;
@@ -55,7 +55,7 @@ export function GraphArrayStepper({
   const step = steps[stepIndex];
   const highlight = new Set(step?.highlight ?? []);
 
-  // D3 owns the math (scale/positioning per spec §3 & §7); React owns every
+  // D3 owns the math (scale/positioning); React owns every
   // DOM node — D3 never touches the DOM directly, which keeps it safe to mix
   // with React's own reconciliation.
   const scale = scaleBand<number>()

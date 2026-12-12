@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * PROG-006 — the second of this feature's two "prove the design assumption
+ * The second of this feature's two "prove the design assumption
  * holds" checks (the other is components/viz/programmable-scene/no-eval.test.ts).
  *
  * viz-engine.tsx loads ProgrammableScene via next/dynamic with ssr:false,
@@ -48,7 +48,7 @@ function walkJsFiles(dir: string): string[] {
 }
 
 function fail(message: string): never {
-  console.error(`PROG-006 FAILED: ${message}`);
+  console.error(`Blockly bundle isolation check FAILED: ${message}`);
   process.exit(1);
 }
 
@@ -88,7 +88,7 @@ function main() {
   }
 
   console.log(
-    `PROG-006 OK: "${MARKER}" found only in ${matches.length} scene-builder-specific chunk(s), ` +
+    `Blockly bundle isolation check OK: "${MARKER}" found only in ${matches.length} scene-builder-specific chunk(s), ` +
       "never under a reader route or a shared chunk:",
   );
   for (const file of matches) console.log(`  ${path.relative(process.cwd(), file)}`);

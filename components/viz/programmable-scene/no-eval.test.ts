@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-// PROG-006 / PROG-R2: "prove the design assumption holds" — PROG-A1's
+// "prove the design assumption holds" — the
 // entire safety story rests on the program only ever computing data,
 // walked by hand-written interpreter code, never on dynamically
 // generating and executing JavaScript. This test audits the actual source
@@ -46,7 +46,7 @@ const FUNCTION_CALL_PATTERN = /(?<!new\s)\bFunction\s*\(/;
 // compiler (block-editor.tsx's compileWorkspaceToProgram).
 const BLOCKLY_GENERATOR_IMPORT_PATTERN = /from\s+["']blockly\/(javascript|dart|lua|php|python)["']/;
 
-describe("PROG-006 — no eval/Function/Blockly-generator usage anywhere in this feature", () => {
+describe("no eval/Function/Blockly-generator usage anywhere in this feature", () => {
   it.each(FEATURE_FILES)("%s contains no eval(...) call", (file) => {
     expect(readFeatureFile(file)).not.toMatch(EVAL_PATTERN);
   });

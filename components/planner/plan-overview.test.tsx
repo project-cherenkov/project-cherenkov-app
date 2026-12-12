@@ -12,7 +12,7 @@ const labels: PlanOverviewLabels = {
   scheduledForPrefix: "Scheduled for",
 };
 
-// PLANNER-003 required test: "integration test covering the empty-state and
+// Required test: "integration test covering the empty-state and
 // populated-state render paths." Rendered directly via react-dom/server (no
 // database, no router context, no next-intl request context needed) —
 // PlanOverview is a pure function of its props by design (see its own

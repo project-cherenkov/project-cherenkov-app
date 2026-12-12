@@ -5,8 +5,7 @@ import { TeamPhotoUploader } from "@/components/site/team-photo-uploader";
 // middleware, see middleware.ts) rather than on the public About page —
 // the About page is part of the login-free public archive, and a file
 // upload control has no place there. This route has no auth of its own,
-// matching /keystatic's own local-storage dev mode; see the "Remaining
-// Risks" note in the implementation report about production access
+// matching /keystatic's own local-storage dev mode; add production access
 // control before this is exposed on a real deployment.
 export default function TeamPhotoUploadPage() {
   return (

@@ -1,7 +1,7 @@
 // Named-function registry — see the comment in ./types.ts for why vizConfig
 // can't hold a literal function. Add a new scenario by adding a key here.
 //
-// TICKET-02 / ARCH-001: this lives in its own module (rather than inline in
+// This lives in its own module (rather than inline in
 // ./index.tsx, a "use client" component) so ./types.ts's
 // isTrajectorySandboxConfig can import PHYSICS_TYPE_KEYS to validate a
 // vizConfig's physicsType at the type-guard level — the same place every

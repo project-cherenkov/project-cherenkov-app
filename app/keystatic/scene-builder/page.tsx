@@ -18,14 +18,14 @@ interface SceneBuilderSearchParams {
 // its own at this route" note applies here (real access control is
 // /api/scene-builder's job, enforced server-side per request; see that
 // route and lib/admin-guard.ts). Reached from a specific editorial's
-// vizConfig field description (SCENE-009) with ?subject=&slug= already
+// vizConfig field description with ?subject=&slug= already
 // filled in; the fields inside SceneBuilderApp are the fallback for
 // reaching this page directly.
 //
-// PROG-005: ?engine= forwards which engine that editorial already uses
+// ?engine= forwards which engine that editorial already uses
 // (composed-scene or programmable-scene) so the builder opens directly in
 // the right mode, the same "carry context from the specific editorial"
-// idea A-1 already established for subject/slug — SceneBuilderApp still
+// idea already established for subject/slug — SceneBuilderApp still
 // defaults to composed-scene when this is absent or unrecognized.
 export default async function SceneBuilderPage({
   searchParams,

@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// F-02 regression: components/auth/login-form.tsx used to inline
+// Regression: components/auth/login-form.tsx used to inline
 // `nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")` at
 // both call sites (post-email-sign-in `router.push`, and the `callbackURL`
 // passed to `signIn.social`), which accepts a backslash-based origin bypass
@@ -74,7 +74,7 @@ function setNextParam(value: string | null) {
   if (value !== null) searchParams.set("next", value);
 }
 
-describe("LoginForm — safe-redirect handling (F-02)", () => {
+describe("LoginForm — safe-redirect handling", () => {
   it("falls back to /planner on submit when ?next is a backslash-based origin bypass", async () => {
     setNextParam("/\\evil.example");
     act(() => {

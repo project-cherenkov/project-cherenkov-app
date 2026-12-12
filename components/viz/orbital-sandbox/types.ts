@@ -10,7 +10,7 @@ export interface OrbitalSandboxConfig {
   massRatioRange?: [number, number];
 }
 
-// TICKET-03 (ROBUST-001): range checks alongside the existing type checks.
+// Range checks alongside the existing type checks.
 // eccentricity >= 1 makes solveEccentricAnomaly's Newton-Raphson step divide
 // by (1 - e*cos(E)), which is exactly 0 at E=0 when e=1 — a real 0/0 in the
 // elliptical-orbit math this component implements (e>=1 is a parabolic or

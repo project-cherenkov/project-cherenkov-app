@@ -1,4 +1,4 @@
-// T13. Which origin Better Auth uses for links, OAuth callbacks and its own
+// Which origin Better Auth uses for links, OAuth callbacks and its own
 // origin check.
 //
 // Production (and local dev, and any other host) is unchanged: BETTER_AUTH_URL

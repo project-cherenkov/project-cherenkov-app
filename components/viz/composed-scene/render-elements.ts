@@ -12,10 +12,10 @@ import type { SceneControl, SceneElement, SceneStep } from "./types";
 // components/site/theme-toggle.tsx exports its own pure `nextTheme` logic
 // alongside the component for direct testing.
 //
-// Originally defined inline in index.tsx; moved here (PROG-002) alongside
+// Originally defined inline in index.tsx; moved here alongside
 // renderElements below, which depends on it — index.tsx re-exports it so
 // its own existing test (`import { resolveElementParams } from "./index"`)
-// needed no changes (PROG-R4: the extraction must be behavior-preserving,
+// needed no changes (the extraction must be behavior-preserving,
 // verified by that test suite passing unmodified).
 export function resolveElementParams(
   elementId: string,
@@ -36,7 +36,7 @@ export function resolveElementParams(
 
 // The actual per-frame render loop: for each element, look up its
 // template, resolve its effective params, and draw it. Extracted out of
-// ComposedScene (PROG-002) so it's reused verbatim by
+// ComposedScene so it's reused verbatim by
 // programmable-scene/index.tsx's own rAF loop — a programmable scene's
 // elements come from interpreter.ts's per-tick output rather than a static
 // `config.elements` array, but once that array exists, drawing it is
@@ -100,7 +100,7 @@ function valueDuringStep(
   return spec.default;
 }
 
-// R1 (docs/design/visualization-interactions.md): the params to draw while
+// The params to draw while
 // gliding from `fromStep` to `toStep`, `t` in [0, 1] (clamped).
 //
 // Returns a synthetic SceneStep holding, for every param either step

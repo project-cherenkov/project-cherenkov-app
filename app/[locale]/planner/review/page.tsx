@@ -14,7 +14,7 @@ import { getTopicLocation, localize } from "@/lib/syllabus";
 import { controlClasses } from "@/components/ui/input";
 import { pageShellClasses } from "@/components/ui/page-shell";
 
-// "Review my misses" (R2): the questions the student got wrong, newest first,
+// "Review my misses": the questions the student got wrong, newest first,
 // with a way to retry each one. Private and per-user, so dynamic and noindex.
 export const dynamic = "force-dynamic";
 

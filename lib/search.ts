@@ -1,4 +1,4 @@
-// Site-wide search (R6). A small in-house index and scorer: no hosted search
+// Site-wide search. A small in-house index and scorer: no hosted search
 // service and no search library, so core navigation has no runtime dependency
 // and no learner's query ever leaves the browser.
 //

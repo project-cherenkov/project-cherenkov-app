@@ -34,7 +34,7 @@ export interface PlanSyncDeps {
   ) => Promise<PlanItemRef | null>;
 }
 
-// DI'd core, testable without a database (spec §8's completed_at test).
+// DI'd core, testable without a database ('s completed_at test).
 //
 // Decision #8: completed_at is set automatically by quiz results (Phase 3 adds
 // a manual tick for study/review sessions, which have no automatic signal — see
@@ -43,9 +43,8 @@ export interface PlanSyncDeps {
 // earliest open item that is NOT a confirmation quiz, and a confirmation item
 // is completed by any attempt (above).
 // Sticky/monotonic (documented assumption, not explicitly specified): once
-// set, a later retake that drops status back to in_progress (spec §6
-// boundary case) does not clear completedAt — the spec documents the
-// status reversal but says nothing about un-completing a plan item, so this
+// set, a later retake that drops status back to in_progress (boundary case) does not clear completedAt — the status
+// reversal is documented but nothing says to un-complete a plan item, so this
 // keeps "completed at least once" as the recorded fact, the more
 // conservative reading.
 export async function syncPlanItemCompletionCore(

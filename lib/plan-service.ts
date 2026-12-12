@@ -4,7 +4,7 @@
 // testable against an in-memory fake. Real queries: lib/plan-db.ts. The
 // "use server" entry point: lib/planner-actions.ts (generateStudyPlan).
 //
-// Rules this enforces (context-transfer doc, §4.8 and "Never do"):
+// Rules this enforces (context-transfer doc, "Never do"):
 //   * completed items are frozen: kept as they are, never rescheduled;
 //   * "today" is the student's calendar day, not the server's;
 //   * an infeasible plan is reported, never silently squeezed;

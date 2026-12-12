@@ -30,10 +30,10 @@ import {
 import type { TrajectorySandboxConfig } from "./types";
 
 const SCRUB_STEPS = 200;
-// R3: how many missed launches before the hint appears.
+// How many missed launches before the hint appears.
 const HINT_AFTER_FAILED_ATTEMPTS = 2;
 
-// R3: the verdict on one finished launch. Pure and exported so the rule the
+// The verdict on one finished launch. Pure and exported so the rule the
 // issue states, |landingX - target.rangeM| <= toleranceM, is tested directly.
 export function judgeAttempt(
   landingX: number,
@@ -64,8 +64,8 @@ export function TrajectorySandbox({
   const [simTime, setSimTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [width, setWidth] = useState(320);
-  // R3: attempt tracking is local component state only (the proposal's
-  // answer to open question 3); it resets with the page, never persists.
+  // Attempt tracking is local component state only (not
+  // persisted or fed to the planner); it resets with the page, never persists.
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [attempt, setAttempt] = useState<AttemptResult>(null);
 
@@ -132,7 +132,7 @@ export function TrajectorySandbox({
     };
   }, [isPlaying, flightTime]);
 
-  // R3: judge the launch once playback has stopped at the end of the flight.
+  // Judge the launch once playback has stopped at the end of the flight.
   useEffect(() => {
     if (isPlaying || !landedByPlaybackRef.current) return;
     landedByPlaybackRef.current = false;
@@ -162,7 +162,7 @@ export function TrajectorySandbox({
 
     const peakOf = (init: typeof initial, ft: number) =>
       physics.position(ft / 2, init, config.gravity).y;
-    // R3: the target (including its tolerance band) is part of what must fit,
+    // The target (including its tolerance band) is part of what must fit,
     // so it is never clipped off the right-hand edge.
     const targetFar = challenge ? challenge.target.rangeM + challenge.target.toleranceM : 0;
     const maxRange = Math.max(
@@ -206,7 +206,7 @@ export function TrajectorySandbox({
       ctx.stroke();
     };
 
-    // R3: the target — a band on the ground spanning rangeM ± toleranceM,
+    // The target — a band on the ground spanning rangeM ± toleranceM,
     // with a tick at the centre.
     if (challenge) {
       const { rangeM, toleranceM } = challenge.target;
@@ -225,7 +225,7 @@ export function TrajectorySandbox({
       ctx.stroke();
     }
 
-    // R2: a faint guide from the launch origin to the drag handle, so the
+    // A faint guide from the launch origin to the drag handle, so the
     // handle reads as "the end of the launch direction".
     const origin = launchOrigin();
     const handle = handleCentre(angleDeg);
@@ -267,7 +267,7 @@ export function TrajectorySandbox({
     ctx.stroke();
   }, [width, simTime, initial, speed, angleDeg, config.gravity, physics, flightTime, challenge]);
 
-  // R2: dragging / keyboard on the launch handle. All three routes (drag,
+  // Dragging / keyboard on the launch handle. All three routes (drag,
   // arrow keys, angle slider) write the same `angleDeg` state, so they stay
   // in sync by construction, and the existing [speed, angleDeg] effect above
   // restarts the flight when any of them moves.
@@ -352,7 +352,7 @@ export function TrajectorySandbox({
             angle: angleDeg.toFixed(0),
           })}
         />
-        {/* R2: a small DOM handle, not pointer handling on the whole canvas —
+        {/* A small DOM handle, not pointer handling on the whole canvas —
             touch-action: none over a full-width canvas would trap page
             scrolling on phones. Only this element opts out of scrolling.
             The angle slider above stays as the accessible fallback. */}

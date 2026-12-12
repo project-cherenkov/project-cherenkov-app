@@ -5,7 +5,7 @@
 // Dependency-free on purpose: keystatic.config.ts is bundled into the browser
 // and the quiz UI is client code, so nothing here may import server modules.
 //
-// Privacy split (QUIZ-001): `QuestionContent` is what the browser may receive
+// Privacy split: `QuestionContent` is what the browser may receive
 // BEFORE submission; `AnswerKey` is only ever read server-side (and revealed
 // after submission / on a permitted miss reveal). Never merge the two.
 

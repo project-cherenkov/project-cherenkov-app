@@ -21,7 +21,7 @@ function config(program: ProgramNode, extra: Partial<ProgrammableSceneConfig> = 
   };
 }
 
-describe("decideFrame (PROG-003 — the interpreter-calling per-tick decision)", () => {
+describe("decideFrame (the interpreter-calling per-tick decision)", () => {
   it("shouldDraw is true and showNotice is false for an ordinary program within budget", () => {
     const cfg = config({
       kind: "sequence",
@@ -33,7 +33,7 @@ describe("decideFrame (PROG-003 — the interpreter-calling per-tick decision)",
     expect(decision.elements).toHaveLength(1);
   });
 
-  it("shouldDraw is false and showNotice is true the moment a tick exceeds its budget — the exact 'keep last frame, show notice, never blank' contract from spec §5/§6: the component's draw effect only ever touches the canvas when shouldDraw is true, so a false value here is what leaves whatever was already on the canvas untouched, rather than clearing or overwriting it with a partial frame", () => {
+  it("shouldDraw is false and showNotice is true the moment a tick exceeds its budget — the exact 'keep last frame, show notice, never blank' contract: the component's draw effect only ever touches the canvas when shouldDraw is true, so a false value here is what leaves whatever was already on the canvas untouched, rather than clearing or overwriting it with a partial frame", () => {
     let chain: ProgramNode = { kind: "literal", value: 1 };
     for (let i = 0; i < 50; i++) {
       chain = { kind: "arithmetic", op: "+", left: chain, right: { kind: "literal", value: 1 } };
@@ -73,7 +73,7 @@ describe("TakingTooLongNotice", () => {
   });
 });
 
-describe("ProgrammableScene — static render (PROG-003, mirroring composed-scene/index.test.tsx's structure)", () => {
+describe("ProgrammableScene — static render (mirroring composed-scene/index.test.tsx's structure)", () => {
   it("renders its canvas and control labels without throwing", () => {
     const cfg = config(
       { kind: "sequence", body: [{ kind: "emitElement", templateId: "shape-circle", params: {} }] },

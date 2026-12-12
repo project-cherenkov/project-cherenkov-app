@@ -53,14 +53,14 @@ describe("with email configured", () => {
     expect(o.emailAndPassword.requireEmailVerification).toBeUndefined();
   });
 
-  it("revokes other sessions on reset and notifies on reset and change (T4, T5)", async () => {
+  it("revokes other sessions on reset and notifies on reset and change", async () => {
     const o = await loadOptions(EMAIL);
     expect(o.emailAndPassword.revokeSessionsOnPasswordReset).toBe(true);
     expect(typeof o.emailAndPassword.onPasswordReset).toBe("function");
     expect(o.hooks?.after).toBeDefined();
   });
 
-  it("offers self-serve account deletion with an emailed confirmation (T11)", async () => {
+  it("offers self-serve account deletion with an emailed confirmation", async () => {
     const o = await loadOptions(EMAIL);
     expect(o.user?.deleteUser?.enabled).toBe(true);
     expect(typeof o.user?.deleteUser?.sendDeleteAccountVerification).toBe("function");
@@ -89,7 +89,7 @@ describe("with email NOT configured, behaviour is unchanged", () => {
   });
 });
 
-describe("account linking (T3)", () => {
+describe("account linking", () => {
   it("does not trust email-password as a linking provider", async () => {
     const o = await loadOptions(EMAIL);
     expect(o.account.accountLinking.trustedProviders ?? []).not.toContain("email-password");
@@ -101,14 +101,14 @@ describe("account linking (T3)", () => {
   });
 });
 
-describe("rate limiting (T7)", () => {
+describe("rate limiting", () => {
   it("uses database storage, and memory only through the escape hatch", async () => {
     expect((await loadOptions(EMAIL)).rateLimit.storage).toBe("database");
     expect((await loadOptions({ ...EMAIL, AUTH_RATE_LIMIT_STORAGE: "memory" })).rateLimit.storage).toBe("memory");
   });
 });
 
-describe("base URL (T13)", () => {
+describe("base URL", () => {
   it("is BETTER_AUTH_URL in production", async () => {
     const o = await loadOptions({ ...EMAIL, VERCEL_ENV: "production", VERCEL_URL: "x.vercel.app" });
     expect(o.baseURL).toBe("https://www.example.com");

@@ -5,14 +5,14 @@ import { themeColors } from "@/lib/theme-colors";
 // comment): frontmatter is static YAML/JSON, so a SceneElement picks a
 // template by `templateId` and supplies bounded params, rather than
 // shipping a literal render function. Adding a template later means adding
-// one entry here — never a schema or Keystatic change (spec §5).
+// one entry here — never a schema or Keystatic change.
 //
-// FR-2 constraint: every param is a number, a small bounded select, a
+// Constraint: every param is a number, a small bounded select, a
 // boolean, or short plain text (a caption/label) — never a freeform
 // code/expression field. "text" is included as its own ParamType distinct
 // from a hypothetical formula/expression field: it is always treated as
 // literal display text (see text-label below), never evaluated, so it does
-// not reopen the freeform-logic door Decision A closes. Curve *shape* is
+// not reopen the freeform-logic door the design closes. Curve *shape* is
 // still chosen from a closed set of templates (curve-linear/quadratic/
 // sine/points), never an arbitrary formula string.
 
@@ -34,7 +34,7 @@ export type ResolvedParams = Record<string, number | string | boolean>;
 
 // Design-space -> actual-render-space coordinate mapping. Elements are
 // authored against the scene's declared canvas.widthPx/heightPx (a fixed
-// "design" size); ComposedScene (SCENE-005) derives a single uniform scale
+// "design" size); ComposedScene derives a single uniform scale
 // factor from the ResizeObserver-driven container width, the same
 // "one scale factor applied to both x and y" approach
 // trajectory-sandbox/index.tsx's own toPx() already uses (its `scale`
@@ -60,7 +60,7 @@ export interface ElementTemplate {
 // Exported (only change beyond its own definition) so
 // block-editor.tsx's program_literal_color block can offer the same
 // palette as a value block, without duplicating or hardcoding the list a
-// second time (PROG-005) — small, necessary, and directly related to
+// second time — small, necessary, and directly related to
 // wiring that one block correctly.
 export const COLOR_OPTIONS = ["blue", "blueAlt", "pink", "pinkAlt", "grid"] as const;
 
@@ -79,14 +79,14 @@ function str(params: ResolvedParams, key: string, fallback = ""): string {
   return typeof v === "string" ? v : fallback;
 }
 
-// --- static shapes (A-2: "static shape (circle/rect/line/arrow)") ---
+// --- static shapes ("static shape (circle/rect/line/arrow)") ---
 // Implemented as four separate registry entries rather than one "shape"
 // template with a kind selector: each entry gets its own clean, minimal
 // paramSchema (no dead fields per kind), and it matches the "drag a
 // template from the palette" mental model more directly — a contributor
 // picks the circle card, not a generic shape card plus a kind dropdown.
 // This is a template-*granularity* choice, not a data-model requirement;
-// A-2 itself treats "growing the set later" as purely additive, so this
+// The design itself treats "growing the set later" as purely additive, so this
 // reads four cards instead of one is within that same latitude.
 
 const shapeCircle: ElementTemplate = {
@@ -194,15 +194,14 @@ const shapeArrow: ElementTemplate = {
   },
 };
 
-// --- text label (A-2) ---
+// --- text label ---
 // Content is drawn directly onto the Canvas 2D surface via ctx.fillText —
-// it deliberately does NOT get the A-4 Markdown/KaTeX treatment the way
+// it deliberately does NOT get the Markdown/KaTeX treatment the way
 // SceneStep.note does. KaTeX renders to DOM (HTML+CSS), and there is no
 // existing, in-scope path from that to canvas pixels short of rasterizing
 // to an offscreen image per draw — a real feature in its own right that
-// nothing else in this spec hints at building, and one Decision A's
-// "smallest coherent change" framing argues against adding here. See the
-// implementation report's Deviations section.
+// nothing else here hints at building, and one the
+// "smallest coherent change" framing argues against adding here.
 const textLabel: ElementTemplate = {
   id: "text-label",
   label: "Text label",
@@ -225,7 +224,7 @@ const textLabel: ElementTemplate = {
   },
 };
 
-// --- plotted curves (A-2: "linear / quadratic / sine / custom point-list —
+// --- plotted curves ("linear / quadratic / sine / custom point-list —
 // no freeform formula") ---
 // Each curve kind is parametrized so its coefficients stay in a small,
 // sensible numeric range regardless of the domain's pixel width: quadratic
@@ -330,13 +329,13 @@ const curveSine: ElementTemplate = {
   },
 };
 
-// "custom point-list" (A-2), bounded to a fixed 2–4 points rather than a
-// truly arbitrary-length list: FR-2 requires typed, bounded parameters, and
+// "custom point-list", bounded to a fixed 2–4 points rather than a
+// truly arbitrary-length list: the design requires typed, bounded parameters, and
 // a variable-length list doesn't fit a flat paramSchema the same way a
 // fixed set of numeric fields does. This is the same kind of conservative,
 // documented narrowing keystatic.config.ts's own `pointers` field comment
 // already applies to graph-array-stepper's open Record<string, number> —
-// capped at a generous-but-bounded size (4 points) consistent with A-3's
+// capped at a generous-but-bounded size (4 points) consistent with the
 // whole capping philosophy, extendable later (e.g. a "curve-points-8"
 // template) the same additive way any other registry growth works.
 const curvePoints: ElementTemplate = {
@@ -373,10 +372,10 @@ const curvePoints: ElementTemplate = {
   },
 };
 
-// --- slider-bound marker (A-2) ---
+// --- slider-bound marker ---
 // Functionally the same drawable shape as shape-circle, but registered
 // separately so the palette carries an explicit "this is the one you bind
-// a slider to" card, matching A-2's own listing of it as its own template.
+// a slider to" card, matching its listing as its own template.
 // Any element's param CAN be bound via SceneControl.bindsTo — this template
 // is just the canonical, purpose-built one for that job, sized and colored
 // like a marker (small, pink-alt fill + blue-alt stroke) rather than a
@@ -405,10 +404,10 @@ const sliderMarker: ElementTemplate = {
   },
 };
 
-// --- array-with-pointers (A-2, adapted from graph-array-stepper) ---
+// --- array-with-pointers (adapted from graph-array-stepper) ---
 // graph-array-stepper's own array/pointers are genuinely open-ended (an
 // arbitrary-length array; pointers is an open Record<string, number> — see
-// that engine's types.ts comment). FR-2 disallows unbounded/freeform
+// that engine's types.ts comment). The design disallows unbounded/freeform
 // params, so this template applies the same conservative, documented
 // narrowing keystatic.config.ts's `pointers` field already applies for
 // Keystatic authoring: a fixed cap of 8 cells (activeCount picks how many
@@ -417,8 +416,7 @@ const sliderMarker: ElementTemplate = {
 // graph-array-stepper/index.tsx's SVG rendering into equivalent Canvas 2D
 // draw calls — SDR-1's "reuse, don't reimplement" spirit applied to
 // rendering, not a literal function reuse, since composed-scene's runtime
-// is Canvas 2D (NFR-2) while graph-array-stepper renders SVG. See the
-// implementation report's Deviations section.
+// is Canvas 2D while graph-array-stepper renders SVG.
 const ARRAY_CELL_WIDTH = 32;
 const ARRAY_CELL_HEIGHT = 28;
 const ARRAY_TEXT_COLOR = "#0f172a"; // slate-900, matches graph-array-stepper's fill-slate-900

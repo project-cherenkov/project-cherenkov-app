@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// T2 acceptance: every route that grants editor power answers 403 (or hides
+// Acceptance: every route that grants editor power answers 403 (or hides
 // content) for an account whose email is on ADMIN_EMAILS but NOT verified.
 //
 // Only the session is mocked. The real lib/admin-guard.ts runs, so these tests

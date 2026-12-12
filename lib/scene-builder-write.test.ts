@@ -17,7 +17,7 @@ function validConfig(): ComposedSceneConfig {
 }
 
 // Mirrors content/editorials/informatics/programmable-scene-fixture.mdx's
-// own program — the smallest program the engine accepts (PROG-004's own
+// own program — the smallest program the engine accepts (the programmable-scene
 // fixture), reused here rather than invented fresh so this test and that
 // real fixture can't quietly drift apart on what "valid" means.
 function validProgrammableConfig(): ProgrammableSceneConfig {
@@ -176,7 +176,7 @@ describe("writeSceneConfig — local mode round-trip against real content", () =
       const before = matter(originalRaw);
       const after = matter(updatedRaw);
 
-      // R2/NFR-3: body byte-identical.
+      // Body byte-identical.
       expect(after.content).toBe(before.content);
 
       // Every other frontmatter key deep-equal; only vizConfig changed.
@@ -188,7 +188,7 @@ describe("writeSceneConfig — local mode round-trip against real content", () =
     });
   }
 
-  // CH-02 (architect audit round 1): the only prior coverage for this write
+  // The only prior coverage for this write
   // path used real fixtures that all started on `vizConfig.discriminant:
   // "composed-scene"` already, or used a synthetic GitHub-mode fixture with
   // no discriminant at all — neither actually proves the write path
@@ -336,7 +336,7 @@ describe("writeSceneConfig — GitHub mode", () => {
     // preserves the original body/frontmatter, same as local mode.
     const committedRaw = Buffer.from(putCall[3].contentBase64, "base64").toString("utf8");
     const parsed = matter(committedRaw);
-    // CH-01/CH-02 (architect audit round 1): vizConfig.discriminant is the
+    // vizConfig.discriminant is the
     // sole engine selector — there is no separate `vizEngine` frontmatter
     // key (see keystatic.config.ts and applyVizConfig in
     // lib/scene-builder-write.ts, which has only ever written this exact
@@ -402,7 +402,7 @@ describe("writeSceneConfig — GitHub mode", () => {
     expect(client.putFileContent).not.toHaveBeenCalled();
   });
 
-  it("stops before committing if branch creation fails, writing nothing (R2 partial-failure guarantee)", async () => {
+  it("stops before committing if branch creation fails, writing nothing (partial-failure guarantee)", async () => {
     stubGithubMode();
     const client = fakeClient({
       createBranch: vi.fn(async () => {

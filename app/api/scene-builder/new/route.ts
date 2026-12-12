@@ -29,7 +29,7 @@ function parseBody(value: unknown): NewScenePostBody | null {
 // new-visualization-form.tsx) — creates the placeholder-filled stub
 // editorial that flow needs before the scene builder itself has anything
 // to save into. Same auth shape as app/api/scene-builder/route.ts
-// (SEC-001-style per-request session check, independent of middleware.ts's
+// (per-request session check, independent of middleware.ts's
 // isAdminSurfaceEnabled() env-level gate) — deliberately duplicated rather
 // than factored out, since that route's body-parsing and the write-vs-create
 // branching below it are genuinely different per-route concerns; only the

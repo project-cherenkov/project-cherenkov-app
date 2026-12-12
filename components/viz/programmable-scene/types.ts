@@ -1,13 +1,13 @@
 import { ELEMENT_TEMPLATES } from "@/components/viz/composed-scene/element-templates";
 
-// PROG-A1/PROG-A3: the closed instruction set a programmable-scene program
+// The closed instruction set a programmable-scene program
 // can be built from. This is the *only* shape a program can ever take —
 // the interpreter (interpreter.ts) is a total function over this union, and
 // the Blockly authoring UI (components/site/scene-builder/block-editor.tsx)
 // compiles a workspace into exactly this shape, never anything else. Kept
-// byte-for-byte in sync with the architect spec's §5 type — if this ever
-// needs to diverge from the spec's literal definition, that's a signal to
-// stop and re-check against the spec, not to drift silently.
+// byte-for-byte in sync with the documented instruction-set type — if this ever
+// needs to diverge from it, that's a signal to stop and re-check, not to
+// drift silently.
 export type ProgramNode =
   | { kind: "literal"; value: number | boolean | string }
   | { kind: "variableGet"; name: string }
@@ -45,8 +45,8 @@ const BOOLEAN_OPS = ["and", "or", "not"] as const;
 // element list) decides what a control's value drives, read generically via
 // `{ kind: "input", name: "control:<id>" }` from anywhere in the program.
 // Everything else (id/kind/label/min/max/step) mirrors SceneControl's own
-// shape exactly, per spec §4's "mirrors ComposedSceneConfig's own shape for
-// canvas/controls" — same reader-facing slider/toggle UI, different binding
+// shape exactly ("mirrors ComposedSceneConfig's own shape for
+// canvas/controls") — same reader-facing slider/toggle UI, different binding
 // mechanism underneath.
 export interface ProgramControl {
   id: string;
@@ -73,7 +73,7 @@ function isProgramNodeShape(value: unknown): value is ProgramNode {
 }
 
 // Threads the set of variable names *guaranteed* to be assigned before
-// reaching a given point in program order — spec §6's "every referenced
+// reaching a given point in program order — the "every referenced
 // variableGet has a corresponding variableSet reachable before it in
 // program order" requirement, made precise. `then`/`else` and a `repeat`
 // body each get their own copy of the incoming set (a branch that runs zero
@@ -155,7 +155,7 @@ function collectAssigned(
       const afterCount = collectAssigned(node.count, before, controlIds, templateIds);
       if (!afterCount) return null;
       if (!Array.isArray(node.body)) return null;
-      // A repeat may run zero times (spec §6 boundary case), so nothing it
+      // A repeat may run zero times (boundary case), so nothing it
       // assigns is guaranteed afterward — but the body is still validated
       // (using its own accumulating copy) so a variableGet later *within*
       // the same body can see an earlier assignment from the same pass.
@@ -199,11 +199,11 @@ function collectSequence(
   return new Set(running);
 }
 
-// Save-time guard (spec §6 "Validation"): a program that fails this check
+// Save-time guard: a program that fails this check
 // cannot be published — the same "invalid config never reaches a reader"
 // bar every other engine's own isXConfig guard already holds
-// (isComposedSceneConfig, isTrajectorySandboxConfig, etc.). Checks, per
-// spec §6: every node is one of the closed set of kinds; every
+// (isComposedSceneConfig, isTrajectorySandboxConfig, etc.). Checks:
+// every node is one of the closed set of kinds; every
 // `emitElement`'s `templateId` is a real ELEMENT_TEMPLATES entry; every
 // `variableGet` (and `control:` input) has a reachable prior assignment /
 // declaration.

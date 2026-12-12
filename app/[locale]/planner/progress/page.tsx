@@ -29,7 +29,7 @@ import { SUBJECTS, isKnownSubject, type Subject } from "@/lib/subjects";
 import { getPlannerSyllabus, getTopicLocation, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
 
-// Private progress views (R4). Everything is derived from what the student
+// Private progress views. Everything is derived from what the student
 // did: logged sessions, quiz attempts and their own "understood" marks.
 export const dynamic = "force-dynamic";
 

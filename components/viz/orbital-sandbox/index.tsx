@@ -114,7 +114,7 @@ export function OrbitalSandbox({ config }: { config: OrbitalSandboxConfig }) {
     const cy = CANVAS_HEIGHT / 2;
 
     const planetOffset = planetOffsetAt(simTime, eccentricity, { a, b, c, meanMotion });
-    // CH-08 (architect audit round 1): this is a small-mass-ratio
+    // This is a small-mass-ratio
     // approximation, not an exact barycenter-consistent relation. The exact
     // two-body relation for a star wobbling around a fixed barycenter is
     // `r_star = -[M_planet / (M_star + M_planet)] · r_planet` (with the

@@ -15,7 +15,6 @@ describe("isGraphArrayStepperConfig", () => {
     ).toBe(true);
   });
 
-  // CH-09 (architect audit round 1)
   it("rejects an out-of-range pointer index", () => {
     expect(
       isGraphArrayStepperConfig({

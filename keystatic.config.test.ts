@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "./keystatic.config";
 
-// CH-01 (architect audit round 1): keystatic.config.ts's `vizConfig` field
+// keystatic.config.ts's `vizConfig` field
 // schema previously diverged from velite.config.ts's actual schema and
 // from every real content/editorials/**/*.mdx file's on-disk shape,
 // causing Keystatic's reader to throw ("Key on object value 'discriminant'
@@ -15,19 +15,19 @@ import keystaticConfig from "./keystatic.config";
 // the repo's own real content (no fixtures needed — mirrors lib/team.ts's
 // `createReader` usage) and asserts it can read every real, hand-authored
 // editorial without throwing. This is the automated check the removed
-// "CMS-007 round-trip check" comment claimed already existed but didn't.
+// "round-trip check" comment claimed already existed but didn't.
 const reader = createReader(process.cwd(), keystaticConfig);
 
-// KNOWN, DOCUMENTED LIMITATION (unchanged by the CH-01 fix, not a new gap
+// KNOWN, DOCUMENTED LIMITATION (unchanged by the fix, not a new gap
 // it introduced): content/editorials/informatics/programmable-scene-fixture.mdx
 // uses `vizConfig.discriminant: programmable-scene`, whose `value` is an
 // arbitrarily deep, recursive ProgramNode tree (components/viz/programmable-scene/types.ts).
 // keystatic.config.ts's vizConfigValueObject() — same as before this fix —
 // cannot express that shape as a fixed set of Keystatic fields; this is the
-// same limitation keystatic.config.ts's own PROG-004 comment already
+// same limitation keystatic.config.ts's own comment already
 // documents for programmable-scene's write path ("adding a second,
 // structurally different config shape ... is a large enough change to
-// warrant its own review"). CH-01's fix targets the three real,
+// warrant its own review"). The fix targets the three real,
 // hand-authored, scalar-engine editorials this schema IS meant to support
 // (graph-array-stepper, trajectory-sandbox, orbital-sandbox) — extending
 // Keystatic's field schema to also cover programmable-scene's recursive

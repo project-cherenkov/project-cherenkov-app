@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../middleware";
 import robots from "../app/robots";
 
-// T10. /.well-known/security.txt must be served as the plain static file, not
+// /.well-known/security.txt must be served as the plain static file, not
 // routed through next-intl, and crawlers must be allowed to read it.
 const file = readFileSync("public/.well-known/security.txt", "utf8");
 

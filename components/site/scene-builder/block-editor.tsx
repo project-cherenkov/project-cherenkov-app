@@ -7,7 +7,7 @@ import { COLOR_OPTIONS, ELEMENT_TEMPLATES } from "@/components/viz/composed-scen
 import type { ProgramNode } from "@/components/viz/programmable-scene/types";
 
 // ---------------------------------------------------------------------
-// PROG-R2's whole point, stated once here as the file's own governing
+// The whole point, stated once here as the file's own governing
 // rule: this module never imports `blockly/javascript` (or any other
 // Blockly code-generator language module), never calls `eval`, `new
 // Function`, or the `Function` constructor. Blockly is used purely as a
@@ -15,8 +15,8 @@ import type { ProgramNode } from "@/components/viz/programmable-scene/types";
 // block tree — `compileWorkspaceToProgram` below walks that tree by hand
 // (getFieldValue / getInputTargetBlock / getNextBlock), the same shape of
 // walk interpreter.ts's own runProgram does over the AST it produces. See
-// this feature's implementation report for how this is checked in CI
-// (PROG-006).
+// scripts/check-blockly-bundle-isolation.ts and
+// components/viz/programmable-scene/no-eval.test.ts for how this is checked in CI.
 // ---------------------------------------------------------------------
 
 // Every value-producing block shares this output check, and every value
@@ -59,14 +59,14 @@ function elementTemplateDropdownOptions(): [string, string][] {
   return entries.length > 0 ? entries : [["(no templates registered)", ""]];
 }
 
-// One JSON block definition per PROG-A3 concept that has a genuinely fixed
+// One JSON block definition per instruction-set concept that has a genuinely fixed
 // shape (arity, field count) regardless of authoring state —
 // program_emit_element is the one exception, registered separately below
 // because its shape (which param sockets it has) depends on which
 // template is selected.
 //
 // 15 block types total for this instruction set's 11 ProgramNode kinds:
-// `literal` becomes 4 (PROG-A3's own phrasing already enumerates
+// `literal` becomes 4 (the instruction set already enumerates
 // "number/boolean/string/color" as separate literal varieties), `input`
 // becomes 2 (t vs a declared control — structurally different fields),
 // `boolean` becomes 2 (and/or share an arity and an op dropdown; `not` is
@@ -124,7 +124,7 @@ function jsonBlockDefinitions() {
       tooltip: "A fixed color, from this scene's palette.",
     },
 
-    // --- variables (flat scope, no closures — PROG-A3) ---
+    // --- variables (flat scope, no closures) ---
     {
       type: "program_variable_get",
       message0: "get %1",
@@ -348,8 +348,8 @@ export function registerProgramBlocks(): void {
   blocksRegistered = true;
 }
 
-// The restricted toolbox itself (PROG-005's constraint: "toolbox
-// restricted to PROG-A3's block set only" — no access to Blockly's own
+// The restricted toolbox itself ("toolbox
+// restricted to this instruction set's blocks only" — no access to Blockly's own
 // default text/list/procedure/variable blocks, which this toolbox simply
 // never lists). 6 categories, matching this instruction set's own natural
 // grouping.
@@ -515,8 +515,8 @@ function compileStatement(block: Blockly.Block): ProgramNode {
   }
 }
 
-// Compiles an entire workspace to one ProgramNode (PROG-005's own
-// objective: "compiling Blockly's workspace to ProgramNode on every
+// Compiles an entire workspace to one ProgramNode (the objective:
+// "compiling Blockly's workspace to ProgramNode on every
 // edit"). All top-level block chains run in workspace order
 // (getTopBlocks(true) sorts top-to-bottom, left-to-right — Blockly's own
 // documented ordering for exactly this purpose), concatenated into one

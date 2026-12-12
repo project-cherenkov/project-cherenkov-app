@@ -34,7 +34,7 @@ describe("GET /api/scene-builder/github-oauth/start — requires authentication"
     expect(location).not.toContain("evil.example");
   });
 
-  // F-01 regression: `/\evil.example` used to pass the old
+  // Regression: `/\evil.example` used to pass the old
   // `startsWith("/") && !startsWith("//")` check, and `new URL(value, origin)`
   // resolves a leading-backslash value to the external origin. Confirm the
   // cookie set for the eventual post-OAuth redirect never carries that value.

@@ -1,4 +1,4 @@
-// Progress views (R4). Pure functions over plain data: no database, no clock.
+// Progress views. Pure functions over plain data: no database, no clock.
 // Everything here is private to the student and describes what they actually
 // did. Two deliberate exclusions:
 //  - opening the app earns nothing: a day counts only when real study (a

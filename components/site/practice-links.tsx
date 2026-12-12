@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react";
 
 import { isPracticeLinkStale, type PracticeLink } from "@/lib/practice-links";
 
-// External practice problems for an editorial (R7). Links only; the problem
+// External practice problems for an editorial. Links only; the problem
 // statements stay on the other site. Every link shows when it was last
 // checked, and one older than PRACTICE_LINK_STALE_DAYS is flagged so a moved
 // or dead link is visible instead of silently rotting.

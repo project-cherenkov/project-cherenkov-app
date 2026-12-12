@@ -29,7 +29,7 @@ export interface PlanOverviewProps {
   // rather than rendered internally, so this component stays a pure,
   // presentation-only function of its props — no client-side state, no
   // Server Action wiring, nothing that would need a live database or
-  // router context to render (PLANNER-003's required render-path test
+  // router context to render (the render-path test
   // renders this component directly for exactly that reason).
   generatePlanForm: ReactNode;
 }
@@ -45,7 +45,7 @@ function statusLabel(status: TopicStatus, labels: PlanOverviewLabels): string {
   }
 }
 
-// PLANNER-003. Empty behaviour (spec §6): a user with no study_plans row
+// Empty behaviour: a user with no study_plans row
 // yet sees a "generate your plan" prompt, not an error and not a
 // silently-empty page.
 export function PlanOverview({

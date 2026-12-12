@@ -1,4 +1,4 @@
-// Logging a finished study session (R3). DI'd like lib/quiz-scoring.ts so the
+// Logging a finished study session. DI'd like lib/quiz-scoring.ts so the
 // rules are testable without a database; the real queries are in
 // lib/study-session-db.ts and the "use server" wrapper is
 // lib/study-session-actions.ts.

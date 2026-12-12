@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { isSafeReturnTo } from "./safe-redirect";
 
-// T-01 acceptance criteria, verified directly against the canonical
+// Acceptance criteria, verified directly against the canonical
 // implementation (lib/scene-builder-oauth.ts re-exports this same
 // function; see that module's tests for the OAuth-route-level coverage).
 describe("isSafeReturnTo", () => {
-  it("rejects a backslash-based origin bypass (F-01 / F-02)", () => {
+  it("rejects a backslash-based origin bypass", () => {
     expect(isSafeReturnTo("/\\evil.example")).toBe(false);
   });
 

@@ -1,5 +1,5 @@
-// DB-002: pure derivation logic, separated from scripts/seed-topics.ts's DB
-// I/O so it's directly unit-testable (DB-002's required test: "one topics
+// Pure derivation logic, separated from scripts/seed-topics.ts's DB
+// I/O so it's directly unit-testable (required test: "one topics
 // row per real editorial file found") without a live database or a Velite
 // build.
 //
@@ -7,8 +7,8 @@
 // Worker Prompt's "Handling Unexpected Problems" — not silently guessed):
 // existing editorial frontmatter (velite.config.ts) has no `chapter` or
 // `order` field. This project deliberately indexes its archive by
-// principle/errorType, not by chapter (project brief, spec §1) — "chapter"
-// is a planner-specific curriculum concept DB-002 introduces, with no
+// principle/errorType, not by chapter (project brief) — "chapter"
+// is a planner-specific curriculum concept introduced here, with no
 // existing source of truth in content/editorials/. Conservative default,
 // flagged for the project owner to override with real curriculum data
 // later:
@@ -17,7 +17,7 @@
 //   - order        <- position within its subject, oldest-to-newest by
 //                      publishedAt (a natural syllabus progression, not a
 //                      real curriculum order)
-//   - editorialSlug <- editorial.slug (real, not invented — DB-002's actual
+//   - editorialSlug <- editorial.slug (real, not invented — the actual
 //                      acceptance criterion)
 export interface EditorialLike {
   subject: "informatics" | "physics" | "astronomy";

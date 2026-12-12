@@ -4,8 +4,7 @@ import { auth } from "@/lib/auth";
 
 // Single source of truth for whether a request carries a valid Better Auth
 // session — in the same spirit as lib/admin-guard.ts's
-// isAdminSurfaceEnabled() for the CMS write surface (AUTH-002 implementation
-// requirement).
+// isAdminSurfaceEnabled() for the CMS write surface.
 //
 // Two entry points, one underlying check: middleware only has a
 // NextRequest (request.headers); Server Components and Server Actions only
@@ -47,7 +46,7 @@ export interface SessionUser {
 // field (populated by the Google adapter regardless) is deliberately never
 // surfaced here.
 //
-// Defense-in-depth (spec §9 HIGH risk mitigation): middleware.ts's
+// Defense-in-depth (HIGH risk mitigation): middleware.ts's
 // planner-auth branch already blocks unauthenticated requests before they
 // reach a page, but every Server Action that touches per-user data
 // (lib/quiz-actions.ts, lib/planner-actions.ts) also calls this directly and

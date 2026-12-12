@@ -12,7 +12,7 @@ function baseConfig(program: ProgramNode, extra: Partial<ProgrammableSceneConfig
 }
 
 describe("isProgrammableSceneConfig — accepts valid configs", () => {
-  it("accepts an empty sequence (a legitimate, non-error program per spec §6)", () => {
+  it("accepts an empty sequence (a legitimate, non-error program)", () => {
     expect(isProgrammableSceneConfig(baseConfig({ kind: "sequence", body: [] }))).toBe(true);
   });
 
@@ -89,7 +89,7 @@ describe("isProgrammableSceneConfig — accepts valid configs", () => {
   });
 });
 
-describe("isProgrammableSceneConfig — rejects malformed programs (spec §8)", () => {
+describe("isProgrammableSceneConfig — rejects malformed programs", () => {
   it("rejects a dangling variableGet with no prior variableSet", () => {
     const program: ProgramNode = {
       kind: "sequence",

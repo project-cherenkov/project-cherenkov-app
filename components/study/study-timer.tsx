@@ -79,7 +79,7 @@ function writeStored(state: TimerState) {
   }
 }
 
-// The study timer (R3). Everything about time lives in lib/study-timer.ts
+// The study timer. Everything about time lives in lib/study-timer.ts
 // (pure, tested); this component only draws it and persists it.
 //
 //  - Signed in: a FINISHED session is sent to the server, which re-validates

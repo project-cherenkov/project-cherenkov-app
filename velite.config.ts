@@ -6,18 +6,18 @@ import { extractToc, rehypeHeadingIds } from "./lib/docs-headings";
 import { CONTENT_LOCALES, DEFAULT_CONTENT_LANGUAGE, splitTranslationSuffix } from "./lib/content-language";
 import { isSafePracticeUrl } from "./lib/practice-links";
 
-// Mirrors the frontmatter schema from the build spec, Section 6.
+// Mirrors the frontmatter schema documented for editorials.
 //
-// OPEN QUESTION (spec §12): `principle` / `errorType` are left as free
+// OPEN QUESTION: `principle` / `errorType` are left as free
 // strings on purpose — the taxonomy isn't finalized. Don't tighten these to
 // z.enum([...]) until there are enough real editorials to see the real
 // vocabulary. When that happens, this is the only file that needs to change.
 //
-// NOTE — flagging, not guessing: spec §1 says "every published editorial
+// NOTE — flagging, not guessing: the project brief says "every published editorial
 // ships with a working interactive visualization... there is no such thing
-// as an editorial page without one," but §6's own schema lists "none" as a
+// as an editorial page without one," but the schema lists "none" as a
 // valid `vizEngine`. Those two lines conflict. This schema keeps "none" per
-// §6's literal type (so nothing here silently forecloses the option), but
+// the literal type (so nothing here silently forecloses the option), but
 // the archive/editorial UI treats it as a content error rather than a
 // legitimate state — see `lib/content.ts`. Flag this back to confirm which
 // rule wins before Phase 1 ships for real.
@@ -68,7 +68,7 @@ const subjects = ["informatics", "physics", "astronomy"] as const;
 // anything Keystatic saves without it) keeps its current behaviour.
 export const contentStatuses = ["published", "draft"] as const;
 
-// F-04 guard: reject placeholder/test `publishedAt` values (the two junk
+// Guard: reject placeholder/test `publishedAt` values (the two junk
 // editorials removed in this same change had `publishedAt` values in the
 // years 0011 and 0031) with a hard build failure rather than a silent
 // merge. 2020 predates this project by a comfortable margin, so any real
@@ -121,7 +121,7 @@ const editorials = defineCollection({
         .string()
         .optional()
         .transform((value) => value || undefined),
-      // External practice problems (R7): links only, https only, each with a
+      // External practice problems: links only, https only, each with a
       // "checked on" date so a stale link is visible. See lib/practice-links.ts.
       practiceLinks: s
         .array(
@@ -151,7 +151,7 @@ const editorials = defineCollection({
 // Materials: unsigned, topic-by-topic breakdowns of the syllabus. Deliberately
 // a separate collection from editorials — no author, no principle/errorType
 // (the archive's index) — because they are indexed by syllabus topic, not by
-// principle. A visualization is OPTIONAL here (R1): `vizConfig` has the same
+// principle. A visualization is OPTIONAL here: `vizConfig` has the same
 // shape as an editorial's but defaults to "none", and "none" is a legitimate
 // state for a material (unlike for an editorial, where it is flagged as a
 // content error). A topic's first explanation is where a picture helps most,
@@ -352,10 +352,10 @@ export default defineConfig({
   collections: { editorials, materials, visualizations, editorialTranslations, materialTranslations, updates, docs },
   mdx: {
     // $inline$ and $$display$$ math in editorial prose compiles to static
-    // KaTeX HTML at build time — no client JS, no reflow (spec §3's reason
+    // KaTeX HTML at build time — no client JS, no reflow ('s reason
     // for choosing KaTeX in the first place). The CSS that markup needs is
     // imported per-page in app/[locale]/archive/[subject]/[slug]/page.tsx,
-    // not globally, per the code-splitting rule in spec §8.
+    // not globally, per the code-splitting rule.
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
   },

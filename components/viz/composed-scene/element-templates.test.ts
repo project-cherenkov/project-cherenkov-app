@@ -3,7 +3,7 @@ import { ELEMENT_TEMPLATES, ELEMENT_TEMPLATE_KEYS } from "./element-templates";
 import type { ResolvedParams, ScaleFns } from "./element-templates";
 
 // No real <canvas> in this vitest environment (jsdom does not implement
-// CanvasRenderingContext2D), so — per the spec's own testing note
+// CanvasRenderingContext2D), so — following the team's testing note
 // ("a snapshot of the drawing calls, per the team's existing testing
 // conventions") — templates are exercised against a minimal call-recording
 // mock rather than pixel output.
@@ -57,7 +57,7 @@ function defaultParams(templateId: string): ResolvedParams {
 }
 
 describe("ELEMENT_TEMPLATES registry", () => {
-  it("has at least the v1 template set described in the spec (A-2)", () => {
+  it("has at least the v1 template set described in the spec", () => {
     expect(ELEMENT_TEMPLATE_KEYS).toEqual(
       expect.arrayContaining([
         "shape-circle",

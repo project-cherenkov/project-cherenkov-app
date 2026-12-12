@@ -15,7 +15,7 @@ vi.mock("next-intl", async (importOriginal) => {
 import { ComposedScene } from "./index";
 import type { ComposedSceneConfig } from "./types";
 
-// R1 (docs/design/visualization-interactions.md): the stateful part of the glide —
+// The stateful part of the glide —
 // when it runs, when it snaps, and that it never skips a step.
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -107,7 +107,7 @@ function mount(config = CONFIG) {
 const button = (label: string) => container.querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
 const click = (label: string) => act(() => button(label).click());
 
-describe("ComposedScene — gliding between steps (R1)", () => {
+describe("ComposedScene — gliding between steps", () => {
   it("draws step 0 at rest", () => {
     mount();
     expect(lastX()).toBe(40);
@@ -238,7 +238,7 @@ describe("ComposedScene — gliding between steps (R1)", () => {
   });
 });
 
-describe("ComposedScene — text alternative for the current step (R4)", () => {
+describe("ComposedScene — text alternative for the current step", () => {
   it("points the canvas at the step note so assistive tech can read what it shows", () => {
     mount();
     const canvas = container.querySelector("canvas")!;

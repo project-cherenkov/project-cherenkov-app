@@ -1,4 +1,4 @@
-// Real Drizzle reads/writes for the misses-review page (R2). Server-only and
+// Real Drizzle reads/writes for the misses-review page. Server-only and
 // deliberately NOT a "use server" module: every function takes a userId.
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/lib/db";

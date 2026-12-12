@@ -1,4 +1,4 @@
-// AUTH-003. Shared error classification for both login-form.tsx and
+// Shared error classification for both login-form.tsx and
 // signup-form.tsx. Better Auth's own error objects/messages are inconsistent
 // in shape depending on *where* the failure happens, so this file collapses
 // every failure mode into one small, stable set of codes. Each code maps

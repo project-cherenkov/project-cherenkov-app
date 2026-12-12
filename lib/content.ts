@@ -81,7 +81,7 @@ export function filterEditorials(
   });
 }
 
-// Archive is indexed by principle + error type, not by chapter (spec §1) —
+// Archive is indexed by principle + error type, not by chapter —
 // these power the filter dropdowns in components/site/archive-filters.tsx.
 export function getArchiveFacets(
   filters: ArchiveFilters = {},
@@ -112,8 +112,8 @@ function uniqueSorted(values: string[]): string[] {
   return Array.from(new Set(values)).sort((a, b) => a.localeCompare(b));
 }
 
-// spec §1 ("every published editorial ships with a working interactive
-// visualization") vs. spec §6 (schema allows vizEngine: "none") conflict —
+// The rule that every published editorial ships with a working interactive
+// visualization conflicts with the schema allowing vizEngine: "none" —
 // see velite.config.ts. Rather than silently drop these editorials or
 // silently render nothing, treat "none" as a flagged content error the UI
 // surfaces instead of hiding.

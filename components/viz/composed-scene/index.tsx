@@ -12,7 +12,7 @@ import type { ScaleFns } from "./element-templates";
 import { interpolateStepOverrides, renderElements, resolveElementParams } from "./render-elements";
 import type { ComposedSceneConfig, SceneStep } from "./types";
 
-// Re-exported from render-elements.ts (PROG-002 extraction) so
+// Re-exported from render-elements.ts (extraction) so
 // index.test.tsx's existing `import { ComposedScene, resolveElementParams }
 // from "./index"` keeps working unmodified — moving *where* a function
 // lives isn't a change to the public interface composed-scene's own tests
@@ -20,7 +20,7 @@ import type { ComposedSceneConfig, SceneStep } from "./types";
 export { resolveElementParams };
 
 const STEP_INTERVAL_MS = 900; // matches graph-array-stepper's own autoplay cadence
-// R1: how long numeric params glide between two adjacent steps. Deliberately
+// How long numeric params glide between two adjacent steps. Deliberately
 // shorter than STEP_INTERVAL_MS so autoplay's next tick always lands after
 // the previous glide has settled.
 const STEP_TWEEN_MS = 400;
@@ -43,17 +43,17 @@ interface StepTween {
   progress: number; // 0..1, linear; easing is applied in interpolateStepOverrides
 }
 
-// Merges the two rendering patterns FR-3/FR-4/A-2 both call for in one
+// Merges the two rendering patterns the design calls for in one
 // component: continuous, slider/control-driven rendering (like
 // trajectory-sandbox) and an optional discrete timeline of steps (like
 // graph-array-stepper) — because a composed scene can use either, neither,
 // or both at once. This exact component is reused, unmodified, as the
-// scene builder's live preview (NFR-1, SCENE-007) — nothing about its
+// scene builder's live preview — nothing about its
 // props or behavior may assume it's only ever reached via a published
 // editorial page.
 export function ComposedScene({ config }: { config: ComposedSceneConfig }) {
   const t = useTranslations("viz");
-  // R4: ties the canvas to the current step's note so assistive tech gets
+  // Ties the canvas to the current step's note so assistive tech gets
   // what the picture is showing, not only the fixed canvasLabel.
   const noteId = useId();
 
@@ -62,7 +62,7 @@ export function ComposedScene({ config }: { config: ComposedSceneConfig }) {
   const [isPlaying, setIsPlaying] = useState(false);
   // Live values from the reader's own slider/toggle interaction, keyed by
   // control id — separate from `config.elements[i].params` (the *base*
-  // params), which are never mutated (SCENE-005 acceptance criterion:
+  // params), which are never mutated (acceptance criterion:
   // "scrubbing the timeline applies the selected step's overrides without
   // mutating base params permanently").
   const [controlValues, setControlValues] = useState<Record<string, number | boolean>>({});

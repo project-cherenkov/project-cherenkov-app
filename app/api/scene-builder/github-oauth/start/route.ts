@@ -11,7 +11,7 @@ import {
 const OAUTH_COOKIE_MAX_AGE_SECONDS = 600; // matches scene-builder-oauth.ts's 10-minute state TTL
 
 // This route sits under /api/scene-builder, already covered by
-// middleware.ts's ADMIN_SURFACE_PREFIXES env-level gate — but per NFR-4
+// middleware.ts's ADMIN_SURFACE_PREFIXES env-level gate — but by design
 // ("session + isVerifiedAdmin check before touching anything else"), it also
 // does its own per-request check here, same as the write-back route,
 // rather than relying solely on that outer gate.

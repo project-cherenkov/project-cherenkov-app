@@ -17,7 +17,7 @@ import { runProgram } from "@/components/viz/programmable-scene/interpreter";
 // repo's other component tests already use (see composed-scene/index.tsx's
 // own resolveElementParams comment) — here it lets the compiler be
 // exercised against *real* Blockly Block objects rather than a hand-rolled
-// stand-in, which is a meaningfully stronger test of PROG-005's actual
+// stand-in, which is a meaningfully stronger test of the actual
 // objective ("compiling Blockly's workspace to ProgramNode").
 function newWorkspace(): Blockly.Workspace {
   return new Blockly.Workspace();
@@ -44,7 +44,7 @@ beforeAll(() => {
   registerProgramBlocks();
 });
 
-describe("buildToolbox (PROG-005 constraint — restricted to PROG-A3's block set only)", () => {
+describe("buildToolbox (restricted to the supported block set only)", () => {
   function allBlockTypes(): string[] {
     const toolbox = buildToolbox() as { contents: { contents: { type: string }[] }[] };
     return toolbox.contents.flatMap((category) => category.contents.map((entry) => entry.type));
@@ -80,8 +80,8 @@ describe("buildToolbox (PROG-005 constraint — restricted to PROG-A3's block se
   });
 });
 
-describe("compileWorkspaceToProgram — PROG-005's acceptance criterion", () => {
-  it("an empty workspace compiles to an empty sequence, accepted by PROG-001's validator", () => {
+describe("compileWorkspaceToProgram — acceptance criterion", () => {
+  it("an empty workspace compiles to an empty sequence, accepted by the validator", () => {
     const ws = newWorkspace();
     const program = compileWorkspaceToProgram(ws);
     expect(program).toEqual({ kind: "sequence", body: [] });

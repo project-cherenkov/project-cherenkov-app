@@ -45,7 +45,7 @@ const nextConfig = {
   // as two plain, visible commands rather than a config-level integration,
   // so it's obvious to a new contributor what's actually running.
   //
-  // DEVIATION from spec §11 CMS-005: the spec calls for composing a
+  // DEVIATION from the original plan: the plan calls for composing a
   // `withKeystatic()` wrapper here alongside `withNextIntl()`. The
   // installed @keystatic/next (5.0.5) has no such export — confirmed
   // against the package's actual exports map (`./api`, `./ui/app`,
@@ -57,10 +57,10 @@ const nextConfig = {
   // (app/api/keystatic/[...params]/route.ts using `makeRouteHandler()`).
   // next.config.mjs is intentionally left unmodified — there is nothing
   // for it to compose. Flagged here rather than inventing a wrapper
-  // function that doesn't exist just to satisfy the spec's literal wording.
+  // function that doesn't exist just to satisfy the original plan's literal wording.
   experimental: {
     // MDX-derived pages can be heavy; keeps per-editorial bundles isolated
-    // rather than pulled into a shared chunk (Non-Functional Requirements §8).
+    // rather than pulled into a shared chunk.
     optimizePackageImports: ["d3", "lucide-react"],
   },
 
@@ -70,7 +70,7 @@ const nextConfig = {
   // content/team/ is still bundled into the function rather than silently
   // 404'ing (see the about-page placeholder-content incident).
   //
-  // F-08 fix: this was previously nested under `experimental`, which the
+  // This was previously nested under `experimental`, which the
   // installed Next version (15.5.23) rejects with a build-time
   // "Unrecognized key(s) ... outputFileTracingIncludes" warning —
   // outputFileTracingIncludes has been a stable, top-level config key for
@@ -79,7 +79,7 @@ const nextConfig = {
     "/[locale]/about": ["./content/team/**"],
   },
 
-  // DEPLOYMENT-READINESS ADDITION, not part of the original spec: baseline
+  // Added for deployment readiness: baseline
   // response headers, applied to every route. None of this is specific to
   // Cherenkov's own architecture — it's the standard low-risk hardening
   // any public Vercel deployment should ship with, and doesn't constrain

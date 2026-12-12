@@ -21,7 +21,7 @@ import type { ProgramControl, ProgrammableSceneConfig } from "./types";
 // decides to do* has to live somewhere effects aren't required to reach
 // it).
 //
-// Spec §5/§6's "on budgetExceeded: keep last frame, show notice, never
+// The design's "on budgetExceeded: keep last frame, show notice, never
 // blank" boils down to exactly one decision per tick — whether this tick's
 // output is safe to draw at all. `shouldDraw: false` means the component's
 // draw effect below must skip setupCanvasForDpr/renderElements ENTIRELY:
@@ -72,7 +72,7 @@ export function TakingTooLongNotice({ show }: { show: boolean }) {
 // pattern) feeding runProgram's per-tick output into the same
 // renderElements composed-scene already uses. Unlike ComposedScene's
 // discrete-step timer, this always runs while mounted — no isPlaying gate
-// — since full reactive interactivity (spec §5) means re-evaluating on
+// — since full reactive interactivity means re-evaluating on
 // every frame, not only on discrete authored steps. Reused unmodified as
 // the scene builder's own live preview for this engine, same posture
 // composed-scene's own doc comment holds for itself.

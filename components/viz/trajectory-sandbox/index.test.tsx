@@ -117,7 +117,7 @@ function pointAt(angleDeg: number, distance = 60) {
   return { x: o.x + distance * Math.cos(theta), y: o.y - distance * Math.sin(theta) };
 }
 
-describe("TrajectorySandbox — draggable launch handle (R2)", () => {
+describe("TrajectorySandbox — draggable launch handle", () => {
   it("renders a keyboard-focusable slider handle with value bounds and a label", () => {
     mount(BASE);
     const h = handle();
@@ -232,7 +232,7 @@ describe("TrajectorySandbox — draggable launch handle (R2)", () => {
   });
 });
 
-describe("judgeAttempt (R3)", () => {
+describe("judgeAttempt", () => {
   const target = { rangeM: 40, toleranceM: 2 };
   it("hits when |landing - target| <= tolerance, boundaries included", () => {
     expect(judgeAttempt(40, target).hit).toBe(true);
@@ -247,7 +247,7 @@ describe("judgeAttempt (R3)", () => {
   });
 });
 
-describe("TrajectorySandbox — challenge (R3)", () => {
+describe("TrajectorySandbox — challenge", () => {
   // Launch 20 m/s at 45° lands ~40.8 m.
   const hitConfig: TrajectorySandboxConfig = {
     ...BASE,

@@ -30,7 +30,7 @@ export function isGraphArrayStepperConfig(
   ) {
     return false;
   }
-  // CH-09 (architect audit round 1): every pointer/highlight index must be
+  // Every pointer/highlight index must be
   // in-bounds against `array`. Previously only checked "is an integer,"
   // which let an out-of-range index (e.g. 12 against a 6-element array)
   // pass validation and reach the renderer, where it silently failed to

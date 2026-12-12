@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { pageShellClasses } from "@/components/ui/page-shell";
 
-// Links between the study tools: plan, progress, missed questions and timer
-// (R2-R4). Lives in app/[locale]/planner/layout.tsx so every planner page
+// Links between the study tools: plan, progress, missed questions and timer.
+// Lives in app/[locale]/planner/layout.tsx so every planner page
 // shares it; the timer page renders it too, so the tools feel like one place.
 const ITEMS = [
   { href: "/planner", key: "plan", exact: true },

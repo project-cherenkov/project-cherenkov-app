@@ -81,7 +81,7 @@ export async function getAvailableQuizTopics(): Promise<AvailableQuizTopic[]> {
   );
 }
 
-// QUIZ-001 constraint: quiz_questions.answer_key (correct indices, truth
+// Constraint: quiz_questions.answer_key (correct indices, truth
 // values, expected numeric value and tolerance) must never be sent to the
 // client before submission. This is the only place in the app that reads
 // quiz_questions for display purposes, and it deliberately never selects that

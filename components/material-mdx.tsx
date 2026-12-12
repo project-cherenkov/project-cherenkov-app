@@ -9,7 +9,7 @@ import { useMDXComponent } from "@/components/use-mdx-component";
 import { VizEngine } from "@/components/viz/viz-engine";
 
 // Renders a material's compiled MDX body. A visualization is OPTIONAL for a
-// material (R1), unlike an editorial, where a missing one is flagged as a
+// material, unlike an editorial, where a missing one is flagged as a
 // content error. So:
 //  - vizConfig "none": nothing is rendered for the visualization, and a stray
 //    <Interactive /> in the body renders nothing;

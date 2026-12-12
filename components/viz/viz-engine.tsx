@@ -19,7 +19,7 @@ import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "./placeholder-h
 // Each engine is its own dynamic import (ssr: false — they're all
 // canvas/SVG + browser APIs like ResizeObserver) so an editorial page only
 // downloads the one engine it actually uses, never all of them
-// (spec §8: "code-split visualization... bundles per editorial page rather
+// ("code-split visualization... bundles per editorial page rather
 // than loading them globally").
 const GraphArrayStepper = dynamic(
   () => import("./graph-array-stepper").then((m) => m.GraphArrayStepper),
@@ -46,7 +46,7 @@ const ComposedScene = dynamic(
   () => import("./composed-scene").then((m) => m.ComposedScene),
   { ssr: false, loading: () => <VizSkeleton engine="composed-scene" /> },
 );
-// PROG-006: this dynamic import is what keeps Blockly (a large,
+// This dynamic import is what keeps Blockly (a large,
 // authoring-only dependency, pulled in transitively by
 // components/site/scene-builder/block-editor.tsx) out of every reader-facing
 // bundle — ProgrammableScene itself never imports block-editor.tsx, so a
@@ -233,7 +233,7 @@ function VizSkeleton({ engine }: { engine?: string }) {
   );
 }
 
-// spec §1 vs §6 conflict (see velite.config.ts) — an editorial with no
+// Schema/UI conflict (see velite.config.ts) — an editorial with no
 // usable visualization is treated as a flagged content error, not hidden.
 function VizMissing() {
   const t = useTranslations("editorial");

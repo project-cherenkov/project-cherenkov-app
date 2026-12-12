@@ -20,7 +20,7 @@ export type QuestionDifficulty = (typeof QUESTION_DIFFICULTIES)[number];
 export const QUESTION_STATUSES = ["draft", "reviewed"] as const;
 export type QuestionStatus = (typeof QUESTION_STATUSES)[number];
 
-// What a plan_item is for (docs: planner context transfer, §4.6).
+// What a plan_item is for (docs: planner context transfer).
 export const PLAN_ITEM_KINDS = [
   "confirm",
   "study",

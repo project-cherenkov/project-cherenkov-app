@@ -46,7 +46,7 @@ describe("SceneBuilderApp — initial render", () => {
     expect(isSaveButtonDisabled(html)).toBe(true);
   });
 
-  it("prefills subject/slug from props (the A-1 deep-link path) when given a known subject", () => {
+  it("prefills subject/slug from props (the deep-link path) when given a known subject", () => {
     const html = renderToStaticMarkup(
       <SceneBuilderApp initialSubject="physics" initialSlug="projectile-range-symmetry" />,
     );
@@ -61,12 +61,11 @@ describe("SceneBuilderApp — initial render", () => {
   });
 });
 
-// PROG-005: the engine-select step this repository didn't previously have
-// (see the implementation report's Deviations section) — these are new
-// coverage for the new toggle, not modifications of the tests above, which
+// The engine-select step this repository didn't previously have
+// — these are new coverage for the new toggle, not modifications of the tests above, which
 // keep passing unmodified against the (still default) composed-scene
 // branch.
-describe("SceneBuilderApp — engine select (PROG-005)", () => {
+describe("SceneBuilderApp — engine select", () => {
   it("defaults to composed-scene when no initialEngine is given", () => {
     const html = renderToStaticMarkup(<SceneBuilderApp />);
     expect(html).toMatch(/<input type="radio" name="scene-builder-engine"[^>]*checked[^>]*value="composed-scene"/);

@@ -21,7 +21,7 @@ export interface SignupFormProps {
   googleEnabled: boolean;
 }
 
-// AUTH-003: see lib/auth-error-messages.ts for why sign-in failures are
+// See lib/auth-error-messages.ts for why sign-in failures are
 // classified into a specific, translated message rather than one generic
 // fallback — this mirrors login-form.tsx's handling exactly, since
 // sign-up and sign-in via Google are the same underlying call.
@@ -66,7 +66,7 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
     setError(null);
     startTransition(async () => {
       try {
-        // D1 = Option B: the new account is signed in straight away, and the
+        // The new account is signed in straight away, and the
         // verification email (sent by the server when email is configured) lands
         // on the locale-prefixed confirmation page. Verification gates privileged
         // features only, so there is no "check your inbox" wall here.

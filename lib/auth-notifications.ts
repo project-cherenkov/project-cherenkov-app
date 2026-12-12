@@ -1,4 +1,4 @@
-// T5. Decides whether a finished auth request should trigger the
+// Decides whether a finished auth request should trigger the
 // "your password was changed" notice. Kept separate from lib/auth.ts so the rule
 // can be unit-tested without a Better Auth instance or a database.
 //

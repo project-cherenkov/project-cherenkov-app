@@ -14,7 +14,7 @@ type LoadState =
   | { status: "ready"; entries: SearchEntry[] }
   | { status: "error" };
 
-// Site search (R6). Opens from the header button or Ctrl/Cmd+K. The index (a
+// Site search. Opens from the header button or Ctrl/Cmd+K. The index (a
 // static JSON file built from the content) is fetched the first time the
 // dialog opens, then every query is scored in the browser: nothing typed is
 // ever sent to a server.

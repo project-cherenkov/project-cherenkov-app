@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-// DB-001: Drizzle Kit's own config for `pnpm db:generate` / `pnpm db:migrate`.
+// Drizzle Kit's own config for `pnpm db:generate` / `pnpm db:migrate`.
 // This file is a CLI-time concern (drizzle-kit reads it directly when you
 // run those commands) — it is never imported by the app itself, so unlike
 // lib/db/index.ts it doesn't need to defer reading DATABASE_URL. Leaving it

@@ -1,5 +1,5 @@
 // Absolute origin used for sitemap.xml, robots.txt, and Open Graph/metadata
-// URLs — DEPLOYMENT-READINESS ADDITION, not part of the original spec.
+// URLs — added for deployment readiness.
 // Nothing else in Phase 1 needs an absolute URL (next-intl's own Link/
 // routing helpers in i18n/routing.ts handle everything relatively).
 //

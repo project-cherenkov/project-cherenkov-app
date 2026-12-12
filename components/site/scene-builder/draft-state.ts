@@ -18,7 +18,7 @@ import {
 // generation deterministic and trivially testable). `controls`/`steps` are
 // always present as arrays here (never undefined) so every reducer below
 // has one shape to work with; `toPublishableConfig` strips them back down
-// to "omitted entirely = static scene" (spec §6) before saving.
+// to "omitted entirely = static scene" before saving.
 export interface SceneBuilderDraft {
   canvas: { widthPx: number; heightPx: number };
   elements: SceneElement[];
@@ -65,7 +65,7 @@ function findParamSpec(templateId: string, key: string): ParamSpec | undefined {
   return ELEMENT_TEMPLATES[templateId]?.paramSchema.find((p) => p.key === key);
 }
 
-// A-3 boundary case (spec §6): "hitting the cap disables 'add' ... rather
+// Boundary case: "hitting the cap disables 'add' ... rather
 // than allowing the draft to exceed the cap." Enforced here too (not just
 // in the UI's disabled-button state) so a caller can never construct an
 // over-cap draft by calling this directly.
@@ -106,7 +106,7 @@ export function updateElementLabel(
 }
 
 // Validates against the template's declared ParamSpec before accepting the
-// value (FR-2/§6: "every parameter is validated against its template's
+// value ("every parameter is validated against its template's
 // declared type/min/max before it can be added to the draft scene
 // (client-side, immediate feedback)"). An invalid value is silently
 // rejected (the base param keeps its previous value) rather than stored
@@ -160,8 +160,8 @@ export function removeStep(draft: SceneBuilderDraft, index: number): SceneBuilde
 }
 
 // Adjacent swap — the timeline editor exposes this as "move up"/"move
-// down" per step, which is all the spec's "add/reorder/remove timeline
-// steps" acceptance criterion (§11 SCENE-007) requires.
+// down" per step, which is all the "add/reorder/remove timeline
+// steps" requirement needs.
 export function moveStep(
   draft: SceneBuilderDraft,
   index: number,
@@ -271,8 +271,7 @@ export function removeControl(draft: SceneBuilderDraft, controlId: string): Scen
 // Converts the authoring draft into the actual ComposedSceneConfig shape
 // that gets posted to /api/scene-builder — dropping the authoring-only
 // `nextSeq` counter and omitting `controls`/`steps` when empty so an
-// element-only draft round-trips as a genuinely static scene (spec §6:
-// "a scene with elements but no steps is valid and renders as a static
+// element-only draft round-trips as a genuinely static scene ("a scene with elements but no steps is valid and renders as a static
 // (non-timeline) scene"), matching how ComposedScene itself treats an
 // empty/undefined steps array identically.
 export function toPublishableConfig(draft: SceneBuilderDraft): ComposedSceneConfig {

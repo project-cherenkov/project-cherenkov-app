@@ -15,7 +15,7 @@ vi.mock("@/lib/auth-client", () => ({ signIn: { email: vi.fn(), social: vi.fn() 
 
 import { LoginForm } from "./login-form";
 
-describe("LoginForm password reset link (U10)", () => {
+describe("LoginForm password reset link", () => {
   it("is hidden when the deployment cannot send email", () => {
     const html = renderToStaticMarkup(<LoginForm googleEnabled={false} />);
     expect(html).not.toContain("/forgot-password");

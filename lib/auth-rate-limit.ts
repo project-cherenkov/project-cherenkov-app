@@ -1,4 +1,4 @@
-// T7. Rate limits for Better Auth, stored in the database.
+// Rate limits for Better Auth, stored in the database.
 //
 // Better Auth's default limiter keeps its counters in process memory. On Vercel
 // every serverless instance has its own memory, so a limit of N is really N per

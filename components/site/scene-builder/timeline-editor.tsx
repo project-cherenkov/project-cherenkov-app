@@ -15,7 +15,7 @@ interface TimelineEditorProps {
   disabledAdd: boolean;
 }
 
-// A composed scene's timeline is optional (spec §6: "a scene with elements
+// A composed scene's timeline is optional ("a scene with elements
 // but no steps is valid and renders as a static scene") — this pane is
 // always shown, but an empty step list is a perfectly normal, valid state,
 // not an error.

@@ -7,7 +7,7 @@ import { authCodeKey, classifyAuthError } from "@/lib/auth-error-messages";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/auth/password-input";
 
-// T11. Self-serve deletion in two steps. Step 1 (here) asks for a confirmation
+// Self-serve deletion in two steps. Step 1 (here) asks for a confirmation
 // email; for an account with a password it also asks for that password, so a
 // borrowed signed-in browser cannot start it alone. Step 2 is the emailed link,
 // which only works while signed in as the same account (Better Auth checks

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { account, session, user, verification } from "./schema";
 
-// T-07 / F-06 / F-10 regression: these four tables previously diverged
+// Regression: these four tables previously diverged
 // from the real `better-auth@1.4.22` generator output (verified during
 // implementation by actually running
 // `npx @better-auth/cli generate --config lib/auth.ts` against the
@@ -20,7 +20,7 @@ function columnByName(table: Parameters<typeof getTableConfig>[0], name: string)
   return column;
 }
 
-describe("lib/db/schema.ts — Better Auth tables (T-07)", () => {
+describe("lib/db/schema.ts — Better Auth tables", () => {
   it("session has an index on userId", () => {
     expect(indexNames(session)).toContain("session_userId_idx");
   });

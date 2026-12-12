@@ -3,7 +3,7 @@ import { POST } from "./route";
 import { matchesImageMagicBytes } from "./magic-bytes";
 import { sanitizeBlobPathSegment } from "./sanitize";
 
-// SEC-001 / TICKET-04 required test: an unauthenticated POST to
+// Required test: an unauthenticated POST to
 // /api/team-photo must be rejected before any file handling or Blob call,
 // both when the admin surface is enabled and disabled at the environment
 // level (isAdminSurfaceEnabled() is an outer, env-level gate in
@@ -42,7 +42,7 @@ describe("POST /api/team-photo — requires authentication", () => {
   });
 });
 
-// CH-07 (architect audit round 1): a spoofed `Content-Type` alone must not
+// A spoofed `Content-Type` alone must not
 // be enough to pass validation — the actual bytes must match a known image
 // signature too.
 describe("matchesImageMagicBytes", () => {

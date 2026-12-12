@@ -38,10 +38,9 @@ import {
 // Better Auth core tables — user, session, account, verification
 // ===========================================================================
 //
-// DEVIATION / UNVERIFIED (decision #11, spec §9 MEDIUM risk, AUTH-001's
-// explicit first implementation requirement):
+// DEVIATION / UNVERIFIED:
 //
-// The spec requires running Better Auth's own schema generator against the
+// The plan requires running Better Auth's own schema generator against the
 // actually-installed `better-auth` version (`npx @better-auth/cli generate`,
 // pointed at this file) BEFORE hand-writing these four tables, specifically
 // so an assumed shape doesn't silently diverge from what the installed
@@ -51,10 +50,9 @@ import {
 //
 // That generator could not be run in this environment: no network access,
 // so `pnpm install` itself fails (registry returns 403) and there is no
-// `node_modules` to run the CLI from. This mirrors the exact gap the spec's
-// own risk table already anticipated ("no network access when this spec was
-// written") — it just recurred one step later, for the worker instead of the
-// architect. Per the spec's own required mitigation, the four tables below
+// `node_modules` to run the CLI from. This mirrors the exact gap the original
+// risk assessment already anticipated (no network access when the plan was
+// written) — it just recurred one step later. As the required mitigation, the four tables below
 // are hand-written from Better Auth's documented, stable default Drizzle
 // Postgres adapter shape for the 1.x line (core config only: email/password
 // + one social provider, no additional plugins), NOT verified against the
@@ -66,7 +64,7 @@ import {
 // differs, update this file and log what changed here, in this same
 // DEVIATION-comment style — don't silently drift.
 //
-// UPDATE (T-07, F-06/F-10 remediation): the generator above WAS run against
+// UPDATE: the generator above WAS run against
 // the actually-installed better-auth@1.4.22 (`BETTER_AUTH_SECRET=... npx
 // @better-auth/cli generate --config lib/auth.ts -y`) and diffed against
 // this file. The hand-written version above was missing:
@@ -168,11 +166,11 @@ export const rateLimit = pgTable("rate_limit", {
 });
 
 // ===========================================================================
-// Phase 2 app tables — DB-002 (topics, quiz_questions), QUIZ-001
-// (quiz_attempts), PLANNER-002 (study_plans, plan_items)
+// Phase 2 app tables — topics, quiz_questions, quiz_attempts,
+// study_plans, plan_items
 // ===========================================================================
 
-// DB-002 implementation requirement: must match velite.config.ts's
+// Must match velite.config.ts's
 // `subjects` enum exactly — informatics / physics / astronomy — so this
 // never drifts into a second, independently-typed subject vocabulary. If
 // velite.config.ts's subjects tuple ever changes, this must change with it.
@@ -189,8 +187,8 @@ export const topics = pgTable("topics", {
   title: text("title").notNull(),
   order: integer("order").notNull(),
   // Deep-links into /archive/<subject>/<slug> (lib/content.ts's
-  // getEditorial) — deliberately does NOT duplicate editorial content
-  // (spec §4). Nullable: a planner topic can exist before its editorial is
+  // getEditorial) — deliberately does NOT duplicate editorial content.
+  // Nullable: a planner topic can exist before its editorial is
   // published.
   editorialSlug: text("editorial_slug"),
   // Phase 3: the planner schedules SYLLABUS topics (lib/syllabus). A topic id
@@ -235,8 +233,7 @@ export const quizQuestions = pgTable("quiz_questions", {
   content: jsonb("content").$type<QuestionContent>().notNull(),
   // SERVER-SIDE ONLY answer key (correct indices / truth values / expected
   // value + tolerance). Only the scoring and reveal paths may select this
-  // column, and it must never reach the client before submission (spec §5, §9
-  // HIGH risk, QUIZ-001 constraint). Checked against `content` in the DB and
+  // column, and it must never reach the client before submission. Checked against `content` in the DB and
   // again at read time (parseAnswerKey).
   answerKey: jsonb("answer_key").$type<AnswerKey>().notNull(),
   // DEPRECATED (migration 0013): the single-choice-only representation that
@@ -283,7 +280,7 @@ export const quizAttempts = pgTable("quiz_attempts", {
   topicId: uuid("topic_id")
     .notNull()
     .references(() => topics.id, { onDelete: "cascade" }),
-  // Fraction correct, 0..1 (spec §5's data model). Stored as a real number
+  // Fraction correct, 0..1 ('s data model). Stored as a real number
   // (not a numeric-as-string) since nothing here needs arbitrary precision —
   // scores are always n/m for small integer n, m.
   score: numeric("score", { precision: 4, scale: 3, mode: "number" }).notNull(),
@@ -292,13 +289,13 @@ export const quizAttempts = pgTable("quiz_attempts", {
 
 export const studyPlans = pgTable("study_plans", {
   id: uuid("id").primaryKey().defaultRandom(),
-  // One always-current plan per user (decision #7) — UNIQUE enforces that
+  // One always-current plan per user — UNIQUE enforces that
   // invariant at the database level, not only in application code.
   userId: text("user_id")
     .notNull()
     .unique()
     .references(() => user.id, { onDelete: "cascade" }),
-  // Date-only, no time-of-day component (decision #9 — sidesteps timezone
+  // Date-only, no time-of-day component (sidesteps timezone
   // handling for a feature that only needs day granularity). mode: "string"
   // keeps this as a plain "YYYY-MM-DD" string end to end.
   targetExamDate: date("target_exam_date", { mode: "string" }).notNull(),
@@ -320,7 +317,7 @@ export const planItems = pgTable(
       .references(() => topics.id, { onDelete: "cascade" }),
     scheduledFor: date("scheduled_for", { mode: "string" }).notNull(),
     // Phase 2: set automatically when the linked topic's derived status
-    // becomes `done` (decision #8, lib/quiz-actions.ts's post-submission
+    // becomes `done` (lib/quiz-actions.ts's post-submission
     // hook). Phase 3 adds two more writers: a quiz attempt completes the
     // topic's open confirmation item, and the student can tick a study or
     // review session off by hand (lib/planner-actions.ts, completePlanItem) —
@@ -358,7 +355,7 @@ export const planItems = pgTable(
 // submission path was wired up.)
 //
 // `selectedChoiceIndex` records WHICH choice the student picked, so the
-// misses-review page (R2) can show "your answer" next to the correct one.
+// misses-review page can show "your answer" next to the correct one.
 // Nullable because rows written before the column existed never recorded it.
 export const quizQuestionResponses = pgTable(
   "quiz_question_responses",

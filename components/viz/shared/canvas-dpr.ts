@@ -2,15 +2,11 @@
 // engine (composed-scene, programmable-scene, trajectory-sandbox,
 // orbital-sandbox).
 //
-// History: extracted per SCENE-004 ("shared scale/coordinate helpers ...
-// extract these from the existing engines if not already factored out") for
-// composed-scene. trajectory-sandbox and orbital-sandbox were deliberately
-// left inlining the same few lines, because CR-3 ("No change to
-// graph-array-stepper, trajectory-sandbox, or orbital-sandbox's existing
-// config shapes, type guards, or rendering") applied to that build. The
-// project owner has since lifted that constraint for the visualization
-// improvements in docs/design/visualization-interactions.md (R3 extends the
-// trajectory guard; R4 retrofits this helper into both engines). The
+// History: extracted for composed-scene. trajectory-sandbox and
+// orbital-sandbox originally inlined the same few lines, so that their
+// existing config shapes, type guards and rendering stayed untouched. The
+// visualization improvements in docs/design/visualization-interactions.md
+// then retrofitted this helper into both engines. The
 // retrofit is behaviour-preserving: it sets the same buffer and CSS sizes,
 // scales by the same ratio and clears the same rectangle.
 export function setupCanvasForDpr(

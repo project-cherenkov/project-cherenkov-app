@@ -26,13 +26,13 @@ jobs:
       - run: pnpm generate
       - run: pnpm lint
       - run: pnpm typecheck
-      # TEST-001: no Phase 2 env vars configured here on purpose — every
-      # required test (spec §8) is a pure unit test or exercises real
+      # No Phase 2 env vars configured here on purpose — every
+      # required test is a pure unit test or exercises real
       # fail-closed behavior (lib/auth-guard.ts) rather than needing a live
       # Postgres connection. See docs/history/phase-3-architecture.md for what a
       # future integration-test tier against a real database would need.
       - run: pnpm test
-      # DB-002: migrations must come from `pnpm db:generate`. Fails when
+      # Migrations must come from `pnpm db:generate`. Fails when
       # drizzle/ (latest snapshot) does not match lib/db/schema.ts, or two
       # migrations collide. Needs no database. See
       # docs/engineering/database-migrations.md.

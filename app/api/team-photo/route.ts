@@ -5,14 +5,14 @@ import { isVerifiedAdmin } from "@/lib/admin-guard";
 import { sanitizeBlobPathSegment } from "./sanitize";
 import { matchesImageMagicBytes } from "./magic-bytes";
 
-// BLOB-002 (team-photo path) + BLOB-004 (upload constraints).
+// Team photo upload.
 //
 // This is intentionally NOT wired through a Keystatic image field — see the
 // comment on the `team` singleton in keystatic.config.ts for why. A team
 // member uploads a photo here first, gets back a public Blob URL, then
 // pastes that URL into the team singleton's photoUrl field in /keystatic.
 //
-// Constraints enforced BEFORE any network call to Blob, per BLOB-004:
+// Constraints enforced BEFORE any network call to Blob:
 //   - images only (checked by MIME type)
 //   - 5MB max (conservative default — no existing size precedent in the
 //     codebase to match against, so this is not a hard requirement carried
@@ -25,7 +25,7 @@ const ALLOWED_TYPES = new Set([
   "image/gif",
 ]);
 
-// CH-07 (architect audit round 1): the `Content-Type` check above trusts
+// The `Content-Type` check above trusts
 // whatever the client's File/Blob part declared, which a caller can set
 // arbitrarily — it doesn't verify the file's actual bytes. This route is
 // already gated behind authentication + ADMIN_EMAILS (see below), so the
@@ -34,7 +34,7 @@ const ALLOWED_TYPES = new Set([
 // content-based check is cheap defense-in-depth. See ./magic-bytes.ts.
 
 export async function POST(request: Request) {
-  // SEC-001 / TICKET-04: a per-request session check, independent of
+  // A per-request session check, independent of
   // middleware.ts's isAdminSurfaceEnabled() env-level gate (which answers
   // "is the admin surface turned on at all", not "is *this caller*
   // authenticated"). Checked before touching the request body or calling
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // CH-07: content-based check alongside the Content-Type check above.
+  // Content-based check alongside the Content-Type check above.
   // File/Blob's arrayBuffer() re-reads the underlying data, it doesn't
   // consume a one-shot stream, so this doesn't affect the put() call below.
   const headerBytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // BLOB-003 precondition: BLOB_READ_WRITE_TOKEN must exist before this
+  // Precondition: BLOB_READ_WRITE_TOKEN must exist before this
   // path is exercised for real. Fail clearly rather than letting put()
   // throw an opaque error if it's missing.
   if (!process.env.BLOB_READ_WRITE_TOKEN) {

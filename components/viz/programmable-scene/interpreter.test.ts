@@ -58,7 +58,7 @@ describe("arithmetic", () => {
     expect(result.elements[0]?.params.x).toBe(expected);
   });
 
-  it("divide-by-zero evaluates to 0, not a thrown error (PROG-A3)", () => {
+  it("divide-by-zero evaluates to 0, not a thrown error", () => {
     const result = run(
       seq([
         {
@@ -134,7 +134,7 @@ describe("boolean ops", () => {
   });
 });
 
-describe("if — both branches (PROG-001)", () => {
+describe("if — both branches", () => {
   it("runs the then branch when the condition is true, and only that branch", () => {
     const program = seq([
       {
@@ -201,7 +201,7 @@ describe("variableGet / variableSet ordering", () => {
   });
 });
 
-describe("repeat bounds (PROG-A3)", () => {
+describe("repeat bounds", () => {
   function countEmits(count: ProgramNode): number {
     const program = seq([{ kind: "repeat", count, body: [{ kind: "emitElement", templateId: "shape-circle", params: {} }] }]);
     return run(program).elements.length;
@@ -244,7 +244,7 @@ describe("repeat bounds (PROG-A3)", () => {
   });
 });
 
-describe("operation budget (PROG-R1 — the highest-risk requirement)", () => {
+describe("operation budget (the highest-risk requirement)", () => {
   it("is enforced per-node, not per-loop-iteration: a repeat with a long per-iteration operation chain trips budgetExceeded even though the iteration *count* alone is far below the budget", () => {
     // 64 iterations (well under OPERATION_BUDGET on its own) x a ~100-node
     // arithmetic chain per iteration = ~6400+ node evaluations, which only
@@ -351,7 +351,7 @@ describe("inputs: t and control values", () => {
   });
 });
 
-describe("empty program (spec §6 — a legitimate, non-error state)", () => {
+describe("empty program (a legitimate, non-error state)", () => {
   it("a sequence with no body emits zero elements, no error", () => {
     const result = run(seq([]));
     expect(result.elements).toEqual([]);

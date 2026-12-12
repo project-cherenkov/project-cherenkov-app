@@ -26,7 +26,7 @@ describe("buildAccountDetails", () => {
   });
 });
 
-// T2: the Account page role must agree with the route guards.
+// The Account page role must agree with the route guards.
 describe("account role for an admin email", () => {
   it("is Inchoatus until the admin address is verified, Primus Inter Pares after", async () => {
     vi.resetModules();

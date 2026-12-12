@@ -8,7 +8,7 @@ const VALID = {
   massRatio: 0.05,
 };
 
-// ROBUST-001 / TICKET-03 required test: isOrbitalSandboxConfig must reject
+// Required test: isOrbitalSandboxConfig must reject
 // out-of-range numeric values, not just wrong types — eccentricity >= 1
 // produces a confirmed 0/0 division in solveEccentricAnomaly's
 // Newton-Raphson step (components/viz/orbital-sandbox/index.tsx).

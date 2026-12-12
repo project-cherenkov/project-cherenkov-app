@@ -9,7 +9,7 @@ import { Link, usePathname } from "@/i18n/routing";
 import { useSession } from "@/lib/auth-client";
 import { getUnderstood, setUnderstoodMark } from "@/lib/study-session-actions";
 
-// The student's own "I understood this" flag (R4). Pages stay fully static and
+// The student's own "I understood this" flag. Pages stay fully static and
 // public, and the state is fetched after load. Deliberately separate from the
 // mastery estimate: it records what the student says, and nothing here changes
 // their plan or their estimate.

@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-// F-01 fix: re-export the canonical same-origin returnTo check from
+// Re-export the canonical same-origin returnTo check from
 // lib/safe-redirect.ts (pure string logic, no Node-only imports) rather
 // than defining a second copy here. lib/safe-redirect.ts also has to exist
 // independently of this module because components/auth/login-form.tsx (a
@@ -9,7 +9,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 // logic and the bypass this closes.
 export { isSafeReturnTo } from "@/lib/safe-redirect";
 
-// Design decision (left open by the architect's spec as "use your
+// Design decision (left open as "use your
 // judgment, document it"): GitHub-mode write-back needs somewhere to keep
 // the contributor's GitHub OAuth access token between the OAuth redirect
 // and the eventual save. Two existing sessions were deliberately *not*
@@ -21,7 +21,7 @@ export { isSafeReturnTo } from "@/lib/safe-redirect";
 //     specific OAuth token to the durable user/session tables, for a
 //     token that's irrelevant in local-storage mode entirely.
 // Instead: a small HMAC-signed, httpOnly, short-lived cookie of its own,
-// signed with the already-configured KEYSTATIC_SECRET (Decision B's
+// signed with the already-configured KEYSTATIC_SECRET (the same
 // rationale — "reuse already-configured env vars" — applies here too, so
 // no new secret needs provisioning). This module only does the pure
 // sign/verify math; app/api/scene-builder/github-oauth/*/route.ts owns the
@@ -33,7 +33,7 @@ export const GITHUB_RETURN_TO_COOKIE = "scene_builder_gh_return_to";
 const TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour — "short-lived" per the design note above
 const STATE_TTL_MS = 10 * 60 * 1000; // just long enough to complete the GitHub redirect round trip
 
-// CH-03 (architect audit round 1): the fallback below is dev-only. In any
+// The fallback below is dev-only. In any
 // production deployment, lib/admin-guard.ts's isAdminSurfaceEnabled() now
 // requires KEYSTATIC_SECRET to be set whenever KEYSTATIC_GITHUB_CLIENT_ID
 // is set, so this code path is unreachable in production without a real

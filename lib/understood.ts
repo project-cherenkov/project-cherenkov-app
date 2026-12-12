@@ -1,4 +1,4 @@
-// "Understood" marks (R4): validation shared by the server action and tests.
+// "Understood" marks: validation shared by the server action and tests.
 // Pure. A mark is only accepted for a page that really exists, so the table
 // cannot fill with arbitrary strings.
 import { isKnownSubject, type Subject } from "./subjects";

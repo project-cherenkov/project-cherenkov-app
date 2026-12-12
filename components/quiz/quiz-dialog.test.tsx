@@ -12,7 +12,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { submitQuizAttempt } = vi.hoisted(() => ({ submitQuizAttempt: vi.fn() }));
 vi.mock("@/lib/quiz-actions", () => ({ submitQuizAttempt }));
 
-// Same render-test convention as MD-001's
+// Same render-test convention as
 // components/viz/graph-array-stepper/index.test.tsx and the rest of this
 // repo's component tests: renderToStaticMarkup + string assertions, with
 // next-intl mocked to an identity translator.
@@ -34,7 +34,7 @@ vi.mock("@/i18n/routing", () => ({
 // QuizDialog's own <Dialog> doesn't force itself open, and Radix's
 // Dialog.Content is wrapped in Portal+Presence — closed by default, it
 // renders nothing at all into renderToStaticMarkup's output, regardless of
-// any prop passed from outside. What MD-002 actually changed is the
+// any prop passed from outside. What actually changed is the
 // prompt/choice markup *inside* DialogContent/Tabs, not the open/close
 // mechanics themselves, so those wrappers are mocked here to always render
 // their children — the same "mock what's in the way of the thing under
@@ -57,7 +57,7 @@ vi.mock("@/components/ui/tabs", () => ({
 import { QuizDialog } from "./quiz-dialog";
 import type { PublicQuizQuestion } from "@/lib/quiz";
 
-describe("QuizDialog — prompt/choice rendering (MD-002)", () => {
+describe("QuizDialog — prompt/choice rendering", () => {
   it("renders Markdown bold and KaTeX math in the prompt and a choice, not literal markup", () => {
     const questions: PublicQuizQuestion[] = [
       {

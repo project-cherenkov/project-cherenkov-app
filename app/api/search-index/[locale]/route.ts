@@ -6,7 +6,7 @@ import { getDocPages } from "@/lib/docs";
 import { buildSearchIndex } from "@/lib/search";
 import { getAllSyllabi } from "@/lib/syllabus";
 
-// The site-search index for one locale (R6), built at BUILD time from the same
+// The site-search index for one locale, built at BUILD time from the same
 // content the pages render and served as a static JSON file. The browser
 // downloads it the first time the search box opens and scores locally, so
 // typed queries never reach a server. Lives under /api so the locale

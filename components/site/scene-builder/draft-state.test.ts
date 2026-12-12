@@ -27,7 +27,7 @@ describe("createEmptyDraft / toPublishableConfig", () => {
     const config = toPublishableConfig(draft);
     expect(config.controls).toBeUndefined();
     expect(config.steps).toBeUndefined();
-    // Empty behaviour (spec §6): a zero-element draft is valid *within the
+    // Empty behaviour: a zero-element draft is valid *within the
     // builder* but must fail isComposedSceneConfig — it should never be
     // possible to save this.
     expect(isComposedSceneConfig(config)).toBe(false);
@@ -65,7 +65,7 @@ describe("addElement / removeElement", () => {
 
     // Construct an over-cap config directly (bypassing the reducer's own
     // cap guard) to prove the *type guard* enforces the cap independently,
-    // not just the builder UI/reducers (spec §9 R4: "implement caps in
+    // not just the builder UI/reducers ("implement caps in
     // isComposedSceneConfig, not just as a UI suggestion").
     const overCap = toPublishableConfig(atCap);
     overCap.elements = [...overCap.elements, { id: "one-too-many", templateId: "shape-circle", params: {} }];

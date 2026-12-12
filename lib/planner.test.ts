@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { deriveStatusFromAttempts, MASTERY_THRESHOLD } from "./planner";
 
-// PLANNER-001 required test (spec §8, decision #5): "seed attempts with
+// Required test: "seed attempts with
 // scores [0.9, 0.5] in that order -> status in_progress (most recent wins,
 // not best); [0.5, 0.9] -> done."
 describe("deriveStatusFromAttempts", () => {

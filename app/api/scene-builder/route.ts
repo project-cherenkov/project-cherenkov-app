@@ -29,7 +29,7 @@ function parseBody(value: unknown): ScenePostBody | null {
 }
 
 export async function POST(request: Request) {
-  // SEC-001-style per-request session check (same fail-closed
+  // Per-request session check (same fail-closed
   // getCurrentUser() as app/api/team-photo/route.ts), independent of
   // middleware.ts's isAdminSurfaceEnabled() env-level gate — checked
   // before touching the request body or the filesystem/GitHub.
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // GitHub mode (Decision B): the contributor must have already completed
+  // GitHub mode: the contributor must have already completed
   // the /api/scene-builder/github-oauth/start handshake, which leaves a
   // signed, short-lived token cookie behind. No such step exists (or is
   // needed) in local mode.

@@ -61,12 +61,12 @@ describe("isComposedSceneConfig", () => {
     ).toBe(false);
   });
 
-  it("rejects an empty-elements scene (spec §6: valid draft, invalid published config)", () => {
+  it("rejects an empty-elements scene (valid draft, invalid published config)", () => {
     const config = { ...baseConfig(), elements: [] };
     expect(isComposedSceneConfig(config)).toBe(false);
   });
 
-  it("accepts exactly MAX_ELEMENTS and rejects one over the cap (A-3)", () => {
+  it("accepts exactly MAX_ELEMENTS and rejects one over the cap", () => {
     const atCap: ComposedSceneConfig = {
       canvas: { widthPx: 320, heightPx: 200 },
       elements: Array.from({ length: MAX_ELEMENTS }, (_, i) => ({
@@ -87,7 +87,7 @@ describe("isComposedSceneConfig", () => {
     expect(isComposedSceneConfig(overCap)).toBe(false);
   });
 
-  it("accepts exactly MAX_STEPS and rejects one over the cap (A-3)", () => {
+  it("accepts exactly MAX_STEPS and rejects one over the cap", () => {
     const config: ComposedSceneConfig = {
       canvas: { widthPx: 320, heightPx: 200 },
       elements: [{ id: "el-1", templateId: "shape-circle", params: {} }],

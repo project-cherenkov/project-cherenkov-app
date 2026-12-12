@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// Admin-only helper used alongside /keystatic (BLOB-002). Uploads a file to
+// Admin-only helper used alongside /keystatic. Uploads a file to
 // /api/team-photo, which enforces editor authorization and file constraints
 // before calling Blob's put(), then surfaces the URL for the editor to paste
 // into the team singleton's photoUrl field.

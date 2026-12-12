@@ -39,7 +39,7 @@ Status: `current` (kept up to date), `review` (dated findings; not edited afterw
 | `design/colour.md` | Palette, tokens, roles, proportion, contrast, and the colour role audit. | current |
 | `design/eyebrows.md` | The file-name eyebrows above page titles: the rule and the registry. | current |
 | `design/neutrino-mascot.md` | How the Neutrino mascot works now, and the moods planned next. | current |
-| `design/visualization-interactions.md` | Review of the visualization engines against Brilliant, with prioritised recommendations. | review |
+| `design/visualization-interactions.md` | What was learned from Brilliant's visualizations, how the viz engines work now, what was built (step glide, launch handle, challenge) and what is left. | current |
 | `design/home-visualization-picker.md` | The home hero's "Your picks": behaviour, storage, accessibility, and measured engine heights. | current |
 | `product/syllabus-sources.md` | Where the topic lists in `lib/syllabus/data/*.ts` come from, and how far each was checked. | current |
 | `product/syllabus-expansion.md` | Plan for labelling national (OSN) and international (IOI, IPhO, IOAA) syllabus topics. Design only; not built. | current |

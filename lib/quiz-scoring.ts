@@ -1,6 +1,6 @@
-// QUIZ-001. Pure scoring logic plus a dependency-injected orchestration
+// Pure scoring logic plus a dependency-injected orchestration
 // function, kept separate from the "use server" action (lib/quiz-actions.ts)
-// specifically so §8's forged-score test can exercise the real submission
+// specifically so the forged-score test can exercise the real submission
 // logic with fake in-memory deps — no live database, no mocking Drizzle's
 // query builder.
 
@@ -21,7 +21,7 @@ export type QuizQuestionForScoring = ServerQuestion & { explanation?: string | n
 // `selectedChoiceIndex` is the pre-four-types single-choice shape, still
 // accepted so a tab opened before a deploy keeps working. Nothing here carries
 // correctness, a score, an answer key or a user id, so a forged payload has
-// nothing to influence (spec §5, §8, §9 HIGH risk).
+// nothing to influence (HIGH risk).
 export interface SubmittedAnswer {
   questionId: string;
   response?: SubmittedResponse;
@@ -59,7 +59,7 @@ function normalizeSubmitted(answer: SubmittedAnswer): unknown {
 // the SERVER's question type: an answer for an unknown questionId, a response
 // whose type differs from the question's, an out-of-range or duplicated index,
 // a wrong-length or non-boolean true/false vector, or a non-finite number is
-// rejected outright (spec §6 validation) rather than silently scored as wrong.
+// rejected outright (validation) rather than silently scored as wrong.
 export function scoreAnswers(
   questions: QuizQuestionForScoring[],
   submitted: SubmittedAnswer[],
@@ -91,8 +91,8 @@ export function scoreAnswers(
   return { scored, invalid };
 }
 
-// CH-04 (architect audit round 1): this docstring previously claimed
-// "unanswered questions are never penalized" (spec §6's original
+// This docstring previously claimed
+// "unanswered questions are never penalized" ('s original
 // partial-failure rule), but that is NOT what production scoring actually
 // does — `submitQuizAttemptCore` below intentionally divides by
 // `answerKeys.length` (the full topic's question count), not by the number
@@ -182,7 +182,7 @@ export function gradeQuizAttemptCore(
 // `input` is typed narrowly (topicId + answers only) — there is no `score`
 // field anywhere in this signature, so even a client that appends an extra
 // `score` property to its request body has nothing here that reads it. This
-// is what §8's forged-score test exercises directly.
+// is what the forged-score test exercises directly.
 export async function submitQuizAttemptCore(
   deps: QuizAttemptDeps,
   userId: string,
@@ -202,7 +202,7 @@ export async function submitQuizAttemptCore(
   const grade = gradeQuizAttemptCore(questions, input.answers);
 
   if (grade.scoredAnswers.length === 0) {
-    // Nothing valid to record — no quiz_attempts row written (spec §6).
+    // Nothing valid to record — no quiz_attempts row written.
     return grade;
   }
 

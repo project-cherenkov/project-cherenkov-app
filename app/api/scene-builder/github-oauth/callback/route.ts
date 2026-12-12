@@ -19,7 +19,7 @@ interface GithubTokenResponse {
 
 export async function GET(request: Request) {
   // Same per-request session+admin check as the start route and the
-  // write-back route (NFR-4) — this callback still runs in the browser
+  // write-back route — this callback still runs in the browser
   // session of whoever clicked "authorize," so it must still be an
   // authenticated content editor.
   const user = await getCurrentUser();

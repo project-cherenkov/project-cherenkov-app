@@ -55,7 +55,7 @@ export function PasswordSettings({
     setError(null);
     startTransition(async () => {
       try {
-        // T4: end every other session. Whoever else was signed in under the old
+        // End every other session. Whoever else was signed in under the old
         // password (a lost phone, a shared computer) loses access; this device
         // gets a fresh session from the same response and stays signed in.
         const result = await authClient.changePassword({

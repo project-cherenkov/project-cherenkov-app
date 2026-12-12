@@ -61,8 +61,8 @@ export default async function AboutPage({
       <h2 id="team" className="heading-section mt-10 scroll-mt-24">{t("teamHeading")}</h2>
       {members.length === 0 ? (
         // No entries in content/team/ yet — keep the existing placeholder
-        // copy rather than rendering an empty list. This text is a COPY-001
-        // concern (gated on GATHER-001), untouched here.
+        // copy rather than rendering an empty list. This text is
+        // left untouched here.
         <p className="mt-2 text-foreground/80">{t("teamPlaceholder")}</p>
       ) : (
         <ul className="mt-4 grid gap-8">

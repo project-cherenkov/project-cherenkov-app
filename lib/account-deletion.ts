@@ -1,4 +1,4 @@
-// T11. Runs after Better Auth has deleted a user.
+// Runs after Better Auth has deleted a user.
 //
 // The user row is the root of everything personal: every table that points at
 // it (account, session, planner, quiz, study sessions, companion, home picks,

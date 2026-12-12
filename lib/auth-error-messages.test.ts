@@ -9,7 +9,7 @@ describe("classifyAuthError", () => {
   });
 
   it("classifies an unrecognized thrown Error as unknown, not network", () => {
-    // AUTH-003: only TypeError is trusted as a network signal — any other
+    // Only TypeError is trusted as a network signal — any other
     // thrown Error shouldn't be guessed at.
     expect(classifyAuthError(new Error("boom"))).toBe("unknown");
   });

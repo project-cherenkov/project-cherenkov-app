@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
-// Design tokens straight from the Identity spec (Section 4 of the build spec).
+// Design tokens straight from the visual identity (see docs/design/visual-identity.md).
 // Keep all Cherenkov brand colors here — never hardcode a hex in a component.
 const config: Config = {
   darkMode: "class",

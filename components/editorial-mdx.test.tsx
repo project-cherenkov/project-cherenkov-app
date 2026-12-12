@@ -36,7 +36,7 @@ const proseOnlyMentioningInteractive = makeCode(
 
 const noMentionAtAll = makeCode(`e("p", { children: "Nothing relevant here." })`);
 
-describe("EditorialMDX — F-05 real-usage detection", () => {
+describe("EditorialMDX — real-usage detection", () => {
   it("renders the visualization with no notice when <Interactive/> is actually placed", () => {
     const html = renderToStaticMarkup(
       <EditorialMDX code={properlyEmbedded} vizConfig={{ discriminant: "none", value: {} }} />,
@@ -57,7 +57,7 @@ describe("EditorialMDX — F-05 real-usage detection", () => {
     expect(html).toContain("vizFallbackNotice");
   });
 
-  // The actual F-05 regression case: previously
+  // The actual regression case: previously
   // `editorial.body.includes("Interactive")` would have matched this
   // prose text and suppressed the fallback entirely, shipping the
   // editorial with no visualization at all.

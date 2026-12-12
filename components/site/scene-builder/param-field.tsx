@@ -2,10 +2,10 @@
 
 import type { ParamSpec } from "@/components/viz/composed-scene/element-templates";
 
-// Drives the inspector's per-element form (SCENE-007) from a template's
-// declared paramSchema (SCENE-004). Every branch maps to a bounded HTML
-// input — never a freeform code/expression field (Decision A) — matching
-// FR-2's "numbers, small selects, booleans" plus SCENE-004's added bounded
+// Drives the inspector's per-element form from a template's
+// declared paramSchema. Every branch maps to a bounded HTML
+// input — never a freeform code/expression field — matching
+// the "numbers, small selects, booleans" set plus an added bounded
 // "text" type for genuinely non-executable display captions.
 export function ParamField({
   spec,

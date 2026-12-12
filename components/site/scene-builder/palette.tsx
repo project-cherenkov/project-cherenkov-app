@@ -3,11 +3,9 @@
 import { ELEMENT_TEMPLATE_KEYS, ELEMENT_TEMPLATES } from "@/components/viz/composed-scene/element-templates";
 import { Button } from "@/components/ui/button";
 
-// One card per registry entry (11 today) — the handoff report's own design
-// note calls for this explicitly ("SCENE-007's palette should render one
-// card per registry entry"), rather than grouping by shape/curve/etc.
-// Drag-and-drop onto the canvas is out of scope for this pass (spec §10
-// "Recommended" list) — click-to-add is the acceptance criterion.
+// One card per registry entry (11 today) — the palette renders one
+// card per registry entry, rather than grouping by shape/curve/etc.
+// Drag-and-drop onto the canvas is out of scope for this pass — click-to-add is the acceptance criterion.
 export function ScenePalette({
   onAdd,
   disabled,

@@ -27,7 +27,7 @@ export interface QuizDialogProps {
 
 type Feedback = Extract<SubmitQuizResult, { ok: true }>["results"];
 
-// QUIZ-001. First real use of components/ui/dialog.tsx and tabs.tsx
+// First real use of components/ui/dialog.tsx and tabs.tsx
 // (previously imported nowhere — see docs/history/deployment-readiness.md). Tabs
 // page through a topic's questions inside one Dialog; submitting calls
 // lib/quiz-actions.ts's Server Action, which is the only place that ever
@@ -73,7 +73,7 @@ export function QuizDialog({ topicId, questions }: QuizDialogProps) {
         setSaved(result.saved);
         router.refresh();
       } else {
-        // UX-001 / TICKET-07: previously this branch did nothing — the
+        // Previously this branch did nothing — the
         // pending state cleared and the user got no indication anything
         // had gone wrong. `unauthenticated` (a real scenario if the
         // session expires mid-quiz) gets its own message pointing at

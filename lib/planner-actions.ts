@@ -28,7 +28,7 @@ export type GeneratePlanResult =
   | { ok: true }
   | { ok: false; reason: "unauthenticated" | "no_topics" | "invalid_date" };
 
-// ROBUST-002 / TICKET-05: matches the "YYYY-MM-DD" shape the <input
+// Matches the "YYYY-MM-DD" shape the <input
 // type="date"> client always sends, then confirms it's a real calendar
 // date (rejects e.g. "2026-02-30", which the regex alone would accept).
 // Server Actions are network-callable directly, not just reachable through
@@ -181,13 +181,12 @@ const realDeps: PlanGenerationDeps = {
 // even-spread generator) as the deterministic fallback the Phase 3 docs ask
 // for, and because its tests pin that behaviour.
 //
-// PLANNER-002. Handles both "Generate plan" and "Regenerate plan" (spec
-// §5's UI decision) with a single action — decision #7 means they're the
-// same operation: update-or-create the user's one study_plans row, then
+// Handles both "Generate plan" and "Regenerate plan" with a
+// single action, since they're the same operation: update-or-create the user's one study_plans row, then
 // replace its plan_items wholesale (generateOrRegeneratePlanCore in
 // lib/plan-generator.ts owns that decision).
 //
-// Defense-in-depth (spec §9 HIGH risk mitigation): derives the user from
+// Defense-in-depth (HIGH risk mitigation): derives the user from
 // the session server-side via getCurrentUser() — never accepts a userId
 // from the caller — even though middleware.ts's planner-auth branch already
 // blocks unauthenticated requests to /planner/** before a Server Action

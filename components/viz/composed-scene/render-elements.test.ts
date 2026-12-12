@@ -86,7 +86,7 @@ describe("renderElements", () => {
   });
 });
 
-// R1 (docs/design/visualization-interactions.md): glide between adjacent steps.
+// Glide between adjacent steps.
 describe("easeInOut", () => {
   it("maps 0 -> 0, 0.5 -> 0.5, 1 -> 1 and clamps outside [0, 1]", () => {
     expect(easeInOut(0)).toBe(0);
@@ -108,7 +108,7 @@ describe("easeInOut", () => {
   });
 });
 
-describe("interpolateStepOverrides (R1)", () => {
+describe("interpolateStepOverrides", () => {
   const elements: SceneElement[] = [
     { id: "ball", templateId: "shape-circle", params: { x: 10, y: 20, radius: 5, color: "blue" } },
     { id: "box", templateId: "shape-rect", params: { x: 40, y: 40, width: 30, height: 30, color: "pink" } },

@@ -2,10 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* KaTeX's own stylesheet is intentionally NOT imported here — it's imported
-   inside components/site/math.tsx instead, so it only ships to pages that
-   actually render math (Non-Functional Requirements §8: code-split KaTeX
-   per editorial page rather than loading it globally). */
+/* KaTeX's own stylesheet is intentionally NOT imported here — each page that
+   renders math imports it itself, so it only ships to those pages (code-split
+   KaTeX per page rather than loading it globally). */
 
 @layer base {
   :root {
@@ -107,8 +106,7 @@
   }
 
   /* Visible keyboard focus everywhere, including on the viz sliders/canvas
-     controls — non-functional requirement §8 calls out keyboard operability
-     explicitly. */
+     controls — keyboard operability is an explicit requirement. */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
@@ -126,7 +124,7 @@
 }
 
 /* Code-styled section labels (readme.md, archive.log, about.md) — the
-   catournament.org-style visual precedent named in spec §4.
+   catournament.org-style visual precedent.
 
    Lives in `components`, not `utilities`: Tailwind emits utilities after
    components, so a colour utility on the same element (e.g.
@@ -736,7 +734,7 @@ html[data-nav-open="true"] .neutrino-dock {
 }
 
 /* ===========================================================================
-   Neutrino pixel style (WP4). Scoped to `.nt-pixel`, which only the panel sets
+   Neutrino pixel style. Scoped to `.nt-pixel`, which only the panel sets
    when the `style` preference is "pixel". The "smooth" style adds none of it,
    so smooth renders exactly as before. One base unit, --px: 2px. Colours are
    the existing tokens only (ink, ring, muted); no new hex values. Corners are

@@ -9,7 +9,7 @@ export interface GithubPutResult {
   commitUrl: string;
 }
 
-// One method per GitHub API call the write-back flow needs (§7): read the
+// One method per GitHub API call the write-back flow needs: read the
 // current file + its blob SHA, find the default branch's tip commit,
 // create a new branch from it, then commit the updated content to that
 // branch. Kept as an interface (rather than calling `fetch` directly from

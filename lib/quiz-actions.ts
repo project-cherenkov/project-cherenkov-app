@@ -107,7 +107,7 @@ const realDeps: QuizAttemptDeps = {
         },
         onAttemptRecorded: async (userId, topicId) => {
           const txSyncDeps: PlanSyncDeps = {
-            // F-03 fix: fetch attempts via `tx` (same query shape as
+            // Fetch attempts via `tx` (same query shape as
             // before) but derive status through lib/planner.ts's
             // deriveStatusFromAttempts — the single source of truth for
             // this comparison — instead of re-implementing it inline with
@@ -186,13 +186,13 @@ const realDeps: QuizAttemptDeps = {
   },
 };
 
-// QUIZ-001. quiz_questions.answer_key is only ever fetched here,
+// quiz_questions.answer_key is only ever fetched here,
 // server-side, via selectServedQuestions — never sent to the client (see
 // lib/quiz.ts, the read side used to render the quiz form). The score is
 // always computed from that server-fetched key inside submitQuizAttemptCore
 // (lib/quiz-scoring.ts); nothing in `input`'s type carries a score field at
 // all, so there is nothing here for a forged client payload to influence
-// (spec §5, §8, §9 HIGH risk).
+// (HIGH risk).
 //
 function warnRejected(topicId: string, rejectedCount: number) {
   if (rejectedCount > 0) {

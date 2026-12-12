@@ -15,7 +15,7 @@ export async function generateMetadata({
   return pageMetadata({ locale, path: "/login", title: t("title"), description: t("title"), noindex: true });
 }
 
-// AUTH-002. Google button visibility is decided server-side (GOOGLE_CLIENT_ID
+// Google button visibility is decided server-side (GOOGLE_CLIENT_ID
 // isn't a NEXT_PUBLIC_* var) and passed down as a plain boolean — same
 // graceful-degradation pattern already used for Keystatic's GitHub OAuth.
 export default function LoginPage() {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { generatePlan } from "./planner-actions";
 
-// ROBUST-002 / TICKET-05 required test: a malformed targetExamDate returns
+// Required test: a malformed targetExamDate returns
 // a clean validation failure rather than throwing inside the Server
 // Action. Checked before the auth lookup (see planner-actions.ts), so this
 // is deterministic without any DATABASE_URL/session setup.
