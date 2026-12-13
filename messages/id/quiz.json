@@ -36,6 +36,16 @@
     "yourMark": "kamu menandai {value}",
     "numericAccepted": "{value} {unit} (diterima dalam ± {tolerance} {unit})",
     "explanation": "Penjelasan",
-    "unanswered": "belum dijawab"
+    "unanswered": "belum dijawab",
+    "progressLabel": "Progres kuis",
+    "answeredCount": "{answered} dari {total} soal dijawab",
+    "unansweredCount": "{count, plural, other {# soal belum dijawab.}}",
+    "scoreDetail": "{correct} dari {total} soal benar.",
+    "firstIncorrect": "Ke jawaban salah pertama",
+    "onlyIncorrect": "Tampilkan hanya jawaban yang salah",
+    "notAnswered": "Belum dijawab",
+    "draftHint": "Jawabanmu disimpan di browser ini sampai kamu mengirimnya.",
+    "restoredNotice": "{count, plural, other {# jawaban tersimpan dari kunjungan sebelumnya dipulihkan.}}",
+    "startOver": "Mulai dari awal"
   }
 }

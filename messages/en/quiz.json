@@ -36,6 +36,16 @@
     "yourMark": "you marked {value}",
     "numericAccepted": "{value} {unit} (accepted within ± {tolerance} {unit})",
     "explanation": "Explanation",
-    "unanswered": "not answered"
+    "unanswered": "not answered",
+    "progressLabel": "Quiz progress",
+    "answeredCount": "{answered} of {total} answered",
+    "unansweredCount": "{count, plural, one {# question is still unanswered.} other {# questions are still unanswered.}}",
+    "scoreDetail": "{correct} of {total} correct.",
+    "firstIncorrect": "Go to first incorrect answer",
+    "onlyIncorrect": "Show only incorrect answers",
+    "notAnswered": "Not answered",
+    "draftHint": "Your answers are saved in this browser until you submit them.",
+    "restoredNotice": "{count, plural, one {Restored your saved answer from an earlier visit.} other {Restored # saved answers from an earlier visit.}}",
+    "startOver": "Start over"
   }
 }

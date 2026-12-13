@@ -5,12 +5,7 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { getTopicBySubjectAndId, getTopicStatus } from "@/lib/planner";
 import { getQuizQuestionsForTopic } from "@/lib/quiz";
 import { ChapterView } from "@/components/planner/chapter-view";
-import { QuizDialog } from "@/components/quiz/quiz-dialog";
-// QuizDialog's prompt/choices now render through the shared
-// Markdown+KaTeX renderer — imported per-page here, not globally, matching
-// app/[locale]/archive/[subject]/[slug]/page.tsx's existing pattern for the
-// same stylesheet (the code-splitting rule).
-import "katex/dist/katex.min.css";
+import { buttonVariants } from "@/components/ui/button";
 
 // Per-user study pages: never offered to search engines, whatever the
 // site-wide indexing switch says.
@@ -27,8 +22,9 @@ export default async function PlannerChapterPage({
 }) {
   const { subject, chapter: topicId } = await params;
 
-  const [t, locale, user] = await Promise.all([
+  const [t, tQuiz, locale, user] = await Promise.all([
     getTranslations("planner.chapter"),
+    getTranslations("quiz"),
     getLocale(),
     getCurrentUser(),
   ]);
@@ -67,7 +63,18 @@ export default async function PlannerChapterPage({
           : null
       }
       plannerHref={`/${locale}/planner`}
-      quizDialog={<QuizDialog topicId={topic.id} questions={questions} />}
+      // The quiz has its own full-page home on the practice route (one place
+      // to maintain, and room for long questions); this page links to it.
+      quizLink={
+        questions.length > 0 ? (
+          <a
+            href={`/${locale}/practice/${topic.subject}/${topic.id}`}
+            className={buttonVariants({ size: "lg" })}
+          >
+            {tQuiz("startButton")}
+          </a>
+        ) : null
+      }
     />
   );
 }

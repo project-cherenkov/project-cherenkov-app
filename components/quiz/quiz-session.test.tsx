@@ -31,33 +31,10 @@ vi.mock("@/i18n/routing", () => ({
   ),
 }));
 
-// QuizDialog's own <Dialog> doesn't force itself open, and Radix's
-// Dialog.Content is wrapped in Portal+Presence — closed by default, it
-// renders nothing at all into renderToStaticMarkup's output, regardless of
-// any prop passed from outside. What actually changed is the
-// prompt/choice markup *inside* DialogContent/Tabs, not the open/close
-// mechanics themselves, so those wrappers are mocked here to always render
-// their children — the same "mock what's in the way of the thing under
-// test" approach components/site/not-found.test.tsx already uses for
-// @/i18n/routing's Link.
-vi.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  DialogTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  DialogContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  DialogTitle: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  DialogDescription: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
-vi.mock("@/components/ui/tabs", () => ({
-  Tabs: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  TabsList: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  TabsTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  TabsContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
-
-import { QuizDialog } from "./quiz-dialog";
+import { QuizSession } from "./quiz-session";
 import type { PublicQuizQuestion } from "@/lib/quiz";
 
-describe("QuizDialog — prompt/choice rendering", () => {
+describe("QuizSession — prompt/choice rendering", () => {
   it("renders Markdown bold and KaTeX math in the prompt and a choice, not literal markup", () => {
     const questions: PublicQuizQuestion[] = [
       {
@@ -67,7 +44,7 @@ describe("QuizDialog — prompt/choice rendering", () => {
       },
     ];
     const html = renderToStaticMarkup(
-      <QuizDialog topicId="topic-1" questions={questions} />,
+      <QuizSession topicId="topic-1" questions={questions} />,
     );
 
     expect(html).toContain("<strong>O(log n)</strong>");
@@ -83,7 +60,7 @@ describe("QuizDialog — prompt/choice rendering", () => {
       },
     ];
     const html = renderToStaticMarkup(
-      <QuizDialog topicId="topic-1" questions={questions} />,
+      <QuizSession topicId="topic-1" questions={questions} />,
     );
 
     expect(html).toContain("Plain question, no formatting.");
@@ -92,7 +69,7 @@ describe("QuizDialog — prompt/choice rendering", () => {
   });
 
   it("still renders nothing for an empty question list, unaffected by the rendering change", () => {
-    const html = renderToStaticMarkup(<QuizDialog topicId="topic-1" questions={[]} />);
+    const html = renderToStaticMarkup(<QuizSession topicId="topic-1" questions={[]} />);
     expect(html).toBe("");
   });
 });
@@ -106,8 +83,8 @@ const MIXED: PublicQuizQuestion[] = [
   { id: "n1", prompt: "Num?", content: { type: "numeric_response", unit: "au" } },
 ];
 
-describe("QuizDialog — markup per question type", () => {
-  const html = renderToStaticMarkup(<QuizDialog topicId="topic-1" questions={MIXED} />);
+describe("QuizSession — markup per question type", () => {
+  const html = renderToStaticMarkup(<QuizSession topicId="topic-1" questions={MIXED} />);
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
 
   it("single choice renders radios in one group", () => {
@@ -151,7 +128,7 @@ describe("QuizDialog — markup per question type", () => {
   });
 });
 
-describe("QuizDialog — submitting each type", () => {
+describe("QuizSession — submitting each type", () => {
   let container: HTMLDivElement;
   let root: Root;
   beforeEach(() => {
@@ -177,7 +154,7 @@ describe("QuizDialog — submitting each type", () => {
   const submitButton = () => Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "submit")!;
 
   it("keeps submit disabled until something is validly answered", async () => {
-    act(() => root.render(<QuizDialog topicId="topic-1" questions={MIXED} />));
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
     expect(submitButton().disabled).toBe(true);
     // An incomplete true/false answer and unparseable numeric text are not answers.
     await click(container.querySelectorAll("fieldset")[2]!.querySelector("input[type=radio]")!);
@@ -188,7 +165,7 @@ describe("QuizDialog — submitting each type", () => {
 
   it("submits a typed response per type, and no response for incomplete questions", async () => {
     submitQuizAttempt.mockResolvedValue({ ok: false, reason: "no_valid_answers" });
-    act(() => root.render(<QuizDialog topicId="topic-1" questions={MIXED} />));
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
     const radios = (name: RegExp) =>
       Array.from(container.querySelectorAll("input")).filter((i) => name.test(i.getAttribute("name") ?? ""));
 
@@ -218,7 +195,7 @@ describe("QuizDialog — submitting each type", () => {
 
   it("submits a completed true/false vector in statement order", async () => {
     submitQuizAttempt.mockResolvedValue({ ok: false, reason: "no_valid_answers" });
-    act(() => root.render(<QuizDialog topicId="topic-1" questions={[MIXED[2]!]} />));
+    act(() => root.render(<QuizSession topicId="topic-1" questions={[MIXED[2]!]} />));
     const r = Array.from(container.querySelectorAll("input[type=radio]"));
     await click(r[1]!); // s0 False
     await click(r[2]!); // s1 True
@@ -240,7 +217,7 @@ describe("QuizDialog — submitting each type", () => {
         { questionId: "n1", correct: true, correctAnswer: { type: "numeric_response", value: 2.35, tolerance: 0.01, unit: "au" }, explanation: null },
       ],
     });
-    act(() => root.render(<QuizDialog topicId="topic-1" questions={MIXED.slice(1)} />));
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED.slice(1)} />));
     await click(container.querySelectorAll("input[type=checkbox]")[1]!);
     const tf = Array.from(container.querySelectorAll("input[type=radio]"));
     await click(tf[1]!); // s0 False (wrong: it is true)
@@ -274,11 +251,201 @@ describe("QuizDialog — submitting each type", () => {
         },
       ],
     });
-    act(() => root.render(<QuizDialog topicId="topic-1" questions={[MIXED[0]!]} />));
+    act(() => root.render(<QuizSession topicId="topic-1" questions={[MIXED[0]!]} />));
     await click(container.querySelectorAll("input[type=radio]")[0]!);
     await click(submitButton());
 
     expect(container.textContent).toContain("guestResultNotSaved");
     expect(container.querySelector('a[href="/login"]')?.textContent).toBe("signInToSave");
+  });
+});
+
+// ---- one page: progress, summary, saved answers -------------------------------
+
+import { DRAFT_DEBOUNCE_MS, quizDraftKey } from "@/lib/quiz-draft-storage";
+
+describe("QuizSession — one-page layout", () => {
+  it("renders every question at once, each under its own heading", () => {
+    const html = renderToStaticMarkup(<QuizSession topicId="topic-1" questions={MIXED} />);
+    const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+    expect(doc.querySelectorAll("li[aria-labelledby] h2")).toHaveLength(MIXED.length);
+    for (const prompt of ["Single?", "Multi?", "TF?", "Num?"]) expect(html).toContain(prompt);
+  });
+
+  it("offers a numbered link to every question in both the rail and the small-screen strip", () => {
+    const html = renderToStaticMarkup(<QuizSession topicId="topic-1" questions={MIXED} />);
+    const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+    const navs = doc.querySelectorAll("nav");
+    expect(navs).toHaveLength(2);
+    for (const nav of Array.from(navs)) {
+      const links = Array.from(nav.querySelectorAll("a"));
+      expect(links).toHaveLength(MIXED.length);
+      for (const link of links) {
+        const id = link.getAttribute("href")!.slice(1);
+        expect(doc.getElementById(id), id).not.toBeNull();
+        expect(link.getAttribute("aria-label")).toMatch(/^tabUnanswered/);
+      }
+    }
+  });
+});
+
+describe("QuizSession — progress, summary and saved answers", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  const key = quizDraftKey(null, "topic-1");
+  beforeEach(() => {
+    submitQuizAttempt.mockReset();
+    window.localStorage.clear();
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    vi.useRealTimers();
+  });
+
+  const click = (el: Element) =>
+    act(async () => {
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    });
+  const type = (input: HTMLInputElement, value: string) =>
+    act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  const stored = () => {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  };
+
+  it("counts answered questions and marks them in the chips", async () => {
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    expect(container.textContent).toContain("answeredCount(0,4)");
+    await click(container.querySelector("input[type=radio]")!);
+    expect(container.textContent).toContain("answeredCount(1,4)");
+    expect(container.textContent).toContain("unansweredCount(3)");
+    const firstChip = container.querySelector("nav a")!;
+    expect(firstChip.getAttribute("aria-label")).toBe("tabAnswered(1)");
+  });
+
+  it("saves a choice immediately and a numeric answer only after the debounce", async () => {
+    vi.useFakeTimers();
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    await click(container.querySelectorAll("input[type=radio]")[1]!);
+    expect(stored().drafts.s1).toEqual({ type: "single_choice", choiceIndex: 1 });
+
+    await type(container.querySelector("input[inputmode=decimal]") as HTMLInputElement, "2.3");
+    expect(stored().drafts.n1).toBeUndefined();
+    await act(async () => {
+      vi.advanceTimersByTime(DRAFT_DEBOUNCE_MS - 1);
+    });
+    expect(stored().drafts.n1).toBeUndefined();
+    await act(async () => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(stored().drafts.n1).toEqual({ type: "numeric_response", text: "2.3" });
+  });
+
+  it("restores saved answers on a later visit and says so", async () => {
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({
+        v: 1,
+        savedAt: Date.now(),
+        drafts: {
+          s1: { type: "single_choice", choiceIndex: 2 },
+          n1: { type: "numeric_response", text: "7" },
+        },
+      }),
+    );
+    await act(async () => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    const radios = Array.from(container.querySelectorAll("input[type=radio]")) as HTMLInputElement[];
+    expect(radios[2]!.checked).toBe(true);
+    expect((container.querySelector("input[inputmode=decimal]") as HTMLInputElement).value).toBe("7");
+    expect(container.querySelector("[role=status]")?.textContent).toContain("restoredNotice(2)");
+    // A visit alone does not rewrite the stored draft.
+    expect(stored().savedAt).toBeLessThanOrEqual(Date.now());
+  });
+
+  it("keeps one student's saved answers away from another", async () => {
+    window.localStorage.setItem(
+      quizDraftKey("user-a", "topic-1"),
+      JSON.stringify({ v: 1, savedAt: Date.now(), drafts: { s1: { type: "single_choice", choiceIndex: 0 } } }),
+    );
+    await act(async () => root.render(<QuizSession topicId="topic-1" questions={MIXED} userId="user-b" />));
+    expect(container.querySelector("[role=status]")).toBeNull();
+    expect((container.querySelector("input[type=radio]") as HTMLInputElement).checked).toBe(false);
+  });
+
+  it("clears the saved answers once they are submitted, and shows the score summary", async () => {
+    submitQuizAttempt.mockResolvedValue({
+      ok: true,
+      score: 0.25,
+      saved: true,
+      results: [
+        { questionId: "s1", correct: true, correctAnswer: { type: "single_choice", correctChoiceIndex: 0 }, explanation: null },
+      ],
+    });
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    await click(container.querySelector("input[type=radio]")!);
+    expect(stored()).not.toBeNull();
+    await click(Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "submit")!);
+
+    expect(stored()).toBeNull();
+    const text = container.textContent ?? "";
+    expect(text).toContain("scoreLabel(25)");
+    expect(text).toContain("scoreDetail(1,4)");
+    expect(text).toContain("unansweredCount(3)");
+    // Unanswered questions are marked as such, not silently left blank.
+    expect(text).toContain("notAnswered");
+    expect(container.querySelector("nav a")!.getAttribute("aria-label")).toBe("tabCorrect(1)");
+    expect(container.querySelectorAll("nav")[0]!.querySelectorAll("a")[1]!.getAttribute("aria-label")).toBe("tabUnanswered(2)");
+  });
+
+  it("keeps the answers if submitting fails", async () => {
+    submitQuizAttempt.mockResolvedValue({ ok: false, reason: "no_valid_answers" });
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    await click(container.querySelector("input[type=radio]")!);
+    await click(Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "submit")!);
+    expect(container.querySelector("[role=alert]")?.textContent).toBe("submitErrorGeneric");
+    expect(stored().drafts.s1).toEqual({ type: "single_choice", choiceIndex: 0 });
+  });
+
+  it("offers the incorrect-answer shortcuts only when something was wrong, and the filter hides the rest", async () => {
+    submitQuizAttempt.mockResolvedValue({
+      ok: true,
+      score: 0.5,
+      saved: true,
+      results: [
+        { questionId: "s1", correct: true, correctAnswer: { type: "single_choice", correctChoiceIndex: 0 }, explanation: null },
+        { questionId: "m1", correct: false, correctAnswer: { type: "multiple_select", correctChoiceIndices: [0] }, explanation: null },
+      ],
+    });
+    act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED.slice(0, 2)} />));
+    await click(container.querySelector("input[type=radio]")!);
+    await click(container.querySelector("input[type=checkbox]")!);
+    await click(Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "submit")!);
+
+    const filter = Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "onlyIncorrect")!;
+    expect(filter.getAttribute("aria-pressed")).toBe("false");
+    await click(filter);
+    expect(container.textContent).not.toContain("Single?");
+    expect(container.textContent).toContain("Multi?");
+    await click(filter);
+    expect(container.textContent).toContain("Single?");
+  });
+
+  it("starts over: clears answers, storage and the restored notice", async () => {
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({ v: 1, savedAt: Date.now(), drafts: { s1: { type: "single_choice", choiceIndex: 1 } } }),
+    );
+    await act(async () => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+    await click(Array.from(container.querySelectorAll("button")).find((b) => b.textContent === "startOver")!);
+    expect(stored()).toBeNull();
+    expect(container.querySelector("[role=status]")).toBeNull();
+    expect((container.querySelectorAll("input[type=radio]")[1] as HTMLInputElement).checked).toBe(false);
   });
 });

@@ -668,7 +668,7 @@ The scheduling pipeline is pure and deterministic except for database I/O (`plan
 
 #### 4. Topic quizzes and question bank
 
-- Topic pages (`/[locale]/planner/[subject]/[chapter]`). Each topic page links to the relevant editorial (if published) and provides an interactive quiz dialog (`components/quiz/quiz-dialog.tsx`).
+- Topic pages (`/[locale]/planner/[subject]/[chapter]`). Each topic page links to the relevant editorial (if published) and links to the topic's quiz, which opens as a full page on the practice route (`/[locale]/practice/[subject]/[topicId]`, `components/quiz/quiz-session.tsx`) with answers kept in the browser until they are submitted.
 - Quiz bank. Multiple-choice questions are authored in Keystatic (collections `Quiz: Informatics / Physics / Astronomy`, files in `content/quiz/<subject>/`) with difficulty and review status, and synced into Postgres by `pnpm db:seed:quiz`. `/keystatic/quiz-bank` is the admin view of what the database serves: coverage, filters, and an immediate archive/restore switch. See `docs/engineering/quiz-authoring.md`.
 - Auto-grading & response recording. Quizzes are submitted to `submitQuizAttempt` (`lib/quiz-actions.ts`). The aggregate score is saved in `quiz_attempts`, while individual answers are recorded in `quiz_question_responses` to feed the mastery estimator. Correct answers are never sent to the client before submission.
 - Seeding. `pnpm db:seed` runs `scripts/seed-topics.ts` (populating syllabus topics) and `scripts/seed-quiz-questions.ts` (syncing `content/quiz` into the database, git winning for content; `--prune-legacy` remains available to clean unkeyed questions). Students receive only active questions marked reviewed.

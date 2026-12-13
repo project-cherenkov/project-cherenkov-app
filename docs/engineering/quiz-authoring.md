@@ -13,7 +13,7 @@ There are **four deterministic question types**. All are graded by the server ag
 | Loading, parsing, serialising, validation | `lib/quiz-bank/` (`load.ts`, `index.ts`, `files.ts`, `types.ts`) |
 | Git-to-database sync rules | `lib/quiz-bank/sync.ts` (run by `pnpm db:seed:quiz`) |
 | Server scoring and submission | `lib/quiz-scoring.ts`, `lib/quiz-actions.ts` |
-| Student UI | `components/quiz/` (`quiz-dialog.tsx`, `question-input.tsx`) |
+| Student UI | `components/quiz/` (`quiz-session.tsx`, `question-input.tsx`) |
 | Missed-question review and retry | `lib/misses*.ts`, `components/planner/miss-card.tsx` |
 | What the database serves, coverage, archive switch | `/keystatic/quiz-bank` (verified editors only) |
 

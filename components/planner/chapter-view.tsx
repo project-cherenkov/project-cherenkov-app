@@ -17,9 +17,9 @@ export interface ChapterViewProps {
   editorialHref: string | null;
   plannerHref: string;
   // Injected, same reasoning as PlanOverview's generatePlanForm — keeps
-  // this component a pure function of its props, independent of the quiz's
-  // Server Action / client-state wiring.
-  quizDialog: ReactNode;
+  // this component a pure function of its props. It is a link to the topic's
+  // quiz on the practice page, or null when the topic has no quiz yet.
+  quizLink: ReactNode;
 }
 
 function statusLabel(status: TopicStatus, labels: ChapterViewLabels): string {
@@ -43,7 +43,7 @@ export function ChapterView({
   status,
   editorialHref,
   plannerHref,
-  quizDialog,
+  quizLink,
 }: ChapterViewProps) {
   return (
     <div>
@@ -55,7 +55,7 @@ export function ChapterView({
       ) : (
         <p>{labels.noEditorial}</p>
       )}
-      {quizDialog}
+      {quizLink}
     </div>
   );
 }

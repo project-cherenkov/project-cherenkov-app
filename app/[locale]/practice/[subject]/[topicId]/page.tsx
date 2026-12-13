@@ -3,11 +3,16 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Link } from "@/i18n/routing";
-import { QuizDialog } from "@/components/quiz/quiz-dialog";
+import { QuizSession } from "@/components/quiz/quiz-session";
+import { getCurrentUser } from "@/lib/auth-guard";
 import { getAvailableQuizTopics, getQuizQuestionsForTopic } from "@/lib/quiz";
 import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { pageShellClasses } from "@/components/ui/page-shell";
+// The quiz renders prompts and choices through MarkdownText, which needs the
+// KaTeX stylesheet on the page. Without it the maths shows twice (the visual
+// layout plus KaTeX's hidden accessibility copy), e.g. "MV = 4.85MV = 4.85".
+import "katex/dist/katex.min.css";
 
 export const dynamic = "force-dynamic";
 
@@ -54,9 +59,10 @@ export default async function PracticeQuizPage({
   const questions = await getQuizQuestionsForTopic(topicId);
   if (questions.length === 0) notFound();
 
-  const [t, tSubjects] = await Promise.all([
+  const [t, tSubjects, user] = await Promise.all([
     getTranslations("studyTools.practiceHub"),
     getTranslations("syllabus.subjects"),
+    getCurrentUser(),
   ]);
   const title = localize(
     topic.location.subtopic?.name ?? topic.location.topic.name,
@@ -78,7 +84,7 @@ export default async function PracticeQuizPage({
         <h1 className="mt-2 font-pixel text-3xl font-bold text-foreground">{title}</h1>
         <p className="mt-2 text-foreground/75">{t("quizIntro")}</p>
       </header>
-      <QuizDialog topicId={topicId} questions={questions} />
+      <QuizSession topicId={topicId} questions={questions} userId={user?.id ?? null} />
     </main>
   );
 }
