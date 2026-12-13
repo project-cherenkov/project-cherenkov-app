@@ -15,8 +15,9 @@ export async function generateMetadata({
 }
 
 export default function SignupPage() {
-  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID);
+  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+  const githubEnabled = Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET);
   return (
-    <Suspense><AuthPage defaultTab="signup" googleEnabled={googleEnabled} /></Suspense>
+    <Suspense><AuthPage defaultTab="signup" googleEnabled={googleEnabled} githubEnabled={githubEnabled} /></Suspense>
   );
 }

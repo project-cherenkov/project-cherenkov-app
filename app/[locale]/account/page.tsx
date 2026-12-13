@@ -47,7 +47,8 @@ export default async function AccountPage() {
     return (
       <AuthPage
         defaultTab="login"
-        googleEnabled={Boolean(process.env.GOOGLE_CLIENT_ID)}
+        googleEnabled={Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)}
+        githubEnabled={Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET)}
         resetEnabled={isEmailConfigured()}
       />
     );
@@ -77,7 +78,7 @@ export default async function AccountPage() {
   }
 
   const providerLabel = (id: string) =>
-    id === "credential" ? t("providerPassword") : id === "google" ? "Google" : id;
+    id === "credential" ? t("providerPassword") : id === "google" ? "Google" : id === "github" ? "GitHub" : id;
   const emailEnabled = isEmailConfigured();
   // An address on the editor list that is not verified yet: explain why there is
   // no edit access, instead of leaving the editor guessing.

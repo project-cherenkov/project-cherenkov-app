@@ -69,8 +69,7 @@ function getAuth(): Auth {
     // emailed links stay on the preview; everywhere else it is BETTER_AUTH_URL
     // exactly as before (lib/auth-base-url.ts).
     baseURL: resolveAuthBaseUrl(process.env),
-    // Decision #1 (user-confirmed): Google OAuth + email/password fallback,
-    // no other providers.
+    // Email/password plus optional social providers configured below.
     emailAndPassword: {
       enabled: true,
       // Signing in does NOT require a verified address. What
@@ -112,8 +111,8 @@ function getAuth(): Auth {
           },
         }
       : {}),
-    socialProviders:
-      process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    socialProviders: {
+      ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
         ? {
             google: {
               clientId: process.env.GOOGLE_CLIENT_ID,
@@ -123,7 +122,17 @@ function getAuth(): Auth {
               scope: ["openid", "email", "profile"],
             },
           }
-        : undefined,
+        : {}),
+      ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
+        ? {
+            github: {
+              clientId: process.env.GITHUB_CLIENT_ID,
+              clientSecret: process.env.GITHUB_CLIENT_SECRET,
+              scope: ["read:user", "user:email"],
+            },
+          }
+        : {}),
+    },
     account: {
       // "email-password" used to be listed as a trusted provider. Signup
       // does not verify the address, so trusting it was the setup for a

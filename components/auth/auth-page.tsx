@@ -10,10 +10,12 @@ import { SignupForm } from "@/components/auth/signup-form";
 export function AuthPage({
   defaultTab,
   googleEnabled = false,
+  githubEnabled = false,
   resetEnabled = false,
 }: {
   defaultTab: "login" | "signup";
   googleEnabled?: boolean;
+  githubEnabled?: boolean;
   resetEnabled?: boolean;
 }) {
   const t = useTranslations("auth");
@@ -40,10 +42,10 @@ export function AuthPage({
             <TabsTrigger value="signup">{t("signup.title")}</TabsTrigger>
           </TabsList>
           <TabsContent value="login">
-            <LoginForm googleEnabled={googleEnabled} resetEnabled={resetEnabled} />
+            <LoginForm googleEnabled={googleEnabled} githubEnabled={githubEnabled} resetEnabled={resetEnabled} />
           </TabsContent>
           <TabsContent value="signup">
-            <SignupForm googleEnabled={googleEnabled} />
+            <SignupForm googleEnabled={googleEnabled} githubEnabled={githubEnabled} />
           </TabsContent>
         </Tabs>
       </div>

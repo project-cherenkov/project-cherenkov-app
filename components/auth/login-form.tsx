@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signIn } from "@/lib/auth-client";
 import { GoogleIcon } from "@/components/auth/google-icon";
+import { GitHubIcon } from "@/components/auth/github-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/auth/password-input";
@@ -17,6 +18,7 @@ export interface LoginFormProps {
   // Client Component can't read it itself) — same graceful-degradation
   // pattern already used for Keystatic's GitHub OAuth.
   googleEnabled: boolean;
+  githubEnabled?: boolean;
   // Server-computed like googleEnabled: the "Forgot password?" link only shows
   // when the deployment can actually send the reset email (see lib/email.ts).
   resetEnabled?: boolean;
@@ -26,10 +28,10 @@ export interface LoginFormProps {
 // is surfaced inline, verbatim, when the server actually returns one.
 // Beyond that, this handles the two failure modes that previously showed nothing at
 // all: a thrown (not returned) exception from either sign-in call, and a
-// failed Google OAuth round trip — see lib/auth-error-messages.ts for why
+// failed social OAuth round trip — see lib/auth-error-messages.ts for why
 // each is classified into a specific, translated message rather than one
 // generic fallback.
-export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProps) {
+export function LoginForm({ googleEnabled, githubEnabled = false, resetEnabled = false }: LoginFormProps) {
   const t = useTranslations("auth.login");
   const tErrors = useTranslations("auth.errors");
   const tCodes = useTranslations("auth.codes");
@@ -42,7 +44,7 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [isGooglePending, setIsGooglePending] = useState(false);
+  const [pendingProvider, setPendingProvider] = useState<"google" | "github" | null>(null);
 
   // Covers the OAuth round-trip failure mode: the browser left for Google
   // and came back with `?error=...` on the URL — either the user declined
@@ -54,7 +56,7 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
     const errorParam = searchParams.get("error");
     if (!errorParam) return;
     const reason = classifyCallbackError(errorParam);
-    console.error("[auth] Google OAuth callback failed", {
+    console.error("[auth] social OAuth callback failed", {
       errorParam,
       reason,
     });
@@ -90,36 +92,36 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
     });
   }
 
-  async function handleGoogle() {
+  async function handleSocial(provider: "google" | "github") {
     setError(null);
-    setIsGooglePending(true);
+    setPendingProvider(provider);
     try {
       const result = await signIn.social({
-        provider: "google",
+        provider,
         callbackURL: nextPath && isSafeReturnTo(nextPath) ? nextPath : `/${locale}/planner`,
       });
-      // A successful call redirects the browser to Google before this
+      // A successful call redirects the browser to the provider before this
       // promise ever resolves — reaching here with an error means our own
       // server rejected the request before any redirect happened at all
       // (the failure mode the bare `void signIn.social(...)` used to
       // swallow completely).
       if (result?.error) {
         const reason = classifyAuthError(result.error);
-        console.error("[auth] Google social sign-in was rejected by our API", {
+        console.error(`[auth] ${provider} social sign-in was rejected by our API`, {
           reason,
           result,
         });
         setError(tErrors(reason));
-        setIsGooglePending(false);
+        setPendingProvider(null);
       }
     } catch (err) {
       const reason = classifyAuthError(err);
-      console.error("[auth] Google social sign-in crashed before redirect", {
+      console.error(`[auth] ${provider} social sign-in crashed before redirect`, {
         reason,
         err,
       });
       setError(tErrors(reason));
-      setIsGooglePending(false);
+      setPendingProvider(null);
     }
   }
 
@@ -168,21 +170,31 @@ export function LoginForm({ googleEnabled, resetEnabled = false }: LoginFormProp
         </Button>
       </form>
 
-      {googleEnabled ? (
+      {googleEnabled || githubEnabled ? (
         <div className="mt-4 flex flex-col gap-3">
           <p className="label-code text-center">
             {t("orDivider")}
           </p>
-          <Button
+          {googleEnabled ? <Button
             variant="outline"
             type="button"
-            onClick={handleGoogle}
-            disabled={isGooglePending}
-            aria-busy={isGooglePending}
+            onClick={() => handleSocial("google")}
+            disabled={pendingProvider !== null}
+            aria-busy={pendingProvider === "google"}
           >
             <GoogleIcon />
             {t("googleButton")}
-          </Button>
+          </Button> : null}
+          {githubEnabled ? <Button
+            variant="outline"
+            type="button"
+            onClick={() => handleSocial("github")}
+            disabled={pendingProvider !== null}
+            aria-busy={pendingProvider === "github"}
+          >
+            <GitHubIcon />
+            {t("githubButton")}
+          </Button> : null}
         </div>
       ) : null}
 

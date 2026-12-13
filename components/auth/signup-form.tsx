@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { signUp, signIn } from "@/lib/auth-client";
 import { GoogleIcon } from "@/components/auth/google-icon";
+import { GitHubIcon } from "@/components/auth/github-icon";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -19,13 +20,14 @@ const MIN_PASSWORD_LENGTH = 8;
 
 export interface SignupFormProps {
   googleEnabled: boolean;
+  githubEnabled?: boolean;
 }
 
 // See lib/auth-error-messages.ts for why sign-in failures are
 // classified into a specific, translated message rather than one generic
 // fallback — this mirrors login-form.tsx's handling exactly, since
-// sign-up and sign-in via Google are the same underlying call.
-export function SignupForm({ googleEnabled }: SignupFormProps) {
+// sign-up and sign-in via a social provider are the same underlying call.
+export function SignupForm({ googleEnabled, githubEnabled = false }: SignupFormProps) {
   const t = useTranslations("auth.signup");
   const tErrors = useTranslations("auth.errors");
   const tCodes = useTranslations("auth.codes");
@@ -40,7 +42,7 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
   const [passwordTouched, setPasswordTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [isGooglePending, setIsGooglePending] = useState(false);
+  const [pendingProvider, setPendingProvider] = useState<"google" | "github" | null>(null);
 
   // Covers the OAuth round-trip failure mode: the browser left for Google
   // and came back with `?error=...` on the URL — either the user declined
@@ -52,7 +54,7 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
     const errorParam = searchParams.get("error");
     if (!errorParam) return;
     const reason = classifyCallbackError(errorParam);
-    console.error("[auth] Google OAuth callback failed", {
+    console.error("[auth] social OAuth callback failed", {
       errorParam,
       reason,
     });
@@ -92,38 +94,38 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
     });
   }
 
-  async function handleGoogle() {
-    // Sign-up and sign-in via Google are the same Better Auth call —
+  async function handleSocial(provider: "google" | "github") {
+    // Sign-up and sign-in via a social provider are the same Better Auth call —
     // signIn.social() creates the account on first use.
     setError(null);
-    setIsGooglePending(true);
+    setPendingProvider(provider);
     try {
       const result = await signIn.social({
-        provider: "google",
+        provider,
         callbackURL: nextPath && isSafeReturnTo(nextPath) ? nextPath : `/${locale}/planner`,
       });
-      // A successful call redirects the browser to Google before this
+      // A successful call redirects the browser to the provider before this
       // promise ever resolves — reaching here with an error means our own
       // server rejected the request before any redirect happened at all
       // (the failure mode the bare `void signIn.social(...)` used to
       // swallow completely).
       if (result?.error) {
         const reason = classifyAuthError(result.error);
-        console.error("[auth] Google social sign-up was rejected by our API", {
+        console.error(`[auth] ${provider} social sign-up was rejected by our API`, {
           reason,
           result,
         });
         setError(tErrors(reason));
-        setIsGooglePending(false);
+        setPendingProvider(null);
       }
     } catch (err) {
       const reason = classifyAuthError(err);
-      console.error("[auth] Google social sign-up crashed before redirect", {
+      console.error(`[auth] ${provider} social sign-up crashed before redirect`, {
         reason,
         err,
       });
       setError(tErrors(reason));
-      setIsGooglePending(false);
+      setPendingProvider(null);
     }
   }
 
@@ -201,20 +203,30 @@ export function SignupForm({ googleEnabled }: SignupFormProps) {
         </Button>
       </form>
 
-      {googleEnabled ? (
+      {googleEnabled || githubEnabled ? (
         <div className="mt-4 flex flex-col gap-3">
           <p className="text-center text-xs uppercase tracking-wide text-muted-foreground">
             {t("orDivider")}
           </p>
-          <Button
+          {googleEnabled ? <Button
             variant="outline"
             type="button"
-            onClick={handleGoogle}
-            disabled={isGooglePending}
+            onClick={() => handleSocial("google")}
+            disabled={pendingProvider !== null}
           >
             <GoogleIcon />
             {t("googleButton")}
-          </Button>
+          </Button> : null}
+          {githubEnabled ? <Button
+            variant="outline"
+            type="button"
+            onClick={() => handleSocial("github")}
+            disabled={pendingProvider !== null}
+            aria-busy={pendingProvider === "github"}
+          >
+            <GitHubIcon />
+            {t("githubButton")}
+          </Button> : null}
         </div>
       ) : null}
 
