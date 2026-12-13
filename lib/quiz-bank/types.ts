@@ -19,7 +19,8 @@ export interface BankQuestionBase {
   // A topic id from lib/syllabus for `subject`.
   topicId: string;
   // REQUIRED on every question: OSN stages draw from different difficulty
-  // ranges (lib/osn-stages.ts).
+  // ranges (lib/osn-stages.ts). Shown to students above the question; the
+  // meaning of each level is in docs/engineering/osn-stage-calibration.md.
   difficulty: QuestionDifficulty;
   prompt: string;
   explanation: string;

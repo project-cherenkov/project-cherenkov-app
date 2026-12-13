@@ -11,6 +11,12 @@
     "tabCorrect": "Soal {n}, benar",
     "tabIncorrect": "Soal {n}, salah",
     "questionCounter": "Soal {current} dari {total}",
+    "difficultyLabel": "Tingkat kesulitan: {level}",
+    "difficulty": {
+      "basic": "Dasar",
+      "intermediate": "Menengah",
+      "advanced": "Lanjut"
+    },
     "guestResultNotSaved": "Hasil ini hanya berlaku selama kunjungan ini dan tidak disimpan.",
     "signInToSave": "Masuk untuk menyimpan progres kuismu.",
     "submitErrorGeneric": "Terjadi kesalahan saat mengirim jawaban Anda. Silakan coba lagi.",

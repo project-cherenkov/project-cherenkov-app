@@ -28,11 +28,11 @@ import { getPlannerTopicIds } from "./syllabus";
 beforeEach(() => {
   fixture.selectedColumns = null;
   fixture.rows = [
-    { id: "s", prompt: "P1", content: { type: "single_choice", choices: ["a", "b"] } },
-    { id: "m", prompt: "P2", content: { type: "multiple_select", choices: ["a", "b", "c"] } },
-    { id: "t", prompt: "P3", content: { type: "true_false_set", statements: ["x", "y", "z"] } },
-    { id: "n", prompt: "P4", content: { type: "numeric_response", unit: "au" } },
-    { id: "bad", prompt: "P5", content: { type: "essay" } },
+    { id: "s", prompt: "P1", difficulty: "basic", content: { type: "single_choice", choices: ["a", "b"] } },
+    { id: "m", prompt: "P2", difficulty: "intermediate", content: { type: "multiple_select", choices: ["a", "b", "c"] } },
+    { id: "t", prompt: "P3", difficulty: "advanced", content: { type: "true_false_set", statements: ["x", "y", "z"] } },
+    { id: "n", prompt: "P4", difficulty: "basic", content: { type: "numeric_response", unit: "au" } },
+    { id: "bad", prompt: "P5", difficulty: "basic", content: { type: "essay" } },
   ];
 });
 
@@ -41,7 +41,18 @@ describe("public quiz question read (answer-key privacy)", () => {
     await getQuizQuestionsForTopic("topic-1");
     expect(Object.values(fixture.selectedColumns ?? {})).not.toContain(quizQuestions.answerKey);
     expect(Object.values(fixture.selectedColumns ?? {})).not.toContain(quizQuestions.correctChoiceIndex);
-    expect(Object.keys(fixture.selectedColumns ?? {}).sort()).toEqual(["content", "id", "prompt"]);
+    expect(Object.keys(fixture.selectedColumns ?? {}).sort()).toEqual(["content", "difficulty", "id", "prompt"]);
+  });
+
+  it("selects the difficulty column and passes each question's label through to the client", async () => {
+    const questions = await getQuizQuestionsForTopic("topic-1");
+    expect(Object.values(fixture.selectedColumns ?? {})).toContain(quizQuestions.difficulty);
+    expect(questions.map((q) => [q.id, q.difficulty])).toEqual([
+      ["s", "basic"],
+      ["m", "intermediate"],
+      ["t", "advanced"],
+      ["n", "basic"],
+    ]);
   });
 
   it("returns only the type, prompt and display content for each of the four types, skipping corrupt rows", async () => {
@@ -55,7 +66,7 @@ describe("public quiz question read (answer-key privacy)", () => {
   });
 
   it("even a row that wrongly carried key fields in its content would expose nothing extra", async () => {
-    fixture.rows = [{ id: "n", prompt: "P", content: { type: "numeric_response", unit: "au", value: 2.35, tolerance: 0.01 } }];
+    fixture.rows = [{ id: "n", prompt: "P", difficulty: "basic", content: { type: "numeric_response", unit: "au", value: 2.35, tolerance: 0.01 } }];
     const [q] = await getQuizQuestionsForTopic("topic-1");
     expect(q?.content).toEqual({ type: "numeric_response", unit: "au" });
   });

@@ -608,7 +608,13 @@ function quizQuestionSchema(subject: "astronomy" | "physics" | "informatics") {
     }),
     difficulty: fields.select({
       label: "Difficulty",
-      description: "OSN stages draw from different difficulty ranges.",
+      description:
+        "Judge by the minimum reasoning the question needs, not by exam stage, length of arithmetic or question type. " +
+        "Basic: one central concept or familiar relationship, direct recognition or a straightforward calculation. " +
+        "Intermediate: two or three linked steps, or a real choice of equation or model (e.g. read a graph or table, then apply a relationship). " +
+        "Advanced: non-routine modelling, derivation or synthesis, several constraints, or nontrivial numerical/statistical reasoning; long arithmetic alone does not qualify. " +
+        "Students see this label on the question, and OSN stages draw from different difficulty ranges. " +
+        "Full rubric: docs/engineering/osn-stage-calibration.md.",
       options: QUESTION_DIFFICULTIES.map((value) => ({ label: value, value })),
       defaultValue: "basic",
     }),

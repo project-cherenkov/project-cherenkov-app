@@ -9,10 +9,10 @@ import {
 import type { PublicQuizQuestion } from "./quiz";
 
 const QUESTIONS: PublicQuizQuestion[] = [
-  { id: "s1", prompt: "Single?", content: { type: "single_choice", choices: ["A", "B", "C"] } },
-  { id: "m1", prompt: "Multi?", content: { type: "multiple_select", choices: ["A", "B", "C", "D"] } },
-  { id: "t1", prompt: "TF?", content: { type: "true_false_set", statements: ["x", "y"] } },
-  { id: "n1", prompt: "Num?", content: { type: "numeric_response", unit: "au" } },
+  { id: "s1", prompt: "Single?", difficulty: "basic", content: { type: "single_choice", choices: ["A", "B", "C"] } },
+  { id: "m1", prompt: "Multi?", difficulty: "intermediate", content: { type: "multiple_select", choices: ["A", "B", "C", "D"] } },
+  { id: "t1", prompt: "TF?", difficulty: "advanced", content: { type: "true_false_set", statements: ["x", "y"] } },
+  { id: "n1", prompt: "Num?", difficulty: "basic", content: { type: "numeric_response", unit: "au" } },
 ];
 
 const NOW = 1_800_000_000_000;
@@ -125,7 +125,7 @@ describe("restoreDrafts", () => {
   it("does not read inherited properties as answers", () => {
     const raw = JSON.stringify({ v: 1, savedAt: NOW, drafts: {} });
     const odd: PublicQuizQuestion[] = [
-      { id: "constructor", prompt: "?", content: { type: "single_choice", choices: ["A", "B"] } },
+      { id: "constructor", prompt: "?", difficulty: "basic", content: { type: "single_choice", choices: ["A", "B"] } },
     ];
     expect(restoreDrafts(raw, odd, NOW).count).toBe(0);
   });

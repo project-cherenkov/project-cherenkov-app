@@ -40,6 +40,8 @@ The OSN-P mapping is consistent with its use of graphs, spectra, light curves an
 
 Question format is independent of difficulty. A Basic multiple-select is possible; an Advanced single-choice is possible. The pilot bank deliberately uses more complex formats more often at higher difficulty, but writers must classify the reasoning first.
 
+Students see each question's label above it on the quiz page, and a plain-language version of this rubric in the "Question difficulty" section of the Study planner docs (`content/docs/<locale>/study-planner.mdx`, served at `/docs/study-planner`). The authoring guide ([quiz-authoring.md](quiz-authoring.md#difficulty-levels)) and the Keystatic **Difficulty** field help restate it for writers. This section is the source of truth: when it changes, update those too.
+
 ## Mastery-target semantics
 
 The current targets (0.70, 0.80, 0.85, 0.85) are retained. They are not exam percentages. `lib/mastery.ts` computes a Beta posterior from a weak self-rating prior and recorded correct/incorrect answer evidence, with a 30-day answer-weight half-life. A topic is `known` only when the posterior's 10th-percentile lower bound reaches the stage target. The current prior mapping, prior strength, half-life, quantile and calibration parameters are marked as placeholders in code and have not been calibrated against student outcomes. Do not claim that a 0.85 target means an 85% quiz score.

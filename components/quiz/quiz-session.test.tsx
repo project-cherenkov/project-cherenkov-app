@@ -40,6 +40,7 @@ describe("QuizSession — prompt/choice rendering", () => {
       {
         id: "q1",
         prompt: "What is **O(log n)** for $n = 8$?",
+        difficulty: "basic",
         content: { type: "single_choice", choices: ["$3$", "4", "5", "6"] },
       },
     ];
@@ -56,6 +57,7 @@ describe("QuizSession — prompt/choice rendering", () => {
       {
         id: "q1",
         prompt: "Plain question, no formatting.",
+        difficulty: "basic",
         content: { type: "single_choice", choices: ["Option A", "Option B"] },
       },
     ];
@@ -77,10 +79,10 @@ describe("QuizSession — prompt/choice rendering", () => {
 // ---- the four types -----------------------------------------------------------
 
 const MIXED: PublicQuizQuestion[] = [
-  { id: "s1", prompt: "Single?", content: { type: "single_choice", choices: ["A1", "A2", "A3"] } },
-  { id: "m1", prompt: "Multi?", content: { type: "multiple_select", choices: ["M1", "M2", "M3", "M4"] } },
-  { id: "t1", prompt: "TF?", content: { type: "true_false_set", statements: ["Stmt one", "Stmt two", "Stmt three"] } },
-  { id: "n1", prompt: "Num?", content: { type: "numeric_response", unit: "au" } },
+  { id: "s1", prompt: "Single?", difficulty: "basic", content: { type: "single_choice", choices: ["A1", "A2", "A3"] } },
+  { id: "m1", prompt: "Multi?", difficulty: "intermediate", content: { type: "multiple_select", choices: ["M1", "M2", "M3", "M4"] } },
+  { id: "t1", prompt: "TF?", difficulty: "advanced", content: { type: "true_false_set", statements: ["Stmt one", "Stmt two", "Stmt three"] } },
+  { id: "n1", prompt: "Num?", difficulty: "basic", content: { type: "numeric_response", unit: "au" } },
 ];
 
 describe("QuizSession — markup per question type", () => {
@@ -125,6 +127,83 @@ describe("QuizSession — markup per question type", () => {
     expect(html).not.toContain("tabIncorrect");
     expect(html).not.toContain("correctAnswerMark");
     expect(html).not.toContain("statementCorrect");
+  });
+});
+
+describe("QuizSession — difficulty label", () => {
+  // The test translator renders "key(values)", so the label for a question is
+  // "difficultyLabel(difficulty.<level>)".
+  const labelsIn = (html: string) => {
+    const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
+    return Array.from(doc.querySelectorAll("li[aria-labelledby]")).map((li, index) => {
+      const badge = li.querySelector("[data-difficulty]");
+      const text = li.textContent ?? "";
+      return {
+        text: badge?.textContent ?? null,
+        level: badge?.getAttribute("data-difficulty") ?? null,
+        // The label comes before the prompt, so it is read before the question.
+        beforePrompt:
+          !!badge?.textContent && text.indexOf(badge.textContent) < text.indexOf(MIXED[index]!.prompt),
+      };
+    });
+  };
+
+  it("shows every question's own difficulty, in question order", () => {
+    const labels = labelsIn(renderToStaticMarkup(<QuizSession topicId="topic-1" questions={MIXED} />));
+    expect(labels.map((l) => l.level)).toEqual(["basic", "intermediate", "advanced", "basic"]);
+    expect(labels.map((l) => l.text)).toEqual([
+      "difficultyLabel(difficulty.basic)",
+      "difficultyLabel(difficulty.intermediate)",
+      "difficultyLabel(difficulty.advanced)",
+      "difficultyLabel(difficulty.basic)",
+    ]);
+    expect(labels.every((l) => l.beforePrompt)).toBe(true);
+  });
+
+  it("states the level in words, not only through styling", () => {
+    const html = renderToStaticMarkup(<QuizSession topicId="topic-1" questions={MIXED} />);
+    for (const level of ["basic", "intermediate", "advanced"]) {
+      expect(html).toContain(`difficulty.${level}`);
+    }
+  });
+
+  describe("after grading", () => {
+    let container: HTMLDivElement;
+    let root: Root;
+    beforeEach(() => {
+      submitQuizAttempt.mockReset();
+      window.localStorage.clear();
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+    });
+    afterEach(() => {
+      act(() => root.unmount());
+      container.remove();
+    });
+
+    it("keeps showing the difficulty on graded questions, answered or not", async () => {
+      submitQuizAttempt.mockResolvedValue({
+        ok: true,
+        score: 1,
+        saved: true,
+        results: [
+          { questionId: "s1", correct: true, correctAnswer: { type: "single_choice", correctChoiceIndex: 0 }, explanation: null },
+        ],
+      });
+      act(() => root.render(<QuizSession topicId="topic-1" questions={MIXED} />));
+      await act(async () => {
+        container.querySelector("input[type=radio]")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      });
+      await act(async () => {
+        Array.from(container.querySelectorAll("button"))
+          .find((b) => b.textContent === "submit")!
+          .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      });
+      expect(container.textContent).toContain("scoreDetail");
+      const levels = Array.from(container.querySelectorAll("[data-difficulty]")).map((el) => el.getAttribute("data-difficulty"));
+      expect(levels).toEqual(["basic", "intermediate", "advanced", "basic"]);
+    });
   });
 });
 

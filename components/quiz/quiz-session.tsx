@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, Minus, X } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
 import { submitQuizAttempt, type SubmitQuizResult } from "@/lib/quiz-actions";
 import { QuestionInput } from "@/components/quiz/question-input";
 import { QuestionChips, type ChipItem, type ChipState } from "@/components/quiz/quiz-progress";
@@ -293,6 +294,17 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
                     <h2 id={headingId} className="sr-only">
                       {t("questionCounter", { current: index + 1, total })}
                     </h2>
+                    {/* Shown on every question, before and after grading. The
+                        wording ("Difficulty: Basic") carries the meaning, so
+                        it never depends on colour. What the levels mean is in
+                        the Study planner docs. */}
+                    <p className="mb-2">
+                      <Chip variant="outline" data-difficulty={question.difficulty}>
+                        {t("difficultyLabel", {
+                          level: t(`difficulty.${question.difficulty}` as never),
+                        })}
+                      </Chip>
+                    </p>
                     <MarkdownText
                       text={question.prompt}
                       className="mb-4 text-base font-medium leading-7 sm:text-lg"

@@ -11,7 +11,10 @@ export const OSN_STAGES = ["osn_k", "osn_p", "semifinal", "final"] as const;
 export type OsnStage = (typeof OSN_STAGES)[number];
 
 // Difficulty label every quiz question must carry. Three tiers is a starting
-// point; a finer scale only needs one more enum value later.
+// point; a finer scale only needs one more enum value later. Students see the
+// label above each question. What each tier means (the rubric writers classify
+// by) is in docs/engineering/osn-stage-calibration.md, with a student-facing
+// version in content/docs/<locale>/study-planner.mdx.
 export const QUESTION_DIFFICULTIES = ["basic", "intermediate", "advanced"] as const;
 export type QuestionDifficulty = (typeof QUESTION_DIFFICULTIES)[number];
 

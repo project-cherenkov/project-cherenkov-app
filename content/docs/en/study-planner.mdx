@@ -3,7 +3,7 @@ title: "The study planner"
 description: "How accounts and the OSN study planner work: choosing a stage, rating your topics, confirming with quizzes and following the plan."
 section: reading
 order: 30
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-13"
 ---
 
 The study planner is optional. Everything else on the site works without an account.
@@ -21,7 +21,7 @@ You sign out from the Account page.
 
 The planner is built for revising the OSN syllabus. It assumes you already know a lot of it and tries to spend your time where it helps most. It works in three steps:
 
-1. Settings. Choose your subject, the OSN stage you are targeting (regency/city, province or national), your exam year and how many hours a week you can study. All stages use the same syllabus and differ in difficulty.
+1. Settings. Choose your subject, the OSN stage you are targeting (regency/city, province or national), your exam year and how many hours a week you can study. All stages use the same syllabus and differ in [difficulty](#question-difficulty).
 2. Self-ratings. Rate each syllabus topic from 1 to 5. A topic you leave unrated counts as "no opinion".
 3. Plan. The planner combines your settings, ratings and quiz answers into a schedule.
 
@@ -32,6 +32,24 @@ Confirmation quizzes come first, because a self-rating is a weak signal and the 
 The page shows today's tasks, anything overdue, what is up next and the coming weeks. If your weekly hours cannot fit everything, the plan says so and shows the shortfall.
 
 You tick off study and review sessions by hand. A quiz completes its own confirmation item automatically.
+
+## Question difficulty
+
+Every quiz question shows a difficulty label above it: Basic, Intermediate or Advanced. The label describes the least reasoning a question needs in order to be answered properly. It is not set by the exam stage the question resembles, by how long the arithmetic is, or by the question format.
+
+- **Basic.** One central concept or familiar relationship. You recognise it, interpret it or do a straightforward calculation, and you do not have to choose between models.
+- **Intermediate.** Two or three linked steps, or a real choice of equation or model. Typically you read a graph, table, spectrum or observing condition and then apply a physical relationship, or you combine concepts you already know.
+- **Advanced.** Non-routine modelling, derivation or synthesis. You coordinate several observables or constraints, judge which assumptions or approximations matter, or do non-trivial numerical or statistical reasoning. Long arithmetic alone does not make a question Advanced.
+
+The format of a question (single choice, multiple select, true/false set or numeric) is separate from its difficulty. A Basic question can be multiple select, and an Advanced one can be single choice.
+
+These labels are this project's own, written to guide your preparation. They are not official OSN labels, and editors can relabel a question when they review it.
+
+### How difficulty relates to your stage
+
+The planner links each stage to a range of labels: OSN-K covers Basic to Intermediate, OSN-P covers Intermediate to Advanced, the semifinal covers Basic to Advanced, and the final covers Advanced only. Only your answers inside your stage's range feed the mastery estimate behind your plan, and a topic can be confirmed by quiz only if it has at least one reviewed question in that range.
+
+A topic quiz does not filter by stage yet. It shows every reviewed question for the topic, so you will see all three labels whichever stage you chose. Answers outside your range are still marked, but they do not change your mastery estimate.
 
 ## Progress, missed questions and the timer
 

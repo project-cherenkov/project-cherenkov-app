@@ -11,6 +11,12 @@
     "tabCorrect": "Question {n}, correct",
     "tabIncorrect": "Question {n}, incorrect",
     "questionCounter": "Question {current} of {total}",
+    "difficultyLabel": "Difficulty: {level}",
+    "difficulty": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
     "guestResultNotSaved": "This result is for this visit only and won’t be saved.",
     "signInToSave": "Log in to save your quiz progress.",
     "submitErrorGeneric": "Something went wrong submitting your answers. Please try again.",

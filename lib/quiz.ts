@@ -4,14 +4,20 @@ import { quizQuestions, topics } from "@/lib/db/schema";
 import { SUBJECTS, type Subject } from "@/lib/subjects";
 import { getPlannerTopicIds } from "@/lib/syllabus";
 import { parseQuestionContent, type QuestionContent } from "@/lib/quiz-types";
+import type { QuestionDifficulty } from "@/lib/planner-vocab";
 
 // What the browser may receive BEFORE submission: the question type, the
-// prompt and the display content for that type (choices, statements, or the
-// numeric unit). Never an answer key.
+// prompt, the display content for that type (choices, statements, or the
+// numeric unit) and the question's difficulty label. Never an answer key.
+//
+// The difficulty label is not secret (it says nothing about which answer is
+// right) and is shown to students on every question. What each level means is
+// defined in docs/engineering/osn-stage-calibration.md.
 export interface PublicQuizQuestion {
   id: string;
   prompt: string;
   content: QuestionContent;
+  difficulty: QuestionDifficulty;
 }
 
 export interface AvailableQuizTopic {
@@ -94,6 +100,7 @@ export async function getQuizQuestionsForTopic(
       id: quizQuestions.id,
       prompt: quizQuestions.prompt,
       content: quizQuestions.content,
+      difficulty: quizQuestions.difficulty,
     })
     .from(quizQuestions)
     .where(
@@ -108,7 +115,9 @@ export async function getQuizQuestionsForTopic(
   for (const row of rows) {
     // A malformed content column is skipped, matching the scoring read.
     const content = parseQuestionContent(row.content);
-    if (content) questions.push({ id: row.id, prompt: row.prompt, content });
+    if (content) {
+      questions.push({ id: row.id, prompt: row.prompt, content, difficulty: row.difficulty });
+    }
   }
   return questions;
 }

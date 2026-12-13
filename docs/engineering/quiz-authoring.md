@@ -24,7 +24,7 @@ Every file has these. The Question ID equals the file name without `.yaml`; the 
 ```yaml
 questionId: <subject>.<topic-id>.<difficulty>.<n>
 topic: <planner topic id>
-difficulty: basic            # basic | intermediate | advanced
+difficulty: basic            # basic | intermediate | advanced (see "Difficulty levels")
 status: draft                # draft | reviewed
 archived: false
 questionType: single_choice  # single_choice | multiple_select | true_false_set | numeric_response
@@ -110,6 +110,18 @@ Graded correct exactly when `|submitted - value| <= tolerance`. The comparison a
 ## Legacy questions
 
 A file with **no `questionType` line** is a legacy single-choice question (top-level `choices` with exactly one `correct: true`). It stays valid as it is: no content rewrite is needed, its ID and key never change, and it is written back without a `questionType` line, so loading and re-saving it produces no diff. It is exempt from the `author`/`source` requirement. As soon as it is edited in Keystatic and gains a `questionType`, it is a new-format question and needs both.
+
+## Difficulty levels
+
+Every question carries exactly one difficulty label, and students see it above the question on the quiz page (and on the missed-questions page). Choose it by the **minimum defensible reasoning** the question requires. It is not set by the exam stage the question resembles, the number of calculations, or the question type.
+
+- **`basic`**: one central concept or familiar relationship; direct recognition, interpretation or a straightforward calculation. Little or no model-selection burden.
+- **`intermediate`**: two or three linked reasoning steps, or a meaningful choice of equation or model; interprets a graph, table, spectrum or observational condition and then applies a physical relationship; combines familiar concepts.
+- **`advanced`**: non-routine modelling, derivation or synthesis; coordinates several observables or constraints; evaluates consequential assumptions or approximations; or performs nontrivial numerical or statistical reasoning. Long arithmetic alone does not qualify.
+
+Question type is independent of difficulty: a `basic` multiple-select and an `advanced` single-choice are both fine. Classify the reasoning first, then pick the type.
+
+The levels are project preparation labels, not official OSN or Puspresnas labels. [OSN stage calibration](osn-stage-calibration.md#difficulty-rubric-for-individual-bank-questions) is the source of truth for this rubric. The students' version is the "Question difficulty" section of `content/docs/<locale>/study-planner.mdx` (served at `/docs/study-planner`), and the Keystatic field help repeats it in short form. If the rubric changes, update all of them.
 
 ## OSN stage difficulty and quiz delivery
 
