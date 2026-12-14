@@ -1,5 +1,23 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { NextRequest } from "next/server";
+
+// middleware.ts looks up draft status (lib/draft-preview.ts → lib/content),
+// and "#content" is a build-time alias Vite doesn't resolve. A tiny stand-in
+// is enough: one published and one draft item of each kind.
+vi.mock("#content", () => ({
+  editorials: [
+    { subject: "physics", slug: "published-one", status: "published", publishedAt: "2026-01-01" },
+    { subject: "astronomy", slug: "draft-one", status: "draft", publishedAt: "2026-01-01" },
+  ],
+  materials: [
+    { subject: "physics", slug: "published-material", status: "published" },
+    { subject: "physics", slug: "draft-material", status: "draft" },
+  ],
+  visualizations: [],
+  editorialTranslations: [],
+  materialTranslations: [],
+}));
+
 import middleware from "../middleware";
 
 function makeRequest(pathname: string): NextRequest {
@@ -122,5 +140,40 @@ describe("middleware — admin surface gate covers /api/scene-builder", () => {
 
     const response = await middleware(makeRequest("/api/scene-builder"));
     expect(response?.status).toBe(404);
+  });
+});
+
+// Draft pages: the public archive/materials routes are statically generated
+// and can't read the session (doing so was a 500), so middleware rewrites a
+// draft's URL to the force-dynamic /draft-preview/ route that does the editor
+// check. Published items and unknown slugs must keep their normal routes.
+describe("middleware — draft editorials/materials go to the draft-preview route", () => {
+  function rewriteTarget(response: Response | undefined): string | null {
+    const header = response?.headers.get("x-middleware-rewrite");
+    return header ? new URL(header).pathname : null;
+  }
+
+  it("rewrites a draft editorial to /draft-preview/archive, keeping the public URL", async () => {
+    const response = await middleware(makeRequest("/id/archive/astronomy/draft-one"));
+    expect(rewriteTarget(response)).toBe("/id/draft-preview/archive/astronomy/draft-one");
+    expect(response?.headers.get("location")).toBeNull();
+  });
+
+  it("rewrites a draft material to /draft-preview/materials", async () => {
+    const response = await middleware(makeRequest("/en/materials/physics/draft-material"));
+    expect(rewriteTarget(response)).toBe("/en/draft-preview/materials/physics/draft-material");
+  });
+
+  it("leaves published items and unknown slugs on their normal routes", async () => {
+    for (const path of [
+      "/id/archive/physics/published-one",
+      "/id/archive/physics/does-not-exist",
+      "/en/materials/physics/published-material",
+      // A draft editorial's slug under materials is not a draft material.
+      "/id/materials/astronomy/draft-one",
+    ]) {
+      const target = rewriteTarget(await middleware(makeRequest(path)));
+      expect(target?.includes("/draft-preview/") ?? false).toBe(false);
+    }
   });
 });

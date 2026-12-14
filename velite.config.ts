@@ -354,7 +354,7 @@ export default defineConfig({
     // $inline$ and $$display$$ math in editorial prose compiles to static
     // KaTeX HTML at build time — no client JS, no reflow ('s reason
     // for choosing KaTeX in the first place). The CSS that markup needs is
-    // imported per-page in app/[locale]/archive/[subject]/[slug]/page.tsx,
+    // imported per-page in app/[locale]/archive/[subject]/[slug]/editorial-view.tsx,
     // not globally, per the code-splitting rule.
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],

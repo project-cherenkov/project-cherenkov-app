@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { isAdminSurfaceEnabled } from "./lib/admin-guard";
 import { hasValidSession } from "./lib/auth-guard";
+import { draftPreviewPath } from "./lib/draft-preview";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -123,6 +124,19 @@ export default async function middleware(request: NextRequest) {
       );
       return NextResponse.redirect(loginUrl);
     }
+  }
+
+  // Draft editorials/materials: serve them from the force-dynamic
+  // /draft-preview/ route, which does the editor check, instead of the
+  // statically generated public page, which can't read the session (doing so
+  // there was a 500). A rewrite, so the address bar keeps the public URL. Only
+  // locale-prefixed paths match; a bare /archive/... is locale-prefixed by
+  // intlMiddleware first and lands here on the follow-up request.
+  const draftTarget = draftPreviewPath(pathname);
+  if (draftTarget) {
+    const url = request.nextUrl.clone();
+    url.pathname = draftTarget;
+    return NextResponse.rewrite(url);
   }
 
   return intlMiddleware(request);

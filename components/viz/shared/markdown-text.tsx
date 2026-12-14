@@ -19,7 +19,7 @@ import rehypeKatex from "rehype-katex";
 //
 // Callers must still import "katex/dist/katex.min.css" somewhere in the
 // page that renders this component — matching how
-// app/[locale]/archive/[subject]/[slug]/page.tsx already imports it
+// app/[locale]/archive/[subject]/[slug]/editorial-view.tsx already imports it
 // per-page rather than globally (the code-splitting rule). This
 // component does not import that CSS itself, since components/quiz and
 // components/viz/shared render on more than one route and a component-level
