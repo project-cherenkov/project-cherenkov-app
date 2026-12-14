@@ -27,6 +27,7 @@ export function draftPreviewPath(pathname: string): string | null {
   const parts = pathname.split("/").filter(Boolean);
   if (parts.length !== 4) return null;
   const [locale, section, rawSubject, rawSlug] = parts;
+  if (!locale || !section || !rawSubject || !rawSlug) return null;
   if (!(routing.locales as readonly string[]).includes(locale)) return null;
   const subject = decode(rawSubject);
   const slug = decode(rawSlug);
