@@ -1,5 +1,17 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// middleware.ts imports lib/draft-preview.ts → lib/content.ts, which imports
+// "#content" (a build-time Velite alias Vite doesn't resolve). This test only
+// reads config.matcher, so an empty stub is enough.
+vi.mock("#content", () => ({
+  editorials: [],
+  materials: [],
+  visualizations: [],
+  editorialTranslations: [],
+  materialTranslations: [],
+}));
+
 import { config } from "../middleware";
 import robots from "../app/robots";
 
