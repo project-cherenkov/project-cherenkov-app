@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Notice } from "@/components/ui/notice";
+import { cardClasses } from "@/components/ui/card";
 
 type FeedStatus = { status: "loading" } | { status: "error" } | { status: "none" } | { status: "active"; lang: "en" | "id"; lastFetchedAt: string | null };
 type FreshLinks = { url: string; webcalUrl: string };
@@ -97,7 +98,7 @@ export function CalendarExport({ variant }: { variant: "plan" | "settings" }) {
 
   const button = "min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50";
   return (
-    <div className="space-y-5 rounded-lg border border-border bg-card p-4 text-sm" data-variant={variant}>
+    <div className={`space-y-5 ${cardClasses} p-4 text-sm`} data-variant={variant}>
       <fieldset className="space-y-2">
         <legend className="font-medium">{t("langLegend")}</legend>
         <p className="text-xs text-muted-foreground">{t("langHelp")}</p>

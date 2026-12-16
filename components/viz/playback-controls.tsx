@@ -97,9 +97,18 @@ export function PlaybackControls({
             visualization is auto-playing the label changes every frame, which
             would make a screen reader read out "t = 1.42s … 1.43s …"
             continuously — so the region goes quiet during playback. */}
-        <span className="label-mono" role="status" aria-live={isPlaying ? "off" : "polite"}>
-          {label}
-        </span>
+        <div className="ui-status flex items-center">
+          {/* Console style only: a square lamp with its own text, driven by
+              the real play state. Not in the live region above, so it never
+              adds announcements. */}
+          <span className="ui-lamp hidden ui-show-inline-flex label-mono" data-on={isPlaying ? "true" : "false"}>
+            <span aria-hidden="true" className="ui-lamp-box" />
+            {isPlaying ? t("playing") : t("paused")}
+          </span>
+          <span className="label-mono" role="status" aria-live={isPlaying ? "off" : "polite"}>
+            {label}
+          </span>
+        </div>
       </div>
 
       <Slider

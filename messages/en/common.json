@@ -90,5 +90,16 @@
     },
     "suggested": "Suggestions",
     "newest": "New editorial"
+  },
+  "displaySettings": {
+    "title": "Display settings",
+    "footerLink": "Display settings",
+    "description": "These settings are kept on this device.",
+    "interfaceStyle": {
+      "label": "Interface style",
+      "console": "Console",
+      "classic": "Classic (smooth)",
+      "help": "Classic is the original, softer look. Console is the instrument-panel look."
+    }
   }
 }

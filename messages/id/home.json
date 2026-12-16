@@ -47,20 +47,30 @@
       "heading": "Isi situs ini",
       "syllabus": {
         "title": "Silabus",
-        "body": "Cakupan tiap bidang olimpiade, lengkap dengan sumbernya."
+        "body": "Cakupan tiap bidang olimpiade, lengkap dengan sumbernya.",
+        "tag": "Indeks",
+        "foot": "Topik dan sumber"
       },
       "materials": {
         "title": "Materi",
-        "body": "Tulisan ringkas untuk tiap topik silabus, ditambah seiring selesai."
+        "body": "Tulisan ringkas untuk tiap topik silabus, ditambah seiring selesai.",
+        "tag": "Catatan",
+        "foot": "Tulisan belajar"
       },
       "editorials": {
         "title": "Editorial",
-        "body": "Pembuktian lengkap dengan visualisasi, dikelompokkan menurut kesalahan yang dikoreksi."
+        "body": "Pembuktian lengkap dengan visualisasi, dikelompokkan menurut kesalahan yang dikoreksi.",
+        "tag": "Bukti",
+        "foot": "Dengan visualisasi"
       },
       "planner": {
         "title": "Perencana belajar",
-        "body": "Rencana revisi, kuis, dan timer belajar yang disusun dari penilaianmu sendiri."
-      }
+        "body": "Rencana revisi, kuis, dan timer belajar yang disusun dari penilaianmu sendiri.",
+        "tag": "Alat",
+        "foot": "Rencana belajar"
+      },
+      "open": "Buka",
+      "count": "{count} modul"
     }
   }
 }

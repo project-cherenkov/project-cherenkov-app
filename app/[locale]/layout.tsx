@@ -11,10 +11,12 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { InPageNeutrino } from "@/components/study/neutrino-launcher";
 import { fontVariableClasses } from "@/lib/fonts";
+import { INTERFACE_STYLE_INIT_SCRIPT } from "@/lib/interface-style";
 import { OG_LOCALES, isAppLocale, robotsFor } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { getLatestUpdateDate } from "@/lib/updates";
 import "../globals.css";
+import "../console.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -98,6 +100,12 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning className={fontVariableClasses}>
+      <head>
+        {/* Sets data-ui before first paint, like next-themes does for the
+            theme, so there is no flash. Reads localStorage in the browser
+            only: no cookie, so the pages stay static. */}
+        <script dangerouslySetInnerHTML={{ __html: INTERFACE_STYLE_INIT_SCRIPT }} />
+      </head>
       <body className="font-sans bg-background text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider locale={locale} messages={messages}>

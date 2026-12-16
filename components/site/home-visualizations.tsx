@@ -36,7 +36,7 @@ import { resolveHomeVizPicks } from "@/lib/home-viz-picks";
 // The three round buttons beside the picker. 44 px square (WCAG 2.5.5); they
 // were 40 px.
 const STEP_BUTTON =
-  "inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted";
+  "ui-key inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted";
 
 // The stage frame. A fixed height (the smaller of 46 rem and 85% of the
 // window, never under 26 rem) with its own scrolling, so the page does not
@@ -44,7 +44,7 @@ const STEP_BUTTON =
 // focusable so keyboard users can scroll it; `overflow-clip` on the inner
 // wrapper keeps the hidden, already-opened picks from adding to what scrolls.
 const STAGE_FRAME =
-  "mt-3 h-[46rem] max-h-[85vh] min-h-[26rem] min-w-0 overflow-auto rounded-lg border border-border bg-background/70 p-3 [scrollbar-gutter:stable] sm:p-4 lg:col-span-2 lg:col-start-1 lg:row-start-2";
+  "ui-stage mt-3 h-[46rem] max-h-[85vh] min-h-[26rem] min-w-0 overflow-auto rounded-lg border border-border bg-background/70 p-3 [scrollbar-gutter:stable] sm:p-4 lg:col-span-2 lg:col-start-1 lg:row-start-2";
 
 export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidate[] }) {
   const t = useTranslations("home.visualizations");
@@ -187,10 +187,10 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
     <div className="contents">
       <section
         aria-labelledby={`${baseId}-picks-heading`}
-        className="min-w-0 lg:col-start-2 lg:row-start-1"
+        className="ui-picker ui-unit min-w-0 lg:col-start-2 lg:row-start-1"
         {...hold}
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="ui-picker-head flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <h2 id={`${baseId}-picks-heading`} className="label-code">
               {t("picks.title")}
@@ -255,7 +255,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
           role="tablist"
           aria-label={t("picks.tablistLabel")}
           onKeyDown={handleTabKeyDown}
-          className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:overflow-visible lg:pb-0"
+          className="ui-pad ui-tablist mt-2 flex gap-2 overflow-x-auto pb-1 lg:overflow-visible lg:pb-0"
         >
           {picks.map((candidate, index) => {
             const selected = index === activeIndex;
@@ -273,7 +273,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
                 tabIndex={selected ? 0 : -1}
                 onClick={() => select(index)}
                 className={[
-                  "min-h-11 w-44 shrink-0 rounded-md border px-3 py-2 text-left transition-colors lg:w-0 lg:flex-1",
+                  "ui-tab min-h-11 w-44 shrink-0 rounded-md border px-3 py-2 text-left transition-colors lg:w-0 lg:flex-1",
                   selected
                     ? "border-brand bg-card shadow-sm"
                     : "border-border hover:bg-muted",
@@ -295,7 +295,7 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
             full-width stage. It reserves room for the longest caption (four
             lines, and the link), so a longer or shorter description does not
             move the stage or the page below it. */}
-        <div className="mt-3 min-h-[10.5rem] text-sm lg:min-h-[8.5rem]">
+        <div className="ui-pad mt-3 min-h-[10.5rem] text-sm lg:min-h-[8.5rem]">
           {active.description && (
             <p lang={descLang(active)} className="max-w-prose leading-snug text-foreground/80">
               {active.description}

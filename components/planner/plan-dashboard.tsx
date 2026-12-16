@@ -12,6 +12,7 @@ import { STAGES } from "@/lib/osn-stages";
 import { buildTodayList, groupItemsByWeek, type ItemView, type PlannerPageData } from "@/lib/plan-view";
 import { SettingsForm } from "./settings-form";
 import { SelfRatingForm } from "./self-rating-form";
+import { cardClasses } from "@/components/ui/card";
 
 type PlanData = Extract<PlannerPageData, { state: "plan" }>;
 
@@ -149,7 +150,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
       ) : null}
 
       {data.staleSinceQuiz || data.settingsChanged ? (
-        <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4 text-sm">
+        <div role="status" className={`flex flex-wrap items-center justify-between gap-3 ${cardClasses} p-4 text-sm`}>
           <p>{data.settingsChanged ? t("staleSettings") : t("staleQuiz")}</p>
           <Button size="sm" onClick={regenerate} disabled={pending}>{t("regenerate")}</Button>
         </div>
@@ -180,7 +181,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
         <h2 id="upcoming-heading" className="text-xl font-semibold text-foreground">{t("upcoming")}</h2>
         <div className="mt-3 space-y-3">
           {weeks.map((week, index) => (
-            <details key={week.weekStart} open={index === 0} className="rounded-lg border border-border bg-card">
+            <details key={week.weekStart} open={index === 0} className={cardClasses}>
               <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">
                 {t("weekOf", { date: formatDay(week.weekStart, locale) })} ·{" "}
                 {t("weekSummary", { hours: hoursLabel(week.minutes), done: week.doneCount, total: week.itemCount })}
@@ -264,13 +265,13 @@ export function PlanDashboard({ data }: { data: PlanData }) {
       </section>
 
       <section className="space-y-3">
-        <details className="rounded-lg border border-border bg-card">
+        <details className={cardClasses}>
           <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editRatings")}</summary>
           <div className="px-4 pb-4">
             <SelfRatingForm topics={data.topics} submitLabel={t("saveAndRegenerate")} onDone={() => router.refresh()} />
           </div>
         </details>
-        <details className="rounded-lg border border-border bg-card">
+        <details className={cardClasses}>
           <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editSettings")}</summary>
           <div className="px-4 pb-4">
             <SettingsForm
@@ -362,7 +363,7 @@ function ItemList({
   }
 
   return (
-    <ul className="mt-2 divide-y divide-border rounded-lg border border-border bg-card">
+    <ul className={`mt-2 divide-y divide-border ${cardClasses}`}>
       {items.map((item) => {
         const done = doneOverride[item.id] ?? item.done;
         const manual = item.kind !== "confirm";

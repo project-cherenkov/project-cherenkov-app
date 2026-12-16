@@ -47,20 +47,30 @@
       "heading": "What is here",
       "syllabus": {
         "title": "Syllabus",
-        "body": "What each olympiad subject covers, with its sources shown."
+        "body": "What each olympiad subject covers, with its sources shown.",
+        "tag": "Index",
+        "foot": "Topics and sources"
       },
       "materials": {
         "title": "Materials",
-        "body": "Short write-ups for each syllabus topic, written as they are ready."
+        "body": "Short write-ups for each syllabus topic, written as they are ready.",
+        "tag": "Notes",
+        "foot": "Study write-ups"
       },
       "editorials": {
         "title": "Editorials",
-        "body": "Full proofs with a visualization, filed by the mistake each one corrects."
+        "body": "Full proofs with a visualization, filed by the mistake each one corrects.",
+        "tag": "Proofs",
+        "foot": "With visualizations"
       },
       "planner": {
         "title": "Study planner",
-        "body": "A revision plan, quizzes and a study timer built from your own ratings."
-      }
+        "body": "A revision plan, quizzes and a study timer built from your own ratings.",
+        "tag": "Tools",
+        "foot": "Revision plan"
+      },
+      "open": "Open",
+      "count": "{count, plural, one {# module} other {# modules}}"
     }
   }
 }

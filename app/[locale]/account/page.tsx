@@ -10,6 +10,7 @@ import { Link } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
 import { ThemeChoice } from "@/components/site/theme-toggle";
+import { InterfaceStyleSetting } from "@/components/site/interface-style-setting";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { AuthPage } from "@/components/auth/auth-page";
 import { isEmailConfigured } from "@/lib/email";
@@ -24,6 +25,7 @@ import { DEFAULT_COMPANION_PREFS, normalizeCompanionPrefs } from "@/lib/companio
 import { db } from "@/lib/db";
 import { companionSettings } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { cardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -115,7 +117,7 @@ export default async function AccountPage() {
 
       <section id="section-profile" className="mt-8" aria-labelledby="settings-account">
         <h2 id="settings-account" className="heading-section">{tc("sectionAccount")}</h2>
-        <dl className="mt-4 divide-y divide-border rounded-lg border border-border bg-card">
+        <dl className={`mt-4 divide-y divide-border ${cardClasses}`}>
           <Row label={t("username")} value={details.name} />
           <Row
             label={t("email")}
@@ -165,6 +167,7 @@ export default async function AccountPage() {
       <section id="section-appearance" className="mt-12" aria-labelledby="settings-appearance">
         <h2 id="settings-appearance" className="heading-section">{t("sections.appearance")}</h2>
         <ThemeChoice className="mt-4" />
+        <InterfaceStyleSetting className="mt-4" />
       </section>
 
       <section id="section-calendar" className="mt-12" aria-labelledby="settings-calendar">

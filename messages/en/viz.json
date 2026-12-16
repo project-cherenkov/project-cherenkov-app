@@ -176,6 +176,8 @@
     "celestialPlayDisabled": "Play is off because your system asks for reduced motion. Use the -1 h and +1 h buttons instead.",
     "celestialAlt": "Celestial sphere showing {star} at right ascension {ra}, declination {dec}, azimuth {az}, altitude {alt}, ecliptic longitude {lon}, ecliptic latitude {lat}. Observer latitude {phi}, local sidereal time {lst}.",
     "celestialAltNoObserver": "Celestial sphere showing {star} at right ascension {ra}, declination {dec}, ecliptic longitude {lon}, ecliptic latitude {lat}.",
-    "celestialAltEquatorial": "Celestial sphere showing {star} at right ascension {ra}, declination {dec}."
+    "celestialAltEquatorial": "Celestial sphere showing {star} at right ascension {ra}, declination {dec}.",
+    "playing": "playing",
+    "paused": "paused"
   }
 }

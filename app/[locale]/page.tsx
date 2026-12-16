@@ -11,8 +11,10 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { HomeVisualizations } from "@/components/site/home-visualizations";
 import { Credo } from "@/components/site/credo";
+import { HeroTracks } from "@/components/site/hero-tracks";
+import { CardFootStrip, CardHeadStrip } from "@/components/site/card-strips";
 import { PlanLink } from "@/components/site/plan-link";
-import { interactiveCardClasses } from "@/components/ui/card";
+import { cardClasses, interactiveCardClasses, unitClasses } from "@/components/ui/card";
 import { pageShellClasses } from "@/components/ui/page-shell";
 
 export async function generateMetadata({
@@ -30,6 +32,13 @@ export async function generateMetadata({
     description: t("homeDescription"),
   });
 }
+
+const MODULES = [
+  { key: "syllabus", href: "/syllabus" },
+  { key: "materials", href: "/materials" },
+  { key: "editorials", href: "/archive" },
+  { key: "planner", href: "/planner" },
+] as const;
 
 export default async function HomePage({
   params,
@@ -52,6 +61,9 @@ export default async function HomePage({
         ]}
       />
       <section className="hero-band">
+        {/* Console style only (hidden in classic): the floor grid and the particle tracks. */}
+        <div aria-hidden="true" className="ui-hero-floor hidden ui-show-block" />
+        <HeroTracks />
         <div className={pageShellClasses("wide") + " py-14"}>
           <div className="grid gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-8 lg:items-start">
             <div className="lg:col-start-1 lg:row-start-1">
@@ -95,41 +107,51 @@ export default async function HomePage({
       {/* The site is several things; this says what, in one place, before the
           recent editorials. */}
       <section aria-labelledby="whats-here" className={pageShellClasses("wide") + " pt-10"}>
-        <h2 id="whats-here" className="heading-section">{t("whatsHere.heading")}</h2>
+        <div className="ui-section-head">
+          <h2 id="whats-here" className="heading-section">
+            <span aria-hidden="true" className="ui-index hidden ui-show-inline">01 //</span>
+            {t("whatsHere.heading")}
+          </h2>
+          <span aria-hidden="true" className="ui-strip-text ui-caps hidden ui-show-inline text-xs text-muted-foreground">
+            {t("whatsHere.count", { count: MODULES.length })}
+          </span>
+        </div>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(
-            [
-              { key: "syllabus", href: "/syllabus" },
-              { key: "materials", href: "/materials" },
-              { key: "editorials", href: "/archive" },
-            ] as const
-          ).map((entry) => (
-            <li key={entry.key}>
-              <Link
-                href={entry.href}
-                className={`block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
-              >
-                <span className="block font-semibold text-foreground">{t(`whatsHere.${entry.key}.title`)}</span>
-                <span className="mt-1 block text-sm text-muted-foreground">{t(`whatsHere.${entry.key}.body`)}</span>
-              </Link>
-            </li>
-          ))}
-          <li>
-            <PlanLink
-              signedOutHref="/docs/study-planner"
-              signedInHref="/planner"
-              className={`block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
-            >
-              <span className="block font-semibold text-foreground">{t("whatsHere.planner.title")}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{t("whatsHere.planner.body")}</span>
-            </PlanLink>
-          </li>
+          {MODULES.map((entry, index) => {
+            const inner = (
+              <>
+                <CardHeadStrip id={`MOD-${String(index + 1).padStart(2, "0")}`} tag={t(`whatsHere.${entry.key}.tag`)} />
+                <div className="ui-unit-body">
+                  <span className="ui-title block font-semibold text-foreground">{t(`whatsHere.${entry.key}.title`)}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{t(`whatsHere.${entry.key}.body`)}</span>
+                </div>
+                <CardFootStrip label={t(`whatsHere.${entry.key}.foot`)} action={t("whatsHere.open")} />
+              </>
+            );
+            const className = `block h-full p-4 ${cardClasses} ${interactiveCardClasses} ${unitClasses} ui-unit-card`;
+            return (
+              <li key={entry.key}>
+                {entry.key === "planner" ? (
+                  <PlanLink signedOutHref="/docs/study-planner" signedInHref="/planner" className={className}>
+                    {inner}
+                  </PlanLink>
+                ) : (
+                  <Link href={entry.href} className={className}>
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
       <section className={pageShellClasses("wide") + " pb-14 pt-10"}>
         <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 className="heading-section">{t("recentHeading")}</h2>
+          <h2 className="heading-section">
+            <span aria-hidden="true" className="ui-index hidden ui-show-inline">02 //</span>
+            {t("recentHeading")}
+          </h2>
           <Link
             href="/archive"
             className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline-offset-4 hover:underline"

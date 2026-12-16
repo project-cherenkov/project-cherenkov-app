@@ -126,3 +126,18 @@ not touched).
   make in `app/robots.ts`.
 - The `/keystatic` link, the `new Function()` MDX evaluation and the lack of
   a Content-Security-Policy are unchanged (see `../history/deployment-readiness.md`).
+
+## Console interface style
+
+- Focus in console is a 2px outline with a 3px offset in `--ring`, never a
+  box-shadow ring, because keys use box-shadow for their under-edge. Decoration is
+  drawn behind or outside controls and cannot cover the outline.
+- Decorative console elements (strips, glyphs, ticks, hero layers) are `aria-hidden`
+  and `display: none` in classic. Real information (subject chip, draft badge,
+  titles, the state lamp's text) stays in the accessibility tree.
+- Reduced motion: no hero animation (one still frame), no translate or transition on
+  keys and cards. Forced colours and print drop the decoration and use system
+  colours. With forced colours or more contrast requested and no explicit choice,
+  the default is classic.
+- The hero particle tracks are capped at 0.30 opacity so muted text behind the
+  brightest track head keeps at least 4.5:1 (tested).

@@ -26,6 +26,7 @@ import {
 import { SUBJECTS } from "@/lib/subjects";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { pageShellClasses } from "@/components/ui/page-shell";
+import { cardClasses } from "@/components/ui/card";
 
 export function generateStaticParams() {
   return SUBJECTS.map((subject) => ({ subject }));
@@ -169,7 +170,7 @@ export default async function SubjectSyllabusPage({
                   data-section
                   data-practical="true"
                   data-sources={ids.join(" ")}
-                  className="rounded-lg border border-border bg-card p-4"
+                  className={`${cardClasses} p-4`}
                 >
                   <h3 className="font-semibold text-foreground">{localize(section.name, locale)}</h3>
                   <SourceBadges syllabus={syllabus} ids={ids} />
@@ -209,7 +210,7 @@ async function SectionBlock({
       id={sectionAnchor(section.id)}
       data-section
       open
-      className="group rounded-lg border border-border bg-card"
+      className={`group ${cardClasses}`}
     >
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
         <ChevronRight
@@ -448,7 +449,7 @@ async function Provenance({ syllabus, locale }: { syllabus: SubjectSyllabus; loc
     )
     .join("; ");
   return (
-    <section aria-labelledby="provenance-heading" className="mt-4 rounded-lg border border-border bg-card">
+    <section aria-labelledby="provenance-heading" className={`mt-4 ${cardClasses}`}>
       <h2 id="provenance-heading" className="sr-only">
         {t("provenance.heading")}
       </h2>

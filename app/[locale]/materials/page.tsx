@@ -7,7 +7,7 @@ import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial 
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
-import { interactiveCardClasses } from "@/components/ui/card";
+import { cardClasses, interactiveCardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -106,7 +106,7 @@ export default async function MaterialsIndexPage({
                           <li key={key}>
                             <Link
                               href={`/materials/${syllabus.subject}/${material.slug}`}
-                              className={`group block h-full rounded-lg border border-border bg-card p-4 ${interactiveCardClasses}`}
+                              className={`group block h-full ${cardClasses} p-4 ${interactiveCardClasses}`}
                             >
                               <span className="font-semibold text-foreground group-hover:underline">
                                 {material.title}

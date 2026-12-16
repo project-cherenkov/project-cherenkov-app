@@ -79,6 +79,7 @@ Status: `current` (kept up to date), `review` (dated findings; not edited afterw
 | Name, positioning and content identity | `project/product-identity.md` |
 | Agent writing and revision workflows | `agents/README.md` and the versioned instructions it indexes |
 | Colour | `design/colour.md` |
+| Console interface style | `design/console-ui.md` |
 | Mascot | `design/neutrino-mascot.md` |
 | Mark, wordmark and type | `design/visual-identity.md` |
 | Syllabus sources | `product/syllabus-sources.md` |

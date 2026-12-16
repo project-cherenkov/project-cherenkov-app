@@ -10,6 +10,7 @@ import { saveTopicSelfRatings } from "@/lib/planner-settings-actions";
 import { generateStudyPlan } from "@/lib/planner-actions";
 import { SELF_RATING_MAX, SELF_RATING_MIN } from "@/lib/planner-vocab";
 import type { TopicView } from "@/lib/plan-view";
+import { cardClasses } from "@/components/ui/card";
 
 export interface SelfRatingFormProps {
   topics: TopicView[];
@@ -108,7 +109,7 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
     <div className="space-y-6">
       <p className="text-sm text-foreground/75">{t("scaleHelp")}</p>
       {sections.map((section) => (
-        <fieldset key={section.name} className="rounded-lg border border-border bg-card p-4">
+        <fieldset key={section.name} className={`${cardClasses} p-4`}>
           <legend className="px-1 label-caps text-muted-foreground">
             {section.name}
           </legend>

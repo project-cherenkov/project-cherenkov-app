@@ -9,6 +9,7 @@ import { getAvailableQuizTopics } from "@/lib/quiz";
 import { SUBJECTS } from "@/lib/subjects";
 import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
+import { cardClasses } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
 
@@ -82,7 +83,7 @@ export default async function PracticePage() {
       {user ? (
         <section
           aria-labelledby="missed-questions-heading"
-          className="rounded-lg border border-border bg-card p-4"
+          className={`${cardClasses} p-4`}
         >
           <h2 id="missed-questions-heading" className="text-lg font-semibold text-foreground">
             {t("missedHeading")}

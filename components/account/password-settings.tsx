@@ -6,6 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { classifyAuthError } from "@/lib/auth-error-messages";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/auth/password-input";
+import { cardClasses } from "@/components/ui/card";
 
 export function PasswordSettings({
   email,
@@ -81,7 +82,7 @@ export function PasswordSettings({
   }
 
   return (
-    <section className="mt-8 rounded-lg border border-border bg-card p-5 sm:p-6">
+    <section className={`mt-8 ${cardClasses} p-5 sm:p-6`}>
       <h2 className="text-lg font-semibold text-foreground">
         {hasPassword ? t("changeTitle") : t("setTitle")}
       </h2>

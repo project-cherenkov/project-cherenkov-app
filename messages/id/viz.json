@@ -176,6 +176,8 @@
     "celestialPlayDisabled": "Putar otomatis mati karena sistem Anda meminta gerakan dikurangi. Gunakan tombol -1 j dan +1 j.",
     "celestialAlt": "Bola langit menampilkan {star} pada asensio rekta {ra}, deklinasi {dec}, azimut {az}, tinggi {alt}, bujur ekliptika {lon}, lintang ekliptika {lat}. Lintang pengamat {phi}, waktu sideris lokal {lst}.",
     "celestialAltNoObserver": "Bola langit menampilkan {star} pada asensio rekta {ra}, deklinasi {dec}, bujur ekliptika {lon}, lintang ekliptika {lat}.",
-    "celestialAltEquatorial": "Bola langit menampilkan {star} pada asensio rekta {ra}, deklinasi {dec}."
+    "celestialAltEquatorial": "Bola langit menampilkan {star} pada asensio rekta {ra}, deklinasi {dec}.",
+    "playing": "diputar",
+    "paused": "dijeda"
   }
 }

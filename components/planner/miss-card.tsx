@@ -10,6 +10,7 @@ import { MarkdownText } from "@/components/viz/shared/markdown-text";
 import { QuestionInput } from "@/components/quiz/question-input";
 import { draftToResponse, emptyDraft, type AnswerDraft } from "@/lib/quiz-draft";
 import type { QuestionContent, RevealedAnswer, SubmittedResponse } from "@/lib/quiz-types";
+import { cardClasses } from "@/components/ui/card";
 
 export interface MissCardData {
   questionId: string;
@@ -74,7 +75,7 @@ export function MissCard({ data }: { data: MissCardData }) {
   }
 
   return (
-    <li className="rounded-lg border border-border bg-card p-5">
+    <li className={`${cardClasses} p-5`}>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="label-code">{data.topicLabel}</span>
         <span className="rounded border border-border px-1.5 py-0.5 text-muted-foreground">

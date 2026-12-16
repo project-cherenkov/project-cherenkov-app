@@ -49,3 +49,19 @@ describe("PlaybackControls accessibility", () => {
     expect(container).not.toContain("slate-");
   });
 });
+
+describe("PlaybackControls state lamp (console style)", () => {
+  it("shows the real play state as text, and marks it for the lamp", () => {
+    expect(render(true)).toMatch(/data-on="true"[^>]*>.*playing/);
+    expect(render(false)).toMatch(/data-on="false"[^>]*>.*paused/);
+  });
+  it("is hidden in classic until the console style reveals it, and is outside the live region", () => {
+    const html = render(false);
+    expect(html).toMatch(/class="ui-lamp hidden ui-show-inline-flex/);
+    const lamp = html.indexOf("ui-lamp");
+    const status = html.indexOf('role="status"');
+    // The lamp text must not sit inside the aria-live element.
+    expect(lamp).toBeLessThan(status);
+    expect(html.slice(status)).not.toContain("paused");
+  });
+});

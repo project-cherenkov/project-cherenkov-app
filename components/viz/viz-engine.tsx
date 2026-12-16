@@ -13,6 +13,8 @@ import { isRelativePeriodSandboxConfig } from "./relative-period-sandbox/types";
 import { isComposedSceneConfig } from "./composed-scene/types";
 import { isProgrammableSceneConfig } from "./programmable-scene/types";
 import { hasStage, isCelestialSphereExplorerConfig, isStageId } from "./celestial-sphere-explorer/types";
+import { cardClasses, unitClasses } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { NearViewport } from "./shared/near-viewport";
 import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "./placeholder-heights";
 
@@ -70,15 +72,23 @@ type VizEditorial = Pick<Editorial, "vizConfig">;
 // so the reader sees a single instrument rather than three loose pieces. The
 // error and "missing" states are NOT framed: they are notices, not
 // visualizations.
-function VizFrame({ children }: { children: ReactNode }) {
+function VizFrame({ engine, children }: { engine: string; children: ReactNode }) {
   return (
     // flex + [&>*]:grow lets a frame be stretched by its parent (the home page's
     // carousel gives every slide the same height); in normal flow the frame is
     // content-sized and these do nothing.
     <div
       data-viz-frame
-      className="flex flex-col rounded-lg border border-border-strong/40 bg-card p-4 shadow-sm sm:p-5 [&>*]:grow"
+      className={cn(cardClasses, unitClasses, "ui-ticks ui-viz-frame flex flex-col border-border-strong/40 p-4 shadow-sm sm:p-5 [&>*]:grow")}
     >
+      {/* Console style only (hidden in classic): the instrument's nameplate.
+          The id is the engine's real discriminant, never a made-up name. */}
+      <div aria-hidden="true" className="ui-strip ui-strip-frame ui-strip-viz hidden ui-show-flex">
+        <span className="ui-id inline-flex items-center gap-2">
+          <i className="ui-led" />
+          {engine}
+        </span>
+      </div>
       {children}
     </div>
   );
@@ -129,7 +139,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <GraphArrayStepper config={value} noteLang={contentLang} />
         </VizFrame>
       );
@@ -139,7 +149,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <TrajectorySandbox config={value} />
         </VizFrame>
       );
@@ -149,7 +159,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <OrbitalSandbox config={value} />
         </VizFrame>
       );
@@ -159,7 +169,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <BlackbodySpectrumComparison config={value} />
         </VizFrame>
       );
@@ -169,7 +179,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <RelativePeriodSandbox config={value} />
         </VizFrame>
       );
@@ -179,7 +189,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <ComposedScene config={value} />
         </VizFrame>
       );
@@ -189,7 +199,7 @@ function VizEngineBase({
         return <VizConfigError engine={discriminant} />;
       }
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <ProgrammableScene config={value} />
         </VizFrame>
       );
@@ -203,7 +213,7 @@ function VizEngineBase({
       const placement = stage === undefined ? undefined : isStageId(stage) && hasStage(value, stage) ? stage : null;
       if (placement === null) return <VizStageError stage={stage as string} />;
       return (
-        <VizFrame>
+        <VizFrame engine={discriminant}>
           <NearViewport placeholderClassName="h-96">
             <CelestialSphereExplorer config={value} stage={placement} />
           </NearViewport>

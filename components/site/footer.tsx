@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/routing";
 import { formatCommitDate } from "@/lib/last-updated";
+import { DisplaySettingsButton } from "@/components/site/display-settings";
 
 const gitHubRepo = "https://github.com/project-cherenkov/project-cherenkov-app";
 const gitHubBase = `${gitHubRepo}/blob/main`;
@@ -66,6 +67,9 @@ export function SiteFooter() {
               </li>
               <li>
                 <a href="mailto:projectcherenkov@gmail.com" className={linkClass}>{t("contact")}</a>
+              </li>
+              <li>
+                <DisplaySettingsButton className={linkClass} />
               </li>
             </ul>
           </div>

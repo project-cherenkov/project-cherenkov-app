@@ -34,3 +34,11 @@ These figures predate the frame and were not re-measured inside it (no browser w
 
 - No cross-tab sync (a second tab sees the change on reload).
 - A shared device carries one person's local choice into the next person's account at sign-in, if that account has no choice yet. Low stakes; noted because the merge rule is deliberate.
+
+## Console style
+
+In the console interface style the picker is a unit: a header strip (title,
+Change, pause, previous, next), then the three tabs. The chosen tab is a recessed
+well with a pink rim. Nothing about behaviour changes: the same markup, roles,
+keys, reserved caption height and fixed-height stage apply, and switching pick
+does not move the page (measured in both styles). See `console-ui.md`.

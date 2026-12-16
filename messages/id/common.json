@@ -90,5 +90,16 @@
     },
     "suggested": "Saran",
     "newest": "Editorial baru"
+  },
+  "displaySettings": {
+    "title": "Pengaturan tampilan",
+    "footerLink": "Pengaturan tampilan",
+    "description": "Pengaturan ini disimpan di perangkat ini.",
+    "interfaceStyle": {
+      "label": "Gaya antarmuka",
+      "console": "Konsol",
+      "classic": "Klasik (halus)",
+      "help": "Klasik adalah tampilan asli yang lebih lembut. Konsol adalah tampilan panel instrumen."
+    }
   }
 }

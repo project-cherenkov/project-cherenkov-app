@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/routing";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LoginForm } from "@/components/auth/login-form";
 import { SignupForm } from "@/components/auth/signup-form";
+import { cardClasses } from "@/components/ui/card";
 
 export function AuthPage({
   defaultTab,
@@ -31,7 +32,7 @@ export function AuthPage({
 
   return (
     <div className="mx-auto grid max-w-5xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:py-16">
-      <div className="order-1 rounded-lg border border-border bg-card">
+      <div className={`order-1 ${cardClasses}`}>
         <Tabs
           value={isLogin ? "login" : "signup"}
           onValueChange={switchTab}

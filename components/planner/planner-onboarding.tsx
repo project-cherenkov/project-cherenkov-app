@@ -7,6 +7,7 @@ import { Stepper } from "@/components/ui/stepper";
 import { SettingsForm } from "./settings-form";
 import { SelfRatingForm } from "./self-rating-form";
 import type { PlannerPageData } from "@/lib/plan-view";
+import { cardClasses } from "@/components/ui/card";
 
 type Data = Exclude<PlannerPageData, { state: "plan" }>;
 
@@ -38,7 +39,7 @@ export function PlannerOnboarding({ data }: { data: Data }) {
       ) : (
         <>
           <section className="space-y-3">
-            <details className="rounded-lg border border-border bg-card">
+            <details className={cardClasses}>
               <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("changeSettings")}</summary>
               <div className="px-4 pb-4">
                 <SettingsForm initial={data.settings} submitLabel={t("saveSettings")} onSaved={() => router.refresh()} />

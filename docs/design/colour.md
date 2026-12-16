@@ -153,3 +153,12 @@ It is used by the celestial sphere explorer's own colour table
 always ringed in the foreground colour, and it is defined in both themes in
 `app/globals.css` for that reason. It is a pale fill and never text or a line
 on a light card (about 1.9:1).
+
+## Console interface style
+
+The console style (`app/console.css`) adds semantic `--ui-*` tokens but no new
+colour: every hex in it is already defined above. The control edge is blue-800 in
+light and blue-600 in dark, the rim is pink-500 in light and pink-300 in dark. The
+role split is blue for the phenomenon and structure, pink for what the reader
+controls or chose. The full token map and contrast figures are in
+`console-ui.md`.

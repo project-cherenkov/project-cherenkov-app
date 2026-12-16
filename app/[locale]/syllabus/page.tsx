@@ -7,7 +7,7 @@ import { getAllEditorials, getAllMaterials } from "@/lib/content";
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
-import { interactiveCardClasses } from "@/components/ui/card";
+import { cardClasses, interactiveCardClasses } from "@/components/ui/card";
 
 export async function generateMetadata({
   params,
@@ -49,7 +49,7 @@ export default async function SyllabusIndexPage({
             <Link
               key={syllabus.subject}
               href={`/syllabus/${syllabus.subject}`}
-              className={`group flex flex-col rounded-lg border border-border bg-card p-5 ${interactiveCardClasses}`}
+              className={`group flex flex-col ${cardClasses} p-5 ${interactiveCardClasses}`}
             >
               <span className="label-code text-cherenkov-blue-800 dark:text-cherenkov-blue-pastel">
                 {t(`subjects.${syllabus.subject}`)}

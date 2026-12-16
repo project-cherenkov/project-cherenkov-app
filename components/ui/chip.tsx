@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 //   subject  quiet neutral surface with brand text
 //   outline  a bordered badge, e.g. "Draft"
 const variants = {
-  tag: "rounded-full bg-chip px-2.5 py-0.5 text-xs text-chip-foreground",
-  subject: "rounded bg-muted px-2 py-0.5 text-xs text-brand",
-  outline: "rounded border border-border-strong px-2 py-0.5 text-xs text-foreground",
+  tag: "ui-chip rounded-full bg-chip px-2.5 py-0.5 text-xs text-chip-foreground",
+  subject: "ui-chip ui-chip-subject rounded bg-muted px-2 py-0.5 text-xs text-brand",
+  outline: "ui-chip rounded border border-border-strong px-2 py-0.5 text-xs text-foreground",
 } as const;
 
 export type ChipProps = React.HTMLAttributes<HTMLSpanElement> & {

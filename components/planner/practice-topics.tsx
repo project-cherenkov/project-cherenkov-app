@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { isKnownSubject, SUBJECTS, type Subject } from "@/lib/subjects";
 import { controlClasses } from "@/components/ui/input";
+import { cardClasses } from "@/components/ui/card";
 
 export interface PracticeTopic {
   topicId: string;
@@ -71,7 +72,7 @@ export function PracticeTopics({ groups, initialSubject, labels }: PracticeTopic
             <li key={topic.topicId}>
               <Link
                 href={`/practice/${topic.subject}/${topic.topicId}`}
-                className="flex min-h-16 items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 hover:bg-muted"
+                className={`flex min-h-16 items-center justify-between gap-3 ${cardClasses} p-3 hover:bg-muted`}
               >
                 <span>
                   <span className="block text-sm font-medium text-foreground">{topic.title}</span>

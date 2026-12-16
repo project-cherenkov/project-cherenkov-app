@@ -1,0 +1,435 @@
+/* ===========================================================================
+   Detector console interface style (docs/design/console-ui.md)
+
+   RULES FOR THIS FILE
+   1. Every rule is gated on :root[data-ui="console"]. Classic (the original
+      look) therefore needs no overrides and is not touched by anything here.
+   2. Every rule that styles a component ends in the Neutrino guard
+      :not(.nt-panel *). The companion panel hosts Button, Slider and Input, and
+      must render exactly as before in both its pixel and smooth styles.
+      __tests__/console-css.test.ts fails when a rule has neither.
+   3. No gradients for gloss, no backdrop blur, no soft multi-layer shadows, no
+      bevels. Decoration is hidden in print and in forced-colours mode, and
+      motion is off under prefers-reduced-motion.
+   4. Blue is the phenomenon (structure, readouts, primary keys). Pink is what
+      the reader controls or chose (hover and focus rims, active pick, lamps,
+      sliders).
+
+   Layers: primitives are the brand hex values (tailwind.config.ts); the
+   semantic --ui-* tokens below map them to roles; component rules use only the
+   semantic tokens.
+   =========================================================================== */
+
+/* ---- Tokens (semantic layer) -------------------------------------------- */
+:root[data-ui="console"] {
+  --ui-radius: 5px;
+  --ui-edge-width: 1.5px;
+  --ui-depth: 3px; /* the key's hard under-edge */
+  --ui-shadow-offset: 5px; /* the dithered offset shadow */
+  --ui-edge: #0c698d; /* cherenkov-blue-800 (= --brand): control edges, 5.7:1 on the page */
+  --ui-rim: #e73155; /* cherenkov-pink-500: hover, focus and chosen rim, 3.9:1 on the page */
+  --ui-primary: #5bcefa;
+  --ui-primary-under: #0c698d;
+  --ui-screen: #dceff8; /* the light ribbon fill: a recessed well */
+  --ui-grid: rgb(12 105 141 / 0.16); /* Tron-vector grid lines */
+  --ui-dither: rgb(12 105 141 / 0.22);
+  --ui-lamp-glow: rgb(231 49 85 / 0.22);
+  --ui-track-rgb: 12 105 141; /* hero particle tracks: blue-800 in light */
+}
+:root[data-ui="console"].dark {
+  --ui-edge: #07a7e4; /* cherenkov-blue-600: 5.8:1 on the page, 5.0:1 on the card */
+  --ui-rim: #ef9faf; /* cherenkov-pink-300: 7.8:1 on the page */
+  --ui-primary-under: #0c698d;
+  --ui-screen: #071a29; /* already the dark field of the error screen */
+  --ui-grid: rgb(91 206 250 / 0.2);
+  --ui-dither: rgb(31 74 102 / 0.8); /* the dark border colour */
+  --ui-lamp-glow: rgb(239 159 175 / 0.25);
+  --ui-track-rgb: 91 206 250; /* cherenkov-blue */
+}
+
+/* ---- Focus: one style, never hidden by decoration ----------------------- */
+:root[data-ui="console"] :focus-visible:not(.nt-panel *) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  /* Tailwind draws its ring with box-shadow, which the keys use for their
+     under-edge. The ring is switched off here and the outline replaces it. */
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ---- Keys (Button, buttonVariants, icon buttons) ------------------------ */
+:root[data-ui="console"] .ui-key:not(.nt-panel *) {
+  min-height: 44px;
+  border-width: var(--ui-edge-width);
+  border-style: solid;
+  border-color: var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-edge);
+  transition: transform 80ms, box-shadow 80ms, border-color 120ms;
+}
+:root[data-ui="console"] .ui-key.ui-key-sm:not(.nt-panel *) { min-height: 36px; }
+:root[data-ui="console"] .ui-key:is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]):not(.nt-panel *) {
+  border-color: var(--ui-rim);
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-rim);
+  filter: none;
+}
+:root[data-ui="console"] .ui-key:active:not(:disabled):not(.nt-panel *) {
+  transform: translateY(var(--ui-depth));
+  box-shadow: 0 0 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-key-primary:not(.nt-panel *) {
+  background-color: var(--ui-primary);
+  color: #0b2436; /* cherenkov-ink: 9.9:1 on the fill */
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-primary-under);
+}
+:root[data-ui="console"] .ui-key-ghost:not(.nt-panel *) {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-key-ghost:active:not(:disabled):not(.nt-panel *) { transform: none; }
+:root[data-ui="console"] .ui-key-destructive:not(.nt-panel *) {
+  background-color: transparent;
+  border-color: hsl(var(--danger));
+  box-shadow: 0 var(--ui-depth) 0 hsl(var(--danger));
+}
+:root[data-ui="console"] .ui-key-destructive:is(:hover, :focus-visible):not(:disabled):not(.nt-panel *) {
+  border-color: hsl(var(--danger));
+  box-shadow: 0 var(--ui-depth) 0 hsl(var(--danger));
+  background-color: hsl(var(--danger));
+  color: hsl(var(--background));
+}
+/* A chosen key is pressed in and rimmed in pink: "chosen" is the reader's. */
+:root[data-ui="console"] .ui-key[aria-pressed="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  border-color: var(--ui-rim);
+  box-shadow: 0 0 0 var(--ui-rim);
+  transform: translateY(var(--ui-depth));
+}
+:root[data-ui="console"] .ui-key-link:not(.nt-panel *) {
+  min-height: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ---- Chips: the 2px console shape --------------------------------------- */
+:root[data-ui="console"] .ui-chip:not(.nt-panel *) { border-radius: 2px; }
+:root[data-ui="console"] .ui-chip-subject:not(.nt-panel *) { border: 1px solid var(--ui-edge); }
+
+/* ---- Slider: pink, because the reader controls it ----------------------- */
+:root[data-ui="console"] [data-slider-part="track"]:not(.nt-panel *) { border-radius: 1px; }
+:root[data-ui="console"] [data-slider-part="range"]:not(.nt-panel *) { background-color: var(--ui-rim); }
+:root[data-ui="console"] [data-slider-part="thumb"]:not(.nt-panel *) {
+  border-radius: 3px;
+  border: 2px solid var(--ui-rim);
+  background-color: hsl(var(--card));
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-rim);
+}
+
+/* ---- Units: cards and panels -------------------------------------------- */
+:root[data-ui="console"] .ui-card:not(.nt-panel *) {
+  border-width: var(--ui-edge-width);
+  border-color: var(--ui-edge);
+  border-radius: var(--ui-radius);
+}
+:root[data-ui="console"] .ui-card-link:not(.nt-panel *) {
+  transition: border-color 140ms, transform 100ms;
+}
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within):not(.nt-panel *) {
+  border-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-card-link:hover:not(.nt-panel *) { transform: translate(-1px, -1px); }
+:root[data-ui="console"] .ui-card-link:active:not(.nt-panel *) { transform: translate(1px, 1px); }
+
+/* The hard dithered offset shadow. The pseudo-element is clipped to the L
+   around the unit, so it never paints over the unit's own background. */
+:root[data-ui="console"] .ui-unit:not(.nt-panel *) {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-ui="console"] .ui-unit:not(.nt-panel *)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translate(var(--ui-shadow-offset), var(--ui-shadow-offset));
+  border-radius: var(--ui-radius);
+  pointer-events: none;
+  clip-path: polygon(
+    calc(100% - var(--ui-shadow-offset)) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - var(--ui-shadow-offset)),
+    calc(100% - var(--ui-shadow-offset)) calc(100% - var(--ui-shadow-offset))
+  );
+  background: conic-gradient(var(--ui-dither) 25%, transparent 0 50%, var(--ui-dither) 0 75%, transparent 0) 0 0 / 4px 4px;
+}
+/* Corner registration ticks (decorative; added only where a unit asks). */
+:root[data-ui="console"] .ui-ticks:not(.nt-panel *)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ui-edge), var(--ui-edge)) left 5px top 5px / 9px 1.5px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) left 5px top 5px / 1.5px 9px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) right 5px top 5px / 9px 1.5px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) right 5px top 5px / 1.5px 9px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) left 5px bottom 5px / 9px 1.5px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) left 5px bottom 5px / 1.5px 9px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) right 5px bottom 5px / 9px 1.5px no-repeat,
+    linear-gradient(var(--ui-edge), var(--ui-edge)) right 5px bottom 5px / 1.5px 9px no-repeat;
+  opacity: 0.8;
+}
+
+/* ---- Strips, lamps, readout text ---------------------------------------- */
+:root[data-ui="console"] .ui-show-flex:not(.nt-panel *) { display: flex; }
+:root[data-ui="console"] .ui-show-block:not(.nt-panel *) { display: block; }
+:root[data-ui="console"] .ui-show-inline:not(.nt-panel *) { display: inline; }
+:root[data-ui="console"] .ui-show-inline-flex:not(.nt-panel *) { display: inline-flex; }
+
+:root[data-ui="console"] .ui-strip:not(.nt-panel *) {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem; /* 12px: the minimum for any text */
+  line-height: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+:root[data-ui="console"] .ui-strip-top:not(.nt-panel *) { border-bottom: 1px solid hsl(var(--border-strong) / 0.5); background-color: hsl(var(--muted) / 0.5); }
+:root[data-ui="console"] .ui-strip-bottom:not(.nt-panel *) { border-top: 1px solid hsl(var(--border-strong) / 0.5); }
+:root[data-ui="console"] .ui-strip-frame:not(.nt-panel *) { border-bottom: var(--ui-edge-width) solid var(--ui-edge); }
+:root[data-ui="console"] .ui-caps:not(.nt-panel *) { text-transform: uppercase; letter-spacing: 0.04em; }
+:root[data-ui="console"] .ui-id:not(.nt-panel *) { color: hsl(var(--brand)); font-weight: 700; }
+
+:root[data-ui="console"] .ui-led:not(.nt-panel *),
+:root[data-ui="console"] .ui-lamp-box:not(.nt-panel *) {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background-color: hsl(var(--border));
+  border: 1px solid var(--ui-edge);
+  transition: background-color 140ms, border-color 140ms, box-shadow 140ms;
+}
+:root[data-ui="console"] .ui-lamp-box:not(.nt-panel *) { width: 10px; height: 10px; border-width: 1.5px; }
+:root[data-ui="console"] .ui-lamp[data-on="true"] .ui-lamp-box:not(.nt-panel *) {
+  background-color: var(--ui-rim);
+  border-color: var(--ui-rim);
+  box-shadow: 0 0 0 3px var(--ui-lamp-glow);
+}
+:root[data-ui="console"] .ui-lamp:not(.nt-panel *) { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* ---- Card anatomy: header strip, body, footer strip --------------------- */
+:root[data-ui="console"] .ui-unit-card:not(.nt-panel *) { padding: 0; display: flex; flex-direction: column; }
+:root[data-ui="console"] .ui-unit-body:not(.nt-panel *) {
+  position: relative;
+  flex: 1;
+  padding: 1rem 0.875rem 0.875rem;
+  overflow: hidden;
+}
+:root[data-ui="console"] .ui-unit-body:not(.nt-panel *)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--ui-grid) 1px, transparent 1px) 0 0 / 100% 16px,
+    linear-gradient(90deg, var(--ui-grid) 1px, transparent 1px) 0 0 / 16px 100%;
+  transition: opacity 160ms;
+}
+:root[data-ui="console"] .ui-unit-body > *:not(.nt-panel *) { position: relative; }
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-unit-body:not(.nt-panel *)::before { opacity: 0.45; }
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-led:not(.nt-panel *) {
+  background-color: var(--ui-rim);
+  border-color: var(--ui-rim);
+  box-shadow: 0 0 0 2px var(--ui-lamp-glow);
+}
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-title:not(.nt-panel *) { color: hsl(var(--brand)); }
+:root[data-ui="console"] .ui-action:not(.nt-panel *) { color: hsl(var(--brand)); font-weight: 700; transition: transform 140ms; white-space: nowrap; }
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-action:not(.nt-panel *) { transform: translateX(2px); }
+
+/* Engine glyph on editorial cards: a static icon, not a data plot. */
+:root[data-ui="console"] .ui-glyph:not(.nt-panel *) {
+  position: relative;
+  height: 52px;
+  margin: 0.625rem 0.875rem 0;
+  border: 1px solid hsl(var(--border-strong) / 0.5);
+  border-radius: 3px;
+  background-color: var(--ui-screen);
+  background-image: linear-gradient(90deg, var(--ui-grid) 1px, transparent 1px);
+  background-size: 20px 100%;
+  overflow: hidden;
+}
+:root[data-ui="console"] .ui-glyph svg:not(.nt-panel *) { display: block; width: 100%; height: 100%; }
+:root[data-ui="console"] .ui-glyph .ui-trace:not(.nt-panel *) { stroke: hsl(var(--brand)); transition: stroke 140ms; }
+:root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-glyph .ui-trace:not(.nt-panel *) { stroke: var(--ui-rim); }
+
+/* Section headings: the decorative index and the computed count. */
+:root[data-ui="console"] .ui-section-head:not(.nt-panel *) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid hsl(var(--border-strong) / 0.5);
+}
+:root[data-ui="console"] .ui-index:not(.nt-panel *) { color: hsl(var(--brand)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8125rem; margin-right: 0.5rem; }
+
+/* ---- Home picker ---------------------------------------------------------- */
+:root[data-ui="console"] .ui-picker-head:not(.nt-panel *) { padding: 0.5rem 0.75rem; border-bottom: var(--ui-edge-width) solid var(--ui-edge); }
+:root[data-ui="console"] .ui-tab:not(.nt-panel *) {
+  border-width: var(--ui-edge-width);
+  border-color: var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-edge);
+  transition: transform 80ms, box-shadow 80ms, border-color 120ms;
+}
+:root[data-ui="console"] .ui-tab:hover:not(.nt-panel *) { border-color: var(--ui-rim); box-shadow: 0 var(--ui-depth) 0 var(--ui-rim); background-color: hsl(var(--card)); }
+:root[data-ui="console"] .ui-tab[aria-selected="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  border-color: var(--ui-rim);
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-stage:not(.nt-panel *) { border-width: var(--ui-edge-width); border-color: var(--ui-edge); border-radius: var(--ui-radius); }
+
+/* The picker is a unit too, but has no box in classic. */
+:root[data-ui="console"] .ui-picker:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-pad:not(.nt-panel *) { margin-inline: 0.75rem; }
+:root[data-ui="console"] .ui-tablist:not(.nt-panel *) { margin-inline: 0.375rem; padding: 6px 6px 8px; }
+:root[data-ui="console"] .ui-picker > .ui-pad:last-child:not(.nt-panel *) { margin-bottom: 0.5rem; }
+
+/* ---- Hero: no glow wash; the floor grid and the particle tracks ---------- */
+:root[data-ui="console"] .hero-band:not(.nt-panel *) {
+  background-image: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:root[data-ui="console"] .ui-hero-floor:not(.nt-panel *) {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -20px;
+  height: 240px;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 100% 30px,
+    linear-gradient(90deg, rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 44px 100%;
+  transform: perspective(280px) rotateX(62deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 85%);
+  mask-image: linear-gradient(transparent, #000 85%);
+}
+:root[data-ui="console"].dark .ui-hero-floor:not(.nt-panel *) {
+  background:
+    linear-gradient(rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 100% 30px,
+    linear-gradient(90deg, rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 44px 100%;
+}
+:root[data-ui="console"] .ui-hero-canvas:not(.nt-panel *) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---- Visualization frame: nameplate strip and status group -------------- */
+:root[data-ui="console"] .ui-unit:not(.nt-panel *) { box-shadow: none; }
+/* The nameplate takes the frame's top padding, and the bottom padding gives
+   back the rest, so the frame is about as tall as in classic (measured in
+   docs/design/console-ui.md). Engine heights are untouched. */
+:root[data-ui="console"] .ui-viz-frame:not(.nt-panel *) { border-color: var(--ui-edge); padding-bottom: 0.375rem; }
+@media (min-width: 640px) {
+  :root[data-ui="console"] .ui-viz-frame:not(.nt-panel *) { padding-bottom: 0.5rem; }
+}
+:root[data-ui="console"] .ui-strip-viz:not(.nt-panel *) {
+  flex: none;
+  margin: -16px -16px 6px;
+  padding-block: 0.25rem;
+  border-bottom: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: 4px 4px 0 0;
+  background-color: hsl(var(--muted) / 0.5);
+}
+@media (min-width: 640px) {
+  :root[data-ui="console"] .ui-strip-viz:not(.nt-panel *) { margin: -20px -20px 6px; }
+}
+:root[data-ui="console"] .ui-status:not(.nt-panel *) {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+}
+
+/* ---- Reduced motion: no translate, no transition, no ring --------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui="console"] .ui-key:not(.nt-panel *),
+  :root[data-ui="console"] .ui-tab:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card-link:not(.nt-panel *),
+  :root[data-ui="console"] .ui-led:not(.nt-panel *),
+  :root[data-ui="console"] .ui-lamp-box:not(.nt-panel *),
+  :root[data-ui="console"] .ui-action:not(.nt-panel *),
+  :root[data-ui="console"] .ui-glyph .ui-trace:not(.nt-panel *) {
+    transition: none;
+  }
+  :root[data-ui="console"] .ui-key:active:not(.nt-panel *),
+  :root[data-ui="console"] .ui-key[aria-pressed="true"]:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card-link:hover:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card-link:active:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card-link:is(:hover, :focus-within) .ui-action:not(.nt-panel *) {
+    transform: none;
+  }
+}
+
+/* ---- Forced colours: system colours, no decoration ---------------------- */
+@media (forced-colors: active) {
+  :root[data-ui="console"] .ui-key:not(.nt-panel *),
+  :root[data-ui="console"] .ui-tab:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card:not(.nt-panel *),
+  :root[data-ui="console"] .ui-stage:not(.nt-panel *) {
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  :root[data-ui="console"] .ui-key:is(:hover, :focus-visible):not(.nt-panel *),
+  :root[data-ui="console"] .ui-tab[aria-selected="true"]:not(.nt-panel *),
+  :root[data-ui="console"] .ui-card-link:is(:hover, :focus-within):not(.nt-panel *) {
+    border-color: Highlight;
+  }
+  :root[data-ui="console"] .ui-unit:not(.nt-panel *)::after,
+  :root[data-ui="console"] .ui-ticks:not(.nt-panel *)::before,
+  :root[data-ui="console"] .ui-unit-body:not(.nt-panel *)::before,
+  :root[data-ui="console"] .ui-hero-floor:not(.nt-panel *),
+  :root[data-ui="console"] .ui-hero-canvas:not(.nt-panel *) {
+    display: none;
+  }
+  :root[data-ui="console"] .ui-led:not(.nt-panel *),
+  :root[data-ui="console"] .ui-lamp-box:not(.nt-panel *) { border-color: CanvasText; box-shadow: none; }
+  :root[data-ui="console"] .ui-lamp[data-on="true"] .ui-lamp-box:not(.nt-panel *) { background-color: Highlight; border-color: Highlight; }
+  :root[data-ui="console"] [data-slider-part="thumb"]:not(.nt-panel *) { border-color: ButtonText; box-shadow: none; }
+}
+
+/* ---- Print: the decoration stays on screen ------------------------------ */
+@media print {
+  :root[data-ui="console"] .ui-unit:not(.nt-panel *)::after,
+  :root[data-ui="console"] .ui-ticks:not(.nt-panel *)::before,
+  :root[data-ui="console"] .ui-unit-body:not(.nt-panel *)::before,
+  :root[data-ui="console"] .ui-hero-floor:not(.nt-panel *),
+  :root[data-ui="console"] .ui-hero-canvas:not(.nt-panel *) {
+    display: none;
+  }
+  :root[data-ui="console"] .ui-key:not(.nt-panel *) { box-shadow: none; }
+}
