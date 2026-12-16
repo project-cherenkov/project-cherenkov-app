@@ -9,7 +9,8 @@
 // Order matters and is deliberate: files are written first and the keys are
 // renamed only after every file exists, so a failure leaves the database
 // untouched. Commit the new files, open a PR, then run `pnpm db:seed:quiz`.
-// Needs DATABASE_URL in the process environment.
+// Reads DATABASE_URL from the shell or .env / .env.local (see scripts/load-env.ts).
+import "./load-env";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { eq, like } from "drizzle-orm";

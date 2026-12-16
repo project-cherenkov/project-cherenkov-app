@@ -15,6 +15,7 @@
 //
 // Relative imports throughout (not the @/ alias) — this runs directly under
 // `tsx`, not through Next's bundler.
+import "./load-env";
 import { getAllEditorials } from "../lib/content";
 import { db } from "../lib/db";
 import { deriveSyllabusTopics } from "../lib/seed/derive-syllabus-topics";

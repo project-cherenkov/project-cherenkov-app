@@ -28,3 +28,7 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev database (lib/db/local.ts)
+/.local-db/
+/.local-db.lock

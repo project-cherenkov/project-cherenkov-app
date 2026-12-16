@@ -12,8 +12,10 @@
 // git and are left alone — run scripts/export-db-quiz-questions.ts to move
 // them. The bank is validated first and nothing is written if it has problems.
 //
-// The script reads DATABASE_URL from the process environment (a .env file
-// alone does not make it available to direct tsx scripts).
+// The script reads DATABASE_URL from the shell or from .env / .env.local (see
+// scripts/load-env.ts) and prints which database it is using; with none set it
+// uses the local development database (see lib/db/local.ts).
+import "./load-env";
 import { db } from "../lib/db";
 import { getBankCoverage, validateQuizBank } from "../lib/quiz-bank";
 import { loadQuizBank } from "../lib/quiz-bank/load";

@@ -1,6 +1,7 @@
 import { Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import * as schema from "./schema";
+import { getLocalPgliteClient, isLocalDbAllowed } from "./local";
 
 type Database = ReturnType<typeof drizzle<typeof schema>>;
 
@@ -16,6 +17,16 @@ function getDb(): Database {
 
   const url = process.env.DATABASE_URL;
   if (!url) {
+    // Development only: no DATABASE_URL means "use the zero-setup local
+    // database" (see lib/db/local.ts). Production still fails loudly below.
+    if (isLocalDbAllowed()) {
+      // Another driver, same Postgres dialect and schema. The cast keeps the
+      // rest of the app typed against the Neon database it runs on in production.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { drizzle: drizzlePglite } = require("drizzle-orm/pglite") as typeof import("drizzle-orm/pglite");
+      cached = drizzlePglite(getLocalPgliteClient(), { schema }) as unknown as Database;
+      return cached;
+    }
     throw new Error(
       "DATABASE_URL is not set. Phase 2 features (auth, quizzes, the study " +
         "planner) need it — see .env.example. Phase 1's archive doesn't use " +

@@ -58,6 +58,11 @@ const nextConfig = {
   // next.config.mjs is intentionally left unmodified — there is nothing
   // for it to compose. Flagged here rather than inventing a wrapper
   // function that doesn't exist just to satisfy the original plan's literal wording.
+  // PGlite (the zero-setup local dev database, lib/db/local.ts) ships WASM and
+  // reads its own files at runtime, so it must load from node_modules, not be
+  // bundled.
+  serverExternalPackages: ["@electric-sql/pglite"],
+
   experimental: {
     // MDX-derived pages can be heavy; keeps per-editorial bundles isolated
     // rather than pulled into a shared chunk.

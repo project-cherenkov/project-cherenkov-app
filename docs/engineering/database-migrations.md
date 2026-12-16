@@ -26,6 +26,22 @@ If `generate` asks an interactive question such as "is this column renamed or ne
 
 If you need a migration that changes no schema (a data fix), use `pnpm db:generate --custom --name=...`. Note that this copies the previous snapshot, which is correct because the schema did not change.
 
+## Local development database
+
+With `DATABASE_URL` unset (and `NODE_ENV` not `production`), the app, `pnpm db:migrate`, `pnpm db:seed` and the other scripts use a local database in `.local-db/` (git-ignored). It is PGlite: real Postgres running inside the Node process, so the schema, enums, `jsonb` and every migration behave as on Neon.
+
+```bash
+pnpm db:migrate   # creates .local-db/ on first run, then applies drizzle/
+pnpm db:seed
+pnpm dev
+```
+
+- **One process at a time.** PGlite has no locking of its own; two processes on one folder silently overwrite each other's writes. `lib/db/local.ts` takes a lock (`.local-db.lock`, holding a PID) and the second process fails with a message naming the first. So stop `pnpm dev` before `db:migrate` or `db:seed`. A lock left by a crashed process is detected and replaced.
+- **Reset:** stop everything and delete `.local-db/`.
+- **Set `DATABASE_URL` to leave it:** the local folder is then ignored, not migrated. Scripts read `.env.local` / `.env` themselves (`scripts/load-env.ts`) and print `[db] DATABASE_URL (...) -> <host>` first. Read that line before seeding or migrating: if `.env` holds the real Neon URL, so does the script.
+- **Production never uses it.** Without `DATABASE_URL` a production build still throws.
+- **Migration SQL must work on PGlite.** Its migrator sends each chunk as one prepared statement, so chunks need `--> statement-breakpoint` between statements (`pnpm db:generate` writes them). Neon accepts unseparated statements; PGlite does not (`0009` was fixed for this).
+
 ## What enforces it
 
 - **`pnpm test`**: `lib/db/migrations-integrity.test.ts` needs no database. It fails when a `.sql` file and its journal entry do not match, tags or timestamps are out of order, a migration after the frozen hand-written range has no snapshot, the snapshot chain (`prevId`) is broken, or the baseline migration contains anything but `SELECT 1`.
