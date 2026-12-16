@@ -63,8 +63,8 @@ export default async function ArchivePage({
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>
-      <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
-      <h1 className="font-pixel mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
+      <p className="label-eyebrow" aria-hidden="true">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 text-foreground/75">{t("description")}</p>
 
       <div className="mt-6">

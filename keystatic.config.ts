@@ -550,6 +550,28 @@ function materialSchema(subject: "astronomy" | "physics" | "informatics") {
       multiline: true,
       validation: { isRequired: true, length: { max: 280 } },
     }),
+    // Provenance, all optional (velite.config.ts: "" means not recorded). The
+    // MAT-NN id on material cards ranks by publishedAt, undated first.
+    publishedAt: fields.text({
+      label: "Published at",
+      description: "A date like 2026-03-31, or leave empty. Date new materials: the MAT-NN id on the card follows this order.",
+      validation: { pattern: { regex: /^(\d{4}-\d{2}-\d{2})?$/, message: "Use YYYY-MM-DD, or leave empty." } },
+    }),
+    updatedAt: fields.text({
+      label: "Updated at",
+      description: "A date like 2026-03-31, or leave empty.",
+      validation: { pattern: { regex: /^(\d{4}-\d{2}-\d{2})?$/, message: "Use YYYY-MM-DD, or leave empty." } },
+    }),
+    authors: fields.array(fields.text({ label: "Author name" }), {
+      label: "Authors",
+      description: "Optional. Blank names are ignored.",
+      itemLabel: (props) => props.value || "Author",
+    }),
+    coAuthors: fields.array(fields.text({ label: "Co-author name" }), {
+      label: "Co-authors",
+      description: "Optional. Blank names are ignored.",
+      itemLabel: (props) => props.value || "Co-author",
+    }),
     // Optional visualization. Same shape as an editorial's; "None" is a
     // normal choice here, unlike for editorials. Place <Interactive /> in the
     // body where it belongs; if you forget, it renders above the body.

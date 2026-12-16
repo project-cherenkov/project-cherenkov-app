@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useInterfaceStyle } from "@/components/site/use-interface-style";
+import { ParticleSpeedSetting } from "@/components/site/particle-speed-setting";
 import type { InterfaceStyle } from "@/lib/interface-style";
 
 const CHOICES: InterfaceStyle[] = ["console", "classic"];
@@ -32,6 +33,8 @@ export function InterfaceStyleSetting({ className = "" }: { className?: string }
       <p id={helpId} className="mt-2 text-sm text-muted-foreground">
         {t("help")}
       </p>
+      {/* Console only: the particles are part of that style. */}
+      {choice === "console" ? <ParticleSpeedSetting className="mt-5" /> : null}
     </div>
   );
 }

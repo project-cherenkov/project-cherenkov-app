@@ -7,7 +7,9 @@ import { getAllEditorials, getAllMaterials, localizeEditorial, localizeMaterial 
 import { buildSubjectCoverage } from "@/lib/library";
 import { getAllSyllabi, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
-import { cardClasses, interactiveCardClasses } from "@/components/ui/card";
+import { cardClasses, interactiveCardClasses, unitClasses } from "@/components/ui/card";
+import { materialIdFor } from "@/lib/edition";
+import { CardHeadStrip } from "@/components/site/card-strips";
 
 export async function generateMetadata({
   params,
@@ -37,11 +39,13 @@ export default async function MaterialsIndexPage({
   const ts = await getTranslations("syllabus");
   const materials = getAllMaterials().map((material) => localizeMaterial(material, locale));
   const editorials = getAllEditorials().map((editorial) => localizeEditorial(editorial, locale));
+  // Console style only: MAT-NNN ids, derived from the published list (lib/edition.ts).
+  const published = getAllMaterials();
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>
-      <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
-      <h1 className="font-pixel mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
+      <p className="label-eyebrow" aria-hidden="true">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-foreground/75">{t("description")}</p>
 
       <div className="mt-8 space-y-10">
@@ -102,21 +106,29 @@ export default async function MaterialsIndexPage({
                     <div key={section.id}>
                       <h3 className="heading-section mb-2 text-lg">{localize(section.name, locale)}</h3>
                       <ul className="grid gap-3 sm:grid-cols-2">
-                        {items.map(({ key, material, label }) => (
-                          <li key={key}>
-                            <Link
-                              href={`/materials/${syllabus.subject}/${material.slug}`}
-                              className={`group block h-full ${cardClasses} p-4 ${interactiveCardClasses}`}
-                            >
-                              <span className="font-semibold text-foreground group-hover:underline">
-                                {material.title}
-                              </span>
-                              <span className="mt-1 block text-sm text-foreground/75">
-                                {label}
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
+                        {items.map(({ key, material, label }) => {
+                          const materialId = materialIdFor(material, published);
+                          return (
+                            <li key={key}>
+                              <Link
+                                href={`/materials/${syllabus.subject}/${material.slug}`}
+                                className={`group flex h-full min-w-0 flex-col p-4 ${cardClasses} ${interactiveCardClasses} ${unitClasses} ui-unit-card`}
+                              >
+                                {/* Header strip: console only (hidden in classic). The
+                                    tag is the subject, which is true of every card. */}
+                                {materialId ? <CardHeadStrip id={materialId} tag={ts(`subjects.${syllabus.subject}`)} /> : null}
+                                <div className="ui-unit-body">
+                                  <span className="ui-title block font-semibold text-foreground group-hover:underline">
+                                    {material.title}
+                                  </span>
+                                  <span className="mt-1 block text-sm text-foreground/75">
+                                    {label}
+                                  </span>
+                                </div>
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   ))}

@@ -60,7 +60,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
   return (
     <PageShell width="app" className="space-y-8 py-10">
       <header>
-        <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
+        <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">
           {stage.label[locale as "en" | "id"]} · {subjectName} ·{" "}
           {t("daysLeft", { days: data.daysLeft })} · {t("hoursPerWeek", { hours: data.settings.hoursPerWeek })}

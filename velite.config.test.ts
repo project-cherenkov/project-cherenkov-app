@@ -1,6 +1,6 @@
 import { s } from "velite";
 import { describe, expect, it } from "vitest";
-import { vizEngines, libraryVizEngines, MIN_PUBLISHED_YEAR } from "./velite.config";
+import { vizEngines, libraryVizEngines, MIN_PUBLISHED_YEAR, optionalDate, withoutBlanks } from "./velite.config";
 
 // Schema-level check for the only change to this file (the
 // vizEngines tuple) — a full `pnpm generate` build-time check against a
@@ -127,5 +127,29 @@ describe("velite.config libraryVizEngines", () => {
   it("cannot itself point at the library or at nothing", () => {
     expect(libraryVizEngines as readonly string[]).not.toContain("library");
     expect(libraryVizEngines as readonly string[]).not.toContain("none");
+  });
+});
+
+// Materials' optional provenance fields (publishedAt, updatedAt, authors,
+// coAuthors): the empty state the content template writes must be accepted.
+describe("velite.config material provenance fields", () => {
+  const date = optionalDate("publishedAt");
+
+  it('accepts "" (not recorded) and keeps it as ""', () => {
+    const result = date.safeParse("");
+    expect(result.success).toBe(true);
+    expect(result.success && result.data).toBe("");
+  });
+
+  it("accepts a real date and rejects placeholder or malformed ones", () => {
+    expect(date.safeParse("2026-03-31").success).toBe(true);
+    expect(date.safeParse("0011-01-01").success).toBe(false);
+    expect(date.safeParse("2019-12-31").success).toBe(false);
+    expect(date.safeParse("March").success).toBe(false);
+  });
+
+  it('drops the blank name in the template\'s [""] and keeps real ones', () => {
+    expect(withoutBlanks([""])).toEqual([]);
+    expect(withoutBlanks([" Renée ", "", "Ari"])).toEqual(["Renée", "Ari"]);
   });
 });

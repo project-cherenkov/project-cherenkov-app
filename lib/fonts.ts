@@ -1,4 +1,4 @@
-import { Space_Grotesk, Inter, Pixelify_Sans } from "next/font/google";
+import { Space_Grotesk, Inter, Pixelify_Sans, Chakra_Petch, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 
 // Shared by both root layouts (app/[locale]/layout.tsx and
 // app/keystatic/layout.tsx). Next's font loaders have to be called at module
@@ -25,4 +25,30 @@ const pixelifySans = Pixelify_Sans({
   display: "swap",
 });
 
-export const fontVariableClasses = `${spaceGrotesk.variable} ${inter.variable} ${pixelifySans.variable}`;
+// Console interface style only (app/console.css): classic keeps Space Grotesk
+// and Inter. Chosen by the owner from a short list; Inter was rejected for
+// console as "too smooth". Latin subset (enough for English and Indonesian),
+// the weights the console uses, swap so text never waits for them.
+// See docs/design/console-ui.md, "Console typefaces".
+const chakraPetch = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-console-heading",
+  display: "swap",
+});
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-console-body",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-console-mono",
+  display: "swap",
+});
+
+export const fontVariableClasses = `${spaceGrotesk.variable} ${inter.variable} ${pixelifySans.variable} ${chakraPetch.variable} ${plexSans.variable} ${plexMono.variable}`;

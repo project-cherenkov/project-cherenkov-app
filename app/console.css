@@ -47,6 +47,34 @@
   --ui-track-rgb: 91 206 250; /* cherenkov-blue */
 }
 
+/* ---- Typefaces (docs/design/console-ui.md, "Console typefaces") ---------
+   Console sets text in Chakra Petch (headings), IBM Plex Sans (body) and IBM
+   Plex Mono (readouts, strips, ids, eyebrows). Classic keeps Space Grotesk and
+   Inter. The original stacks stay as fallbacks, so a console face that fails
+   to load degrades to the classic look rather than to the browser default.
+
+   Two things are deliberately kept on the classic faces:
+   - Visualization canvases. They read their font from the computed style, and
+     the engines' text layout is measured in it (their heights are a hard
+     constraint), so a canvas must not inherit the console body face.
+   - The Neutrino panel, which is guarded like everything else here. */
+:root[data-ui="console"] body:not(.nt-panel *) {
+  font-family: var(--font-console-body), var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-ui="console"] :is(h1, h2, h3, .font-heading):not(.nt-panel *) {
+  font-family: var(--font-console-heading), var(--font-heading), var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-ui="console"] :is(.font-mono, .label-code, .label-mono, .label-eyebrow, .ui-id, .ui-index):not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root[data-ui="console"] canvas:not(.nt-panel *) {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* Puts the panel back on the classic body face it inherits from <body>. */
+:root[data-ui="console"] .nt-panel:not(.nt-panel *) {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 /* ---- Focus: one style, never hidden by decoration ----------------------- */
 :root[data-ui="console"] :focus-visible:not(.nt-panel *) {
   outline: 2px solid hsl(var(--ring));
@@ -198,7 +226,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.75rem; /* 12px: the minimum for any text */
   line-height: 1rem;
   color: hsl(var(--muted-foreground));
@@ -282,9 +310,10 @@
   padding-bottom: 0.625rem;
   border-bottom: 1px solid hsl(var(--border-strong) / 0.5);
 }
-:root[data-ui="console"] .ui-index:not(.nt-panel *) { color: hsl(var(--brand)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8125rem; margin-right: 0.5rem; }
+:root[data-ui="console"] .ui-index:not(.nt-panel *) { color: hsl(var(--brand)); font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8125rem; margin-right: 0.5rem; }
 
 /* ---- Home picker ---------------------------------------------------------- */
+:root[data-ui="console"] .ui-count:not(.nt-panel *) { font-family: var(--font-console-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 :root[data-ui="console"] .ui-picker-head:not(.nt-panel *) { padding: 0.5rem 0.75rem; border-bottom: var(--ui-edge-width) solid var(--ui-edge); }
 :root[data-ui="console"] .ui-tab:not(.nt-panel *) {
   border-width: var(--ui-edge-width);
@@ -348,6 +377,35 @@
   z-index: -1;
   pointer-events: none;
 }
+
+/* ---- Page floor: the hero's floor grid, at the bottom of every other page --
+   The home page has its own floor inside the hero, so this one is hidden
+   there. It sits in the flow after the content (never behind text), so no
+   text ever has to be checked for contrast against its lines. It uses the
+   same token and mask as the hero floor, and it is decoration only. */
+:root[data-ui="console"] .ui-page-floor:not(.nt-panel *) {
+  position: relative;
+  height: 96px;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root[data-ui="console"] .ui-page-floor:not(.nt-panel *)::before {
+  content: "";
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -12px;
+  height: 160px;
+  background:
+    linear-gradient(rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 100% 24px,
+    linear-gradient(90deg, rgb(var(--ui-track-rgb) / 0.2) 1px, transparent 1px) 0 0 / 44px 100%;
+  transform: perspective(240px) rotateX(62deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 85%);
+  mask-image: linear-gradient(transparent, #000 85%);
+}
+:root[data-ui="console"] main:has(.hero-band) .ui-page-floor:not(.nt-panel *) { display: none; }
 
 /* ---- Visualization frame: nameplate strip and status group -------------- */
 :root[data-ui="console"] .ui-unit:not(.nt-panel *) { box-shadow: none; }
@@ -413,6 +471,7 @@
   :root[data-ui="console"] .ui-ticks:not(.nt-panel *)::before,
   :root[data-ui="console"] .ui-unit-body:not(.nt-panel *)::before,
   :root[data-ui="console"] .ui-hero-floor:not(.nt-panel *),
+  :root[data-ui="console"] .ui-page-floor:not(.nt-panel *),
   :root[data-ui="console"] .ui-hero-canvas:not(.nt-panel *) {
     display: none;
   }
@@ -428,6 +487,7 @@
   :root[data-ui="console"] .ui-ticks:not(.nt-panel *)::before,
   :root[data-ui="console"] .ui-unit-body:not(.nt-panel *)::before,
   :root[data-ui="console"] .ui-hero-floor:not(.nt-panel *),
+  :root[data-ui="console"] .ui-page-floor:not(.nt-panel *),
   :root[data-ui="console"] .ui-hero-canvas:not(.nt-panel *) {
     display: none;
   }

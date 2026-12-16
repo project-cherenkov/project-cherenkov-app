@@ -393,6 +393,13 @@
     "sectionAccount": "Account",
     "sectionNeutrino": "Neutrino",
     "sectionData": "Data",
+    "siteAppearance": "Appearance",
+    "siteCalendar": "Calendar",
+    "siteCalendarSignIn": "Sign in to add your plan to a calendar.",
+    "siteAccountHeading": "Account",
+    "siteAccountNotice": "Your password and account deletion are on the Account page, not here, so they cannot be tapped by mistake.",
+    "siteAccountSignedOut": "Sign in to manage your account.",
+    "siteAccountOpen": "Open the Account page",
     "styleLabel": "Style",
     "styles": {
       "pixel": {

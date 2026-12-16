@@ -81,7 +81,7 @@ export default async function PracticeQuizPage({
       </Link>
       <header>
         <p className="label-mono text-muted-foreground">{subjectName} · {section}</p>
-        <h1 className="mt-2 font-pixel text-3xl font-bold text-foreground">{title}</h1>
+        <h1 className="mt-2 text-3xl font-bold text-foreground">{title}</h1>
         <p className="mt-2 text-foreground/75">{t("quizIntro")}</p>
       </header>
       <QuizSession topicId={topicId} questions={questions} userId={user?.id ?? null} />

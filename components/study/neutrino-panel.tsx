@@ -8,6 +8,7 @@ import { ManifoldMascot, type MascotMood } from "@/components/study/manifold-mas
 import { NtIcon, NtStyleProvider } from "@/components/study/nt-icon";
 import { NtWindowControls, type NtWindowState } from "@/components/study/neutrino-window-controls";
 import { CompanionPreferences } from "@/components/study/companion-preferences";
+import { NeutrinoSiteSettings } from "@/components/study/neutrino-site-settings";
 import { FaqMessages } from "@/components/study/faq-messages";
 import { NeutrinoFaq } from "@/components/study/neutrino-faq";
 import { NeutrinoChatList } from "@/components/study/neutrino-chat-list";
@@ -342,6 +343,7 @@ export function CompanionPanel({
             onResetAll={onResetAll}
             onHideUntilReload={onHideUntilReload}
           />
+          <NeutrinoSiteSettings signedIn={signedIn} />
         </div>
       ) : null}
       {/* The Ask tab stays mounted while Timer or Settings is showing (the

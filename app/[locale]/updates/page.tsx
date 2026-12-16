@@ -45,8 +45,8 @@ export default async function UpdatesPage({
     <PageShell width="prose" className="py-10">
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("title") }])} />
       <UpdatesReadMarker latestUpdateDate={entries[0]?.date} />
-      <p className="label-pixel" aria-hidden="true">{t("eyebrow")}</p>
-      <h1 className="font-pixel mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
+      <p className="label-eyebrow" aria-hidden="true">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-foreground/75">{t("description")}</p>
       <p className="mt-2 text-sm">
         <a href="/updates/feed.xml" className="underline underline-offset-2 hover:text-foreground">

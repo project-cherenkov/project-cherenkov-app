@@ -20,7 +20,7 @@ export function PlannerOnboarding({ data }: { data: Data }) {
   return (
     <PageShell width="app" className="space-y-8 py-10">
       <header>
-        <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
+        <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
         <Stepper
           className="mt-4 max-w-xs"
           current={data.state === "needs_settings" ? 1 : 2}

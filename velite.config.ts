@@ -80,6 +80,24 @@ const TRANSLATION_IGNORE = CONTENT_LOCALES.map((locale) => `**/*.${locale}.mdx`)
 const TRANSLATION_PATTERN = (folder: string) =>
   TRANSLATION_IGNORE.map((glob) => `${folder}/${glob}`);
 
+// Optional provenance fields on materials: "" (not recorded) or a real date.
+// "" is kept as "" rather than turned into undefined, so what the frontmatter
+// says is what the content has.
+export function optionalDate(name: string) {
+  return s
+    .string()
+    .default("")
+    .refine((value) => value === "" || (/^\d{4}-\d{2}-\d{2}/.test(value) && !Number.isNaN(Date.parse(value))), (value) => ({
+      message: `${name} "${value}" must be empty or a date like 2026-03-31.`,
+    }))
+    .refine((value) => value === "" || new Date(value).getUTCFullYear() >= MIN_PUBLISHED_YEAR, (value) => ({
+      message: `${name} "${value}" is before ${MIN_PUBLISHED_YEAR}: looks like placeholder data, not a real date.`,
+    }));
+}
+
+// `authors: [""]` is the template's empty state; blank names are dropped.
+export const withoutBlanks = (names: string[]) => names.map((name) => name.trim()).filter((name) => name !== "");
+
 const editorials = defineCollection({
   name: "Editorial",
   // `<slug>.id.mdx` / `<slug>.en.mdx` are translations of `<slug>.mdx`: they
@@ -169,6 +187,16 @@ const materials = defineCollection({
       language: s.enum(CONTENT_LOCALES).default(DEFAULT_CONTENT_LANGUAGE),
       topic: s.string(),
       summary: s.string().max(280),
+      // Provenance, same fields as an editorial's but all optional: materials
+      // were written before these existed. An empty string means "not recorded"
+      // (that is what the frontmatter template and Keystatic write). A recorded
+      // date must be a real date and not placeholder data. The MAT-NN id on
+      // material cards ranks by publishedAt, with undated materials first
+      // (they predate the field): see lib/edition.ts.
+      publishedAt: optionalDate("publishedAt"),
+      updatedAt: optionalDate("updatedAt"),
+      authors: s.array(s.string()).default([]).transform(withoutBlanks),
+      coAuthors: s.array(s.string()).default([]).transform(withoutBlanks),
       vizConfig: s
         .object({
           discriminant: s.enum(vizEngines),

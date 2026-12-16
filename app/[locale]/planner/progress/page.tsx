@@ -128,7 +128,7 @@ export default async function ProgressPage({
   return (
     <div className={pageShellClasses("app") + " space-y-10 py-10"}>
       <header>
-        <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
+        <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
         <p className="mt-2 text-foreground/75">{t("intro")}</p>
         <p className="mt-1 text-sm text-muted-foreground">{t("privacyNote")}</p>
       </header>

@@ -37,3 +37,48 @@ export function editionIdFor(
   const n = editionNumbers(published).get(key(editorial));
   return n === undefined ? null : formatEditionId(n);
 }
+
+// ---------------------------------------------------------------------------
+// Material numbers ("MAT-003"), same idea as edition numbers.
+//
+// A material's number is its rank among published materials: by `publishedAt`
+// oldest first, then subject, then slug. `publishedAt` is optional on materials
+// (they were written before the field existed; "" means not recorded), and a
+// material with no date sorts FIRST, as the oldest, because it predates the
+// field. That keeps the numbers of existing materials fixed when a dated one is
+// added later. Known limits, to be read with the editorial one above:
+//   - Giving a material a date, or adding an undated one, renumbers the ones
+//     after it. Date new materials when they are published.
+//   - Backdating a new material renumbers the later ones.
+// Derived, never stored.
+export interface MaterialNumberSource {
+  subject: string;
+  slug: string;
+  publishedAt?: string;
+}
+
+const NO_DATE = Number.NEGATIVE_INFINITY;
+const when = (m: MaterialNumberSource) => (m.publishedAt ? +new Date(m.publishedAt) : NO_DATE);
+
+export function materialNumbers(published: readonly MaterialNumberSource[]): Map<string, number> {
+  const sorted = [...published].sort((a, b) => {
+    const wa = when(a);
+    const wb = when(b);
+    if (wa !== wb) return wa < wb ? -1 : 1; // not a subtraction: -Infinity - -Infinity is NaN
+    return a.subject.localeCompare(b.subject) || a.slug.localeCompare(b.slug);
+  });
+  return new Map(sorted.map((m, i) => [key(m), i + 1]));
+}
+
+export function formatMaterialId(n: number): string {
+  return `MAT-${String(n).padStart(3, "0")}`;
+}
+
+/** null for a material that is not in the published list (a draft). */
+export function materialIdFor(
+  material: Pick<MaterialNumberSource, "subject" | "slug">,
+  published: readonly MaterialNumberSource[],
+): string | null {
+  const n = materialNumbers(published).get(key(material));
+  return n === undefined ? null : formatMaterialId(n);
+}

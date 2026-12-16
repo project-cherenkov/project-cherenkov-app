@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 import { authCodeKey, classifyAuthError } from "@/lib/auth-error-messages";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/auth/password-input";
 
 // Self-serve deletion in two steps. Step 1 (here) asks for a confirmation
@@ -12,19 +13,26 @@ import { PasswordInput } from "@/components/auth/password-input";
 // borrowed signed-in browser cannot start it alone. Step 2 is the emailed link,
 // which only works while signed in as the same account (Better Auth checks
 // both). Rendered by the Account page only when email is configured.
-export function DeleteAccount({ email, hasPassword }: { email: string; hasPassword: boolean }) {
+export function DeleteAccount({ email, hasPassword, username }: { email: string; hasPassword: boolean; username: string }) {
   const t = useTranslations("account.delete");
   const tCodes = useTranslations("auth.codes");
   const tErrors = useTranslations("auth.errors");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
+  const [typedName, setTypedName] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  // The username has to be typed exactly, so a stray tap or a borrowed session
+  // cannot start deletion. Compared after trimming the ends only: case and inner
+  // spaces matter, because they are part of the name.
+  const nameMatches = typedName.trim() === username.trim() && username.trim() !== "";
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!nameMatches) return;
     setError(null);
     startTransition(async () => {
       try {
@@ -66,6 +74,22 @@ export function DeleteAccount({ email, hasPassword }: { email: string; hasPasswo
       ) : (
         <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
           <p className="text-sm text-foreground/75">{t("confirmBody", { email })}</p>
+          <label className="flex flex-col gap-1 text-sm">
+            {t("usernameLabel", { username })}
+            <Input
+              type="text"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={typedName}
+              onChange={(event) => setTypedName(event.target.value)}
+              aria-describedby="delete-username-help"
+              required
+            />
+            <span id="delete-username-help" className="text-xs text-muted-foreground">
+              {t("usernameHelp")}
+            </span>
+          </label>
           {hasPassword ? (
             <label className="flex flex-col gap-1 text-sm">
               {t("passwordLabel")}
@@ -83,7 +107,7 @@ export function DeleteAccount({ email, hasPassword }: { email: string; hasPasswo
             </p>
           ) : null}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={isPending} aria-busy={isPending}>
+            <Button type="submit" disabled={isPending || !nameMatches} aria-busy={isPending}>
               {isPending ? t("sending") : t("confirmButton")}
             </Button>
             <Button
@@ -93,6 +117,7 @@ export function DeleteAccount({ email, hasPassword }: { email: string; hasPasswo
               onClick={() => {
                 setOpen(false);
                 setPassword("");
+                setTypedName("");
                 setError(null);
               }}
             >

@@ -137,12 +137,12 @@
     @apply font-mono text-xs text-muted-foreground;
   }
 
-  /* The eyebrow above a page title, in the pixel face. Larger than
-     .label-code (12px) because the pixel face stays legible from 14px up.
-     .label-code itself is unchanged: it still serves chips, breadcrumbs and
-     counts. Colour comes from the same token, so contrast is unchanged. */
-  .label-pixel {
-    @apply font-pixel text-sm text-muted-foreground;
+  /* The eyebrow above a page title: a quiet mono nameplate, 14px. It used to
+     be set in the pixel face (.label-pixel); the owner asked for that to go.
+     .label-code (12px) still serves chips, breadcrumbs and counts. Colour
+     comes from the same token, so contrast is unchanged. */
+  .label-eyebrow {
+    @apply font-mono text-sm text-muted-foreground;
   }
 
   /* A real section heading. The mono-caps .label-code is 12px, SMALLER than the

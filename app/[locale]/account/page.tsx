@@ -99,7 +99,7 @@ export default async function AccountPage() {
 
   return (
     <PageShell width="prose" className="py-10">
-      <h1 className="font-pixel text-3xl font-bold text-foreground">{t("title")}</h1>
+      <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
 
       {/* One long column was a lot to scroll: the page is now sections with a
           jump list, and deletion closes the page in its own danger zone. */}
@@ -189,7 +189,7 @@ export default async function AccountPage() {
 
       {emailEnabled ? (
         <div id="section-danger" className="mt-12">
-          <DeleteAccount email={details.email} hasPassword={details.providers.includes("credential")} />
+          <DeleteAccount email={details.email} hasPassword={details.providers.includes("credential")} username={details.name} />
         </div>
       ) : null}
     </PageShell>

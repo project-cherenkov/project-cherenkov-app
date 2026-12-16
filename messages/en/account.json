@@ -43,6 +43,8 @@
       "start": "Delete my account",
       "passwordLabel": "Your password",
       "confirmBody": "We will email a confirmation link to {email}. Open it while you are signed in to finish. Nothing is deleted until you do.",
+      "usernameLabel": "Type your username, {username}, to confirm",
+      "usernameHelp": "Copy it exactly as it appears on this page.",
       "confirmButton": "Email me the link",
       "sending": "Sending…",
       "cancel": "Cancel",

@@ -10,9 +10,16 @@ vi.mock("next-intl", () => ({
 }));
 
 import { INTERFACE_STYLE_STORAGE_KEY } from "@/lib/interface-style";
+import { PARTICLE_SPEED_STORAGE_KEY } from "@/lib/hero-motion";
 import { InterfaceStyleSetting } from "./interface-style-setting";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+// jsdom has no ResizeObserver; the Radix slider (the particle-speed control) needs one.
+(globalThis as { ResizeObserver?: unknown }).ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 let host: HTMLDivElement;
 let root: Root;
@@ -75,5 +82,41 @@ describe("InterfaceStyleSetting", () => {
       window.dispatchEvent(new StorageEvent("storage", { key: INTERFACE_STYLE_STORAGE_KEY }));
     });
     expect(buttons()[1]!.getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("InterfaceStyleSetting: particle speed", () => {
+  const thumb = () => host.querySelector('[role="slider"]');
+
+  it("shows the particle speed slider while console is in effect", () => {
+    act(() => root.render(<InterfaceStyleSetting />));
+    expect(thumb()).not.toBeNull();
+    expect(thumb()!.getAttribute("aria-valuenow")).toBe("100");
+  });
+
+  it("shows the ripple frequency slider beside it, defaulting to 8 a minute", () => {
+    act(() => root.render(<InterfaceStyleSetting />));
+    const sliders = [...host.querySelectorAll('[role="slider"]')];
+    expect(sliders).toHaveLength(2);
+    expect(sliders[1]!.getAttribute("aria-valuenow")).toBe("8");
+  });
+
+  it("does not show it in classic, and shows it again when console returns", () => {
+    window.localStorage.setItem(INTERFACE_STYLE_STORAGE_KEY, "classic");
+    act(() => root.render(<InterfaceStyleSetting />));
+    expect(thumb()).toBeNull();
+    act(() => buttons()[0]!.click());
+    expect(thumb()).not.toBeNull();
+  });
+
+  it("reads a stored speed, and ignores a junk value", () => {
+    window.localStorage.setItem(PARTICLE_SPEED_STORAGE_KEY, "150");
+    act(() => root.render(<InterfaceStyleSetting />));
+    expect(thumb()!.getAttribute("aria-valuenow")).toBe("150");
+    act(() => root.unmount());
+    root = createRoot(host);
+    window.localStorage.setItem(PARTICLE_SPEED_STORAGE_KEY, "fast");
+    act(() => root.render(<InterfaceStyleSetting />));
+    expect(thumb()!.getAttribute("aria-valuenow")).toBe("100");
   });
 });

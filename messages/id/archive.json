@@ -64,10 +64,7 @@
     "filterByPrinciple": "Lihat semua editorial dengan prinsip ini",
     "filterByErrorType": "Lihat semua editorial dengan jenis kesalahan ini",
     "filterByTag": "Lihat semua editorial dengan tag {tag}",
-    "byAuthorLink": "Ditulis oleh <link>{author}</link>",
-    "footProofViz": "Bukti + visualisasi",
-    "footProof": "Bukti",
-    "cardOpen": "Buka"
+    "byAuthorLink": "Ditulis oleh <link>{author}</link>"
   },
   "materials": {
     "draftBadge": "Draf",

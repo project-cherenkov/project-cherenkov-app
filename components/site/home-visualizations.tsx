@@ -211,6 +211,11 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
           </div>
           {picks.length > 1 && (
             <div className="flex items-center gap-2">
+              {/* Console only. Decorative: the live status line already
+                  announces the position to assistive technology. */}
+              <span aria-hidden="true" className="ui-caps ui-count hidden ui-show-inline text-xs text-muted-foreground">
+                {activeIndex + 1} {t("of")} {picks.length}
+              </span>
               {/* WCAG 2.2.2: anything that moves by itself for more than five
                   seconds needs a way to stop it. The label says what the
                   button will do, so it needs no pressed state. */}

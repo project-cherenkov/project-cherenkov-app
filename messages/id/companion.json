@@ -393,6 +393,13 @@
     "sectionAccount": "Akun",
     "sectionNeutrino": "Neutrino",
     "sectionData": "Data",
+    "siteAppearance": "Tampilan",
+    "siteCalendar": "Kalender",
+    "siteCalendarSignIn": "Masuk untuk menambahkan rencana belajarmu ke kalender.",
+    "siteAccountHeading": "Akun",
+    "siteAccountNotice": "Kata sandi dan penghapusan akun ada di halaman Akun, bukan di sini, supaya tidak terketuk tanpa sengaja.",
+    "siteAccountSignedOut": "Masuk untuk mengelola akunmu.",
+    "siteAccountOpen": "Buka halaman Akun",
     "styleLabel": "Gaya",
     "styles": {
       "pixel": {

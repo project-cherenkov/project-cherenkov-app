@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+import { nextRippleDelayMs, particleSpeedMultiplier, rippleFrame, RIPPLE_LIFETIME_MS, RIPPLE_RATE_DEFAULT } from "@/lib/hero-motion";
+import { getParticleSpeedStore, getRippleRateStore } from "@/components/site/use-particle-speed";
+
 // Console style only: faint particle tracks drifting across the hero, like
 // charged particles through a detector. Decorative.
 //   - Does nothing in classic: no listeners, no frames.
@@ -9,6 +12,13 @@ import { useEffect, useRef } from "react";
 //     and 144 Hz.
 //   - Runs only while the hero is on screen and the tab is visible.
 //   - Under prefers-reduced-motion it draws one still frame and never animates.
+//   - The "Particle speed" setting (lib/hero-motion.ts) scales every track's
+//     speed; 0% holds them still. It never touches opacity.
+//   - Now and then a ripple spreads from a track head, as in the approved mock.
+//     "Ripple frequency" sets how often (0 = never). A ripple is drawn at no more
+//     than TRACK_ALPHA_MAX, the same contrast ceiling as the tracks.
+//   - These tracks exist only on the home page hero, on purpose: elsewhere they
+//     would compete with the reading.
 // Colour is the --ui-track-rgb token, so it follows the theme.
 
 interface Track {
@@ -26,6 +36,12 @@ const MAX_DPR = 2;
 // hero-tracks.test.ts recomputes this, so raise the number only with it.
 export const TRACK_ALPHA_MIN = 0.08;
 export const TRACK_ALPHA_MAX = 0.3;
+
+interface Ripple {
+  x: number;
+  y: number;
+  t: number; // clock (ms) when it started
+}
 
 function makeTracks(width: number, height: number): Track[] {
   const count = Math.max(8, Math.min(22, Math.round(width / 70)));
@@ -58,6 +74,13 @@ export function HeroTracks() {
     let last = 0;
     let visible = true;
     let tabVisible = !document.hidden;
+    const speedStore = getParticleSpeedStore();
+    let speedScale = particleSpeedMultiplier(speedStore.read());
+    const rippleStore = getRippleRateStore();
+    let rippleRate = rippleStore.read() ?? RIPPLE_RATE_DEFAULT;
+    let ripples: Ripple[] = [];
+    let clock = 0; // ms, from requestAnimationFrame's timestamps
+    let nextRipple = 0; // clock time of the next ripple; 0 = not scheduled yet
 
     const isConsole = () => root.getAttribute("data-ui") === "console";
 
@@ -72,6 +95,21 @@ export function HeroTracks() {
         context.fillStyle = `rgba(${rgb},${t.alpha})`;
         context.fillRect(t.x - t.len, t.y, t.len, 1);
         context.fillRect(t.x, t.y - 1, 4, 4);
+      }
+      for (const r of ripples) {
+        const frame = rippleFrame(clock - r.t, TRACK_ALPHA_MAX);
+        if (!frame) continue;
+        context.strokeStyle = `rgba(${rgb},${frame.alpha})`;
+        context.lineWidth = 2;
+        context.beginPath();
+        for (let i = 0; i <= 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const px = r.x + frame.radius * Math.cos(a);
+          const py = r.y + frame.radius * Math.sin(a);
+          if (i) context.lineTo(px, py);
+          else context.moveTo(px, py);
+        }
+        context.stroke();
       }
     }
 
@@ -92,8 +130,18 @@ export function HeroTracks() {
       frame = 0;
       const dt = Math.min(0.1, (now - (last || now)) / 1000);
       last = now;
+      clock = now;
+      ripples = ripples.filter((r) => now - r.t < RIPPLE_LIFETIME_MS);
+      if (rippleRate > 0 && tracks.length > 0) {
+        if (nextRipple === 0) nextRipple = now + (nextRippleDelayMs(rippleRate) ?? 0);
+        if (now >= nextRipple) {
+          const head = tracks[Math.floor(Math.random() * tracks.length)]!;
+          ripples.push({ x: Math.min(head.x, width * 0.85), y: Math.min(head.y, height * 0.7), t: now });
+          nextRipple = now + (nextRippleDelayMs(rippleRate) ?? 0);
+        }
+      }
       for (const t of tracks) {
-        t.x += t.speed * dt;
+        t.x += t.speed * speedScale * dt;
         if (t.x - t.len > width) {
           t.x = 0;
           t.y = Math.round(Math.random() * height);
@@ -104,7 +152,7 @@ export function HeroTracks() {
     }
 
     function shouldRun() {
-      return isConsole() && visible && tabVisible && !reduced.matches;
+      return isConsole() && visible && tabVisible && !reduced.matches && (speedScale > 0 || rippleRate > 0 || ripples.length > 0);
     }
     function schedule() {
       if (!frame && shouldRun()) frame = requestAnimationFrame(tick);
@@ -113,6 +161,7 @@ export function HeroTracks() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       last = 0;
+      nextRipple = 0; // so a ripple is not "overdue" when the loop resumes
     }
     function update() {
       if (shouldRun()) schedule();
@@ -140,10 +189,23 @@ export function HeroTracks() {
       update();
     });
     attrs.observe(root, { attributes: true, attributeFilter: ["class", "data-ui"] });
+    const unsubscribeSpeed = speedStore.subscribe(() => {
+      speedScale = particleSpeedMultiplier(speedStore.read());
+      update();
+    });
+    const unsubscribeRipples = rippleStore.subscribe(() => {
+      rippleRate = rippleStore.read() ?? RIPPLE_RATE_DEFAULT;
+      nextRipple = 0; // reschedule at the new pace
+      if (rippleRate === 0) ripples = [];
+      paint();
+      update();
+    });
     update();
 
     return () => {
       stop();
+      unsubscribeSpeed();
+      unsubscribeRipples();
       resizeObserver.disconnect();
       intersection.disconnect();
       attrs.disconnect();

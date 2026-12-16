@@ -64,10 +64,7 @@
     "filterByPrinciple": "See all editorials on this principle",
     "filterByErrorType": "See all editorials on this error type",
     "filterByTag": "See all editorials tagged {tag}",
-    "byAuthorLink": "Written by <link>{author}</link>",
-    "footProofViz": "Proof + visualization",
-    "footProof": "Proof",
-    "cardOpen": "Open"
+    "byAuthorLink": "Written by <link>{author}</link>"
   },
   "materials": {
     "draftBadge": "Draft",

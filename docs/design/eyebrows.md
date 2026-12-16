@@ -33,4 +33,4 @@ Do not give an eyebrow to a page whose title already says the same thing (Accoun
 
 ## Type
 
-Eyebrows use the pixel face (`.label-pixel`, 14px and up), not `.label-code`, which stays 12px mono for chips, breadcrumbs and counts. See `docs/design/visual-identity.md` for where the pixel face is allowed.
+Eyebrows use `.label-eyebrow` (mono, 14px), not `.label-code`, which stays 12px mono for chips, breadcrumbs and counts. They were set in the pixel face (`.label-pixel`) until 2026-12-16; the owner removed it. In the console interface style the mono face is IBM Plex Mono. See `docs/design/visual-identity.md` for the typefaces.

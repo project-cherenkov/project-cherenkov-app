@@ -7,8 +7,7 @@ import { cardClasses, interactiveCardClasses, unitClasses } from "@/components/u
 import { getAllEditorials } from "@/lib/content";
 import { editionIdFor } from "@/lib/edition";
 import { resolveVizConfig } from "@/lib/viz-library";
-import { EngineGlyph, hasEngineGlyph } from "@/components/site/engine-glyph";
-import { CardFootStrip } from "@/components/site/card-strips";
+import { EngineGlyph } from "@/components/site/engine-glyph";
 
 const MAX_CARD_TAGS = 3;
 
@@ -26,11 +25,12 @@ export function EditorialCard({
   const t = useTranslations("editorial");
   const tSubjects = useTranslations("syllabus.subjects");
   // Console style only. The id is derived from the published list (null for a
-  // draft); the glyph and the footer label come from the editorial's real
-  // visualization engine, so neither can claim something it does not have.
+  // draft). The glyph comes from the editorial's real visualization engine; an
+  // editorial with no visualization, or an engine nobody has drawn an icon for
+  // yet, gets no glyph and no empty box (EngineGlyph renders nothing).
+  // There is no footer strip: the owner removed it.
   const editionId = editionIdFor(editorial, getAllEditorials());
   const engine = resolveVizConfig(editorial.vizConfig).discriminant;
-  const hasViz = hasEngineGlyph(engine);
 
   return (
     <Link
@@ -101,7 +101,6 @@ export function EditorialCard({
         {t("byAuthor", { author: editorial.authors[0] ?? "" })}
       </p>
       </div>
-      <CardFootStrip label={hasViz ? t("footProofViz") : t("footProof")} action={t("cardOpen")} />
     </Link>
   );
 }

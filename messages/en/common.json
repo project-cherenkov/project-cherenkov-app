@@ -100,6 +100,23 @@
       "console": "Console",
       "classic": "Classic (smooth)",
       "help": "Classic is the original, softer look. Console is the instrument-panel look."
+    },
+    "particleSpeed": {
+      "label": "Particle speed",
+      "reset": "Reset",
+      "still": "Still",
+      "fast": "Fast",
+      "help": "How fast the faint particle tracks drift across the top of the home page. 0% holds them still.",
+      "reducedMotion": "Your device asks for reduced motion, so the particles are held still and this control is off."
+    },
+    "ripples": {
+      "label": "Ripple frequency",
+      "reset": "Reset",
+      "none": "None",
+      "often": "Often",
+      "readout": "{rate} a minute",
+      "help": "How often a ripple spreads from a particle track at the top of the home page. 0 turns ripples off.",
+      "reducedMotion": "Your device asks for reduced motion, so there are no ripples and this control is off."
     }
   }
 }

@@ -100,6 +100,23 @@
       "console": "Konsol",
       "classic": "Klasik (halus)",
       "help": "Klasik adalah tampilan asli yang lebih lembut. Konsol adalah tampilan panel instrumen."
+    },
+    "particleSpeed": {
+      "label": "Kecepatan partikel",
+      "reset": "Atur ulang",
+      "still": "Diam",
+      "fast": "Cepat",
+      "help": "Seberapa cepat jejak partikel samar bergerak di bagian atas beranda. 0% membuatnya diam.",
+      "reducedMotion": "Perangkat Anda meminta gerakan dikurangi, jadi partikel dibuat diam dan pengaturan ini nonaktif."
+    },
+    "ripples": {
+      "label": "Frekuensi riak",
+      "reset": "Atur ulang",
+      "none": "Tidak ada",
+      "often": "Sering",
+      "readout": "{rate} per menit",
+      "help": "Seberapa sering riak menyebar dari jejak partikel di bagian atas beranda. 0 mematikan riak.",
+      "reducedMotion": "Perangkat Anda meminta gerakan dikurangi, jadi tidak ada riak dan pengaturan ini nonaktif."
     }
   }
 }

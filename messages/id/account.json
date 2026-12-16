@@ -43,6 +43,8 @@
       "start": "Hapus akun saya",
       "passwordLabel": "Kata sandi kamu",
       "confirmBody": "Kami akan mengirim tautan konfirmasi ke {email}. Buka tautan itu saat kamu sedang masuk untuk menyelesaikannya. Tidak ada yang dihapus sebelum itu.",
+      "usernameLabel": "Ketik nama pengguna Anda, {username}, untuk mengonfirmasi",
+      "usernameHelp": "Tulis persis seperti yang tampil di halaman ini.",
       "confirmButton": "Kirim tautan ke email saya",
       "sending": "Mengirim…",
       "cancel": "Batal",

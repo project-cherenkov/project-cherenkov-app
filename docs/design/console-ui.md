@@ -126,7 +126,7 @@ Tracks are capped at 0.30 opacity because 0.45 would put muted text at 3.6:1
    editorials at 1280px: frame height identical in both styles; at 390px the
    frame delta equals the engine delta in every case, so the chrome adds 0px.
 3. **Mock versus project.** The mock's Space Mono is not a project font; strips
-   use the existing system mono. The eyebrow keeps Pixelify (`label-pixel`). The
+   use the existing system mono. The eyebrow was kept in Pixelify (`label-pixel`) in phase 1 and moved to mono in phase 2 (below). The
    mock's "LIVE DRAFTS" footer for Materials is untrue and not used; card tags
    and footers are in `home.json` and describe what each page is.
 4. **Plain cards in lists** get the control edge and radius but not the dithered
@@ -141,9 +141,109 @@ a headless Chromium against a local dev server (fonts mocked, since Google Fonts
 is unreachable in the sandbox): classic and console, light and dark, 1280/390/320
 widths, reduced motion, and a click-through of the footer dialog.
 
-## Phase 2 checklist
+## Phase 2 (2026-12-16): what changed, and why
+
+Owner decisions are in the right-hand column of her answers; where I chose, the
+reason is given. Nothing below was seen in a browser unless it says so.
+
+### Console typefaces
+
+Headings Chakra Petch (500/600/700), body IBM Plex Sans (400/500/600/700), mono
+IBM Plex Mono (400/500/700), all Latin subset, `display: swap`
+(`lib/fonts.ts`). This is the owner's "Chamfered Hardware" pairing with the body
+face from her "Lab-Manual" option: Inter was rejected as too smooth, and Plex Sans
+keeps long reading text engineered rather than decorative. Applied only under
+`:root[data-ui="console"]` through `--font-console-heading|body|mono`; classic
+keeps Space Grotesk and Inter, and every original stack stays as the fallback.
+Kept on the classic body face on purpose: visualization canvases (they read
+`getComputedStyle(canvas).fontFamily` and their text layout is measured in it)
+and the Neutrino panel. Risks I did not test: Chakra Petch is wide, so long
+Indonesian headings may wrap more; typography cannot be judged without Google
+Fonts, so the choice is untested visually. Licences: all three are SIL Open Font
+Licence 1.1 (as served by Google Fonts; not re-checked here). Cost: three more
+families are declared for every visit, classic included, because next/font
+preloads them; measure First Load before deciding to lazy-load them.
+
+### Particle speed
+
+A 0 to 200% multiplier, step 10, default 100% (`lib/hero-motion.ts`), shown only
+while console is in effect, in the same three places as the style setting
+(`/account`, the footer dialog, Neutrino's Settings tab). The particles exist
+only in the home page hero, by decision. Range reasoning: a track moves 18 to 78
+px/s (average 48), so at 200% the fastest is 156 px/s, still a drift and not a
+streak; 0% holds them still for anyone who finds any motion distracting; the
+default keeps the approved mock's pace. Speed never changes opacity, so the
+track contrast test still holds. Under reduced motion the canvas is already
+still, so the slider is disabled and says why.
+
+### Ripples and their frequency
+
+The mock's ripples are back: now and then a ring spreads from a track head
+(18-sided, radius 6 to 76 px over 1.1 s, fading out), drawn on the hero canvas in
+`components/site/hero-tracks.tsx`. "Ripple frequency" is in ripples per minute,
+0 to 24, step 2, default 8 (`lib/hero-motion.ts`). Reasoning: the mock fires one
+every 5 to 9 s (mean 7 s, about 8.6 a minute), so 8 keeps its pace; each ring
+lives 1.1 s, so at the ceiling of 24 a minute there is on average well under one
+ring on screen, which keeps ripples an occasional event; 0 turns them off. The
+mock drew rings at 60% opacity, which would cross text, so rings are held to the
+track ceiling (`TRACK_ALPHA_MAX`, 30%), for which the 4.5:1 contrast test exists.
+The setting is independent of Particle speed and sits beside it in all three
+places. Measured in headless Chromium over about 9 s: 139 ring strokes on the hero
+canvas at 24 a minute, 0 at 0, and 0 under reduced motion (the viz canvases were
+excluded from that count).
+
+### Page floor
+
+The hero's floor grid now closes every page in console style
+(`.ui-page-floor`, rendered once in the locale layout after `<main>`'s
+content). It is in the flow after the content, never behind text, so no text
+needs a contrast check against it, and it is hidden on the home page (which has
+its own) with `main:has(.hero-band)`. It is hidden in print and forced colours.
+
+### Cards
+
+The editorial card footer is deleted entirely (this also removes the defect where
+its label could be false). The little screen is shown only when there is a
+glyph for the engine; with no visualization, or an engine without an icon, it
+simply is not rendered. A test fails if an engine in `viz-engine.tsx` has no
+glyph. Material cards on `/materials` now use the card anatomy with a header strip
+(`MAT-NNN` and the subject) and no footer.
+
+`MAT-NNN`: rank among published materials by `publishedAt`, oldest first, with
+undated materials first (they predate the field), then subject, then slug
+(`lib/edition.ts`). Putting undated ones first means adding a dated material does
+not renumber the existing ones; adding an *undated* one does, so date new
+materials. Materials gained `publishedAt`, `updatedAt`, `authors`, `coAuthors`
+(all optional; `""` and `[""]` mean "not recorded"), in the schema, in Keystatic
+and in the three existing files.
+
+### Neutrino settings
+
+The Settings tab now repeats `/account`'s ordinary settings (appearance and
+interface style, particle speed, calendar, data) through the same components.
+Password and account deletion are not in the panel, by decision: it shows a
+notice and a button to `/account`. `lib/account-sections.ts` and its test fail if
+`/account` gains a section the panel has not been told about. Deleting the
+account now needs the username typed exactly. Not verified: the panel in a
+browser, the Picture-in-Picture window, and that changing the theme from inside
+the panel changes the main window.
+
+### Eyebrows, credo, headers
+
+The pixel face is gone from the eyebrows (`.label-eyebrow`, mono), the credo and
+every page `<h1>`. Quiz question numbers still use it (see `visual-identity.md`).
+
+### Picker count
+
+The picker header shows "1 of 3" in console (decorative; the live status line
+already announces the position).
+
+## Still to do
 
 Dialogs (currently classic-styled in both), form fields and selects, the
-planner, quiz, account and auth pages, tabs inside engines, docs and material
-reading templates, the navbar ribbons, the 404/error screens, and account-synced
-storage for the setting.
+planner, the quiz page, the syllabus subject cards, `/about`, account and auth
+pages, tabs inside engines, docs and material reading templates, the 404/error
+screens, and account-synced storage for the setting. The owner has not yet said
+whether to apply the console language to those pages directly or to see a card
+style proposal first; ask. The Game Boy style is documented in
+[neutrino-gameboy](neutrino-gameboy.md) and deliberately not built.

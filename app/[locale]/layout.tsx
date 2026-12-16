@@ -120,6 +120,9 @@ export default async function LocaleLayout({
                 className="flex-1 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
               >
                 {children}
+                {/* Console style only: the hero's floor grid, closing every
+                    page but the home page (which has its own). */}
+                <div aria-hidden="true" className="ui-page-floor hidden ui-show-block" />
               </main>
               <SiteFooter />
             </div>

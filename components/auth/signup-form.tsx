@@ -131,7 +131,7 @@ export function SignupForm({ googleEnabled, githubEnabled = false }: SignupFormP
 
   return (
     <div className="pt-8">
-      <h1 className="font-pixel mb-6 text-2xl font-semibold text-foreground">
+      <h1 className="mb-6 text-2xl font-semibold text-foreground">
         {t("welcome")}
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
