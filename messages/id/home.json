@@ -45,29 +45,29 @@
     "ctaMyPlan": "Buka rencanaku",
     "whatsHere": {
       "heading": "Isi situs ini",
-      "syllabus": {
-        "title": "Silabus",
-        "body": "Cakupan tiap bidang olimpiade, lengkap dengan sumbernya.",
-        "tag": "Indeks",
-        "foot": "Topik dan sumber"
+      "editorials": {
+        "title": "Editorial",
+        "body": "Satu masalah, kasus, atau fenomena ditelaah lewat visualisasi interaktif dan argumen yang lengkap. Saring menurut prinsip atau kesalahan umum.",
+        "tag": "Telaah",
+        "foot": "Visualisasi + argumen"
       },
       "materials": {
         "title": "Materi",
-        "body": "Tulisan ringkas untuk tiap topik silabus, ditambah seiring selesai.",
-        "tag": "Catatan",
-        "foot": "Tulisan belajar"
+        "body": "Penjelasan ringkas topik silabus: definisi, hasil utama, contoh soal, dan jebakan umum, dengan visualisasi bila membantu.",
+        "tag": "Konsep",
+        "foot": "Per topik silabus"
       },
-      "editorials": {
-        "title": "Editorial",
-        "body": "Pembuktian lengkap dengan visualisasi, dikelompokkan menurut kesalahan yang dikoreksi.",
-        "tag": "Bukti",
-        "foot": "Dengan visualisasi"
+      "quizzes": {
+        "title": "Kuis",
+        "body": "Kuis per topik dalam empat format soal, masing-masing berlabel Dasar sampai Lanjut dan dibahas setelah kamu menjawab. Masuk untuk menyimpan hasil dan mengulang soal yang salah.",
+        "tag": "Latihan",
+        "foot": "Jawaban dibahas"
       },
       "planner": {
         "title": "Perencana belajar",
-        "body": "Rencana revisi, kuis, dan timer belajar yang disusun dari penilaianmu sendiri.",
+        "body": "Jadwal revisi untuk tahap OSN dan tanggal ujianmu, disusun dari penilaian topikmu dan dicek lewat kuis, lengkap dengan timer fokus dan tampilan kemajuan.",
         "tag": "Alat",
-        "foot": "Rencana belajar"
+        "foot": "Rencana, timer, kemajuan"
       },
       "open": "Buka",
       "count": "{count} modul"

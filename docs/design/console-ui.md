@@ -166,31 +166,35 @@ preloads them; measure First Load before deciding to lazy-load them.
 
 ### Particle speed
 
-A 0 to 200% multiplier, step 10, default 100% (`lib/hero-motion.ts`), shown only
+A 0 to 200% setting, step 10, default 100% (`lib/hero-motion.ts`), shown only
 while console is in effect, in the same three places as the style setting
 (`/account`, the footer dialog, Neutrino's Settings tab). The particles exist
-only in the home page hero, by decision. Range reasoning: a track moves 18 to 78
-px/s (average 48), so at 200% the fastest is 156 px/s, still a drift and not a
-streak; 0% holds them still for anyone who finds any motion distracting; the
-default keeps the approved mock's pace. Speed never changes opacity, so the
-track contrast test still holds. Under reduced motion the canvas is already
-still, so the slider is disabled and says why.
+only in the home page hero, by decision. The label is a plain 0 to 200% with 100%
+as the default; the real pace is that percentage times `PARTICLE_SPEED_BASE` (3).
+Range reasoning: a track moves 18 to 78 px/s (average 48) before scaling. The mock
+moves tracks a fixed distance per animation frame (average 1.2 px), so it runs at
+72 px/s on a 60 Hz screen and 144 to 173 px/s on 120 to 144 Hz; this page is timed
+on the clock, so 100% (average 144 px/s after the base of 3) matches the mock on a
+fast screen. At 200% the fastest track is 468 px/s, a streak, by choice. 0% holds
+them still for anyone who finds any motion distracting. Speed never changes
+opacity, so the track contrast test still holds. Under reduced motion the canvas
+is already still, so the slider is disabled and says why.
 
 ### Ripples and their frequency
 
 The mock's ripples are back: now and then a ring spreads from a track head
 (18-sided, radius 6 to 76 px over 1.1 s, fading out), drawn on the hero canvas in
 `components/site/hero-tracks.tsx`. "Ripple frequency" is in ripples per minute,
-0 to 24, step 2, default 8 (`lib/hero-motion.ts`). Reasoning: the mock fires one
-every 5 to 9 s (mean 7 s, about 8.6 a minute), so 8 keeps its pace; each ring
-lives 1.1 s, so at the ceiling of 24 a minute there is on average well under one
-ring on screen, which keeps ripples an occasional event; 0 turns them off. The
+0 to 60, step 2, default 24 (`lib/hero-motion.ts`). Reasoning: the mock fires one
+every 5 to 9 s (about 8.6 a minute), which read as too rare, so the default is one
+every 2.5 s on average; each ring lives 1.1 s, so at the ceiling of 60 a minute
+there is on average about one ring on screen; 0 turns them off. The
 mock drew rings at 60% opacity, which would cross text, so rings are held to the
 track ceiling (`TRACK_ALPHA_MAX`, 30%), for which the 4.5:1 contrast test exists.
 The setting is independent of Particle speed and sits beside it in all three
-places. Measured in headless Chromium over about 9 s: 139 ring strokes on the hero
-canvas at 24 a minute, 0 at 0, and 0 under reduced motion (the viz canvases were
-excluded from that count).
+places. (An earlier measurement in headless Chromium gave 139 ring strokes over
+about 9 s at the old ceiling of 24 a minute, 0 at 0, and 0 under reduced motion;
+it was not repeated for the new range.)
 
 ### Page floor
 

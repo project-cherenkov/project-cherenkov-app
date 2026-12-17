@@ -45,29 +45,29 @@
     "ctaMyPlan": "Open my plan",
     "whatsHere": {
       "heading": "What is here",
-      "syllabus": {
-        "title": "Syllabus",
-        "body": "What each olympiad subject covers, with its sources shown.",
-        "tag": "Index",
-        "foot": "Topics and sources"
+      "editorials": {
+        "title": "Editorials",
+        "body": "One problem, case or phenomenon investigated through an interactive visualization and a complete argument. Filter by principle or common mistake.",
+        "tag": "Deep dives",
+        "foot": "Visualization + argument"
       },
       "materials": {
         "title": "Materials",
-        "body": "Short write-ups for each syllabus topic, written as they are ready.",
-        "tag": "Notes",
-        "foot": "Study write-ups"
+        "body": "Concise explanations of syllabus topics: definitions, key results, worked examples and common traps, with a visualization where it helps.",
+        "tag": "Concepts",
+        "foot": "By syllabus topic"
       },
-      "editorials": {
-        "title": "Editorials",
-        "body": "Full proofs with a visualization, filed by the mistake each one corrects.",
-        "tag": "Proofs",
-        "foot": "With visualizations"
+      "quizzes": {
+        "title": "Quizzes",
+        "body": "Topic quizzes in four question formats, each rated Basic to Advanced and explained after you answer. Sign in to keep results and retry misses.",
+        "tag": "Practice",
+        "foot": "Explained answers"
       },
       "planner": {
         "title": "Study planner",
-        "body": "A revision plan, quizzes and a study timer built from your own ratings.",
+        "body": "A revision schedule for your OSN stage and exam date, built from your topic ratings and checked by quizzes, with a focus timer and progress view.",
         "tag": "Tools",
-        "foot": "Revision plan"
+        "foot": "Plan, timer, progress"
       },
       "open": "Open",
       "count": "{count, plural, one {# module} other {# modules}}"

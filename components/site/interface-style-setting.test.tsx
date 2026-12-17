@@ -94,11 +94,11 @@ describe("InterfaceStyleSetting: particle speed", () => {
     expect(thumb()!.getAttribute("aria-valuenow")).toBe("100");
   });
 
-  it("shows the ripple frequency slider beside it, defaulting to 8 a minute", () => {
+  it("shows the ripple frequency slider beside it, defaulting to 24 a minute", () => {
     act(() => root.render(<InterfaceStyleSetting />));
     const sliders = [...host.querySelectorAll('[role="slider"]')];
     expect(sliders).toHaveLength(2);
-    expect(sliders[1]!.getAttribute("aria-valuenow")).toBe("8");
+    expect(sliders[1]!.getAttribute("aria-valuenow")).toBe("24");
   });
 
   it("does not show it in classic, and shows it again when console returns", () => {

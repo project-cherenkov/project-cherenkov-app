@@ -40,7 +40,7 @@ export function getRippleRateStore(): ParticleSpeedStore {
   return rippleStore;
 }
 
-/** The ripple rate in effect (8 a minute until the visitor chooses), plus a setter. null resets. */
+/** The ripple rate in effect (24 a minute until the visitor chooses), plus a setter. null resets. */
 export function useRippleRate() {
   const stored = useSyncExternalStore(
     (listener) => rippleStore.subscribe(listener),

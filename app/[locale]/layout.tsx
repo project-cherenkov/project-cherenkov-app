@@ -10,6 +10,7 @@ import { SkipLink } from "@/components/site/skip-link";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { InPageNeutrino } from "@/components/study/neutrino-launcher";
+import { TimerAlertWatcher } from "@/components/study/timer-alerts";
 import { fontVariableClasses } from "@/lib/fonts";
 import { INTERFACE_STYLE_INIT_SCRIPT } from "@/lib/interface-style";
 import { OG_LOCALES, isAppLocale, robotsFor } from "@/lib/seo";
@@ -126,6 +127,7 @@ export default async function LocaleLayout({
               </main>
               <SiteFooter />
             </div>
+            <TimerAlertWatcher />
             <div className="print:hidden">
               <InPageNeutrino />
             </div>

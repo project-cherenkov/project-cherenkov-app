@@ -29,7 +29,7 @@ vi.mock("next-intl", () => ({
       edit: "Edit",
       login: "Log In",
       signup: "Sign Up",
-      myPlan: "My Plan",
+      studyPlanner: "Study Planner",
       account: "Account",
       docs: "Docs",
       toggleTheme: "Toggle theme",
@@ -82,10 +82,10 @@ describe("SiteHeader — session awareness", () => {
     expect(html).toContain('href="/signup"');
     expect(html).toContain("Sign Up");
     expect(html).not.toContain("Account");
-    expect(html).not.toContain("My Plan");
+    expect(html).not.toContain("Study Planner");
   });
 
-  it("renders My Plan and Account (not Log Out) when logged in", () => {
+  it("renders Study Planner and Account (not Log Out) when logged in", () => {
     mockUseSession.mockReturnValue({
       data: {
         user: { id: "u1", name: "User", email: "user@example.com" },
@@ -95,7 +95,7 @@ describe("SiteHeader — session awareness", () => {
     const html = renderToStaticMarkup(<SiteHeader />);
 
     expect(html).toContain('href="/planner"');
-    expect(html).toContain("My Plan");
+    expect(html).toContain("Study Planner");
     expect(html).toContain('href="/account"');
     expect(html).toContain("Account");
     expect(html).not.toContain("Log Out");
@@ -167,7 +167,7 @@ describe("SiteHeader — accessibility", () => {
 
     // No label is guessed, so nothing flips from one state to the other.
     expect(html).not.toContain("Log In");
-    expect(html).not.toContain("My Plan");
+    expect(html).not.toContain("Study Planner");
     expect(html).not.toContain("Account");
     expect((html.match(/invisible -mt-2 inline-block h-28 w-24/g) ?? []).length).toBe(2);
   });

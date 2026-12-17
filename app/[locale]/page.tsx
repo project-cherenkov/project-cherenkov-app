@@ -34,9 +34,9 @@ export async function generateMetadata({
 }
 
 const MODULES = [
-  { key: "syllabus", href: "/syllabus" },
-  { key: "materials", href: "/materials" },
   { key: "editorials", href: "/archive" },
+  { key: "materials", href: "/materials" },
+  { key: "quizzes", href: "/practice" },
   { key: "planner", href: "/planner" },
 ] as const;
 

@@ -24,7 +24,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "nav" });
-  return pageMetadata({ locale, path: "/planner", title: t("myPlan"), description: t("myPlan"), noindex: true });
+  return pageMetadata({ locale, path: "/planner", title: t("studyPlanner"), description: t("studyPlanner"), noindex: true });
 }
 
 export default async function PlannerPage() {

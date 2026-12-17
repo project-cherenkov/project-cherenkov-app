@@ -155,7 +155,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
     // Two ribbons in every state, so the bar does not reflow when the session
     // resolves after hydration: while it is unknown the two slots are held by
     // invisible placeholders, then signed-out shows Log in + Sign up and
-    // signed-in shows My plan + Account.
+    // signed-in shows Study Planner + Account.
     ...(sessionPending
       ? [
           { href: "#session-1", label: "", isExternal: false, placeholder: true },
@@ -163,7 +163,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
         ]
       : session
         ? [
-            { href: "/planner", label: t("myPlan"), isExternal: false },
+            { href: "/planner", label: t("studyPlanner"), isExternal: false },
             { href: "/account", label: t("account"), isExternal: false },
           ]
         : [

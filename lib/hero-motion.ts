@@ -1,24 +1,35 @@
 // The "Particle speed" setting: a multiplier on how fast the faint particle
 // tracks drift across the home page hero (console interface style only).
 //
-// Why these numbers (docs/design/console-ui.md, "Particle speed"):
+// The slider reads 0 to 200%, with 100% as the default, so the label is easy to
+// reason about. The pace behind it is PARTICLE_SPEED_BASE times the speeds in
+// hero-tracks.tsx, so "100%" is already a brisk drift.
+//
+// Why these numbers:
 //   - A track's own speed is 18 to 78 px/s (average 48), set in
-//     components/site/hero-tracks.tsx. At 100% a track crosses a 1,200 px hero
-//     in about 25 s: slow enough to stay background, and the approved mock's pace.
-//   - The ceiling is 200%: the fastest track then moves at 156 px/s, a visible
-//     drift but still not a streak. Higher gains nothing and costs battery.
+//     components/site/hero-tracks.tsx. Unscaled, a track would cross a 1,200 px
+//     hero in about 25 s, which reads as almost still.
+//   - The approved mock moves its tracks a fixed distance per animation frame
+//     (0.5 to 1.9 px, average 1.2), so its real speed depends on the screen: 72
+//     px/s at 60 Hz, 144 px/s at 120 Hz, 173 px/s at 144 Hz. This page is timed
+//     on the clock and looks the same on every screen, so PARTICLE_SPEED_BASE is
+//     3: at 100% an average track moves 144 px/s (a crossing in about 8 s),
+//     matching the mock on a fast screen.
+//   - The ceiling is 200%: the fastest track then moves at 468 px/s, a streak like
+//     a particle crossing a cloud chamber. It is opt-in; opacity is never tied to
+//     speed, so the contrast test on the tracks holds at every setting.
 //   - The floor is 0%: tracks hold still. For someone who finds any motion
 //     distracting that is the honest "off", short of reduced motion (which already
 //     stops the canvas and disables this control).
-//   - The default is 100%. Opacity is never tied to speed, so the contrast
-//     test on the tracks stays valid at every setting.
 // The choice lives in the browser (localStorage), like the interface style, and
 // the storage layer is an interface so account sync can replace it later.
 
 export const PARTICLE_SPEED_MIN = 0;
 export const PARTICLE_SPEED_MAX = 200;
 export const PARTICLE_SPEED_STEP = 10;
-export const PARTICLE_SPEED_DEFAULT = 150;
+/** What 100% means: a multiple of the track speeds in hero-tracks.tsx. */
+export const PARTICLE_SPEED_BASE = 3;
+export const PARTICLE_SPEED_DEFAULT = 100;
 
 export const PARTICLE_SPEED_STORAGE_KEY = "ui-tracks-speed-v1";
 export const PARTICLE_SPEED_EVENT = "ui-tracks-speed-changed";
@@ -70,9 +81,9 @@ export const localStorageParticleSpeedStore: ParticleSpeedStore = {
   },
 };
 
-/** The multiplier to apply to track speeds (1 = as designed). */
+/** The multiplier to apply to the track speeds in hero-tracks.tsx. */
 export function particleSpeedMultiplier(percent: number | null): number {
-  return (percent ?? PARTICLE_SPEED_DEFAULT) / 100;
+  return ((percent ?? PARTICLE_SPEED_DEFAULT) / 100) * PARTICLE_SPEED_BASE;
 }
 
 // ---------------------------------------------------------------------------
@@ -81,11 +92,12 @@ export function particleSpeedMultiplier(percent: number | null): number {
 // minute.
 //
 // Why these numbers:
-//   - The mock fires one every 5 to 9 s (mean 7 s, about 8.6 a minute). The
-//     default is 8 a minute, the same pace.
-//   - A ripple lives 1.1 s, so even at the ceiling of 24 a minute (one every
-//     2.5 s on average) there is at most about one ring on screen: it stays an
-//     occasional event, never a pattern that grabs the eye.
+//   - The mock fires one every 5 to 9 s (mean 7 s, about 8.6 a minute). That
+//     pace is the floor of "alive", and on screen it read as too rare, so the
+//     default is now 24 a minute (one every 2.5 s on average).
+//   - The ceiling is 60 a minute (one a second on average). A ripple lives 1.1 s,
+//     so about one ring is on screen at any moment: busy, like a detector under a
+//     heavy beam, but never a pattern that hides the text.
 //   - The floor is 0: no ripples at all (the tracks are unaffected).
 //   - The mock draws a ring at 60% opacity. That is too strong behind text, so the
 //     ring is held to the track ceiling (TRACK_ALPHA_MAX, 30%), for which the
@@ -93,9 +105,9 @@ export function particleSpeedMultiplier(percent: number | null): number {
 // Independent of Particle speed: a ripple is timed on the clock, not on the tracks.
 
 export const RIPPLE_RATE_MIN = 0;
-export const RIPPLE_RATE_MAX = 24;
+export const RIPPLE_RATE_MAX = 60;
 export const RIPPLE_RATE_STEP = 2;
-export const RIPPLE_RATE_DEFAULT = 12;
+export const RIPPLE_RATE_DEFAULT = 24;
 
 export const RIPPLE_LIFETIME_MS = 1100;
 export const RIPPLE_RADIUS_START = 6;

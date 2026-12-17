@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  PARTICLE_SPEED_BASE,
   PARTICLE_SPEED_DEFAULT,
   PARTICLE_SPEED_MAX,
   PARTICLE_SPEED_MIN,
@@ -22,8 +23,10 @@ describe("particle speed setting", () => {
     expect(PARTICLE_SPEED_DEFAULT % PARTICLE_SPEED_STEP).toBe(0);
   });
 
-  it("caps the fastest track below a streak: 78 px/s x ceiling stays under 160 px/s", () => {
-    expect((78 * PARTICLE_SPEED_MAX) / 100).toBeLessThan(160);
+  it("labels 100% as the default and 200% as the ceiling, and caps the fastest track under 500 px/s", () => {
+    expect(PARTICLE_SPEED_DEFAULT).toBe(100);
+    expect(PARTICLE_SPEED_MAX).toBe(200);
+    expect((78 * particleSpeedMultiplier(PARTICLE_SPEED_MAX))).toBeLessThan(500);
   });
 
   it("parses, rounds to the step and clamps", () => {
@@ -39,9 +42,9 @@ describe("particle speed setting", () => {
   });
 
   it("maps a percentage (or none) to a multiplier", () => {
-    expect(particleSpeedMultiplier(null)).toBe(1);
+    expect(particleSpeedMultiplier(null)).toBe(PARTICLE_SPEED_BASE);
     expect(particleSpeedMultiplier(0)).toBe(0);
-    expect(particleSpeedMultiplier(150)).toBe(1.5);
+    expect(particleSpeedMultiplier(150)).toBe(4.5);
   });
 
   it("stores, reads, clears and notifies", () => {
@@ -77,18 +80,18 @@ import {
 describe("ripple frequency setting", () => {
   beforeEach(() => window.localStorage.clear());
 
-  it("has off at the floor and a default inside the range that matches the mock's pace", () => {
+  it("has off at the floor and a default inside the range that is livelier than the mock's pace", () => {
     expect(RIPPLE_RATE_MIN).toBe(0);
     expect(RIPPLE_RATE_DEFAULT).toBeGreaterThan(0);
     expect(RIPPLE_RATE_DEFAULT).toBeLessThanOrEqual(RIPPLE_RATE_MAX);
     expect(RIPPLE_RATE_DEFAULT % RIPPLE_RATE_STEP).toBe(0);
-    // the mock fires every 5 to 9 s, mean 7 s
-    expect(Math.abs(60 / RIPPLE_RATE_DEFAULT - 7)).toBeLessThan(0.6);
+    // the mock fires every 5 to 9 s (mean 7 s); the default is faster than that
+    expect(60 / RIPPLE_RATE_DEFAULT).toBeLessThan(7);
   });
 
-  it("stays occasional at the ceiling: at most about one ring alive at a time on average", () => {
+  it("stays legible at the ceiling: at most about one ring alive at a time on average", () => {
     const averageAlive = (RIPPLE_RATE_MAX / 60) * (RIPPLE_LIFETIME_MS / 1000);
-    expect(averageAlive).toBeLessThan(0.6);
+    expect(averageAlive).toBeLessThanOrEqual(1.2);
   });
 
   it("parses, rounds to the step and clamps; junk is no choice", () => {

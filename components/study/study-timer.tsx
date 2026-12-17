@@ -19,7 +19,6 @@ import {
   focusTotalMs,
   formatClock,
   nextPhase,
-  parseTimerState,
   pause,
   phaseElapsedMs,
   plannedMs,
@@ -29,47 +28,10 @@ import {
   type TimerPreset,
   type TimerState,
 } from "@/lib/study-timer";
+import { ALERTS_STORAGE_KEY, alertBlockComplete, readStoredTimer as readStored } from "./timer-alerts";
 import { TopicPicker, type PickerPlanItem, type PickerSubject, type PickerValue } from "./topic-picker";
 
 const EMPTY_TARGET: PickerValue = { subject: "", syllabusTopicId: "", planItemId: "" };
-const ALERTS_STORAGE_KEY = "cherenkov-timer-alerts-v1";
-
-// A short two-tone chime from the Web Audio API, so no audio file is shipped.
-// Wrapped in try/catch: a browser without audio, or one that blocks it until a
-// click, just stays silent.
-function playChime() {
-  try {
-    const Context: typeof AudioContext | undefined =
-      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Context) return;
-    const context = new Context();
-    const start = context.currentTime;
-    [660, 880].forEach((frequency, index) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, start + index * 0.25);
-      gain.gain.exponentialRampToValueAtTime(0.15, start + index * 0.25 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + index * 0.25 + 0.4);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(start + index * 0.25);
-      oscillator.stop(start + index * 0.25 + 0.45);
-    });
-    window.setTimeout(() => void context.close(), 1200);
-  } catch {
-    // Silent is fine.
-  }
-}
-
-function readStored(): TimerState {
-  try {
-    const raw = window.localStorage.getItem(TIMER_STORAGE_KEY);
-    return parseTimerState(raw ? JSON.parse(raw) : null, Date.now());
-  } catch {
-    return { status: "idle" };
-  }
-}
-
 function writeStored(state: TimerState) {
   try {
     if (state.status === "idle") window.localStorage.removeItem(TIMER_STORAGE_KEY);
@@ -172,26 +134,14 @@ export function StudyTimer({
     if (confirmingDiscard) keepGoingRef.current?.focus();
   }, [confirmingDiscard]);
 
-  // When a block completes: chime, and a notification if the person allowed one.
-  const blockComplete = timer.status === "active" && timer.phaseComplete;
-  const completedPhase = timer.status === "active" ? timer.phase : null;
-  const alertedRef = useRef(false);
+  // When a block completes here: chime, and a notification if the person
+  // allowed one. TimerAlertWatcher (mounted in the layout) does the same from
+  // every other page and tab; both go through alertBlockComplete, which rings
+  // each block only once, so a remount or a second watcher never repeats it.
   useEffect(() => {
-    if (!blockComplete) {
-      alertedRef.current = false;
-      return;
-    }
-    if (alertedRef.current || !alertsOn) return;
-    alertedRef.current = true;
-    playChime();
-    try {
-      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-        new Notification(t(completedPhase === "focus" ? "notificationFocus" : "notificationBreak"));
-      }
-    } catch {
-      // Some mobile browsers only allow notifications through a service worker.
-    }
-  }, [blockComplete, completedPhase, alertsOn, t]);
+    if (timer.status !== "active" || !timer.phaseComplete) return;
+    alertBlockComplete(timer, (phase) => t(phase === "focus" ? "notificationFocus" : "notificationBreak"));
+  }, [timer, t]);
 
   // Show the countdown in the tab title so it is visible from other tabs.
   useEffect(() => {
