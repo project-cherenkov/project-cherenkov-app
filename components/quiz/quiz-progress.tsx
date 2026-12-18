@@ -61,12 +61,13 @@ export function QuestionChips({ items, onJump, layout }: QuestionChipsProps) {
           <a
             href={`#${item.id}`}
             aria-label={item.label}
+            data-state={item.state}
             onClick={(event: MouseEvent<HTMLAnchorElement>) => {
               event.preventDefault();
               onJump(index);
             }}
             className={cn(
-              "inline-flex items-center justify-center gap-1 rounded-md border px-2 font-mono text-xs transition-colors",
+              "ui-chipkey inline-flex items-center justify-center gap-1 rounded-md border px-2 font-mono text-xs transition-colors",
               layout === "grid"
                 ? "min-h-9 w-full [@media(pointer:coarse)]:min-h-11"
                 : "min-h-11 min-w-11",

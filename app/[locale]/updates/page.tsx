@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/eyebrow";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -45,7 +46,7 @@ export default async function UpdatesPage({
     <PageShell width="prose" className="py-10">
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("title") }])} />
       <UpdatesReadMarker latestUpdateDate={entries[0]?.date} />
-      <p className="label-eyebrow" aria-hidden="true">{t("eyebrow")}</p>
+      <Eyebrow text={t("eyebrow")} />
       <h1 className="mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-foreground/75">{t("description")}</p>
       <p className="mt-2 text-sm">

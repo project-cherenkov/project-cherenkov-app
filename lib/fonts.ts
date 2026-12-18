@@ -1,4 +1,4 @@
-import { Space_Grotesk, Inter, Pixelify_Sans, Chakra_Petch, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Pixelify_Sans, Chakra_Petch, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 
 // Shared by both root layouts (app/[locale]/layout.tsx and
 // app/keystatic/layout.tsx). Next's font loaders have to be called at module
@@ -8,11 +8,6 @@ import { Space_Grotesk, Inter, Pixelify_Sans, Chakra_Petch, IBM_Plex_Sans, IBM_P
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
 });
 
 // A pixel display face for short, large text only (eyebrows, the home credo,
@@ -25,11 +20,12 @@ const pixelifySans = Pixelify_Sans({
   display: "swap",
 });
 
-// Console interface style only (app/console.css): classic keeps Space Grotesk
-// and Inter. Chosen by the owner from a short list; Inter was rejected for
-// console as "too smooth". Latin subset (enough for English and Indonesian),
-// the weights the console uses, swap so text never waits for them.
-// See docs/design/console-ui.md, "Console typefaces".
+// Console faces (app/console.css) plus the body face. Inter is gone from the
+// whole site (owner's decision, phase 3): IBM Plex Sans is now the one body
+// face in both interface styles, so it is also what `--font-body` means.
+// Latin subset (enough for English and Indonesian), the weights the site uses,
+// swap so text never waits for them. Chakra Petch and IBM Plex Mono are console
+// only. See docs/design/console-ui.md, "Console typefaces" and "Phase 3".
 const chakraPetch = Chakra_Petch({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
@@ -40,7 +36,7 @@ const chakraPetch = Chakra_Petch({
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-console-body",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -51,4 +47,4 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-export const fontVariableClasses = `${spaceGrotesk.variable} ${inter.variable} ${pixelifySans.variable} ${chakraPetch.variable} ${plexSans.variable} ${plexMono.variable}`;
+export const fontVariableClasses = `${spaceGrotesk.variable} ${pixelifySans.variable} ${chakraPetch.variable} ${plexSans.variable} ${plexMono.variable}`;

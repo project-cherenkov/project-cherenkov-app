@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/eyebrow";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -67,7 +68,7 @@ export default async function HomePage({
         <div className={pageShellClasses("wide") + " py-14"}>
           <div className="grid gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-8 lg:items-start">
             <div className="lg:col-start-1 lg:row-start-1">
-              <p className="label-eyebrow text-cherenkov-blue-800 dark:text-cherenkov-blue-300" aria-hidden="true">{t("eyebrow")}</p>
+              <Eyebrow text={t("eyebrow")} className="text-cherenkov-blue-800 dark:text-cherenkov-blue-300" />
               {/* The tagline is English in both languages by decision (see
                   docs/project/product-identity.md), so it is marked as such. */}
               <h1 lang="en" className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">

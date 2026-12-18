@@ -1316,3 +1316,9 @@ html[data-nav-open="true"] .neutrino-dock {
     widows: 3;
   }
 }
+
+/* The terminal cursor on eyebrows (console only; app/console.css uses it, and
+   only inside prefers-reduced-motion: no-preference). */
+@keyframes ui-blink {
+  50% { opacity: 0; }
+}

@@ -164,11 +164,11 @@ export function SearchPalette() {
         onClick={() => setOpen(true)}
         aria-label={t("open")}
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-md border border-border p-2 text-muted-foreground hover:bg-card hover:text-foreground md:w-auto md:px-3"
+        className="ui-readout inline-flex h-11 w-11 items-center justify-center gap-2 rounded-md border border-border p-2 text-muted-foreground hover:bg-card hover:text-foreground md:w-auto md:px-3"
       >
         <Search className="h-4 w-4" aria-hidden />
         {shortcut ? (
-          <kbd aria-hidden="true" className="hidden font-mono text-xs md:inline">
+          <kbd aria-hidden="true" className="ui-kbd hidden font-mono text-xs md:inline">
             {shortcut}
           </kbd>
         ) : null}
@@ -194,6 +194,12 @@ export function SearchPalette() {
           <DialogTitle className="sr-only">{t("title")}</DialogTitle>
           <DialogDescription className="sr-only">{t("description")}</DialogDescription>
 
+          {/* In console the input sits in a recessed field with a "FIND" label
+              cell; the label is decoration (aria-hidden) and hidden in classic. */}
+          <div className="ui-find">
+          <span aria-hidden="true" className="ui-find-label ui-caps hidden ui-show-flex">
+            {t("findLabel")}
+          </span>
           <input
             ref={inputRef}
             type="search"
@@ -211,8 +217,9 @@ export function SearchPalette() {
             }}
             onKeyDown={onInputKeyDown}
             placeholder={t("placeholder")}
-            className="w-full text-ellipsis rounded-md border border-border-strong bg-background px-3 py-2 pr-11 text-base text-foreground placeholder:text-sm sm:placeholder:text-base"
+            className="ui-find-input w-full text-ellipsis rounded-md border border-border-strong bg-background px-3 py-2 pr-11 text-base text-foreground placeholder:text-sm sm:placeholder:text-base"
           />
+          </div>
 
           <div id={listId} role="listbox" aria-label={t("results")} className="mt-3 max-h-80 overflow-y-auto">
             {(() => {
@@ -237,7 +244,7 @@ export function SearchPalette() {
                         aria-selected={position === active}
                         onMouseEnter={() => setActive(position)}
                         onClick={() => go(row)}
-                        className={["cursor-pointer rounded-md px-3 py-2", position === active ? "bg-muted" : ""].join(" ")}
+                        className={["ui-result cursor-pointer rounded-md px-3 py-2", position === active ? "bg-muted" : ""].join(" ")}
                       >
                         <span className="flex items-baseline justify-between gap-3">
                           <span className="font-medium text-foreground">{row.title}</span>

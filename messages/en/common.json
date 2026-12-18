@@ -76,6 +76,7 @@
     "open": "Search the site",
     "title": "Search",
     "description": "Search editorials, materials, syllabus topics and docs.",
+    "findLabel": "find",
     "placeholder": "Search editorials, materials, topics…",
     "results": "Search results",
     "loading": "Loading the search index…",

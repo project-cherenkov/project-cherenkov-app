@@ -72,7 +72,7 @@ export function ArchiveFilters({
         onChange={(v) => setFilter("errorType", v)}
       />
       <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
-        <span className="label-code">{t("sort")}</span>
+        <span className="label-code ui-caps">{t("sort")}</span>
         <Select
           value={searchParams.get("sort") === "oldest" ? "oldest" : "newest"}
           onChange={(event) => setFilter("sort", event.target.value === "newest" ? "" : event.target.value)}
@@ -89,7 +89,7 @@ export function ArchiveFilters({
           type="button"
           onClick={() => setFilter("tag", "")}
           aria-label={t("removeTag", { tag: humanizeSlug(searchParams.get("tag") ?? "") })}
-          className="label-mono inline-flex min-h-11 items-center gap-2 rounded-full bg-cherenkov-pink/40 px-3 text-foreground hover:bg-cherenkov-pink/60 dark:bg-cherenkov-pink/25"
+          className="ui-pill label-mono inline-flex min-h-11 items-center gap-2 rounded-full bg-cherenkov-pink/40 px-3 text-foreground hover:bg-cherenkov-pink/60 dark:bg-cherenkov-pink/25"
         >
           {t("tag")}: {humanizeSlug(searchParams.get("tag") ?? "")}
           <span aria-hidden="true">✕</span>
@@ -100,7 +100,7 @@ export function ArchiveFilters({
         <button
           type="button"
           onClick={() => router.push(pathname, { scroll: false })}
-          className="label-code inline-flex min-h-11 items-center rounded-md border border-border-strong px-3 hover:bg-muted"
+          className="ui-key label-code inline-flex min-h-11 items-center rounded-md border border-border-strong px-3 hover:bg-muted"
         >
           {t("clear")}
         </button>
@@ -128,7 +128,7 @@ function FilterSelect({
 }) {
   return (
     <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
-      <span className="label-code">{label}</span>
+      <span className="label-code ui-caps">{label}</span>
       {help ? <span className="text-xs text-muted-foreground">{help}</span> : null}
       {/* Native <select> on purpose — best touch target + keyboard support
           on mobile for free, no custom listbox to maintain (mobile-first, touch-friendly, keyboard-operable). */}

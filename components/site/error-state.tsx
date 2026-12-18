@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/routing";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -115,7 +116,7 @@ export function ErrorState({
       </div>
 
       <div className="cx-panel">
-        {eyebrow && <p className="label-eyebrow mb-2" aria-hidden="true">{eyebrow}</p>}
+        {eyebrow && <Eyebrow text={eyebrow} className="mb-2" />}
         {code && (
           <p className="cx-code font-heading" data-text={code} aria-hidden="true">
             {code}

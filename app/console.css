@@ -49,17 +49,19 @@
 
 /* ---- Typefaces (docs/design/console-ui.md, "Console typefaces") ---------
    Console sets text in Chakra Petch (headings), IBM Plex Sans (body) and IBM
-   Plex Mono (readouts, strips, ids, eyebrows). Classic keeps Space Grotesk and
-   Inter. The original stacks stay as fallbacks, so a console face that fails
-   to load degrades to the classic look rather than to the browser default.
+   Plex Mono (readouts, strips, ids, eyebrows). Classic keeps Space Grotesk for
+   headings; the body face (IBM Plex Sans, --font-body) is the same in both
+   styles since phase 3, when Inter was removed. The original stacks stay as
+   fallbacks, so a console face that fails to load degrades to the classic look
+   rather than to the browser default.
 
    Two things are deliberately kept on the classic faces:
    - Visualization canvases. They read their font from the computed style, and
      the engines' text layout is measured in it (their heights are a hard
-     constraint), so a canvas must not inherit the console body face.
+     constraint), so a canvas must not inherit the console mono or heading faces.
    - The Neutrino panel, which is guarded like everything else here. */
 :root[data-ui="console"] body:not(.nt-panel *) {
-  font-family: var(--font-console-body), var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 :root[data-ui="console"] :is(h1, h2, h3, .font-heading):not(.nt-panel *) {
   font-family: var(--font-console-heading), var(--font-heading), var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -492,4 +494,587 @@
     display: none;
   }
   :root[data-ui="console"] .ui-key:not(.nt-panel *) { box-shadow: none; }
+}
+
+/* ===== Phase 3 ===== */
+/* Phase 3 (2026-12): search, filters, syllabus index (Rack), quiz page (Bays),
+   practice hub, /about, terminal eyebrows. Docs: docs/design/console-ui.md,
+   "Phase 3". Same two rules as the rest of this file: every selector is gated
+   on the console style and ends in the Neutrino guard. Everything here is
+   styled with the semantic tokens above; no new colour. */
+
+/* Helpers: console-only reveal for inline-block and grid; a visually hidden text that stays in the accessibility tree; a duplicate that console drops */
+:root[data-ui="console"] .ui-show-inline-block:not(.nt-panel *) {
+  display: inline-block;
+}
+:root[data-ui="console"] .ui-show-grid:not(.nt-panel *) {
+  display: grid;
+}
+:root[data-ui="console"] .ui-vh:not(.nt-panel *),
+:root[data-ui="console"] .ui-vh-chip:not(.nt-panel *) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+:root[data-ui="console"] .ui-dup:not(.nt-panel *) {
+  display: none;
+}
+:root[data-ui="console"] .ui-qnum:not(.nt-panel *),
+:root[data-ui="console"] .ui-score:not(.nt-panel *),
+:root[data-ui="console"] .ui-kbd:not(.nt-panel *),
+:root[data-ui="console"] .ui-term:not(.nt-panel *),
+:root[data-ui="console"] .ui-prompt-line:not(.nt-panel *),
+:root[data-ui="console"] .ui-pill:not(.nt-panel *),
+:root[data-ui="console"] .ui-bank-cell:not(.nt-panel *),
+:root[data-ui="console"] .ui-toggle:not(.nt-panel *),
+:root[data-ui="console"] .ui-stat:not(.nt-panel *),
+:root[data-ui="console"] .ui-coming:not(.nt-panel *),
+:root[data-ui="console"] .ui-find-label:not(.nt-panel *),
+:root[data-ui="console"] .ui-numinput:not(.nt-panel *),
+:root[data-ui="console"] .ui-numunit:not(.nt-panel *),
+:root[data-ui="console"] .ui-prompt:not(.nt-panel *),
+:root[data-ui="console"] .ui-rack-rail:not(.nt-panel *),
+:root[data-ui="console"] select.ui-field:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Form fields: a recessed screen. controlClasses (Input, Select, Textarea and the practice hub select) carries .ui-field. A native select stays native; only its look changes and its chevron is drawn */
+:root[data-ui="console"] .ui-field:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  box-shadow: inset 0 2px 0 var(--ui-grid);
+}
+:root[data-ui="console"] .ui-field:focus:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-field[aria-invalid="true"]:not(.nt-panel *) {
+  border-color: hsl(var(--danger));
+  box-shadow: inset 0 0 0 1px hsl(var(--danger));
+}
+:root[data-ui="console"] select.ui-field:not(.nt-panel *) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  font-weight: 500;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ui-edge) 50%), linear-gradient(135deg, var(--ui-edge) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 11px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Search: the header trigger is a recessed readout; the dialog is a framed unit with a FIND cell and a rimmed selected result */
+:root[data-ui="console"] .ui-readout:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  color: hsl(var(--muted-foreground));
+  box-shadow: inset 0 2px 0 var(--ui-grid);
+}
+:root[data-ui="console"] .ui-readout:hover:not(.nt-panel *),
+:root[data-ui="console"] .ui-readout:focus-visible:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+  color: hsl(var(--foreground));
+  background-color: var(--ui-screen);
+}
+:root[data-ui="console"] .ui-kbd:not(.nt-panel *) {
+  padding: 0 5px;
+  border: 1px solid hsl(var(--border-strong) / 0.5);
+  border-radius: 3px;
+}
+:root[data-ui="console"] .ui-dialog:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  box-shadow: 6px 6px 0 var(--ui-dither);
+}
+:root[data-ui="console"] .ui-find:not(.nt-panel *) {
+  display: flex;
+  align-items: stretch;
+  min-height: 44px;
+  overflow: hidden;
+  border: var(--ui-edge-width) solid var(--ui-rim);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+}
+:root[data-ui="console"] .ui-find-label:not(.nt-panel *) {
+  align-items: center;
+  padding: 0 0.625rem;
+  border-right: 1px solid hsl(var(--border-strong) / 0.5);
+  color: hsl(var(--brand));
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+}
+:root[data-ui="console"] .ui-find-input:not(.nt-panel *) {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-find-input:focus-visible:not(.nt-panel *) {
+  outline: none;
+}
+:root[data-ui="console"] .ui-find:has(.ui-find-input:focus-visible):not(.nt-panel *) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+:root[data-ui="console"] .ui-result:not(.nt-panel *) {
+  border-radius: 3px;
+}
+:root[data-ui="console"] .ui-result[aria-selected="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  box-shadow: inset 3px 0 0 var(--ui-rim);
+}
+
+/* Toggles and removable tags. A chosen toggle is pink and its lamp is lit: "chosen" is the reader's */
+:root[data-ui="console"] .ui-toggle:not(.nt-panel *) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-edge);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+:root[data-ui="console"] .ui-toggle:hover:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-rim);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-toggle[aria-pressed="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  border-color: var(--ui-rim);
+  box-shadow: 0 var(--ui-depth) 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-toggle[aria-pressed="true"] .ui-lamp-box:not(.nt-panel *),
+:root[data-ui="console"] .ui-bank-cell[aria-pressed="true"] .ui-lamp-box:not(.nt-panel *) {
+  background-color: var(--ui-rim);
+  border-color: var(--ui-rim);
+  box-shadow: 0 0 0 3px var(--ui-lamp-glow);
+}
+:root[data-ui="console"] .ui-pill:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-rim);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-pill:hover:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  box-shadow: 0 2px 0 var(--ui-rim);
+}
+
+/* Segmented bank: a single-choice group (syllabus source, updates type). Cells keep aria-pressed; the focus outline is drawn inside so the bank can clip */
+:root[data-ui="console"] .ui-bank:not(.nt-panel *) {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-bank-cell:not(.nt-panel *) {
+  min-height: 44px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-bank-cell + .ui-bank-cell:not(.nt-panel *) {
+  border-left: 1px solid hsl(var(--border-strong) / 0.5);
+}
+:root[data-ui="console"] .ui-bank-cell:hover:not(.nt-panel *) {
+  background-color: hsl(var(--muted));
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-bank-cell:focus-visible:not(.nt-panel *) {
+  outline-offset: -3px;
+}
+:root[data-ui="console"] .ui-bank-cell[aria-pressed="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 -3px 0 var(--ui-rim);
+}
+
+/* Syllabus index cards, Rack: the exam sources and the word "Syllabus" on a left rail; a pink bar on hover; 20-cell coverage meter in blue (it is content coverage, not the reader's progress) */
+:root[data-ui="console"] .ui-rack:not(.nt-panel *) {
+  position: relative;
+  flex-direction: row;
+  padding: 0;
+  border-radius: 2px;
+}
+:root[data-ui="console"] .ui-rack:not(.nt-panel *)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--ui-rim);
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-ui="console"] .ui-rack:is(:hover, :focus-within):not(.nt-panel *)::before {
+  opacity: 1;
+}
+:root[data-ui="console"] .ui-rack:hover:not(.nt-panel *),
+:root[data-ui="console"] .ui-rack:active:not(.nt-panel *) {
+  transform: none;
+}
+:root[data-ui="console"] .ui-rack-rail:not(.nt-panel *) {
+  flex: none;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 40px;
+  padding: 12px 8px;
+  writing-mode: vertical-rl;
+  border-right: 1px solid hsl(var(--border-strong) / 0.5);
+  background-color: hsl(var(--muted) / 0.5);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+:root[data-ui="console"] .ui-rack-col:not(.nt-panel *) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+:root[data-ui="console"] .ui-stats:not(.nt-panel *) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+  border: 1px solid hsl(var(--border-strong) / 0.5);
+  border-radius: 3px;
+}
+:root[data-ui="console"] .ui-stat:not(.nt-panel *) {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border-right: 1px solid hsl(var(--border-strong) / 0.5);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+:root[data-ui="console"] .ui-stat:last-child:not(.nt-panel *) {
+  border-right: 0;
+}
+:root[data-ui="console"] .ui-coming:not(.nt-panel *) {
+  padding-top: 10px;
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-meter-host:not(.nt-panel *) {
+  height: 10px;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-ui="console"] .ui-meter-bar:not(.nt-panel *) {
+  display: none;
+}
+:root[data-ui="console"] .ui-meter:not(.nt-panel *) {
+  grid-template-columns: repeat(20, 1fr);
+  gap: 2px;
+  height: 10px;
+}
+:root[data-ui="console"] .ui-meter i:not(.nt-panel *) {
+  background-color: var(--ui-grid);
+}
+:root[data-ui="console"] .ui-meter i[data-on="true"]:not(.nt-panel *) {
+  background-color: var(--ui-edge);
+}
+
+/* Quiz page, Bays: every question is a bay with a header strip; the rail chips are 44px keys; options and the numeric answer are recessed readouts. Question text, maths and explanations stay in the body face */
+:root[data-ui="console"] .ui-bays:not(.nt-panel *) {
+  display: grid;
+  gap: 22px;
+}
+:root[data-ui="console"] .ui-bay:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+  padding: 0;
+}
+:root[data-ui="console"] .ui-bay > .ui-strip:not(.nt-panel *) {
+  border-radius: 3px 3px 0 0;
+}
+:root[data-ui="console"] .ui-bay-body:not(.nt-panel *) {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px 18px;
+}
+:root[data-ui="console"] .ui-qnum:not(.nt-panel *) {
+  display: none;
+}
+:root[data-ui="console"] .ui-bay[data-state="correct"] .ui-led:not(.nt-panel *) {
+  background-color: hsl(var(--success));
+  border-color: hsl(var(--success));
+}
+:root[data-ui="console"] .ui-bay[data-state="incorrect"] .ui-led:not(.nt-panel *) {
+  background-color: hsl(var(--danger));
+  border-color: hsl(var(--danger));
+}
+:root[data-ui="console"] .ui-expl:not(.nt-panel *) {
+  border-left: 3px solid var(--ui-rim);
+  border-radius: 0;
+  background-color: var(--ui-screen);
+}
+:root[data-ui="console"] .ui-opt:not(.nt-panel *) {
+  border-radius: var(--ui-radius);
+}
+:root[data-ui="console"] .ui-opt:hover:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+}
+:root[data-ui="console"] .ui-opt:has(:checked):not(.nt-panel *) {
+  border-color: var(--ui-edge);
+  background-color: var(--ui-screen);
+  box-shadow: inset 3px 0 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-opt input:not(.nt-panel *) {
+  accent-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-tf:not(.nt-panel *) {
+  border-color: hsl(var(--border-strong) / 0.5);
+  border-radius: 3px;
+}
+:root[data-ui="console"] .ui-numrow:not(.nt-panel *) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 300px;
+  min-height: 44px;
+  overflow: hidden;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  box-shadow: inset 0 2px 0 var(--ui-grid);
+}
+:root[data-ui="console"] .ui-numrow:focus-within:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-numrow:has(.ui-numinput:focus-visible):not(.nt-panel *) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+:root[data-ui="console"] .ui-numinput:not(.nt-panel *) {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.0625rem;
+}
+:root[data-ui="console"] .ui-numinput:focus-visible:not(.nt-panel *) {
+  outline: none;
+}
+:root[data-ui="console"] .ui-numunit:not(.nt-panel *) {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-left: 1px solid hsl(var(--border-strong) / 0.5);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+:root[data-ui="console"] .ui-chipkey:not(.nt-panel *) {
+  min-height: 44px;
+  border-width: var(--ui-edge-width);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 2px 0 hsl(var(--border-strong) / 0.5);
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-chipkey[data-state="answered"]:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  box-shadow: 0 2px 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-chipkey[data-state="partial"]:not(.nt-panel *) {
+  border-color: var(--ui-edge);
+}
+:root[data-ui="console"] .ui-chipkey[data-state="correct"]:not(.nt-panel *) {
+  box-shadow: 0 2px 0 hsl(var(--success-border));
+}
+:root[data-ui="console"] .ui-chipkey[data-state="incorrect"]:not(.nt-panel *) {
+  box-shadow: 0 2px 0 hsl(var(--danger-border));
+}
+:root[data-ui="console"] .ui-score:not(.nt-panel *) {
+  color: hsl(var(--brand));
+  font-weight: 700;
+}
+
+/* Practice hub: a topic is a quiz bay in miniature (strip, body), without the offset shadow because the cards sit in a dense list */
+:root[data-ui="console"] .ui-topic:not(.nt-panel *) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-topic:hover:not(.nt-panel *) {
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-topic > .ui-strip:not(.nt-panel *) {
+  grid-column: 1 / -1;
+  border-radius: 3px 3px 0 0;
+}
+:root[data-ui="console"] .ui-topic-main:not(.nt-panel *),
+:root[data-ui="console"] .ui-topic-side:not(.nt-panel *) {
+  padding: 0.75rem 0.875rem;
+}
+
+/* /about: the description is a terminal window; members are bays; section headings carry an index; the repository and contact links are keys */
+:root[data-ui="console"] .ui-term:not(.nt-panel *) {
+  padding: 14px 16px;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+:root[data-ui="console"] .ui-term > p:not(.nt-panel *) {
+  margin: 6px 0 12px;
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root[data-ui="console"] .ui-term > p:last-child:not(.nt-panel *) {
+  margin-bottom: 0;
+}
+:root[data-ui="console"] .ui-term > .ui-prompt-line:not(.nt-panel *) {
+  margin: 0;
+}
+:root[data-ui="console"] .ui-prompt-line b:not(.nt-panel *) {
+  color: var(--ui-edge);
+  font-weight: 700;
+}
+:root[data-ui="console"] .ui-member:not(.nt-panel *) {
+  padding: 14px;
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-head-index:not(.nt-panel *) {
+  justify-content: flex-start;
+}
+:root[data-ui="console"] .ui-contacts:not(.nt-panel *) {
+  gap: 10px;
+}
+:root[data-ui="console"] .ui-key-a:not(.nt-panel *) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  max-width: 100%;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+:root[data-ui="console"] .ui-contact-logo:not(.nt-panel *) {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Terminal eyebrows: prompt and command before the file name, a block cursor after it. The dollar sign is blue because pink on white is 4.23:1 (under the 4.5:1 text rule); pink is only the cursor, which is a shape */
+:root[data-ui="console"] .ui-dollar:not(.nt-panel *) {
+  color: var(--ui-edge);
+  font-weight: 700;
+}
+:root[data-ui="console"] .ui-cursor:not(.nt-panel *) {
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  background-color: var(--ui-rim);
+  transform: translateY(2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui="console"] .ui-cursor:not(.nt-panel *) {
+    animation: ui-blink 1.2s steps(1) infinite;
+  }
+}
+
+/* Phase 3: reduced motion, forced colours, print */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui="console"] .ui-toggle:not(.nt-panel *) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-ui="console"] .ui-field:not(.nt-panel *),
+  :root[data-ui="console"] .ui-readout:not(.nt-panel *),
+  :root[data-ui="console"] .ui-find:not(.nt-panel *),
+  :root[data-ui="console"] .ui-numrow:not(.nt-panel *),
+  :root[data-ui="console"] .ui-bank:not(.nt-panel *),
+  :root[data-ui="console"] .ui-toggle:not(.nt-panel *),
+  :root[data-ui="console"] .ui-pill:not(.nt-panel *),
+  :root[data-ui="console"] .ui-bay:not(.nt-panel *),
+  :root[data-ui="console"] .ui-term:not(.nt-panel *),
+  :root[data-ui="console"] .ui-member:not(.nt-panel *),
+  :root[data-ui="console"] .ui-rack:not(.nt-panel *),
+  :root[data-ui="console"] .ui-dialog:not(.nt-panel *) {
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  :root[data-ui="console"] select.ui-field:not(.nt-panel *) {
+    appearance: auto;
+    background-image: none;
+  }
+  :root[data-ui="console"] .ui-toggle[aria-pressed="true"] .ui-lamp-box:not(.nt-panel *),
+  :root[data-ui="console"] .ui-bank-cell[aria-pressed="true"] .ui-lamp-box:not(.nt-panel *) {
+    background-color: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+  :root[data-ui="console"] .ui-bank-cell[aria-pressed="true"]:not(.nt-panel *),
+  :root[data-ui="console"] .ui-result[aria-selected="true"]:not(.nt-panel *) {
+    box-shadow: none;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  :root[data-ui="console"] .ui-meter i:not(.nt-panel *) {
+    border: 1px solid ButtonText;
+    background-color: Canvas;
+  }
+  :root[data-ui="console"] .ui-meter i[data-on="true"]:not(.nt-panel *) {
+    background-color: Highlight;
+  }
+  :root[data-ui="console"] .ui-rack:not(.nt-panel *)::before {
+    background-color: Highlight;
+  }
+  :root[data-ui="console"] .ui-cursor:not(.nt-panel *) {
+    display: none;
+  }
+}
+@media print {
+  :root[data-ui="console"] .ui-cursor:not(.nt-panel *) {
+    display: none;
+  }
+  :root[data-ui="console"] .ui-rack:not(.nt-panel *)::before {
+    display: none;
+  }
 }

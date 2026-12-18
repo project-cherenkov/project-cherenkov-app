@@ -242,10 +242,77 @@ every page `<h1>`. Quiz question numbers still use it (see `visual-identity.md`)
 The picker header shows "1 of 3" in console (decorative; the live status line
 already announces the position).
 
+## Phase 3
+
+Search, filters, the syllabus index, the quiz page, the practice hub, `/about`
+and the terminal eyebrows. Owner's decisions: **a mix** of the two proposed
+designs (syllabus cards: Rack; quiz page: Bays; team members: Bays), the search
+dialog restyled now, the hub restyled in the same language but not the same
+look, terminal text in mono.
+
+### Fonts (both styles)
+
+- Inter is gone. IBM Plex Sans is the body face in classic and console
+  (`--font-body`; `--font-console-body` no longer exists). Canvas text layout in
+  the visualizations is measured in the body face, so re-check the engines'
+  label widths when fonts load (not verified here: Google Fonts was mocked).
+- The pixel face is Neutrino-only. The quiz question number and the score were
+  the last two uses outside it: classic uses the heading face, console the mono
+  (`.ui-qnum`, `.ui-score`). In console the number is shown as `Q-01 / 12` on the
+  bay's strip, derived from the position.
+
+### Elements
+
+- **Search.** Trigger = recessed readout (`.ui-readout`, `.ui-kbd`). The dialog
+  primitive carries `.ui-dialog` (edge, hard offset shadow), so the other two
+  dialogs (display settings, viz chooser) get the same frame. The search field is
+  a `FIND` cell plus input (`.ui-find`, label from `search.findLabel`, hidden in
+  classic), the selected result has a pink left bar.
+- **Fields.** `controlClasses` carries `.ui-field` (recessed, edge, pink edge on
+  focus); native selects stay native with a drawn chevron.
+- **Filters.** Archive: dropdowns, `.ui-pill` tag, `.ui-key` Clear. Syllabus
+  source and updates type: one segmented bank (`.ui-bank`, `display: contents`
+  in classic so layout is unchanged; `.ui-bank-cell`). `ToggleChip` gained a
+  hidden lamp (`.ui-lamp-box`) and `.ui-toggle`.
+- **Syllabus cards (Rack).** Left rail with the sources and "Syllabus"
+  (decoration; the real sources text is `.ui-vh`, visually hidden, and the
+  duplicated subject label is `.ui-dup`, dropped). Coverage meter: 20 cells from
+  `lib/coverage-meter.ts` (rounds to 5%, never shows empty or full by rounding);
+  the `role="img"` label is still exact.
+- **Quiz (Bays).** Each question is a bay (`.ui-bay`, strip with number and a
+  repeat of the difficulty; the real chip is `.ui-vh-chip`). Rail chips are 44px
+  keys (`data-state`), options have a pink left bar, the numeric answer is a
+  recessed field with the unit fixed on the right, the summary is a unit.
+- **Practice hub.** Topic cards are a miniature bay (strip with section and
+  question count, no offset shadow because they sit in a dense list).
+- **/about.** Copy rewritten and shortened (EN and ID), with links to the
+  archive, syllabus, materials, practice, planner, docs and updates (next-intl
+  rich text tags). The description is a mono terminal window (`.ui-term`).
+  Members are bays, headings carry an index, the repository and contact links are
+  keys. Personal contacts that are GitHub, LinkedIn, Instagram or a `mailto:`
+  link are drawn as the service's logo (`lib/contact-service.ts`, paths from
+  Simple Icons, CC0); the accessible name is the label (the address, for email).
+  Anything else stays text. Renee's bio was shortened (EN and ID); the other
+  members are untouched.
+- **Terminal eyebrows.** `components/site/eyebrow.tsx` renders every eyebrow:
+  `$ cat about.md▮` in console (command from `lib/eyebrow.ts`: `unzip -l` for
+  `.zip`, else `cat`). Still `aria-hidden`, file name text unchanged; the `$` is
+  blue (pink is 4.23:1 on white), the cursor is pink and blinks only without
+  reduced motion (`@keyframes ui-blink` lives in `globals.css` because the
+  console test forbids non-gated rules in `console.css`).
+
+### Hazards
+
+- `.ui-vh` and `.ui-vh-chip` keep real text in the accessibility tree while
+  console draws a decorative copy; do not turn them into `display: none`.
+- `.ui-field` also reaches every `Input`, `Select` and `Textarea` in console
+  (auth, planner). The Neutrino panel is excluded by the guard.
+- The sticky quiz offsets (`top-[45px]`) are unchanged because the header height
+  is: the search trigger is still 44px with a 1px header border.
+
 ## Still to do
 
-Dialogs (currently classic-styled in both), form fields and selects, the
-planner, the quiz page, the syllabus subject cards, `/about`, account and auth
+The planner, the syllabus subject pages (cards inside a subject), account and auth
 pages, tabs inside engines, docs and material reading templates, the 404/error
 screens, and account-synced storage for the setting. The owner has not yet said
 whether to apply the console language to those pages directly or to see a card

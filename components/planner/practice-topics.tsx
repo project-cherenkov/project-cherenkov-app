@@ -72,15 +72,26 @@ export function PracticeTopics({ groups, initialSubject, labels }: PracticeTopic
             <li key={topic.topicId}>
               <Link
                 href={`/practice/${topic.subject}/${topic.topicId}`}
-                className={`flex min-h-16 items-center justify-between gap-3 ${cardClasses} p-3 hover:bg-muted`}
+                className={`ui-topic ui-card-link flex min-h-16 items-center justify-between gap-3 ${cardClasses} p-3 hover:bg-muted`}
               >
-                <span>
+                {/* Console: a quiz bay in miniature. The strip repeats the
+                    section and the question count as decoration (the real text
+                    is below, visually hidden in console); no offset shadow,
+                    because these sit in a dense list. */}
+                <div aria-hidden="true" className="ui-strip ui-strip-top ui-caps hidden ui-show-flex">
+                  <span className="ui-id inline-flex min-w-0 items-center gap-2">
+                    <i className="ui-led" />
+                    <span className="truncate">{topic.section}</span>
+                  </span>
+                  <span className="shrink-0">{topic.questionCountLabel}</span>
+                </div>
+                <span className="ui-topic-main">
                   <span className="block text-sm font-medium text-foreground">{topic.title}</span>
-                  <span className="block text-xs text-muted-foreground">{topic.section}</span>
+                  <span className="ui-vh block text-xs text-muted-foreground">{topic.section}</span>
                 </span>
-                <span className="flex shrink-0 flex-col items-end gap-1 text-xs text-muted-foreground">
-                  <span>{topic.questionCountLabel}</span>
-                  <span className="font-medium text-brand">{labels.takeQuiz} →</span>
+                <span className="ui-topic-side flex shrink-0 flex-col items-end gap-1 text-xs text-muted-foreground">
+                  <span className="ui-vh">{topic.questionCountLabel}</span>
+                  <span className="ui-action font-medium text-brand">{labels.takeQuiz} →</span>
                 </span>
               </Link>
             </li>

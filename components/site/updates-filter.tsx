@@ -33,15 +33,22 @@ export function UpdatesFilter({
 
   return (
     <div role="group" aria-label={label} className="mt-6 flex flex-wrap items-center gap-2">
-      <span className="label-code">{label}</span>
-      <ToggleChip selected={current === ""} onClick={() => choose("")}>
-        {allLabel}
-      </ToggleChip>
-      {options.map((option) => (
-        <ToggleChip key={option.value} selected={current === option.value} onClick={() => choose(option.value)}>
-          {option.label}
+      <span className="label-code ui-caps">{label}</span>
+      <div className="ui-bank contents">
+        <ToggleChip className="ui-bank-cell" selected={current === ""} onClick={() => choose("")}>
+          {allLabel}
         </ToggleChip>
-      ))}
+        {options.map((option) => (
+          <ToggleChip
+            key={option.value}
+            className="ui-bank-cell"
+            selected={current === option.value}
+            onClick={() => choose(option.value)}
+          >
+            {option.label}
+          </ToggleChip>
+        ))}
+      </div>
     </div>
   );
 }

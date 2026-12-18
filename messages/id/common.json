@@ -76,6 +76,7 @@
     "open": "Cari di situs",
     "title": "Cari",
     "description": "Cari edisi, materi, topik silabus, dan dokumentasi.",
+    "findLabel": "cari",
     "placeholder": "Cari edisi, materi, topik…",
     "results": "Hasil pencarian",
     "loading": "Memuat indeks pencarian…",

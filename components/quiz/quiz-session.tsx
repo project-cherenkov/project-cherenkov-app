@@ -234,9 +234,12 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
             ref={summaryRef}
             tabIndex={-1}
             aria-label={t("scoreLabel", { score: Math.round(score * 100) })}
-            className="mb-6 mt-4 scroll-mt-40 rounded-md border border-border bg-card p-5 focus:outline-none lg:mt-0 lg:scroll-mt-20"
+            className="ui-card ui-unit ui-summary mb-6 mt-4 scroll-mt-40 rounded-md border border-border bg-card p-5 focus:outline-none lg:mt-0 lg:scroll-mt-20"
           >
-            <p className="font-pixel text-5xl leading-none text-foreground">
+            {/* The score is a large readout: the heading face in classic, the
+                console mono in console (.ui-score). The pixel face is
+                Neutrino's alone. */}
+            <p className="ui-score font-heading text-5xl leading-none text-foreground">
               <span aria-hidden>{Math.round(score * 100)}%</span>
               <span className="sr-only">{t("scoreLabel", { score: Math.round(score * 100) })}</span>
             </p>
@@ -270,7 +273,7 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
           </section>
         ) : null}
 
-        <ol>
+        <ol className="ui-bays">
           {visible.map(({ question, index }) => {
             const result = resultById.get(question.id);
             const state = chips[index]!.state;
@@ -281,12 +284,24 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
                 id={questionDomId(index)}
                 tabIndex={-1}
                 aria-labelledby={headingId}
-                className="scroll-mt-40 border-t border-border py-8 first:border-t-0 first:pt-3 focus:outline-none lg:scroll-mt-20"
+                data-state={state}
+                className="ui-bay ui-unit scroll-mt-40 border-t border-border py-8 first:border-t-0 first:pt-3 focus:outline-none lg:scroll-mt-20"
               >
-                <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-x-4">
+                {/* Console (Bays): each question is a bay with a header strip.
+                    Decoration only (the number is derived from the position,
+                    and the difficulty is repeated from the chip below, which
+                    stays the real text). Hidden in classic. */}
+                <div aria-hidden="true" className="ui-strip ui-strip-top ui-caps hidden ui-show-flex">
+                  <span className="ui-id inline-flex items-center gap-2">
+                    <i className="ui-led" />
+                    {`Q-${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`}
+                  </span>
+                  <span>{t("difficultyLabel", { level: t(`difficulty.${question.difficulty}` as never) })}</span>
+                </div>
+                <div className="ui-bay-body grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-x-4">
                   <span
                     aria-hidden
-                    className="font-pixel text-2xl leading-none text-muted-foreground sm:text-3xl"
+                    className="ui-qnum font-heading text-2xl leading-none text-muted-foreground sm:text-3xl"
                   >
                     {index + 1}
                   </span>
@@ -298,7 +313,7 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
                         wording ("Difficulty: Basic") carries the meaning, so
                         it never depends on colour. What the levels mean is in
                         the Study planner docs. */}
-                    <p className="mb-2">
+                    <p className="ui-vh-chip mb-2">
                       <Chip variant="outline" data-difficulty={question.difficulty}>
                         {t("difficultyLabel", {
                           level: t(`difficulty.${question.difficulty}` as never),
@@ -342,7 +357,7 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
                       </p>
                     ) : null}
                     {result?.explanation ? (
-                      <div className="mt-3 rounded-md bg-muted p-3 text-sm">
+                      <div className="ui-expl mt-3 rounded-md bg-muted p-3 text-sm">
                         <p className="label-code mb-1">{t("explanation")}</p>
                         <MarkdownText text={result.explanation} />
                       </div>

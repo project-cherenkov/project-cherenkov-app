@@ -61,7 +61,7 @@ export function SyllabusSourceFilter({
   }, [selected, targetId, locale]);
 
   const buttonClass = (active: boolean) =>
-    `inline-flex min-h-11 items-center rounded-md border px-3 label-caps ${
+    `ui-bank-cell inline-flex min-h-11 items-center rounded-md border px-3 label-caps ${
       active
         ? "border-border-strong bg-muted text-foreground"
         : "border-border text-foreground hover:bg-muted"
@@ -69,18 +69,23 @@ export function SyllabusSourceFilter({
 
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="label-code">{label}</span>
-      {[{ id: ALL, label: allLabel }, ...options].map((option) => (
-        <button
-          key={option.id}
-          type="button"
-          aria-pressed={selected === option.id}
-          onClick={() => setSelected(option.id)}
-          className={buttonClass(selected === option.id)}
-        >
-          {option.label}
-        </button>
-      ))}
+      <span className="label-code ui-caps">{label}</span>
+      {/* `contents` keeps classic's layout exactly; console turns this into one
+          segmented bank (app/console.css, .ui-bank). */}
+      <div className="ui-bank contents">
+        {[{ id: ALL, label: allLabel }, ...options].map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={selected === option.id}
+            onClick={() => setSelected(option.id)}
+            className={buttonClass(selected === option.id)}
+          >
+            <span aria-hidden="true" className="ui-lamp-box hidden ui-show-inline-block" />
+            {option.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

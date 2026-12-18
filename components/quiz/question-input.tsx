@@ -35,7 +35,7 @@ function formatNumber(value: number, locale: string): string {
 }
 
 const optionClass =
-  "flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-transparent px-3 py-2 text-sm hover:bg-muted has-[:checked]:border-border-strong has-[:checked]:bg-muted has-[:disabled]:cursor-default";
+  "ui-opt flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-transparent px-3 py-2 text-sm hover:bg-muted has-[:checked]:border-border-strong has-[:checked]:bg-muted has-[:disabled]:cursor-default";
 
 // The input for ONE question, by type: radios (single choice), checkboxes
 // (multiple select), a True/False radio pair per statement, or a numeric field
@@ -132,7 +132,7 @@ export function QuestionInput({ content, draft, onChange, disabled, revealed, su
               <li key={index}>
                 {/* Each statement is its own radio group, so the True/False
                     pair always announces which statement it answers. */}
-                <fieldset className="rounded-md border border-border p-3">
+                <fieldset className="ui-tf rounded-md border border-border p-3">
                   <legend className="px-1 text-sm font-medium">
                     <span className="sr-only">{t("statementLabel", { n: index + 1 })}: </span>
                     <span aria-hidden>{index + 1}. </span>
@@ -189,7 +189,7 @@ export function QuestionInput({ content, draft, onChange, disabled, revealed, su
         <p id={hintId} className="mb-2 text-sm text-muted-foreground">
           {t("instructionNumeric", { unit: content.unit })}
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="ui-numrow flex flex-wrap items-center gap-2">
           <label htmlFor={inputId} className="sr-only">
             {t("numericLabel", { unit: content.unit })}
           </label>
@@ -199,7 +199,7 @@ export function QuestionInput({ content, draft, onChange, disabled, revealed, su
             inputMode="decimal"
             autoComplete="off"
             spellCheck={false}
-            className="min-h-11 w-40 rounded-md border border-border-strong bg-background px-3 text-sm"
+            className="ui-numinput min-h-11 w-40 rounded-md border border-border-strong bg-background px-3 text-sm"
             value={draft.text}
             onChange={(event) => onChange({ type: "numeric_response", text: event.target.value })}
             disabled={disabled}
@@ -208,7 +208,7 @@ export function QuestionInput({ content, draft, onChange, disabled, revealed, su
           />
           {/* The unit sits beside the input and is also in the hint and the
               label, so it is never only visual. */}
-          <span className="text-sm font-medium" aria-hidden>
+          <span className="ui-numunit text-sm font-medium" aria-hidden>
             <MarkdownText text={content.unit} inline />
           </span>
         </div>

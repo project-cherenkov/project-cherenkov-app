@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/site/eyebrow";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -63,7 +64,7 @@ export default async function ArchivePage({
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>
-      <p className="label-eyebrow" aria-hidden="true">{t("eyebrow")}</p>
+      <Eyebrow text={t("eyebrow")} />
       <h1 className="mt-2 text-3xl font-bold text-foreground">{t("title")}</h1>
       <p className="mt-2 text-foreground/75">{t("description")}</p>
 

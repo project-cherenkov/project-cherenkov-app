@@ -9,14 +9,14 @@ import { cn } from "@/lib/utils";
 // boundaries by WCAG 1.4.11. The softer `border-border` is 1.3:1 and is for
 // decorative card edges only.
 export const toggleChipClasses =
-  "inline-flex min-h-10 items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors";
+  "ui-toggle inline-flex min-h-10 items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors";
 
 export type ToggleChipProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   selected?: boolean;
 };
 
 const ToggleChip = React.forwardRef<HTMLButtonElement, ToggleChipProps>(
-  ({ className, selected = false, type = "button", ...props }, ref) => (
+  ({ className, selected = false, type = "button", children, ...props }, ref) => (
     <button
       ref={ref}
       type={type}
@@ -29,7 +29,12 @@ const ToggleChip = React.forwardRef<HTMLButtonElement, ToggleChipProps>(
         className,
       )}
       {...props}
-    />
+    >
+      {/* Console only: a lamp that is lit while the chip is chosen. Hidden (and
+          absent from the accessibility tree) in classic; aria-pressed says it. */}
+      <span aria-hidden="true" className="ui-lamp-box hidden ui-show-inline-block" />
+      {children}
+    </button>
   ),
 );
 ToggleChip.displayName = "ToggleChip";
