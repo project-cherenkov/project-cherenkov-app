@@ -1,6 +1,6 @@
 {
   "professionalContact": {
-    "email": "[PLACEHOLDER: contact email]",
+    "email": "projectcherenkov@gmail.com",
     "label": "General inquiries & project contact",
     "labelId": "Pertanyaan umum & kontak proyek"
   },
@@ -79,9 +79,6 @@
       "name": "Rifki",
       "role": "Main Physics Content Editor",
       "roleId": "Editor Konten Fisika Utama",
-      "bioEn": "",
-      "bioId": "",
-      "personalContact": "",
       "personalContacts": [
         {
           "label": "Instagram",
@@ -91,13 +88,19 @@
       ]
     },
     {
-      "name": "PLACEHOLDER",
-      "role": "The Holder of Place",
-      "roleId": "Pemegang Tempat",
-      "bioEn": "I am the holder of place, the place of the holder",
-      "bioId": "Aku adalah pemegang tempat, tempat dari pemegang",
+      "name": "Project Cherenkov Totalitarian Regulatory Overseer Network",
+      "role": "Supreme Administrator",
+      "roleId": "Administrator Tertinggi",
+      "bioEn": "Supreme Administrator Account. The linked email and Instagram accounts are the main accounts for Project Cherenkov.\nCognitio Humanitas Exploratio",
+      "bioId": "Akun Administrator Tertinggi. Email dan akun Instagram yang tertaut adalah email dan akun Instagram utama Project Cherenkov. Cognitio Humanitas Exploratio",
       "personalContact": "projectcherenkov@gmail.com",
-      "personalContacts": []
+      "personalContacts": [
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/projectcherenkov/",
+          "value": "Instagram"
+        }
+      ]
     }
   ]
 }
