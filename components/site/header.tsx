@@ -174,7 +174,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur overflow-visible print:hidden">
-      <div className="mx-auto flex h-11 max-w-5xl items-center justify-between gap-2 px-3 py-3.5 sm:gap-3 sm:px-6 overflow-visible">
+      <div className="mx-auto flex h-[var(--header-bar-h)] max-w-5xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 overflow-visible">
         <Link href="/" className="flex items-center gap-2 z-10 shrink-0">
           <BrandMark className="h-6 w-6 text-cherenkov-blue-700 dark:text-cherenkov-blue-pastel" />
           {/* Below 360px the bar cannot hold the wordmark beside the controls and
@@ -184,11 +184,12 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2 overflow-visible">
+        <div className="flex h-full items-center gap-1 sm:gap-2 overflow-visible">
           {/* Desktop Navigation: Active at 960px and above with fixed dimensions */}
           <nav
             aria-label={t("mainNavigation")}
-            className="hidden min-[960px]:flex items-center gap-2 label-caps overflow-visible z-20 shrink-0"
+            /* self-start + a derived negative margin pins the ribbon row to the tip position, whatever the bar height. */
+            className="hidden min-[960px]:flex mt-[var(--ribbon-row-top)] items-center gap-2 self-start label-caps overflow-visible z-20 shrink-0"
           >
             {navItems.map((item) => {
               if ("placeholder" in item && item.placeholder) {
@@ -245,7 +246,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
           </nav>
 
           {/* Controls Right */}
-          <div className="flex items-center gap-0.5 sm:gap-1.5 font-mono text-xs z-10 overflow-visible shrink-0">
+          <div className="flex h-full items-center gap-0.5 sm:gap-1.5 font-mono text-xs z-10 overflow-visible shrink-0">
             <SearchPalette />
             <Link
               href="/docs"
@@ -311,7 +312,7 @@ export function SiteHeader({ latestUpdateDate }: { latestUpdateDate?: string }) 
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
-              className="nav-ribbon group relative z-30 inline-flex h-[4.5rem] w-16 flex-col items-center justify-start gap-0.5 pt-5 transition-transform duration-200 ease-out focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 min-[960px]:hidden [@media(hover:hover)]:hover:translate-y-1"
+              className="nav-ribbon group relative z-30 mt-[var(--menu-ribbon-top)] inline-flex h-[4.5rem] w-16 self-start flex-col items-center justify-start gap-0.5 pt-5 transition-transform duration-200 ease-out focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 min-[960px]:hidden [@media(hover:hover)]:hover:translate-y-1"
             >
               <NavRibbonArt className="pointer-events-none drop-shadow-md" />
               <span className="relative z-10">

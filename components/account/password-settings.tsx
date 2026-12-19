@@ -7,17 +7,22 @@ import { classifyAuthError } from "@/lib/auth-error-messages";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/auth/password-input";
 import { cardClasses } from "@/components/ui/card";
+import { FrameStrip } from "@/components/ui/frame-strip";
 
 export function PasswordSettings({
   email,
   hasPassword,
   resetEnabled,
+  index,
 }: {
   email: string;
   hasPassword: boolean;
   resetEnabled: boolean;
+  /** The section number console shows in the strip ("02"). */
+  index?: string;
 }) {
   const t = useTranslations("account.password");
+  const tStrips = useTranslations("account.strips");
   const tErrors = useTranslations("auth.errors");
   const locale = useLocale();
   const [currentPassword, setCurrentPassword] = useState("");
@@ -82,7 +87,9 @@ export function PasswordSettings({
   }
 
   return (
-    <section className={`mt-8 ${cardClasses} p-5 sm:p-6`}>
+    <section className={`ui-frame ui-unit mt-8 ${cardClasses}`}>
+      <FrameStrip index={index} label={tStrips("security")} lamp="off" />
+      <div className="ui-frame-body p-5 sm:p-6">
       <h2 className="text-lg font-semibold text-foreground">
         {hasPassword ? t("changeTitle") : t("setTitle")}
       </h2>
@@ -140,6 +147,7 @@ export function PasswordSettings({
           </Button>
         </>
       )}
+      </div>
     </section>
   );
 }

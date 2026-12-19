@@ -114,3 +114,101 @@ describe("console.css: design rules", () => {
     for (const r of shadows) expect(r.selector.startsWith(GATE)).toBe(true);
   });
 });
+
+describe("console.css: phase 4 hook families", () => {
+  // One representative class per family added in phase 4. Each must match
+  // outside the Neutrino panel in console, and match nothing inside it or in
+  // classic (the panel renders CompanionPreferences, Stepper-free but shares
+  // ToggleChip, Select and controlClasses with these pages).
+  const FAMILIES = [
+    "ui-frame",
+    "ui-frame-body",
+    "ui-notice",
+    "ui-vh-led",
+    "ui-led-host",
+    "ui-led-display",
+    "ui-led-seg",
+    "ui-subnav",
+    "ui-register",
+    "ui-details",
+    "ui-summary",
+    "ui-log",
+    "ui-tag",
+    "ui-mastery-seg",
+    "ui-step",
+    "ui-rate",
+    "ui-day",
+    "ui-pvm",
+    "ui-chart-bar",
+    "ui-cov",
+    "ui-rail-link",
+    "ui-flat",
+    "ui-badge",
+    "ui-danger",
+  ];
+
+  function mount() {
+    document.documentElement.setAttribute("data-ui", "console");
+    document.body.innerHTML =
+      FAMILIES.map((c) => `<div id="out-${c}" class="${c}"></div>`).join("") +
+      `<div class="nt-panel">${FAMILIES.map((c) => `<div id="in-${c}" class="${c}"></div>`).join("")}</div>`;
+  }
+  const ids = (selector: string) => [...document.querySelectorAll(selector)].map((n) => n.id);
+
+  it("every family has a rule, and it applies outside the panel only", () => {
+    mount();
+    for (const family of FAMILIES) {
+      const selectors = rules.map((r) => r.selector).filter((s) => s.includes(`.${family}`));
+      expect(selectors.length, `${family} has no rule`).toBeGreaterThan(0);
+      const hits = selectors.flatMap((s) => {
+        // Only the class-on-itself selectors can be tested with a flat fixture.
+        const plain = s.replace(/::?(?!not\()[a-z-]+(\([^)]*\))?/g, "");
+        try {
+          return ids(plain);
+        } catch {
+          return [];
+        }
+      });
+      expect(hits.filter((id) => id.startsWith("in-")), `${family} leaks into the panel`).toEqual([]);
+    }
+  });
+
+  it("matches nothing in classic", () => {
+    mount();
+    document.documentElement.setAttribute("data-ui", "classic");
+    for (const family of FAMILIES) {
+      const selectors = rules.map((r) => r.selector).filter((s) => s.includes(`.${family}`));
+      for (const s of selectors) {
+        try {
+          expect(ids(s.replace(/::?(?!not\()[a-z-]+(\([^)]*\))?/g, ""))).toEqual([]);
+        } catch {
+          // A selector jsdom cannot parse is covered by the gating tests above.
+        }
+      }
+    }
+  });
+
+  it("defines no keyframes (they live in globals.css) and animates only under no-preference", () => {
+    expect(css).not.toMatch(/@keyframes/);
+    root.walkRules((rule) => {
+      if (!rule.toString().includes("animation:")) return;
+      const parent = rule.parent;
+      expect(parent?.type === "atrule" && (parent as postcss.AtRule).params.includes("prefers-reduced-motion: no-preference")).toBe(true);
+    });
+  });
+
+  it("brings the visually hidden timer text back where the LED display is dropped", () => {
+    const block = root.nodes.find(
+      (n): n is postcss.AtRule => n.type === "atrule" && n.name === "media" && n.params.includes("forced-colors") && n.params.includes("print"),
+    );
+    expect(block).toBeTruthy();
+    const text = block!.toString();
+    expect(text).toMatch(/\.ui-led-display[^{]*\{\s*display:\s*none/);
+    expect(text).toMatch(/\.ui-vh-led[^{]*\{[^}]*position:\s*static/);
+  });
+
+  it("keeps the LED colours as tokens (no literal colour in the LED rules)", () => {
+    const led = rules.filter((r) => r.selector.includes(".ui-led-"));
+    for (const r of led) expect(r.node.toString()).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+  });
+});

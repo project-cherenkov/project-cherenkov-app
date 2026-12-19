@@ -28,6 +28,7 @@ import {
   type TimerPreset,
   type TimerState,
 } from "@/lib/study-timer";
+import { LedDisplay } from "./led-display";
 import { ALERTS_STORAGE_KEY, alertBlockComplete, readStoredTimer as readStored } from "./timer-alerts";
 import { TopicPicker, type PickerPlanItem, type PickerSubject, type PickerValue } from "./topic-picker";
 
@@ -242,6 +243,10 @@ export function StudyTimer({
   const complete = isActive && timer.phaseComplete;
   const paused = isActive && timer.runStartedAt === null && !timer.phaseComplete;
   const focusMinutes = isActive ? Math.floor(focusTotalMs(timer, now) / 60_000) : 0;
+  const ledState = complete ? "complete" : paused ? "paused" : "running";
+  const stateWord = !isActive
+    ? t("stateReady")
+    : t(ledState === "complete" ? "stateComplete" : ledState === "paused" ? "statePaused" : "stateRunning");
 
   return (
     <div
@@ -252,19 +257,38 @@ export function StudyTimer({
           : "space-y-6"
       }
     >
+      {/* Console: one framed unit with a nameplate strip. Classic: the frame
+          and its body are plain wrappers and the strip is hidden, so nothing
+          moves. In full-screen view both wrappers are `display: contents`. */}
+      <div className={fullscreen ? "contents" : "ui-frame ui-frame-narrow ui-unit"}>
+      {!fullscreen ? (
+        <div className="ui-strip ui-strip-top ui-strip-frame ui-caps hidden ui-show-flex">
+          <span className="ui-id">{t("title")}</span>
+          <span className="ui-lamp" data-on={isActive && ledState === "running"}>
+            <span aria-hidden="true" className="ui-lamp-box" />
+            {stateWord}
+          </span>
+        </div>
+      ) : null}
+      <div className={fullscreen ? "contents" : "ui-frame-body space-y-6"}>
       {isActive ? (
         <section aria-label={t("title")} className="space-y-4 text-center">
-          <p className="label-code">{t(timer.phase === "focus" ? "phaseFocus" : "phaseBreak")}</p>
+          {/* In console the LED shows the phase word; this one stays for
+              assistive technology (.ui-vh hides it visually, console only). */}
+          <p className="label-code ui-vh-led">{t(timer.phase === "focus" ? "phaseFocus" : "phaseBreak")}</p>
           {/* aria-live off: a clock that talks every second is unusable with a
               screen reader. Phase changes are announced in the status below. */}
           {/* The ring is decoration (aria-hidden): the digits stay the
               accessible value. The size and the digits use clamp() so a
               landscape phone in full-screen view does not overflow. */}
           <div
-            className="relative mx-auto aspect-square"
-            style={{ width: fullscreen ? "min(80vmin, 34rem)" : "min(80vw, 18rem)" }}
+            className={[
+              "ui-led-host relative mx-auto aspect-square",
+              fullscreen ? "w-[min(80vmin,34rem)]" : "w-[min(80vw,18rem)]",
+            ].join(" ")}
+            data-fullscreen={fullscreen}
           >
-            <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full -rotate-90">
+            <svg viewBox="0 0 100 100" aria-hidden="true" className="ui-dup absolute inset-0 h-full w-full -rotate-90">
               <circle cx="50" cy="50" r="46" fill="none" strokeWidth="4" className="stroke-border" />
               <circle
                 cx="50"
@@ -281,11 +305,21 @@ export function StudyTimer({
             <p
               role="timer"
               aria-live="off"
-              className="absolute inset-0 flex items-center justify-center font-mono font-bold tabular-nums text-foreground"
+              className="ui-vh-led absolute inset-0 flex items-center justify-center font-mono font-bold tabular-nums text-foreground"
               style={{ fontSize: fullscreen ? "clamp(3rem, 20vmin, 9rem)" : "clamp(2.5rem, 14vw, 4.5rem)" }}
             >
               {formatClock(planned - elapsed)}
             </p>
+            {/* Console only (aria-hidden decoration): the same time, the same
+                fraction as the ring above, drawn as an LED unit. */}
+            <LedDisplay
+              text={formatClock(planned - elapsed)}
+              phase={timer.phase}
+              state={ledState}
+              fraction={planned > 0 ? Math.min(elapsed / planned, 1) : 0}
+              phaseLabel={t(timer.phase === "focus" ? "phaseFocus" : "phaseBreak")}
+              stateLabel={stateWord}
+            />
           </div>
           <p className="text-sm text-muted-foreground">{t("elapsedFocus", { minutes: focusMinutes })}</p>
 
@@ -326,7 +360,7 @@ export function StudyTimer({
               onKeyDown={(event) => {
                 if (event.key === "Escape") setConfirmingDiscard(false);
               }}
-              className="mx-auto max-w-md space-y-3 text-left"
+              className="ui-notice mx-auto max-w-md space-y-3 text-left"
             >
               <p>{t("discardConfirm")}</p>
               <div className="flex flex-wrap gap-2">
@@ -423,6 +457,8 @@ export function StudyTimer({
             {message.text}
           </p>
         ) : null}
+      </div>
+      </div>
       </div>
 
       <div className="flex flex-col items-center gap-1">

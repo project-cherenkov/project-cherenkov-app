@@ -307,8 +307,98 @@ look, terminal text in mono.
   console draws a decorative copy; do not turn them into `display: none`.
 - `.ui-field` also reaches every `Input`, `Select` and `Textarea` in console
   (auth, planner). The Neutrino panel is excluded by the guard.
-- The sticky quiz offsets (`top-[45px]`) are unchanged because the header height
-  is: the search trigger is still 44px with a 1px header border.
+- The sticky quiz offsets read `--header-h` since phase 4 (the bar is 56px + 1px
+  border; see Phase 4).
+
+## Phase 4 (2026-12): navbar height, timer, planner, progress, account
+
+Same rules as before: every selector in `app/console.css` starts with the console
+gate and ends in `:not(.nt-panel *)`, no new colours, no `!important`, no blur,
+no keyframes in `console.css`. New hook families each have a case in
+`__tests__/console-css.test.ts` (matches outside the panel only, nothing in
+classic).
+
+### Navbar (both styles)
+
+The bar is 56px (`h-14`, no vertical padding) plus its 1px border, so the search
+button and the other 44px controls have 6px of air above and below instead of
+touching the edges. Three things follow from the new height:
+
+- `--header-h` (57px) and the ribbon pins are defined once in `globals.css`.
+  Everything that sticks under the header reads `--header-h` (quiz session,
+  material nav, docs nav, editorial contents, `scroll-padding-top`).
+- The ribbons are pinned by their **tip**, not by the bar. `--ribbon-tip` is the
+  resting tip (74px) and the row's top is derived from it (`ribbon 7rem tall,
+  -mt-2`); `--menu-ribbon-tip` does the same for the mobile Menu ribbon (58px).
+  Measured before and after in Chromium: rest 74, hover 82, active 86 and the
+  Menu ribbon 58, all within 1px, for both styles at 960, 1280 and 1440.
+- The library and planner sub-navs went from `pt-11` to `pt-8` (57 + 32 = 89,
+  3px clear of the lowered 86px tip, as 45 + 44 was before).
+
+### Timer: seven-segment LED display (console only)
+
+`components/study/led-display.tsx` draws the countdown as seven-segment digits
+inside a round bezel, with the old ring restyled as 60 discrete boxes on the same
+elapsed / planned fraction. It is `hidden ui-show-block` and `aria-hidden`; the
+real `role="timer"` text and the phase word stay in the accessibility tree via
+`.ui-vh-led`. In forced colours and print the LED goes and `.ui-vh-led` is shown
+again, so the time is never lost.
+
+Exception to "no pixel face outside Neutrino" (owner decision): the digits are
+drawn polygons, not a font, and they are the one seven-segment element outside
+Neutrino. LED colours are tokens in `globals.css` (`--led-*`), holding the
+**dark-theme** values in both themes because the tube is dark either way
+(green 9.2:1, amber 10.6:1, pink 8.6:1 on the tube; the light-theme tokens would
+fail). Focus is green and the break is amber (option B, owner). Unlit segments
+use `--led-off`, not `--ui-grid`, which is nearly invisible on the tube in the
+light theme.
+
+The timer and the log-by-hand form are `ui-frame ui-unit` units with a
+`FrameStrip` (hidden in classic). `ui-frame`, `ui-frame-body`, `ui-strip` are the
+shared pieces; per section only the strip label, the frame and one signature
+element differ.
+
+### Planner and progress
+
+- Sub-nav: a `.ui-bank` whose current item is `aria-current="page"`; cells tighten
+  below 480px so four tabs fit at 320px.
+- Plan: register line for stage, subject, days and hours; "Next up" is one unit
+  with one primary Start; the queue is a `.ui-log` with text kind tags; `<details>`
+  keep their element and get a summary bar; the topic bar has four fill patterns
+  (solid, hatch, crosshatch, dots) next to the counted legend; onboarding steps are
+  two squared numbered cells (`.ui-step`, decoration over the text label).
+- Progress: week as seven bays with a lamp and a minutes column (inactive days are
+  dashed, never red); planned and logged as two neutral bars on one scale; the
+  chart has a grid at 30 and 60, mono axis and a pink cap on today (it scrolls in
+  its own box under 560px so the axis text stays 12px); 30-cell topic meters;
+  subject row as a bank; coverage cards with four distinct left-edge patterns plus
+  symbol and word; sessions as a log with 44px delete targets. The rules the code
+  already states are kept: no streaks, "not enough data" is its own state, status is
+  never colour alone, the chart has its table twin.
+
+### Account
+
+- Layout: `app` width, two columns from 820px (a sticky rail, 12.5rem) and a
+  horizontal strip below. `AccountRail` tracks the current section with an
+  `IntersectionObserver` (`aria-current="location"`); without it there is no
+  current item and every link still works. Account page only; the quiz rail is
+  untouched. The rail skips Security when email is not configured, because
+  `PasswordSettings` renders nothing then.
+- Sections are `ui-frame` units with a numbered strip: ID plate (decorative initial,
+  never a photo), Access, Theme and Interface, the calendar's two strips, Neutrino,
+  Chat data and a danger unit (danger tokens, hatched shadow, the word
+  "Irreversible"). Headings and strips use console mono.
+- Not done: the Neutrino settings internals (switches, segmented controls) are
+  unchanged; only the frame and strip are new. `companion-preferences.tsx` renders
+  inside `.nt-panel`, so any hook added there must stay inert (guard test case).
+
+### Hazards
+
+- `controlClasses`, `ToggleChip` and `Select` are shared with the Neutrino panel;
+  keep `:not(.nt-panel *)` on every rule and make any new hook inert in the panel.
+- `.ui-bay` already exists for the quiz page; the progress week uses `.ui-day`.
+- The LED tokens are hex in `globals.css` so the "no new colour" test passes; do
+  not copy them into `console.css`.
 
 ## Still to do
 

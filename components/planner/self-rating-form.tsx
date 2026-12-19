@@ -152,7 +152,7 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
                         className="peer sr-only"
                       />
                       <span
-                        className="relative flex h-11 w-11 items-center justify-center rounded-md border border-border-strong text-sm font-medium text-foreground transition-colors hover:bg-muted peer-checked:border-2 peer-checked:border-cherenkov-ink peer-checked:bg-cherenkov-blue peer-checked:text-cherenkov-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-checked:[&>svg]:block"
+                        className="ui-rate relative flex h-11 w-11 items-center justify-center rounded-md border border-border-strong text-sm font-medium text-foreground transition-colors hover:bg-muted peer-checked:border-2 peer-checked:border-cherenkov-ink peer-checked:bg-cherenkov-blue peer-checked:text-cherenkov-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-checked:[&>svg]:block"
                       >
                         {value}
                         <Check aria-hidden className="absolute -right-1 -top-1 hidden h-3.5 w-3.5 rounded-full bg-cherenkov-ink p-0.5 text-cherenkov-white" />

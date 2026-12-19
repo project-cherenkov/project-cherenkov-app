@@ -98,7 +98,7 @@ export function CalendarExport({ variant }: { variant: "plan" | "settings" }) {
 
   const button = "min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50";
   return (
-    <div className={`space-y-5 ${cardClasses} p-4 text-sm`} data-variant={variant}>
+    <div className={`ui-flat space-y-5 ${cardClasses} p-4 text-sm`} data-variant={variant}>
       <fieldset className="space-y-2">
         <legend className="font-medium">{t("langLegend")}</legend>
         <p className="text-xs text-muted-foreground">{t("langHelp")}</p>
@@ -112,14 +112,17 @@ export function CalendarExport({ variant }: { variant: "plan" | "settings" }) {
         </div>
       </fieldset>
 
-      <section aria-labelledby={`${id}-a`} className="space-y-2">
-        <h3 id={`${id}-a`} className="font-medium">{t("fileTitle")}</h3>
+      <section aria-labelledby={`${id}-a`} className="ui-frame ui-unit">
+        <h3 id={`${id}-a`} className="ui-strip ui-strip-top ui-strip-frame ui-caps font-medium">{t("fileTitle")}</h3>
+        <div className="ui-frame-body space-y-2 pt-2">
         <p className="text-xs text-muted-foreground">{t("fileHelp")}</p>
         <a href={`/api/calendar/download?lang=${lang}`} download="cherenkov-plan.ics" className={`${button} inline-flex items-center`}>{t("fileButton")}</a>
+        </div>
       </section>
 
-      <section aria-labelledby={`${id}-b`} className="space-y-2">
-        <h3 id={`${id}-b`} className="font-medium">{t("feedTitle")}</h3>
+      <section aria-labelledby={`${id}-b`} className="ui-frame ui-unit">
+        <h3 id={`${id}-b`} className="ui-strip ui-strip-top ui-strip-frame ui-caps font-medium">{t("feedTitle")}</h3>
+        <div className="ui-frame-body space-y-2 pt-2">
         <p className="text-xs text-muted-foreground">{t("feedHelp")}</p>
         <ul className="list-disc space-y-1 pl-5 text-xs text-muted-foreground">
           <li>{t("feedDelay")}</li>
@@ -163,6 +166,7 @@ export function CalendarExport({ variant }: { variant: "plan" | "settings" }) {
         </div>
         {feed.status === "active" ? <p className="text-xs text-muted-foreground">{t("regenerateHelp")}</p> : null}
         {error ? <Notice tone="danger" role="alert">{t("error")}</Notice> : null}
+        </div>
       </section>
     </div>
   );

@@ -61,6 +61,32 @@
     --warning: 26 83% 31%; /* #92400E */
     --warning-bg: 48 100% 96%;
     --warning-border: 46 97% 65%;
+
+    /* Site header geometry. The bar is 56px plus its 1px border. Everything
+       that sticks below the header reads --header-h; nothing hard-codes it.
+       The ribbons hang below the bar and their tips must not move when the
+       bar's height changes, so the ribbon rows are pinned by tip position:
+       --ribbon-tip is the resting tip (the y of the artwork's bottom edge),
+       and the row's top is derived from it (ribbon 7rem tall, -mt-2). */
+    --header-bar-h: 3.5rem;
+    --header-h: calc(var(--header-bar-h) + 1px);
+    --ribbon-tip: 74px;
+    --ribbon-row-top: calc(var(--ribbon-tip) - 7rem + 0.5rem);
+    --menu-ribbon-tip: 58px;
+    --menu-ribbon-top: calc(var(--menu-ribbon-tip) - 4.5rem);
+
+    /* Timer LED display (console style, components/study/led-display.tsx).
+       The tube is the same dark field in the light and the dark theme, so the
+       lit colours are the DARK-theme token values in both themes: the light
+       --success (#047857) would reach only 3.2:1 on the tube, the light pink
+       4.2:1. On the tube field: green 9.2:1, pink 8.6:1, amber 10.6:1. */
+    --led-tube: #071a29; /* the dark error-screen field */
+    --led-green: #34d399; /* = dark --success */
+    --led-pink: #ef9faf; /* cherenkov-pink-300 */
+    --led-amber: #fbbf24; /* = dark --warning */
+    --led-off: rgb(91 206 250 / 0.16); /* unlit segment and box: cherenkov blue, faint */
+    --led-focus: var(--led-green); /* focus: go */
+    --led-break: var(--led-amber); /* break: option B, chosen by the owner */
   }
 
   .dark {
@@ -115,7 +141,8 @@
      skip link, a #fragment or a focused element (WCAG 2.4.11 Focus Not
      Obscured). */
   html {
-    scroll-padding-top: 5rem;
+    /* Clears the bar and the lowered ribbon tip (86px): --header-h + 2rem. */
+    scroll-padding-top: calc(var(--header-h) + 2rem);
   }
 
   ::selection {

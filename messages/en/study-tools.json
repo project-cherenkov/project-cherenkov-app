@@ -36,7 +36,9 @@
       "active": "(studied)",
       "inactive": "(no study)",
       "activeRule": "A day counts when you logged at least 10 minutes or took a quiz. Opening the site does not count, and missing a day costs nothing.",
-      "plannedVsMeasured": "Planned this week: {planned} min. Logged with the timer: {measured} min. Plans and timers measure different things, so treat the gap as information, not a grade."
+      "plannedVsMeasured": "Planned this week: {planned} min. Logged with the timer: {measured} min. Plans and timers measure different things, so treat the gap as information, not a grade.",
+    "plannedLabel": "Planned",
+    "loggedLabel": "Logged"
     },
     "chart": {
       "heading": "Minutes per day, last {days} days",
@@ -161,6 +163,7 @@
       "overlap": "This overlaps another session you already logged."
     },
     "manual": {
+      "stripTitle": "Log by hand",
       "heading": "Log time studied away from the timer",
       "hint": "For a lecture or a problem set on paper. It follows the same rules as the timer.",
       "startedAt": "Started at",
@@ -175,6 +178,10 @@
     "alertsBlocked": "Your browser has blocked notifications, so only the sound will play.",
     "notificationFocus": "Focus block complete",
     "notificationBreak": "Break over",
-    "ringLabel": "Progress through this block"
+    "ringLabel": "Progress through this block",
+    "stateReady": "Ready",
+    "stateRunning": "Running",
+    "statePaused": "Paused",
+    "stateComplete": "Complete"
   }
 }

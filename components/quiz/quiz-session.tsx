@@ -185,8 +185,8 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
 
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-10">
-      {/* Small screens: a strip pinned under the site header (45px tall). */}
-      <div className="sticky top-[45px] z-30 -mx-4 border-b border-border bg-background/95 px-4 pb-1 pt-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+      {/* Small screens: a strip pinned under the site header (--header-h). */}
+      <div className="sticky top-[var(--header-h)] z-30 -mx-4 border-b border-border bg-background/95 px-4 pb-1 pt-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
         <p className="label-mono mb-1.5">
           {t("answeredCount", { answered: answeredCount, total })}
         </p>
@@ -199,7 +199,7 @@ export function QuizSession({ topicId, questions, userId = null }: QuizSessionPr
           the source so keyboard users meet it before the questions, and sits
           on the right so the questions line up with the page title. */}
       <div className="hidden lg:col-start-2 lg:row-start-1 lg:block">
-        <div className="sticky top-[calc(45px+1.5rem)]">
+        <div className="sticky top-[calc(var(--header-h)+1.5rem)]">
           <p className="label-mono mb-2">
             {t("answeredCount", { answered: answeredCount, total })}
           </p>

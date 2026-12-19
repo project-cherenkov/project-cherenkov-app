@@ -100,6 +100,18 @@
       "error": "Something went wrong. Please try again.",
       "addToCalendar": "Add to calendar"
     },
+    "strips": {
+      "profile": "ID plate",
+      "security": "Access",
+      "theme": "Theme",
+      "interface": "Interface",
+      "file": "One-time file",
+      "feed": "Subscription link",
+      "neutrino": "Neutrino",
+      "data": "Chat data",
+      "danger": "Danger zone",
+      "irreversible": "Irreversible"
+    },
     "sections": {
       "navLabel": "On this page",
       "profile": "Profile",

@@ -86,7 +86,7 @@ export function EditorialContents({
   }
 
   return (
-    <nav aria-label={t("contentsLabel")} className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto text-sm xl:block">
+    <nav aria-label={t("contentsLabel")} className="sticky top-[calc(var(--header-h)+3rem)] hidden max-h-[calc(100dvh-var(--header-h)-4rem)] overflow-y-auto text-sm xl:block">
       <p className="font-heading font-semibold text-foreground">{t("contentsLabel")}</p>
       <ul className="mt-2 space-y-1 border-l border-border pl-3">
         {entries.map((entry) => (

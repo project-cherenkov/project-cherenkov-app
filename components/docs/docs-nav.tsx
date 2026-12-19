@@ -56,7 +56,7 @@ export function DocsNav({ sections }: { sections: DocsNavSection[] }) {
     <>
       <nav
         aria-label={t("navLabel")}
-        className="hidden lg:sticky lg:top-24 lg:block lg:self-start lg:rounded-lg lg:border lg:border-border lg:bg-card/50 lg:p-4"
+        className="hidden lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:block lg:self-start lg:rounded-lg lg:border lg:border-border lg:bg-card/50 lg:p-4"
       >
         <NavList sections={sections} />
       </nav>

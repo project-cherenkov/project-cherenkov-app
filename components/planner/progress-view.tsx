@@ -22,6 +22,8 @@ export async function WeekStrip({
   locale: string;
 }) {
   const t = await getTranslations("progress");
+  const dayMax = Math.max(1, ...week.days.map((day) => day.minutes));
+  const barMax = Math.max(1, plannedMinutes, week.totalMinutes);
   return (
     <section aria-labelledby="week-heading" className="space-y-4">
       <h2 id="week-heading" className="text-xl font-semibold text-foreground">
@@ -30,17 +32,24 @@ export async function WeekStrip({
       <p className="text-foreground/80">
         {t("week.activeDays", { count: week.activeDays })}
       </p>
-      <ol className="grid grid-cols-7 gap-1.5">
+      <ol className="ui-week grid grid-cols-7 gap-1.5">
         {week.days.map((day) => (
           <li
             key={day.date}
+            data-active={day.active}
             className={[
-              "rounded-md border p-2 text-center text-xs",
+              "ui-day rounded-md border p-2 text-center text-xs",
               day.active
                 ? "border-success bg-success-bg"
                 : "border-dashed border-border",
             ].join(" ")}
           >
+            {/* Console only, decoration: a lamp, and the day's minutes as a column
+                on the same scale for the whole week. The text below carries it. */}
+            <span aria-hidden="true" className="ui-day-col hidden ui-show-block">
+              <i style={{ height: `${Math.round((day.minutes / dayMax) * 100)}%` }} />
+            </span>
+            <span aria-hidden="true" className="ui-day-lamp hidden ui-show-block" />
             <span className="block font-medium text-foreground">
               {fmtDay(locale, day.date, { weekday: "short" })}
             </span>
@@ -58,6 +67,17 @@ export async function WeekStrip({
       <p className="text-sm text-foreground/80">
         {t("week.plannedVsMeasured", { planned: plannedMinutes, measured: week.totalMinutes })}
       </p>
+      {/* Console only, decoration: the two numbers as two bars on one scale.
+          Both are neutral; the gap is information, not a grade (the sentence
+          above says so). */}
+      <div aria-hidden="true" className="ui-pvm hidden ui-show-grid">
+        <span className="ui-id">{t("week.plannedLabel")}</span>
+        <span className="ui-pvm-bar" data-kind="planned"><i style={{ width: `${Math.round((plannedMinutes / barMax) * 100)}%` }} /></span>
+        <span className="ui-pvm-num">{t("minutesShort", { minutes: plannedMinutes })}</span>
+        <span className="ui-id">{t("week.loggedLabel")}</span>
+        <span className="ui-pvm-bar" data-kind="logged"><i style={{ width: `${Math.round((week.totalMinutes / barMax) * 100)}%` }} /></span>
+        <span className="ui-pvm-num">{t("minutesShort", { minutes: week.totalMinutes })}</span>
+      </div>
     </section>
   );
 }
@@ -78,21 +98,37 @@ export async function MinutesChart({ days, locale }: { days: DayMinutes[]; local
       <h2 id="chart-heading" className="text-xl font-semibold text-foreground">
         {t("chart.heading", { days: days.length })}
       </h2>
+      <div className="ui-chart-scroll">
       <svg
         viewBox={`0 0 ${W} ${H + 20}`}
         role="img"
         aria-label={t("chart.alt", { days: days.length, total })}
-        className="w-full max-w-2xl text-cherenkov-blue-800 dark:text-cherenkov-blue-pastel"
+        className="ui-chart w-full max-w-2xl text-cherenkov-blue-800 dark:text-cherenkov-blue-pastel"
       >
+        {/* Console only, decoration: grid lines at 30 and 60 minutes. */}
+        <g aria-hidden="true" className="ui-chart-grid hidden ui-show-block">
+          {[30, 60].filter((minutes) => minutes <= max).map((minutes) => {
+            const y = H - Math.round((minutes / max) * H);
+            return (
+              <g key={minutes}>
+                <line x1={0} x2={W} y1={y} y2={y} />
+                <text x={2} y={y < 14 ? y + 12 : y - 3} className="ui-chart-axis">{minutes}</text>
+              </g>
+            );
+          })}
+        </g>
         {days.map((day, i) => {
           const h = Math.round((day.minutes / max) * H);
           const x = i * (barW + gap);
           return (
             <g key={day.date}>
-              <rect x={x} y={H - h} width={barW} height={Math.max(h, 0)} rx={2} fill="currentColor" />
+              <rect className="ui-chart-bar" x={x} y={H - h} width={barW} height={Math.max(h, 0)} rx={2} fill="currentColor" />
+              {i === days.length - 1 && h > 0 ? (
+                <rect aria-hidden="true" className="ui-chart-cap hidden ui-show-block" x={x} y={H - h} width={barW} height={3} />
+              ) : null}
               <rect x={x} y={H} width={barW} height={1} fill="currentColor" opacity={0.4} />
               {i % 2 === (days.length - 1) % 2 ? (
-                <text x={x + barW / 2} y={H + 14} textAnchor="middle" fontSize="10" fill="currentColor">
+                <text className="ui-chart-axis" x={x + barW / 2} y={H + 14} textAnchor="middle" fontSize="10" fill="currentColor">
                   {fmtDay(locale, day.date, { day: "numeric", month: "numeric" })}
                 </text>
               ) : null}
@@ -100,6 +136,7 @@ export async function MinutesChart({ days, locale }: { days: DayMinutes[]; local
           );
         })}
       </svg>
+      </div>
       {/* The same numbers as a table, for screen readers and anyone who wants them. */}
       <details className="text-sm">
         <summary className="cursor-pointer text-foreground/80">{t("chart.showTable")}</summary>
@@ -144,12 +181,18 @@ export async function TopicMinutesList({
               <span className="text-foreground">{row.label ?? t("topics.unassigned")}</span>
               <span className="text-muted-foreground">{t("minutes", { minutes: row.minutes })}</span>
             </div>
-            <div className="mt-1 h-1.5 rounded bg-border" aria-hidden>
+            <div className="ui-dup mt-1 h-1.5 rounded bg-border" aria-hidden>
               <div
                 className="h-1.5 rounded bg-cherenkov-blue-800 dark:bg-cherenkov-blue-pastel"
                 style={{ width: `${Math.round((row.minutes / max) * 100)}%` }}
               />
             </div>
+            {/* Console: the same share as 30 cells. */}
+            <span aria-hidden="true" className="ui-meter ui-meter-30 mt-1 hidden ui-show-grid">
+              {Array.from({ length: 30 }, (_, cell) => (
+                <i key={cell} data-on={cell < Math.max(1, Math.round((row.minutes / max) * 30))} />
+              ))}
+            </span>
           </li>
         ))}
       </ul>
@@ -197,6 +240,18 @@ export async function CoverageMap({
       </h2>
       <p className="text-sm text-muted-foreground">{t("coverage.basis", { stage: stageLabel })}</p>
 
+      {/* Console only, decoration: the four counts as one patterned bar. The
+          legend below states every count in words. */}
+      <div aria-hidden="true" className="ui-mastery hidden ui-show-flex overflow-hidden border border-border-strong">
+        {STATUS_ORDER.filter((status) => coverage.counts[status] > 0).map((status) => (
+          <span
+            key={status}
+            data-status={status}
+            className="ui-mastery-seg h-full"
+            style={{ flexGrow: coverage.counts[status] }}
+          />
+        ))}
+      </div>
       <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label={t("coverage.legend")}>
         {STATUS_ORDER.map((status) => (
           <li key={status} className="text-foreground/80">
@@ -218,7 +273,8 @@ export async function CoverageMap({
               {section.cells.map((cell) => (
                 <li
                   key={cell.topicId}
-                  className={`rounded-md border p-3 text-sm ${STATUS_STYLE[cell.status].box}`}
+                  data-status={cell.status}
+                  className={`ui-cov rounded-md border p-3 text-sm ${STATUS_STYLE[cell.status].box}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <Link

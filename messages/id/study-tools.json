@@ -36,7 +36,9 @@
       "active": "(belajar)",
       "inactive": "(tidak belajar)",
       "activeRule": "Satu hari dihitung jika kamu mencatat minimal 10 menit atau mengerjakan kuis. Sekadar membuka situs tidak dihitung, dan melewatkan satu hari tidak ada ruginya.",
-      "plannedVsMeasured": "Direncanakan minggu ini: {planned} menit. Tercatat dengan timer: {measured} menit. Rencana dan timer mengukur hal yang berbeda, jadi anggap selisihnya sebagai informasi, bukan nilai."
+      "plannedVsMeasured": "Direncanakan minggu ini: {planned} menit. Tercatat dengan timer: {measured} menit. Rencana dan timer mengukur hal yang berbeda, jadi anggap selisihnya sebagai informasi, bukan nilai.",
+    "plannedLabel": "Rencana",
+    "loggedLabel": "Tercatat"
     },
     "chart": {
       "heading": "Menit per hari, {days} hari terakhir",
@@ -161,6 +163,7 @@
       "overlap": "Sesi ini tumpang tindih dengan sesi lain yang sudah kamu catat."
     },
     "manual": {
+      "stripTitle": "Catat manual",
       "heading": "Catat waktu belajar di luar timer",
       "hint": "Untuk kuliah atau latihan soal di kertas. Aturannya sama dengan timer.",
       "startedAt": "Mulai pada",
@@ -175,6 +178,10 @@
     "alertsBlocked": "Browser memblokir notifikasi, jadi hanya bunyi yang akan diputar.",
     "notificationFocus": "Blok fokus selesai",
     "notificationBreak": "Istirahat selesai",
-    "ringLabel": "Kemajuan blok ini"
+    "ringLabel": "Kemajuan blok ini",
+    "stateReady": "Siap",
+    "stateRunning": "Berjalan",
+    "statePaused": "Dijeda",
+    "stateComplete": "Selesai"
   }
 }

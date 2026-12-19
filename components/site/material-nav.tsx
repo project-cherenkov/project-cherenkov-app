@@ -45,7 +45,7 @@ export function MaterialNav({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:self-start lg:overflow-y-auto">
+    <div className="lg:sticky lg:top-[calc(var(--header-h)+1.25rem)] lg:max-h-[calc(100vh-5rem)] lg:self-start lg:overflow-y-auto">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

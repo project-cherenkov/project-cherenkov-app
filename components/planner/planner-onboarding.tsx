@@ -39,8 +39,8 @@ export function PlannerOnboarding({ data }: { data: Data }) {
       ) : (
         <>
           <section className="space-y-3">
-            <details className={cardClasses}>
-              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("changeSettings")}</summary>
+            <details className={`ui-details ${cardClasses}`}>
+              <summary className="ui-summary min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("changeSettings")}</summary>
               <div className="px-4 pb-4">
                 <SettingsForm initial={data.settings} submitLabel={t("saveSettings")} onSaved={() => router.refresh()} />
               </div>

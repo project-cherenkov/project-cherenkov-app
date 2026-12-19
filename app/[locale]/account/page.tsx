@@ -26,6 +26,8 @@ import { db } from "@/lib/db";
 import { companionSettings } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { cardClasses } from "@/components/ui/card";
+import { AccountRail } from "@/components/account/account-rail";
+import { FrameStrip } from "@/components/ui/frame-strip";
 
 export async function generateMetadata({
   params,
@@ -38,8 +40,9 @@ export async function generateMetadata({
 }
 
 export default async function AccountPage() {
-  const [t, tc, tCal, locale, current] = await Promise.all([
+  const [t, ts, tc, tCal, locale, current] = await Promise.all([
     getTranslations("account"),
+    getTranslations("account.strips"),
     getTranslations("companion"),
     getTranslations("account.calendar"),
     getLocale(),
@@ -89,109 +92,136 @@ export default async function AccountPage() {
 
   const sectionLinks = [
     { id: "section-profile", label: t("sections.profile") },
-    { id: "section-security", label: t("sections.security") },
+    // PasswordSettings renders nothing without email, so the rail skips it then too.
+    ...(emailEnabled ? [{ id: "section-security", label: t("sections.security") }] : []),
     { id: "section-appearance", label: t("sections.appearance") },
     { id: "section-calendar", label: t("sections.calendar") },
     { id: "section-neutrino", label: t("sections.neutrino") },
     { id: "section-data", label: t("sections.data") },
-    ...(emailEnabled ? [{ id: "section-danger", label: t("sections.danger") }] : []),
+    ...(emailEnabled ? [{ id: "section-danger", label: t("sections.danger"), danger: true }] : []),
   ];
+  // Console numbers the sections 01..; the same order as the rail.
+  const num = (id: string) => String(sectionLinks.findIndex((entry) => entry.id === id) + 1).padStart(2, "0");
+  const scrollMargin = "scroll-mt-[calc(var(--header-h)+2rem)]";
 
   return (
-    <PageShell width="prose" className="py-10">
+    <PageShell width="app" className="py-10">
       <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
 
-      {/* One long column was a lot to scroll: the page is now sections with a
-          jump list, and deletion closes the page in its own danger zone. */}
-      <nav aria-label={t("sections.navLabel")} className="mt-4">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {sectionLinks.map((entry) => (
-            <li key={entry.id}>
-              <a href={`#${entry.id}`} className="inline-flex min-h-8 items-center underline underline-offset-4 hover:text-foreground">
-                {entry.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* The section rail (see AccountRail): two columns from 820px, a scrolling
+          strip below. The sections themselves are the same in both styles; in
+          console each is one framed unit with a nameplate strip. */}
+      <div className="mt-6 min-[820px]:grid min-[820px]:grid-cols-[12.5rem_minmax(0,1fr)] min-[820px]:gap-10">
+        <div className="mb-6 min-[820px]:sticky min-[820px]:top-[calc(var(--header-h)+1.25rem)] min-[820px]:mb-0 min-[820px]:self-start">
+          <AccountRail items={sectionLinks} label={t("sections.navLabel")} />
+        </div>
 
-      <section id="section-profile" className="mt-8" aria-labelledby="settings-account">
-        <h2 id="settings-account" className="heading-section">{tc("sectionAccount")}</h2>
-        <dl className={`mt-4 divide-y divide-border ${cardClasses}`}>
-          <Row label={t("username")} value={details.name} />
-          <Row
-            label={t("email")}
-            value={
-              <span>
-                {details.email}
-                {emailEnabled ? <EmailVerification email={details.email} verified={details.emailVerified} /> : null}
-              </span>
-            }
-          />
-          <Row
-            label={t("role")}
-            value={
-              <span>
-                <span className="font-mono font-semibold">{ROLE_LABELS[details.role]}</span>
-                <span className="mt-1 block text-sm text-foreground/75">
-                  {t(details.hasEditAccess ? "roleEditorHint" : needsVerifyForEdit ? "roleVerifyHint" : "roleMemberHint")}
+        <div className="min-w-0 max-w-3xl">
+          <section id="section-profile" className={scrollMargin} aria-labelledby="settings-account">
+            <h2 id="settings-account" className="heading-section">{tc("sectionAccount")}</h2>
+            <div className="ui-frame ui-unit mt-4">
+              <FrameStrip index={num("section-profile")} label={ts("profile")} />
+              <div className="ui-frame-body ui-plate">
+                <span aria-hidden="true" className="ui-badge hidden ui-show-grid">
+                  {(details.name.trim().charAt(0) || "?").toUpperCase()}
                 </span>
-              </span>
-            }
-          />
-          <Row label={t("signInMethods")} value={details.providers.map(providerLabel).join(", ") || "—"} />
-          <Row label={t("memberSince")} value={joined} />
-        </dl>
+                <dl className={`min-w-0 flex-1 divide-y divide-border ${cardClasses} ui-flat`}>
+                  <Row label={t("username")} value={details.name} />
+                  <Row
+                    label={t("email")}
+                    value={
+                      <span>
+                        {details.email}
+                        {emailEnabled ? <EmailVerification email={details.email} verified={details.emailVerified} /> : null}
+                      </span>
+                    }
+                  />
+                  <Row
+                    label={t("role")}
+                    value={
+                      <span>
+                        <span className="font-mono font-semibold">{ROLE_LABELS[details.role]}</span>
+                        <span className="mt-1 block text-sm text-foreground/75">
+                          {t(details.hasEditAccess ? "roleEditorHint" : needsVerifyForEdit ? "roleVerifyHint" : "roleMemberHint")}
+                        </span>
+                      </span>
+                    }
+                  />
+                  <Row label={t("signInMethods")} value={details.providers.map(providerLabel).join(", ") || "—"} />
+                  <Row label={t("memberSince")} value={joined} />
+                </dl>
+              </div>
+            </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link href="/planner" className={buttonVariants({ variant: "outline" })}>
-            {t("goToPlan")}
-          </Link>
-          {details.hasEditAccess ? (
-            <NextLink href="/keystatic" className={buttonVariants({ variant: "outline" })}>
-              {t("openEditor")}
-            </NextLink>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link href="/planner" className={buttonVariants({ variant: "outline" })}>
+                {t("goToPlan")}
+              </Link>
+              {details.hasEditAccess ? (
+                <NextLink href="/keystatic" className={buttonVariants({ variant: "outline" })}>
+                  {t("openEditor")}
+                </NextLink>
+              ) : null}
+              <SignOutButton />
+            </div>
+          </section>
+
+          <div id="section-security" className={scrollMargin}>
+            <PasswordSettings
+              email={details.email}
+              hasPassword={details.providers.includes("credential")}
+              resetEnabled={isEmailConfigured()}
+              index={num("section-security")}
+            />
+          </div>
+
+          <section id="section-appearance" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-appearance">
+            <h2 id="settings-appearance" className="heading-section">{t("sections.appearance")}</h2>
+            <div className="ui-frame ui-unit mt-4">
+              <FrameStrip index={num("section-appearance")} label={ts("theme")} />
+              <div className="ui-frame-body"><ThemeChoice /></div>
+            </div>
+            <div className="ui-frame ui-unit mt-4">
+              <FrameStrip label={ts("interface")} />
+              <div className="ui-frame-body"><InterfaceStyleSetting /></div>
+            </div>
+          </section>
+
+          <section id="section-calendar" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-calendar">
+            <h2 id="settings-calendar" className="heading-section">{tCal("title")}</h2>
+            <div className="mt-3">
+              <CalendarExport variant="settings" />
+            </div>
+          </section>
+
+          <section id="section-neutrino" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-neutrino">
+            <h2 id="settings-neutrino" className="heading-section">{tc("sectionNeutrino")}</h2>
+            <div className="ui-frame ui-unit mt-4">
+              <FrameStrip index={num("section-neutrino")} label={ts("neutrino")} />
+              <div className="ui-frame-body"><CompanionPreferences signedIn initial={companionPrefs} /></div>
+            </div>
+          </section>
+
+          <section id="section-data" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-data">
+            <h2 id="settings-data" className="heading-section mb-4">{tc("sectionData")}</h2>
+            <div className="ui-frame ui-unit">
+              <FrameStrip index={num("section-data")} label={ts("data")} />
+              <div className="ui-frame-body"><CompanionData signedIn /></div>
+            </div>
+          </section>
+
+          {emailEnabled ? (
+            <div id="section-danger" className={`mt-12 ${scrollMargin}`}>
+              <DeleteAccount
+                email={details.email}
+                hasPassword={details.providers.includes("credential")}
+                username={details.name}
+                index={num("section-danger")}
+              />
+            </div>
           ) : null}
-          <SignOutButton />
         </div>
-      </section>
-
-      <div id="section-security">
-        <PasswordSettings
-          email={details.email}
-          hasPassword={details.providers.includes("credential")}
-          resetEnabled={isEmailConfigured()}
-        />
       </div>
-
-      <section id="section-appearance" className="mt-12" aria-labelledby="settings-appearance">
-        <h2 id="settings-appearance" className="heading-section">{t("sections.appearance")}</h2>
-        <ThemeChoice className="mt-4" />
-        <InterfaceStyleSetting className="mt-4" />
-      </section>
-
-      <section id="section-calendar" className="mt-12" aria-labelledby="settings-calendar">
-        <h2 id="settings-calendar" className="heading-section">{tCal("title")}</h2>
-        <div className="mt-3">
-          <CalendarExport variant="settings" />
-        </div>
-      </section>
-
-      <section id="section-neutrino" className="mt-12" aria-labelledby="settings-neutrino">
-        <h2 id="settings-neutrino" className="heading-section">{tc("sectionNeutrino")}</h2>
-        <CompanionPreferences signedIn initial={companionPrefs} />
-      </section>
-
-      <section id="section-data" className="mt-12" aria-labelledby="settings-data">
-        <h2 id="settings-data" className="heading-section mb-4">{tc("sectionData")}</h2>
-        <CompanionData signedIn />
-      </section>
-
-      {emailEnabled ? (
-        <div id="section-danger" className="mt-12">
-          <DeleteAccount email={details.email} hasPassword={details.providers.includes("credential")} username={details.name} />
-        </div>
-      ) : null}
     </PageShell>
   );
 }

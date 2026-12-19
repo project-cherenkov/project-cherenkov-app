@@ -1078,3 +1078,497 @@
     display: none;
   }
 }
+
+/* ===== Phase 4 ===== */
+/* Phase 4 (2026-12): navbar height, /account rail and sections, /timer LED
+   display, /planner/progress, /planner. Docs: docs/design/console-ui.md,
+   "Phase 4". Same two rules as everywhere in this file: every selector is
+   gated on the console style and ends in the Neutrino guard. No new colour:
+   the LED colours are the --led-* tokens in globals.css, which hold the
+   dark-theme values of existing tokens. Keyframes are not defined here
+   (ui-blink lives in globals.css). */
+
+/* ---- Frame: a unit with a nameplate strip and a padded body ---------------
+   Used where a section is one framed unit (timer, log by hand, account
+   sections, planner panels). Buttons and fields inside stay the shared ones;
+   what differs per section is the strip label, the frame and one signature
+   element. */
+:root[data-ui="console"] .ui-frame:not(.nt-panel *) {
+  padding: 0;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-frame-narrow:not(.nt-panel *) { max-width: 32.5rem; margin-inline: auto; }
+:root[data-ui="console"] .ui-frame > .ui-strip:not(.nt-panel *) { border-radius: 4px 4px 0 0; }
+:root[data-ui="console"] .ui-frame-body:not(.nt-panel *) { padding: 1rem 0.875rem; }
+/* A notice inside a frame (the discard dialog): the console edge and corner. */
+:root[data-ui="console"] .ui-notice:not(.nt-panel *) {
+  border-width: var(--ui-edge-width);
+  border-radius: var(--ui-radius);
+}
+
+/* ---- Timer LED display --------------------------------------------------- */
+/* The same text and phase word the page always had stay in the accessibility
+   tree; console moves them out of sight and shows the LED instead. (Forced
+   colours and print bring them back; see the end of this block.) */
+:root[data-ui="console"] .ui-vh-led:not(.nt-panel *) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+:root[data-ui="console"] .ui-led-host:not(.nt-panel *) {
+  width: min(21.25rem, 100%); /* 340px: the bezel; every inner size is a fraction of it */
+  margin-block: 0.5rem 0.75rem;
+}
+:root[data-ui="console"] .ui-led-host[data-fullscreen="true"]:not(.nt-panel *) { width: min(80vmin, 32rem); }
+:root[data-ui="console"] .ui-led-display:not(.nt-panel *) {
+  --lit: var(--led-focus);
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  border-radius: 50%;
+  background-color: var(--led-tube);
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  /* The tube is as dark as the dark page, so the bezel separates it: the
+     1.5px edge (5.8:1 on the dark page) and a gap in the card colour. */
+  box-shadow: 0 0 0 5px hsl(var(--card)), 0 0 0 6.5px var(--ui-edge);
+}
+:root[data-ui="console"] .ui-led-display[data-phase="break"]:not(.nt-panel *) { --lit: var(--led-break); }
+:root[data-ui="console"] .ui-led-ring:not(.nt-panel *) { position: absolute; inset: 0; width: 100%; height: 100%; }
+:root[data-ui="console"] .ui-led-box:not(.nt-panel *) { fill: var(--led-off); }
+:root[data-ui="console"] .ui-led-box[data-on="true"]:not(.nt-panel *) { fill: var(--lit); }
+:root[data-ui="console"] .ui-led-core:not(.nt-panel *) {
+  position: absolute;
+  inset: 17% 10% 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+}
+:root[data-ui="console"] .ui-led-tag:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.06em;
+  color: var(--lit);
+  border: 1.5px solid var(--lit);
+  padding: 0 10px;
+}
+:root[data-ui="console"] .ui-led-state:not(.nt-panel *) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  color: var(--lit);
+}
+:root[data-ui="console"] .ui-led-state:not(.nt-panel *)::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: var(--lit);
+}
+:root[data-ui="console"] .ui-led-state[data-off="true"]:not(.nt-panel *)::before {
+  background-color: transparent;
+  border: 1.5px solid var(--lit);
+}
+/* Seven-segment digits: drawn shapes, not a font, so the "no pixel face
+   outside Neutrino" rule stands. 4 digits are 10cqw wide; the six-digit
+   h:mm:ss form is 7.2cqw. */
+:root[data-ui="console"] .ui-led-digits:not(.nt-panel *) {
+  --sd: 10cqw;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sd) * 0.2);
+}
+:root[data-ui="console"] .ui-led-display[data-six="true"] .ui-led-digits:not(.nt-panel *) { --sd: 7.2cqw; }
+:root[data-ui="console"] .ui-led-digit:not(.nt-panel *) {
+  width: var(--sd);
+  height: calc(var(--sd) * 1.75);
+  overflow: visible;
+  transform: skewX(-5deg);
+}
+:root[data-ui="console"] .ui-led-seg:not(.nt-panel *) { fill: var(--led-off); }
+:root[data-ui="console"] .ui-led-seg[data-on="true"]:not(.nt-panel *) { fill: var(--lit); }
+:root[data-ui="console"] .ui-led-colon:not(.nt-panel *) {
+  display: grid;
+  gap: calc(var(--sd) * 0.4);
+  padding: 0 calc(var(--sd) * 0.1);
+}
+:root[data-ui="console"] .ui-led-colon i:not(.nt-panel *) {
+  display: block;
+  width: calc(var(--sd) * 0.2);
+  height: calc(var(--sd) * 0.2);
+  background-color: var(--led-off);
+}
+:root[data-ui="console"] .ui-led-colon[data-lit="true"] i:not(.nt-panel *) { background-color: var(--lit); }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui="console"] .ui-led-digits[data-blink="true"] .ui-led-colon i:not(.nt-panel *) {
+    animation: ui-blink 1s steps(1, end) infinite;
+  }
+}
+
+/* ---- Planner: sub-nav bank, register header, details bars, log, patterns --- */
+/* The sub-nav is a .ui-bank whose current item is marked by aria-current
+   (not aria-pressed); the <li> wrappers stay for the list semantics. */
+:root[data-ui="console"] .ui-subnav:not(.nt-panel *) { gap: 0; }
+:root[data-ui="console"] .ui-subnav > li:not(.nt-panel *) { display: contents; }
+:root[data-ui="console"] .ui-subnav > li + li > .ui-bank-cell:not(.nt-panel *) {
+  border-left: 1px solid hsl(var(--border-strong) / 0.5);
+}
+:root[data-ui="console"] .ui-subnav .ui-bank-cell:not(.nt-panel *) { margin: 0; }
+/* The four tools never shrink or scroll inside the bank; on a phone the cells
+   tighten so all four and the Help link fit at 390px. */
+:root[data-ui="console"] .ui-subnav:not(.nt-panel *) { flex-shrink: 0; max-width: none; overflow: visible; }
+@media (max-width: 479px) {
+  :root[data-ui="console"] .ui-subnav .ui-bank-cell:not(.nt-panel *) { padding: 0 0.625rem; }
+}
+:root[data-ui="console"] .ui-bank-cell[aria-current="page"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 -3px 0 var(--ui-rim);
+}
+/* Register: the plan's stage, subject, days left and hours as one readout line. */
+:root[data-ui="console"] .ui-register:not(.nt-panel *) {
+  padding: 0.5rem 0.875rem;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+/* <details> keep their element; the summary becomes a bar. */
+:root[data-ui="console"] .ui-details:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-summary:not(.nt-panel *) {
+  display: flex;
+  align-items: center;
+  background-color: var(--ui-screen);
+  border-radius: calc(var(--ui-radius) - var(--ui-edge-width));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+:root[data-ui="console"] .ui-details[open] > .ui-summary:not(.nt-panel *) {
+  border-radius: calc(var(--ui-radius) - var(--ui-edge-width)) calc(var(--ui-radius) - var(--ui-edge-width)) 0 0;
+  border-bottom: 1px solid hsl(var(--border-strong) / 0.5);
+}
+/* Log list: rows with a text kind tag. "Overdue" stays red text plus the word,
+   done items keep their strike-through (set in the component). */
+:root[data-ui="console"] .ui-log:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-log > li:not(.nt-panel *) { padding-block: 0.625rem; }
+:root[data-ui="console"] .ui-tag:not(.nt-panel *) {
+  border: 1.5px solid hsl(var(--border-strong));
+  border-radius: 0;
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+/* Topic status bar: each status gets its own fill pattern as well as its
+   legend text and count, so colour is never the only cue. */
+:root[data-ui="console"] .ui-mastery:not(.nt-panel *) {
+  height: 1rem;
+  border-width: var(--ui-edge-width);
+  border-radius: var(--ui-radius);
+}
+:root[data-ui="console"] .ui-mastery-seg[data-status="known"]:not(.nt-panel *) { background-color: hsl(var(--success)); }
+:root[data-ui="console"] .ui-mastery-seg[data-status="uncertain"]:not(.nt-panel *) {
+  background-color: hsl(var(--card));
+  background-image: repeating-linear-gradient(45deg, hsl(var(--warning)) 0 3px, transparent 3px 6px);
+}
+:root[data-ui="console"] .ui-mastery-seg[data-status="not_known"]:not(.nt-panel *) {
+  background-color: hsl(var(--card));
+  background-image:
+    repeating-linear-gradient(45deg, hsl(var(--danger)) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, hsl(var(--danger)) 0 2px, transparent 2px 5px);
+}
+:root[data-ui="console"] .ui-mastery-seg[data-status="unverified"]:not(.nt-panel *) {
+  background-color: transparent;
+  background-image: radial-gradient(hsl(var(--border-strong)) 1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+/* Onboarding steps: squared numbered cells (the segments are decoration; the
+   text label and the hidden list carry the position). */
+:root[data-ui="console"] .ui-steps:not(.nt-panel *) { gap: 0.5rem; }
+:root[data-ui="console"] .ui-step:not(.nt-panel *) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  border: 1.5px solid hsl(var(--border-strong));
+  border-radius: var(--ui-radius);
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-step:not(.nt-panel *)::before { content: attr(data-n); }
+:root[data-ui="console"] .ui-step[data-on="true"]:not(.nt-panel *) {
+  background-color: var(--ui-screen);
+  border-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-step[data-current="true"]:not(.nt-panel *) { box-shadow: inset 0 -3px 0 var(--ui-rim); }
+/* Self-rating cells: squared like the other console controls. */
+:root[data-ui="console"] .ui-rate:not(.nt-panel *) { border-radius: var(--ui-radius); }
+
+/* ---- Progress: week bays, planned vs logged, chart, meters, coverage ----- */
+/* A day is a small unit with a lamp and the day's minutes as a column. The
+   same words and numbers stay in the markup (and the ✓ or – symbol and the
+   "(studied)" text), so the lamp and column are decoration. Inactive days
+   are dashed, never red: a missed day costs nothing. */
+:root[data-ui="console"] .ui-week:not(.nt-panel *) { gap: 0.375rem; }
+:root[data-ui="console"] .ui-day:not(.nt-panel *) {
+  position: relative;
+  border-width: var(--ui-edge-width);
+  border-radius: var(--ui-radius);
+  padding: 0.5rem 0.25rem;
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.75rem;
+}
+:root[data-ui="console"] .ui-day-col:not(.nt-panel *) {
+  display: flex;
+  align-items: flex-end;
+  height: 2.25rem;
+  margin: 0 auto 0.375rem;
+  width: 0.625rem;
+  border-bottom: 1.5px solid hsl(var(--border-strong));
+}
+:root[data-ui="console"] .ui-day-col i:not(.nt-panel *) {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  background-color: var(--ui-rim);
+}
+:root[data-ui="console"] .ui-day-lamp:not(.nt-panel *) {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 auto 0.25rem;
+  border: 1.5px solid hsl(var(--border-strong));
+}
+:root[data-ui="console"] .ui-day[data-active="true"] .ui-day-lamp:not(.nt-panel *) {
+  background-color: hsl(var(--success));
+  border-color: hsl(var(--success));
+}
+/* Planned and logged: two bars on the same scale, both neutral. */
+:root[data-ui="console"] .ui-pvm:not(.nt-panel *) {
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+}
+:root[data-ui="console"] .ui-pvm-bar:not(.nt-panel *) {
+  display: block;
+  height: 0.75rem;
+  border: 1.5px solid hsl(var(--border-strong));
+}
+:root[data-ui="console"] .ui-pvm-bar i:not(.nt-panel *) { display: block; height: 100%; }
+:root[data-ui="console"] .ui-pvm-bar[data-kind="planned"] i:not(.nt-panel *) {
+  background-image: repeating-linear-gradient(45deg, var(--ui-edge) 0 2px, transparent 2px 5px);
+}
+:root[data-ui="console"] .ui-pvm-bar[data-kind="logged"] i:not(.nt-panel *) { background-color: var(--ui-rim); }
+:root[data-ui="console"] .ui-pvm-num:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+/* Chart: 1:1 scale so the 12px axis text stays 12px; narrow screens scroll
+   the chart inside its own box (the table below has the same numbers). */
+:root[data-ui="console"] .ui-chart-scroll:not(.nt-panel *) { overflow-x: auto; max-width: 100%; }
+:root[data-ui="console"] .ui-chart:not(.nt-panel *) { min-width: 560px; }
+:root[data-ui="console"] .ui-chart-bar:not(.nt-panel *) { rx: 0; }
+:root[data-ui="console"] .ui-chart-cap:not(.nt-panel *) { fill: var(--ui-rim); }
+:root[data-ui="console"] .ui-chart-grid line:not(.nt-panel *) {
+  stroke: var(--ui-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+:root[data-ui="console"] .ui-chart-axis:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+/* 30-cell meter and the four-status coverage cards. */
+:root[data-ui="console"] .ui-meter-30:not(.nt-panel *) { grid-template-columns: repeat(30, 1fr); }
+:root[data-ui="console"] .ui-cov:not(.nt-panel *) {
+  position: relative;
+  padding-left: 1.125rem;
+  border-width: var(--ui-edge-width);
+  border-radius: var(--ui-radius);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 0.5rem 100%;
+  background-origin: border-box;
+}
+:root[data-ui="console"] .ui-cov[data-status="known"]:not(.nt-panel *) {
+  background-image: linear-gradient(hsl(var(--success)), hsl(var(--success)));
+}
+:root[data-ui="console"] .ui-cov[data-status="uncertain"]:not(.nt-panel *) {
+  background-image: repeating-linear-gradient(45deg, hsl(var(--warning)) 0 3px, transparent 3px 6px);
+}
+:root[data-ui="console"] .ui-cov[data-status="not_known"]:not(.nt-panel *) {
+  background-image:
+    repeating-linear-gradient(45deg, hsl(var(--danger)) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, hsl(var(--danger)) 0 2px, transparent 2px 5px);
+}
+:root[data-ui="console"] .ui-cov[data-status="unverified"]:not(.nt-panel *) {
+  /* Dashes stacked down the edge: distinct from solid, hatch and crosshatch. */
+  background-image: repeating-linear-gradient(0deg, hsl(var(--border-strong)) 0 4px, transparent 4px 8px);
+}
+:root[data-ui="console"] .ui-empty:not(.nt-panel *) { border-radius: var(--ui-radius); border-width: var(--ui-edge-width); }
+/* Session log: delete is a 44px target in console (the label keeps its hidden
+   session identifier, so each button stays distinguishable). */
+:root[data-ui="console"] .ui-log-del:not(.nt-panel *) { min-height: 44px; min-width: 44px; }
+
+/* ---- Account: section rail, plate, flat card, danger unit ------------------ */
+/* The rail: a tinted well in console, numbers on the items and a pink bar on
+   the current one (marked by aria-current="location"). Below 820px it is a
+   horizontal strip, so the bar moves from the left edge to the bottom. */
+:root[data-ui="console"] .ui-rail-list:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  padding: 0.25rem;
+}
+:root[data-ui="console"] .ui-rail-link:not(.nt-panel *) {
+  border: 0;
+  margin: 0;
+  border-radius: calc(var(--ui-radius) - 1px);
+  color: hsl(var(--foreground));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+:root[data-ui="console"] .ui-rail-link:hover:not(.nt-panel *) { background-color: hsl(var(--muted)); }
+:root[data-ui="console"] .ui-rail-link[aria-current="location"]:not(.nt-panel *) {
+  background-color: hsl(var(--card));
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--ui-rim);
+}
+@media (min-width: 820px) {
+  :root[data-ui="console"] .ui-rail-link[aria-current="location"]:not(.nt-panel *) { box-shadow: inset 3px 0 0 var(--ui-rim); }
+  :root[data-ui="console"] .ui-rail-list > li[data-danger="true"]:not(.nt-panel *) {
+    border-top: 1.5px dashed hsl(var(--border-strong));
+    padding-top: 0.25rem;
+  }
+}
+/* A card that sits inside a frame loses its own edge, so there is one border. */
+:root[data-ui="console"] .ui-frame .ui-flat:not(.nt-panel *) {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-frame .ui-flat:not(.nt-panel *) { padding-inline: 0; }
+/* ID plate: a decorative initial (never a photo) beside the details. */
+:root[data-ui="console"] .ui-plate:not(.nt-panel *) {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+:root[data-ui="console"] .ui-badge:not(.nt-panel *) {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-screen);
+  color: hsl(var(--brand));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+@media (max-width: 479px) {
+  :root[data-ui="console"] .ui-plate:not(.nt-panel *) { flex-direction: column; }
+}
+/* Danger unit: the danger tokens, a hatched shadow instead of the dither, and
+   the word "Irreversible" in the strip (text, not colour, says what it is). */
+:root[data-ui="console"] .ui-frame.ui-danger:not(.nt-panel *) { border-color: hsl(var(--danger-border)); }
+:root[data-ui="console"] .ui-frame.ui-danger > .ui-strip:not(.nt-panel *) {
+  background-color: hsl(var(--danger-bg));
+  border-bottom-color: hsl(var(--danger-border));
+}
+:root[data-ui="console"] .ui-frame.ui-danger > .ui-strip .ui-id:not(.nt-panel *) { color: hsl(var(--foreground)); }
+:root[data-ui="console"] .ui-unit.ui-danger:not(.nt-panel *)::after {
+  background: repeating-linear-gradient(135deg, hsl(var(--danger-border)) 0 2px, transparent 2px 5px);
+}
+:root[data-ui="console"] .ui-lamp[data-tone="danger"] .ui-lamp-box:not(.nt-panel *) {
+  background-color: hsl(var(--danger));
+  border-color: hsl(var(--danger));
+  box-shadow: none;
+}
+
+/* ---- Phase 4: forced colours and print ------------------------------------ */
+/* Decoration goes; real text returns. The LED display is decoration, so the
+   visually hidden clock and phase word are shown again here: a console user
+   in forced colours or on paper still sees the time. */
+@media (forced-colors: active), print {
+  :root[data-ui="console"] .ui-led-display:not(.nt-panel *) { display: none; }
+  :root[data-ui="console"] .ui-vh-led:not(.nt-panel *) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    display: block;
+  }
+  :root[data-ui="console"] .ui-led-host:not(.nt-panel *) {
+    width: auto;
+    aspect-ratio: auto;
+    margin-block: 0;
+  }
+  :root[data-ui="console"] .ui-dup:not(.nt-panel *) { display: initial; }
+  :root[data-ui="console"] .ui-day-col:not(.nt-panel *),
+  :root[data-ui="console"] .ui-day-lamp:not(.nt-panel *),
+  :root[data-ui="console"] .ui-pvm:not(.nt-panel *),
+  :root[data-ui="console"] .ui-chart-grid:not(.nt-panel *),
+  :root[data-ui="console"] .ui-chart-cap:not(.nt-panel *),
+  :root[data-ui="console"] .ui-badge:not(.nt-panel *),
+  :root[data-ui="console"] .ui-steps:not(.nt-panel *) { display: none; }
+}
+@media (forced-colors: active) {
+  :root[data-ui="console"] .ui-bank-cell[aria-current="page"]:not(.nt-panel *),
+  :root[data-ui="console"] .ui-rail-link[aria-current="location"]:not(.nt-panel *) {
+    box-shadow: none;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  :root[data-ui="console"] .ui-rail-list:not(.nt-panel *),
+  :root[data-ui="console"] .ui-frame:not(.nt-panel *),
+  :root[data-ui="console"] .ui-details:not(.nt-panel *),
+  :root[data-ui="console"] .ui-log:not(.nt-panel *),
+  :root[data-ui="console"] .ui-register:not(.nt-panel *),
+  :root[data-ui="console"] .ui-cov:not(.nt-panel *) { border-color: ButtonText; }
+  /* Status stays in the words and symbols; the patterns give way to borders. */
+  :root[data-ui="console"] .ui-mastery-seg:not(.nt-panel *) {
+    background-image: none;
+    background-color: Canvas;
+    border-right: 1px solid ButtonText;
+  }
+  :root[data-ui="console"] .ui-mastery-seg[data-status="known"]:not(.nt-panel *) { background-color: Highlight; }
+  :root[data-ui="console"] .ui-cov:not(.nt-panel *) { background-image: none; border-left-width: 8px; }
+}

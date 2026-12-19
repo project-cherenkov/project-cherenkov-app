@@ -141,7 +141,7 @@ export default async function ProgressPage({
           <TopicMinutesList rows={topicRows} />
         </>
       ) : (
-        <p className="rounded-lg border border-dashed border-border p-6 text-muted-foreground">
+        <p className="ui-empty rounded-lg border border-dashed border-border p-6 text-muted-foreground">
           {t("emptyState")}{" "}
           <Link href="/timer" className="underline underline-offset-4">
             {t("openTimer")}
@@ -150,13 +150,14 @@ export default async function ProgressPage({
       )}
 
       <nav aria-label={t("coverage.subjectNav")} className="flex flex-wrap gap-2">
+        <div className="ui-bank contents">
         {SUBJECTS.map((s) => (
           <Link
             key={s}
             href={`/planner/progress?subject=${s}`}
             aria-current={s === subject ? "page" : undefined}
             className={[
-              "inline-flex min-h-10 items-center rounded-md border px-3 text-sm font-medium",
+              "ui-bank-cell inline-flex min-h-10 items-center rounded-md border px-3 text-sm font-medium",
               s === subject
                 ? "border-foreground bg-foreground text-background"
                 : "border-border text-foreground hover:bg-muted",
@@ -165,6 +166,7 @@ export default async function ProgressPage({
             {ts(s)}
           </Link>
         ))}
+        </div>
       </nav>
       <CoverageMap
         coverage={coverage}

@@ -38,7 +38,7 @@ export function SessionList({ items }: { items: SessionListItem[] }) {
 
   return (
     <>
-      <ul className="divide-y divide-border rounded-lg border border-border">
+      <ul className="ui-log divide-y divide-border rounded-lg border border-border">
         {visible.map((item) => (
           <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
             <span className="min-w-0">
@@ -53,7 +53,7 @@ export function SessionList({ items }: { items: SessionListItem[] }) {
               type="button"
               onClick={() => remove(item.id)}
               disabled={pending}
-              className="min-h-9 shrink-0 rounded px-2 text-xs text-muted-foreground underline-offset-4 hover:underline"
+              className="ui-log-del min-h-9 shrink-0 rounded px-2 text-xs text-muted-foreground underline-offset-4 hover:underline"
             >
               {t("sessions.delete")}
               <span className="sr-only"> {item.when}</span>

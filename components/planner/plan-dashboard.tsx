@@ -61,7 +61,7 @@ export function PlanDashboard({ data }: { data: PlanData }) {
     <PageShell width="app" className="space-y-8 py-10">
       <header>
         <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
-        <p className="mt-2 text-foreground/75">
+        <p className="ui-register mt-2 text-foreground/75">
           {stage.label[locale as "en" | "id"]} · {subjectName} ·{" "}
           {t("daysLeft", { days: data.daysLeft })} · {t("hoursPerWeek", { hours: data.settings.hoursPerWeek })}
         </p>
@@ -77,10 +77,14 @@ export function PlanDashboard({ data }: { data: PlanData }) {
       </header>
 
       {/* The one thing to do next, with a single obvious action. */}
-      <section aria-labelledby="next-heading" className="rounded-lg border border-border-strong bg-card p-4">
-        <h2 id="next-heading" className="label-caps text-muted-foreground">
+      <section aria-labelledby="next-heading" className="ui-frame ui-unit rounded-lg border border-border-strong bg-card">
+        <h2
+          id="next-heading"
+          className="ui-strip ui-strip-top ui-strip-frame ui-caps px-4 pt-4 label-caps text-muted-foreground"
+        >
           {t("todayCardTitle")}
         </h2>
+        <div className="ui-frame-body px-4 pb-4">
         {nextItem ? (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
@@ -120,10 +124,11 @@ export function PlanDashboard({ data }: { data: PlanData }) {
             showValue
           />
         ) : null}
+        </div>
       </section>
 
-      <details className="rounded-lg border border-border">
-        <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">{tCal("addToCalendar")}</summary>
+      <details className="ui-details rounded-lg border border-border">
+        <summary className="ui-summary min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">{tCal("addToCalendar")}</summary>
         <div className="p-4 pt-0">
           <CalendarExport variant="plan" />
         </div>
@@ -181,8 +186,8 @@ export function PlanDashboard({ data }: { data: PlanData }) {
         <h2 id="upcoming-heading" className="text-xl font-semibold text-foreground">{t("upcoming")}</h2>
         <div className="mt-3 space-y-3">
           {weeks.map((week, index) => (
-            <details key={week.weekStart} open={index === 0} className={cardClasses}>
-              <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">
+            <details key={week.weekStart} open={index === 0} className={`ui-details ${cardClasses}`}>
+              <summary className="ui-summary min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-foreground">
                 {t("weekOf", { date: formatDay(week.weekStart, locale) })} ·{" "}
                 {t("weekSummary", { hours: hoursLabel(week.minutes), done: week.doneCount, total: week.itemCount })}
               </summary>
@@ -265,14 +270,14 @@ export function PlanDashboard({ data }: { data: PlanData }) {
       </section>
 
       <section className="space-y-3">
-        <details className={cardClasses}>
-          <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editRatings")}</summary>
+        <details className={`ui-details ${cardClasses}`}>
+          <summary className="ui-summary min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editRatings")}</summary>
           <div className="px-4 pb-4">
             <SelfRatingForm topics={data.topics} submitLabel={t("saveAndRegenerate")} onDone={() => router.refresh()} />
           </div>
         </details>
-        <details className={cardClasses}>
-          <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editSettings")}</summary>
+        <details className={`ui-details ${cardClasses}`}>
+          <summary className="ui-summary min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-foreground">{t("editSettings")}</summary>
           <div className="px-4 pb-4">
             <SettingsForm
               initial={data.settings}
@@ -309,7 +314,7 @@ function MasteryBar({
       <div
         role="img"
         aria-label={`${label}: ${summary}`}
-        className="flex h-3 overflow-hidden rounded-full border border-border-strong bg-muted"
+        className="ui-mastery flex h-3 overflow-hidden rounded-full border border-border-strong bg-muted"
       >
         {total > 0
           ? segments
@@ -317,7 +322,8 @@ function MasteryBar({
               .map((segment) => (
                 <span
                   key={segment.key}
-                  className={`h-full ${segment.className}`}
+                  data-status={segment.key}
+                  className={`ui-mastery-seg h-full ${segment.className}`}
                   style={{ width: `${(segment.count / total) * 100}%` }}
                 />
               ))
@@ -326,7 +332,7 @@ function MasteryBar({
       <ul aria-hidden="true" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground">
         {segments.map((segment) => (
           <li key={segment.key} className="inline-flex items-center gap-1.5">
-            <span className={`h-2.5 w-2.5 rounded-sm ${segment.className}`} />
+            <span data-status={segment.key} className={`ui-mastery-seg h-2.5 w-2.5 rounded-sm ${segment.className}`} />
             <span className="tabular-nums">{segment.count}</span> {segment.label}
           </li>
         ))}
@@ -363,7 +369,7 @@ function ItemList({
   }
 
   return (
-    <ul className={`mt-2 divide-y divide-border ${cardClasses}`}>
+    <ul className={`ui-log mt-2 divide-y divide-border ${cardClasses}`}>
       {items.map((item) => {
         const done = doneOverride[item.id] ?? item.done;
         const manual = item.kind !== "confirm";
@@ -371,7 +377,7 @@ function ItemList({
           <li key={item.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
             <div className="min-w-0 flex-1">
               <p className={["text-sm font-medium", done ? "text-muted-foreground line-through" : "text-foreground"].join(" ")}>
-                <span className="mr-2 rounded bg-muted px-1.5 py-0.5 label-caps">
+                <span className="ui-tag mr-2 rounded bg-muted px-1.5 py-0.5 label-caps">
                   {t(`kind.${item.kind}`)}
                 </span>
                 <Link href={`/planner/${subject}/${item.topicId}`} className="underline-offset-2 hover:underline">

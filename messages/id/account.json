@@ -100,6 +100,18 @@
       "error": "Terjadi masalah. Coba lagi.",
       "addToCalendar": "Tambahkan ke kalender"
     },
+    "strips": {
+      "profile": "Pelat identitas",
+      "security": "Akses",
+      "theme": "Tema",
+      "interface": "Antarmuka",
+      "file": "Berkas sekali unduh",
+      "feed": "Tautan langganan",
+      "neutrino": "Neutrino",
+      "data": "Data obrolan",
+      "danger": "Zona bahaya",
+      "irreversible": "Tidak dapat dibatalkan"
+    },
     "sections": {
       "navLabel": "Di halaman ini",
       "profile": "Profil",

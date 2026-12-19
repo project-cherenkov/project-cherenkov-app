@@ -26,12 +26,14 @@ export function LibrarySubnav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
 
-  // min-[960px]:pt-11 — on desktop the header's hanging ribbons reach ~71px
-  // below the viewport top (~83px for the lowered active one); this clears them so they never sit on top of (or
-  // steal clicks from) the tabs. Below 960px the ribbons collapse into the Menu
+  // min-[960px]:pt-8 — on desktop the header's hanging ribbons reach 74px
+  // below the viewport top (86px for the lowered active one, measured). The
+  // 57px header (--header-h) covers 57 of that, and 57 + 32 leaves the tabs
+  // 3px clear of the lowered tip, so the ribbons never sit on top of (or
+  // steal clicks from) them. Below 960px the ribbons collapse into the Menu
   // drawer, so no extra space is needed.
   return (
-    <nav aria-label={t("librarySections")} className="border-b border-border min-[960px]:pt-11 print:hidden">
+    <nav aria-label={t("librarySections")} className="border-b border-border min-[960px]:pt-8 print:hidden">
       <ul className={`${pageShellClasses("wide")} flex gap-1 overflow-x-auto label-caps`}>
         {TABS.map(({ href, labelKey }) => {
           const active = isTabActive(pathname, href);

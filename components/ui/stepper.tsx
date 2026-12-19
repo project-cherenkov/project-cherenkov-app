@@ -23,12 +23,15 @@ export function Stepper({ current, total, label, steps, className }: StepperProp
   return (
     <div className={cn("space-y-2", className)}>
       <p className="label-mono text-foreground">{label(safeCurrent, safeTotal)}</p>
-      <div aria-hidden="true" className="flex gap-1.5">
+      <div aria-hidden="true" className="ui-steps flex gap-1.5">
         {Array.from({ length: safeTotal }, (_, index) => (
           <span
             key={index}
+            data-n={index + 1}
+            data-on={index < safeCurrent}
+            data-current={index + 1 === safeCurrent}
             className={cn(
-              "h-1.5 flex-1 rounded-full",
+              "ui-step h-1.5 flex-1 rounded-full",
               index < safeCurrent ? "bg-brand" : "bg-muted border border-border-strong",
             )}
           />

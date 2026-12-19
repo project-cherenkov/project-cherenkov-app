@@ -59,7 +59,14 @@ export function ManualSessionForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-lg border border-border p-4">
+    <form onSubmit={submit} className="ui-frame ui-unit rounded-lg border border-border p-4">
+      <div className="ui-strip ui-strip-top ui-strip-frame ui-caps hidden ui-show-flex">
+        <span className="ui-id">{t("manual.stripTitle")}</span>
+        <span className="ui-lamp" data-on="false">
+          <span aria-hidden="true" className="ui-lamp-box" />
+        </span>
+      </div>
+      <div className="ui-frame-body space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-foreground">{t("manual.heading")}</h2>
         <p className="text-sm text-muted-foreground">{t("manual.hint")}</p>
@@ -97,6 +104,7 @@ export function ManualSessionForm({
             {message.text}
           </p>
         ) : null}
+      </div>
       </div>
     </form>
   );

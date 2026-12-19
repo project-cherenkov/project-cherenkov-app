@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 import { authCodeKey, classifyAuthError } from "@/lib/auth-error-messages";
 import { Button } from "@/components/ui/button";
+import { FrameStrip } from "@/components/ui/frame-strip";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/auth/password-input";
 
@@ -13,8 +14,20 @@ import { PasswordInput } from "@/components/auth/password-input";
 // borrowed signed-in browser cannot start it alone. Step 2 is the emailed link,
 // which only works while signed in as the same account (Better Auth checks
 // both). Rendered by the Account page only when email is configured.
-export function DeleteAccount({ email, hasPassword, username }: { email: string; hasPassword: boolean; username: string }) {
+export function DeleteAccount({
+  email,
+  hasPassword,
+  username,
+  index,
+}: {
+  email: string;
+  hasPassword: boolean;
+  username: string;
+  /** The section number console shows in the strip ("07"). */
+  index?: string;
+}) {
   const t = useTranslations("account.delete");
+  const tStrips = useTranslations("account.strips");
   const tCodes = useTranslations("auth.codes");
   const tErrors = useTranslations("auth.errors");
   const locale = useLocale();
@@ -60,7 +73,9 @@ export function DeleteAccount({ email, hasPassword, username }: { email: string;
   }
 
   return (
-    <section className="mt-8 rounded-lg border border-danger-border bg-card p-5 sm:p-6">
+    <section className="ui-frame ui-unit ui-danger mt-8 rounded-lg border border-danger-border bg-card">
+      <FrameStrip index={index} label={tStrips("danger")} lamp="danger" lampText={tStrips("irreversible")} />
+      <div className="ui-frame-body p-5 sm:p-6">
       <h2 className="text-lg font-semibold text-foreground">{t("title")}</h2>
       <p className="mt-1 text-sm text-foreground/75">{t("body")}</p>
       {sent ? (
@@ -126,6 +141,7 @@ export function DeleteAccount({ email, hasPassword, username }: { email: string;
           </div>
         </form>
       )}
+      </div>
     </section>
   );
 }
