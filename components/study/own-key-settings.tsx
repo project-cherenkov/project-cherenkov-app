@@ -39,7 +39,7 @@ export function OwnKeySettings() {
           <button
             type="button"
             onClick={() => { clear(); setRemoved(true); }}
-            className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
+            className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
           >
             {t("ownKeyRemove")}
           </button>
@@ -60,12 +60,12 @@ export function OwnKeySettings() {
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder={t("ownKeyPlaceholder")}
-            className="h-11 w-full rounded-md border border-border-strong bg-background px-3 text-sm"
+            className="ui-field h-11 w-full rounded-md border border-border-strong bg-background px-3 text-sm"
           />
           <button
             type="submit"
             disabled={!consent || !draft.trim()}
-            className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
+            className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
           >
             {t("ownKeySave")}
           </button>

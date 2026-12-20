@@ -2,12 +2,17 @@
 
 import { useEffect, useState } from "react";
 
+// Past the offset a fragment link scrolls to (root scroll-padding-top), so a
+// section that a link has just landed on counts as reached.
+const READING_SLACK_PX = 24;
+
 // The account page's section navigation. Two columns from 820px (a sticky
 // rail), a horizontal scrolling strip with 44px targets below. The current
-// section is tracked with an IntersectionObserver and shown with
-// aria-current="location"; without the observer (or before it has reported)
-// there is simply no current item and every link still works. The danger
-// zone link is set apart at the end. Same markup in both styles: classic draws
+// section is the last one whose top has passed a reading line just under the
+// header (the same offset a link scrolls to), and the last item once the page
+// is scrolled to the bottom (the final sections are shorter than the viewport
+// and may never reach the line). It is shown with aria-current="location";
+// every link works without it. The danger zone link is set apart at the end. Same markup in both styles: classic draws
 // a rule line and a bold current item, console numbers the items.
 export type AccountRailItem = { id: string; label: string; danger?: boolean };
 
@@ -15,27 +20,38 @@ export function AccountRail({ items, label }: { items: AccountRailItem[]; label:
   const [current, setCurrent] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line =
+        (Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 96) + READING_SLACK_PX;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let next: string | null = null;
+      if (atBottom && window.scrollY > 0) {
+        next = items.at(-1)?.id ?? null;
+      } else {
+        for (const item of items) {
+          const element = document.getElementById(item.id);
+          if (element && element.getBoundingClientRect().top <= line) next = item.id;
         }
-        // The first listed section that is in the reading band wins; when none
-        // is (a long gap between sections), keep the last one.
-        const first = items.find((item) => visible.has(item.id));
-        if (first) setCurrent(first.id);
-      },
-      // The band: below the header and its ribbons, above the lower half.
-      { rootMargin: "-96px 0px -55% 0px" },
-    );
-    for (const item of items) {
-      const element = document.getElementById(item.id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
+        // Above the first section: the first one, so the rail never reads empty.
+        next ??= items[0]?.id ?? null;
+      }
+      setCurrent(next);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
   }, [items]);
 
   return (

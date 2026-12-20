@@ -38,7 +38,7 @@ export function CompanionData({ signedIn }: { signedIn: boolean }) {
 
   const usage = state.status === "ready" ? state.usage : null;
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-card p-4" aria-labelledby={headingId} role="group">
+    <div className="ui-flat space-y-4 rounded-lg border border-border bg-card p-4" aria-labelledby={headingId} role="group">
       <div>
         <h3 id={headingId} className="font-semibold text-foreground">{t("dataTitle")}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{t("dataDescription")}</p>
@@ -62,15 +62,15 @@ export function CompanionData({ signedIn }: { signedIn: boolean }) {
           {confirming ? (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("deleteAllChats")}>
               <span className="text-sm">{t("deleteAllConfirm", { count: usage.chats })}</span>
-              <button type="button" onClick={() => void deleteAll()} className="min-h-11 rounded-md border border-danger-border bg-danger-bg px-4 text-sm font-medium">{t("deleteConfirmYes")}</button>
-              <button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted">{t("cancel")}</button>
+              <button type="button" onClick={() => void deleteAll()} className="ui-key min-h-11 rounded-md border border-danger-border bg-danger-bg px-4 text-sm font-medium">{t("deleteConfirmYes")}</button>
+              <button type="button" onClick={() => setConfirming(false)} className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted">{t("cancel")}</button>
             </div>
           ) : (
             <button
               type="button"
               disabled={usage.chats === 0}
               onClick={() => { setMessage(""); setConfirming(true); }}
-              className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
+              className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
             >
               {t("deleteAllChats")}
             </button>

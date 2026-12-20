@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { InPageNeutrino } from "@/components/study/neutrino-launcher";
 import { TimerAlertWatcher } from "@/components/study/timer-alerts";
 import { fontVariableClasses } from "@/lib/fonts";
+import { InterfaceStyleSync } from "@/components/site/interface-style-sync";
 import { INTERFACE_STYLE_INIT_SCRIPT } from "@/lib/interface-style";
 import { OG_LOCALES, isAppLocale, robotsFor } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -110,6 +111,7 @@ export default async function LocaleLayout({
       <body className="font-sans bg-background text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider locale={locale} messages={messages}>
+            <InterfaceStyleSync />
             <SkipLink />
             <div className="flex min-h-screen flex-col">
               <SiteHeader latestUpdateDate={latestUpdateDate} />

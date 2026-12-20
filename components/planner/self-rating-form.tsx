@@ -109,8 +109,8 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
     <div className="space-y-6">
       <p className="text-sm text-foreground/75">{t("scaleHelp")}</p>
       {sections.map((section) => (
-        <fieldset key={section.name} className={`${cardClasses} p-4`}>
-          <legend className="px-1 label-caps text-muted-foreground">
+        <fieldset key={section.name} className={`ui-rate-set ${cardClasses} p-4`}>
+          <legend className="ui-rate-legend px-1 label-caps text-muted-foreground">
             {section.name}
           </legend>
           <div className="mb-2 flex justify-end">
@@ -135,7 +135,7 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
           </div>
           <ul className="divide-y divide-border">
             {section.topics.map((topic) => (
-              <li key={topic.topicId} className="flex flex-col gap-2 py-2 sm:flex-row sm:items-center sm:justify-between">
+              <li key={topic.topicId} className="ui-rate-row flex flex-col gap-2 py-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-sm text-foreground">{topic.title}</span>
                 {/* Native radios: one tab stop per topic and arrow keys come
                     free. The chosen value shows a fill, an ink outline AND a
@@ -166,7 +166,7 @@ export function SelfRatingForm({ topics, onDone, submitLabel }: SelfRatingFormPr
         </fieldset>
       ))}
       {/* Sticky, so on a long syllabus the count and the submit button stay in reach. */}
-      <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-border bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="ui-rate-bar sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-border bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:-mx-6 sm:px-6">
         <Progress
           value={ratedCount}
           max={topics.length}

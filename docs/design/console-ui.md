@@ -388,9 +388,33 @@ element differ.
   never a photo), Access, Theme and Interface, the calendar's two strips, Neutrino,
   Chat data and a danger unit (danger tokens, hatched shadow, the word
   "Irreversible"). Headings and strips use console mono.
-- Not done: the Neutrino settings internals (switches, segmented controls) are
-  unchanged; only the frame and strip are new. `companion-preferences.tsx` renders
-  inside `.nt-panel`, so any hook added there must stay inert (guard test case).
+- Neutrino settings (`companion-preferences.tsx`, `own-key-settings.tsx`,
+  `companion-data.tsx`) use the shared `.ui-field` and `.ui-key`, plus two
+  label-based controls because `.ui-bank-cell` and `.ui-toggle` assume
+  `aria-pressed` buttons: `.ui-opts`/`.ui-opt` (a segmented bank over radio
+  inputs, with a lamp lit for the chosen option) and `.ui-sw`/`.ui-sw-input`
+  (a switch over a checkbox; its custom drawing is dropped in forced colours).
+  The real inputs stay. The legend uses `.ui-legend` (mono caps). The same
+  component renders inside `.nt-panel` (`variant="compact"`), where every one of
+  these hooks is inert; `components/study/neutrino-settings-hooks.test.tsx`
+  renders it in both places against the real stylesheet.
+- Chat data: `ChatMeter` keeps its `role="meter"`; the classic bar carries
+  `ui-dup` and a 20-cell `.ui-meter` (hidden, aria-hidden) is added for console,
+  rounded by `coverageCells` so it never reads empty or full by rounding. The
+  data card carries `ui-flat`, so it loses its own edge inside the frame.
+- Planner step 2 (`self-rating-form.tsx`): `ui-rate-set` (framed section),
+  `ui-rate-legend`, `ui-rate-row`, and `ui-rate-bar` (the sticky submit bar;
+  console sets `--tw-backdrop-blur` empty rather than writing a blur, so the
+  bar is solid). The chosen value is rimmed in pink on top of its fill, outline
+  and check mark.
+
+- Account rail: the current section is the last one whose top has passed a
+  reading line (root `scroll-padding-top` plus 24px), and the last item at the
+  bottom of the page. The sections carry no `scroll-mt` of their own: it stacked
+  with the root scroll padding and landed each section 178px down, which kept the
+  previous item current.
+- Segmented banks of three stack below 480px (`data-cols="3"`); in print the
+  chosen option is outlined and the switches are native checkboxes.
 
 ### Hazards
 

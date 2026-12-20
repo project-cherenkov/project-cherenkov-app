@@ -1520,6 +1520,127 @@
   box-shadow: none;
 }
 
+/* ---- Neutrino settings (account page, inside its frame) -------------------
+   Built from the shared hooks: .ui-field (name), .ui-key (buttons), and two
+   label-based controls that cannot use .ui-bank-cell / .ui-toggle (those
+   assume buttons with aria-pressed): .ui-opts/.ui-opt, a segmented bank over
+   radio inputs, and .ui-sw/.ui-sw-input, a switch over a checkbox. The real
+   inputs stay and keep their keyboard behaviour. Every rule is inert inside
+   .nt-panel, which renders the same component with variant="compact". */
+:root[data-ui="console"] .ui-legend:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-opts:not(.nt-panel *) {
+  gap: 0;
+  overflow: hidden;
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  background-color: hsl(var(--card));
+}
+:root[data-ui="console"] .ui-opts > label + label > .ui-opt:not(.nt-panel *) {
+  border-left: 1px solid hsl(var(--border-strong) / 0.5);
+}
+:root[data-ui="console"] .ui-opt:not(.nt-panel *) {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+}
+:root[data-ui="console"] .ui-opt:hover:not(.nt-panel *) { background-color: hsl(var(--muted)); }
+/* Three options do not fit one row on a narrow phone ("Automatic" clipped at
+   320px): stack them, with the divider on top instead of beside. */
+@media (max-width: 479px) {
+  :root[data-ui="console"] .ui-opts[data-cols="3"]:not(.nt-panel *) { grid-template-columns: 1fr; }
+  :root[data-ui="console"] .ui-opts[data-cols="3"] > label + label > .ui-opt:not(.nt-panel *) {
+    border-left: 0;
+    border-top: 1px solid hsl(var(--border-strong) / 0.5);
+  }
+}
+:root[data-ui="console"] input:checked + .ui-opt:not(.nt-panel *) {
+  border: 0;
+  background-color: var(--ui-screen);
+  box-shadow: inset 0 -3px 0 var(--ui-rim);
+}
+:root[data-ui="console"] input:checked + .ui-opt .ui-lamp-box:not(.nt-panel *) {
+  background-color: var(--ui-rim);
+  border-color: var(--ui-rim);
+  box-shadow: 0 0 0 3px var(--ui-lamp-glow);
+}
+:root[data-ui="console"] input:focus-visible + .ui-opt:not(.nt-panel *) { outline-offset: -3px; }
+:root[data-ui="console"] .ui-sw:not(.nt-panel *) {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid hsl(var(--border-strong) / 0.35);
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media screen and (not (forced-colors: active)) {
+  :root[data-ui="console"] .ui-sw-input:not(.nt-panel *) {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: var(--ui-edge-width) solid var(--ui-edge);
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-screen);
+    box-shadow: inset 0 2px 0 var(--ui-grid);
+  }
+  /* Lit: a filled square inside the frame, with a glow. Unlit: an empty well. */
+  :root[data-ui="console"] .ui-sw-input:checked:not(.nt-panel *) {
+    border-color: var(--ui-rim);
+    background-color: var(--ui-rim);
+    box-shadow: inset 0 0 0 4px var(--ui-screen), 0 0 0 3px var(--ui-lamp-glow);
+  }
+}
+@media print {
+  /* Backgrounds are usually not printed: mark the chosen option with a rule,
+     and leave the switches as native checkboxes (screen-only drawing above). */
+  :root[data-ui="console"] input:checked + .ui-opt:not(.nt-panel *) {
+    font-weight: 700;
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-ui="console"] input:checked + .ui-opt:not(.nt-panel *) {
+    box-shadow: none;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Self-rating (onboarding step 2). Each section is a framed set with a mono
+   legend; a row is a hairline-separated line; the chosen value is the
+   reader's, so it is rimmed in pink as well as keeping its fill, outline and
+   check mark. The sticky submit bar drops its blur: console has none, so the
+   bar is solid. */
+:root[data-ui="console"] .ui-rate-set:not(.nt-panel *) {
+  border: var(--ui-edge-width) solid var(--ui-edge);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+}
+:root[data-ui="console"] .ui-rate-legend:not(.nt-panel *) {
+  font-family: var(--font-console-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.04em;
+}
+:root[data-ui="console"] .ui-rate-row:not(.nt-panel *) { padding-block: 0.375rem; }
+:root[data-ui="console"] input:checked + .ui-rate:not(.nt-panel *) {
+  border-color: var(--ui-rim);
+  background-color: var(--ui-screen);
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 -3px 0 var(--ui-rim);
+}
+:root[data-ui="console"] .ui-rate-bar:not(.nt-panel *) {
+  --tw-backdrop-blur: ;
+  border-top: var(--ui-edge-width) solid var(--ui-edge);
+  background-color: hsl(var(--background));
+}
+
 /* ---- Phase 4: forced colours and print ------------------------------------ */
 /* Decoration goes; real text returns. The LED display is decoration, so the
    visually hidden clock and phase word are shown again here: a console user

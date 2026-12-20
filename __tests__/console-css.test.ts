@@ -145,6 +145,15 @@ describe("console.css: phase 4 hook families", () => {
     "ui-flat",
     "ui-badge",
     "ui-danger",
+    "ui-legend",
+    "ui-opts",
+    "ui-opt",
+    "ui-sw",
+    "ui-sw-input",
+    "ui-rate-set",
+    "ui-rate-legend",
+    "ui-rate-row",
+    "ui-rate-bar",
   ];
 
   function mount() {

@@ -21,7 +21,7 @@ import { Slider } from "@/components/ui/slider";
 type Status = "idle" | "saving" | PrefsSaveResult | "nameSaved" | "nameError" | "positionReset" | "panelSizeReset" | "resetAllDone";
 
 const optionLabel =
-  "nt-opt flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-border-strong bg-background px-3 py-2 text-center text-sm font-medium text-foreground " +
+  "nt-opt ui-opt flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-border-strong bg-background px-3 py-2 text-center text-sm font-medium text-foreground " +
   "peer-checked:border-foreground peer-checked:bg-muted peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring hover:bg-muted/60";
 
 function RadioGroup<T extends string>({
@@ -41,8 +41,8 @@ function RadioGroup<T extends string>({
   const selected = options.find((option) => option.value === value);
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-medium">{legend}</legend>
-      <div className={`grid gap-2 ${options.length === 3 ? "grid-cols-3" : "grid-cols-2"}`} aria-describedby={selected?.help ? helpId : undefined}>
+      <legend className="ui-legend text-sm font-medium">{legend}</legend>
+      <div data-cols={options.length} className={`ui-opts grid gap-2 ${options.length === 3 ? "grid-cols-3" : "grid-cols-2"}`} aria-describedby={selected?.help ? helpId : undefined}>
         {options.map((option) => (
           <label key={option.value} className="relative">
             <input
@@ -53,7 +53,11 @@ function RadioGroup<T extends string>({
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className={optionLabel}>{option.label}</span>
+            <span className={optionLabel}>
+              {/* Console only: a lamp, lit while this option is chosen. */}
+              <span aria-hidden="true" className="ui-lamp-box hidden ui-show-inline-block" />
+              {option.label}
+            </span>
           </label>
         ))}
       </div>
@@ -146,25 +150,25 @@ export function CompanionPreferences({
                 onChange={(event) => { setName(event.target.value); setStatus("idle"); }}
                 maxLength={COMPANION_NAME_MAX}
                 required
-                className="h-11 w-full rounded-md border border-border-strong bg-background px-3"
+                className="ui-field h-11 w-full rounded-md border border-border-strong bg-background px-3"
               />
             </label>
             <button
               type="submit"
               disabled={status === "saving" || !name.trim() || name.trim() === prefs.name}
-              className="mt-auto h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
+              className="ui-key mt-auto h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
             >
               {status === "saving" ? t("saving") : t("saveName")}
             </button>
           </form>
 
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+          <label className="ui-sw flex min-h-11 cursor-pointer items-start gap-3 text-sm">
             <input
               type="checkbox"
               role="switch"
               checked={prefs.enabled}
               onChange={(event) => void apply({ enabled: event.target.checked })}
-              className="mt-1 h-5 w-5 shrink-0"
+              className="ui-sw-input mt-1 h-5 w-5 shrink-0"
             />
             <span>
               <span className="block font-medium">{t("activeLabel")}</span>
@@ -173,13 +177,13 @@ export function CompanionPreferences({
           </label>
           {/* This account setting must stay in this shared component so it is
               always available in both Account and Neutrino settings. */}
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+          <label className="ui-sw flex min-h-11 cursor-pointer items-start gap-3 text-sm">
             <input
               type="checkbox"
               role="switch"
               checked={prefs.updatesEnabled}
               onChange={(event) => void apply({ updatesEnabled: event.target.checked })}
-              className="mt-1 h-5 w-5 shrink-0"
+              className="ui-sw-input mt-1 h-5 w-5 shrink-0"
             />
             <span>
               <span className="block font-medium">{t("updatesLabel")}</span>
@@ -191,13 +195,13 @@ export function CompanionPreferences({
         <p className="rounded-md bg-muted/60 p-3 text-xs text-muted-foreground">{t("accountOnly")}</p>
       )}
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+      <label className="ui-sw flex min-h-11 cursor-pointer items-start gap-3 text-sm">
         <input
           type="checkbox"
           role="switch"
           checked={prefs.aiEnabled}
           onChange={(event) => void apply({ aiEnabled: event.target.checked })}
-          className="mt-1 h-5 w-5 shrink-0"
+          className="ui-sw-input mt-1 h-5 w-5 shrink-0"
         />
         <span>
           <span className="block font-medium">{t("aiLabel")}</span>
@@ -235,13 +239,13 @@ export function CompanionPreferences({
         }))}
       />
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+      <label className="ui-sw flex min-h-11 cursor-pointer items-start gap-3 text-sm">
         <input
           type="checkbox"
           role="switch"
           checked={prefs.ambientMotion}
           onChange={(event) => void apply({ ambientMotion: event.target.checked })}
-          className="mt-1 h-5 w-5 shrink-0"
+          className="ui-sw-input mt-1 h-5 w-5 shrink-0"
         />
         <span>
           <span className="block font-medium">{t("ambientMotionLabel")}</span>
@@ -259,7 +263,7 @@ export function CompanionPreferences({
               onClick={() => void apply({ driftSpeed: DEFAULT_DRIFT_SPEED })}
               disabled={(prefs.driftSpeed ?? DEFAULT_DRIFT_SPEED) === DEFAULT_DRIFT_SPEED}
               aria-label={`${t("resetSpeed")} ${t("driftSpeedLabel")}`}
-              className="min-h-8 rounded-md px-2 text-xs text-cherenkov-blue-700 underline underline-offset-2 disabled:cursor-default disabled:text-muted-foreground disabled:no-underline dark:text-cherenkov-blue-pastel"
+              className="ui-key ui-key-link min-h-8 rounded-md px-2 text-xs text-cherenkov-blue-700 underline underline-offset-2 disabled:cursor-default disabled:text-muted-foreground disabled:no-underline dark:text-cherenkov-blue-pastel"
             >
               {t("resetSpeed")}
             </button>
@@ -285,7 +289,7 @@ export function CompanionPreferences({
               type="button"
               onClick={() => void resetAll()}
               disabled={status === "saving"}
-              className="min-h-11 rounded-md border border-cherenkov-blue-700 px-4 text-sm font-medium text-cherenkov-blue-700 hover:bg-muted disabled:opacity-50 dark:border-cherenkov-blue-pastel dark:text-cherenkov-blue-pastel"
+              className="ui-key min-h-11 rounded-md border border-cherenkov-blue-700 px-4 text-sm font-medium text-cherenkov-blue-700 hover:bg-muted disabled:opacity-50 dark:border-cherenkov-blue-pastel dark:text-cherenkov-blue-pastel"
             >
               {t("resetAll")}
             </button>
@@ -294,7 +298,7 @@ export function CompanionPreferences({
             <button
               type="button"
               onClick={() => { onResetPosition(); setStatus("positionReset"); }}
-              className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
+              className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
             >
               {t("resetPosition")}
             </button>
@@ -303,7 +307,7 @@ export function CompanionPreferences({
             <button
               type="button"
               onClick={() => { onResetPanelSize(); setStatus("panelSizeReset"); }}
-              className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
+              className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
             >
               {t("resetPanelSize")}
             </button>
@@ -312,7 +316,7 @@ export function CompanionPreferences({
             <button
               type="button"
               onClick={onHideUntilReload}
-              className="min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
+              className="ui-key min-h-11 rounded-md border border-border-strong px-4 text-sm font-medium hover:bg-muted"
             >
               {t("hideNow")}
             </button>
@@ -326,7 +330,7 @@ export function CompanionPreferences({
 
   if (variant === "compact") return body;
   return (
-    <section className="mt-8 rounded-lg border border-border bg-card p-4">
+    <section className="ui-flat mt-8 rounded-lg border border-border bg-card p-4">
       <h3 className="font-semibold text-foreground">{t("settingsTitle")}</h3>
       <p className="mt-1 mb-4 text-sm text-muted-foreground">{t("settingsDescription")}</p>
       {body}

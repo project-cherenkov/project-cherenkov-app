@@ -102,7 +102,8 @@ export default async function AccountPage() {
   ];
   // Console numbers the sections 01..; the same order as the rail.
   const num = (id: string) => String(sectionLinks.findIndex((entry) => entry.id === id) + 1).padStart(2, "0");
-  const scrollMargin = "scroll-mt-[calc(var(--header-h)+2rem)]";
+  // No scroll-mt on the sections: the root `scroll-padding-top` (header + 2rem)
+  // already clears the header, and adding a margin on top landed them twice as low.
 
   return (
     <PageShell width="app" className="py-10">
@@ -117,7 +118,7 @@ export default async function AccountPage() {
         </div>
 
         <div className="min-w-0 max-w-3xl">
-          <section id="section-profile" className={scrollMargin} aria-labelledby="settings-account">
+          <section id="section-profile" aria-labelledby="settings-account">
             <h2 id="settings-account" className="heading-section">{tc("sectionAccount")}</h2>
             <div className="ui-frame ui-unit mt-4">
               <FrameStrip index={num("section-profile")} label={ts("profile")} />
@@ -166,7 +167,7 @@ export default async function AccountPage() {
             </div>
           </section>
 
-          <div id="section-security" className={scrollMargin}>
+          <div id="section-security">
             <PasswordSettings
               email={details.email}
               hasPassword={details.providers.includes("credential")}
@@ -175,7 +176,7 @@ export default async function AccountPage() {
             />
           </div>
 
-          <section id="section-appearance" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-appearance">
+          <section id="section-appearance" className="mt-12" aria-labelledby="settings-appearance">
             <h2 id="settings-appearance" className="heading-section">{t("sections.appearance")}</h2>
             <div className="ui-frame ui-unit mt-4">
               <FrameStrip index={num("section-appearance")} label={ts("theme")} />
@@ -187,14 +188,14 @@ export default async function AccountPage() {
             </div>
           </section>
 
-          <section id="section-calendar" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-calendar">
+          <section id="section-calendar" className="mt-12" aria-labelledby="settings-calendar">
             <h2 id="settings-calendar" className="heading-section">{tCal("title")}</h2>
             <div className="mt-3">
               <CalendarExport variant="settings" />
             </div>
           </section>
 
-          <section id="section-neutrino" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-neutrino">
+          <section id="section-neutrino" className="mt-12" aria-labelledby="settings-neutrino">
             <h2 id="settings-neutrino" className="heading-section">{tc("sectionNeutrino")}</h2>
             <div className="ui-frame ui-unit mt-4">
               <FrameStrip index={num("section-neutrino")} label={ts("neutrino")} />
@@ -202,7 +203,7 @@ export default async function AccountPage() {
             </div>
           </section>
 
-          <section id="section-data" className={`mt-12 ${scrollMargin}`} aria-labelledby="settings-data">
+          <section id="section-data" className="mt-12" aria-labelledby="settings-data">
             <h2 id="settings-data" className="heading-section mb-4">{tc("sectionData")}</h2>
             <div className="ui-frame ui-unit">
               <FrameStrip index={num("section-data")} label={ts("data")} />
@@ -211,7 +212,7 @@ export default async function AccountPage() {
           </section>
 
           {emailEnabled ? (
-            <div id="section-danger" className={`mt-12 ${scrollMargin}`}>
+            <div id="section-danger" className="mt-12">
               <DeleteAccount
                 email={details.email}
                 hasPassword={details.providers.includes("credential")}

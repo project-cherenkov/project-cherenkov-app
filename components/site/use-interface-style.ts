@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from "react";
 
 import {
   applyInterfaceStyle,
@@ -33,7 +33,8 @@ export function useInterfaceStyle() {
     () => null,
   );
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Layout effects, so <html data-ui> is set before the browser paints a remounted tree.
+  useLayoutEffect(() => setMounted(true), []);
 
   const effective: InterfaceStyle = mounted
     ? resolveInterfaceStyle({
@@ -44,7 +45,7 @@ export function useInterfaceStyle() {
     : "console";
 
   // Keep <html data-ui> in step when the choice changes in this tab or another.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (mounted) applyInterfaceStyle(effective);
   }, [mounted, effective]);
 
