@@ -968,6 +968,156 @@ html[data-nav-open="true"] .neutrino-dock {
 .nt-pixel .nt-icon { width: 24px; height: 24px; image-rendering: pixelated; }
 .nt-pixel .nt-search-icon { left: 0.75rem; }
 
+/* The timer is the one Neutrino surface that borrows the console readout.
+   Keep this exception in pixel mode and scoped to the timer tab; the rest of
+   the panel, including smooth mode, keeps its own skin. */
+.nt-pixel .nt-console-timer .ui-frame {
+  padding: 0;
+  border: 1.5px solid hsl(var(--brand));
+  border-radius: 0;
+  background-color: hsl(var(--card));
+  box-shadow: 4px 4px 0 hsl(var(--foreground) / 0.25);
+}
+.nt-pixel .nt-console-timer .ui-frame > .ui-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1.5px solid hsl(var(--brand));
+  background-color: hsl(var(--muted) / 0.5);
+}
+.nt-pixel .nt-console-timer .ui-caps { text-transform: uppercase; letter-spacing: 0.04em; }
+.nt-pixel .nt-console-timer .ui-id,
+.nt-pixel .nt-console-timer .ui-lamp,
+.nt-pixel .nt-console-timer .ui-led-tag,
+.nt-pixel .nt-console-timer .ui-led-state {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.nt-pixel .nt-console-timer .ui-id { color: hsl(var(--brand)); font-weight: 700; }
+.nt-pixel .nt-console-timer .ui-lamp { display: inline-flex; align-items: center; gap: 0.5rem; }
+.nt-pixel .nt-console-timer .ui-lamp-box {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid hsl(var(--muted-foreground));
+}
+.nt-pixel .nt-console-timer .ui-lamp[data-on="true"] .ui-lamp-box {
+  border-color: var(--led-green);
+  background-color: var(--led-green);
+}
+.nt-pixel .nt-console-timer .ui-frame-body { padding: 0.875rem; }
+.nt-pixel .nt-console-timer .ui-vh-led {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.nt-pixel .nt-console-timer .ui-led-host {
+  width: min(18rem, 100%);
+  margin-block: 0.5rem 0.75rem;
+}
+.nt-pixel .nt-console-timer .ui-dup { display: none; }
+.nt-pixel .nt-console-timer .ui-led-display {
+  --lit: var(--led-focus);
+  display: block;
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  border: 1.5px solid hsl(var(--brand));
+  border-radius: 50%;
+  background-color: var(--led-tube);
+  box-shadow: 0 0 0 5px hsl(var(--card)), 0 0 0 6.5px hsl(var(--brand));
+}
+.nt-pixel .nt-console-timer .ui-led-display[data-phase="break"] { --lit: var(--led-break); }
+.nt-pixel .nt-console-timer .ui-led-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nt-pixel .nt-console-timer .ui-led-box { fill: var(--led-off); }
+.nt-pixel .nt-console-timer .ui-led-box[data-on="true"] { fill: var(--lit); }
+.nt-pixel .nt-console-timer .ui-led-core {
+  position: absolute;
+  inset: 17% 10% 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+}
+.nt-pixel .nt-console-timer .ui-led-tag {
+  border: 1.5px solid var(--lit);
+  padding: 0 10px;
+  color: var(--lit);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.06em;
+}
+.nt-pixel .nt-console-timer .ui-led-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lit);
+  font-size: 0.8125rem;
+}
+.nt-pixel .nt-console-timer .ui-led-state::before {
+  width: 8px;
+  height: 8px;
+  background-color: var(--lit);
+  content: "";
+}
+.nt-pixel .nt-console-timer .ui-led-state[data-off="true"]::before {
+  border: 1.5px solid var(--lit);
+  background-color: transparent;
+}
+.nt-pixel .nt-console-timer .ui-led-digits {
+  --sd: 10cqw;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sd) * 0.2);
+}
+.nt-pixel .nt-console-timer .ui-led-display[data-six="true"] .ui-led-digits { --sd: 7.2cqw; }
+.nt-pixel .nt-console-timer .ui-led-digit {
+  width: var(--sd);
+  height: calc(var(--sd) * 1.75);
+  overflow: visible;
+  transform: skewX(-5deg);
+}
+.nt-pixel .nt-console-timer .ui-led-seg { fill: var(--led-off); }
+.nt-pixel .nt-console-timer .ui-led-seg[data-on="true"] { fill: var(--lit); }
+.nt-pixel .nt-console-timer .ui-led-colon {
+  display: grid;
+  gap: calc(var(--sd) * 0.4);
+  padding: 0 calc(var(--sd) * 0.1);
+}
+.nt-pixel .nt-console-timer .ui-led-colon i {
+  display: block;
+  width: calc(var(--sd) * 0.2);
+  height: calc(var(--sd) * 0.2);
+  background-color: var(--led-off);
+}
+.nt-pixel .nt-console-timer .ui-led-colon[data-lit="true"] i { background-color: var(--lit); }
+@media (prefers-reduced-motion: no-preference) {
+  .nt-pixel .nt-console-timer .ui-led-digits[data-blink="true"] .ui-led-colon i {
+    animation: ui-blink 1s steps(1, end) infinite;
+  }
+}
+@media (forced-colors: active), print {
+  .nt-pixel .nt-console-timer .ui-led-display { display: none; }
+  .nt-pixel .nt-console-timer .ui-vh-led {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .nt-pixel .nt-console-timer .ui-dup { display: initial; }
+}
+
 /* The AI-notice dialog card and the dock extras. */
 .nt-pixel .nt-dialog { box-shadow: var(--nt-edge), calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--nt-shadow); }
 .nt-dock-pixel {

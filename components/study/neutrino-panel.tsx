@@ -330,7 +330,7 @@ export function CompanionPanel({
       </nav>
 
       {tab === "timer" ? (
-        <div className="min-h-40 flex-1 overflow-y-auto p-4 [&_.text-7xl]:text-5xl [&_.space-y-6]:space-y-3">
+        <div className={`min-h-40 flex-1 overflow-y-auto p-4 [&_.text-7xl]:text-5xl [&_.space-y-6]:space-y-3 ${pixel ? "nt-console-timer" : ""}`}>
           <StudyTimer signedIn={signedIn} subjects={[]} planItems={[]} showFocusView={false} />
         </div>
       ) : tab === "settings" ? (

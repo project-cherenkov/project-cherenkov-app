@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
 const css = read("app/console.css");
 const root = postcss.parse(css);
+const globalCss = read("app/globals.css");
+const globalRoot = postcss.parse(globalCss);
 
 const GATE = ':root[data-ui="console"]';
 const GUARD = ":not(.nt-panel *)";
@@ -219,5 +221,32 @@ describe("console.css: phase 4 hook families", () => {
   it("keeps the LED colours as tokens (no literal colour in the LED rules)", () => {
     const led = rules.filter((r) => r.selector.includes(".ui-led-"));
     for (const r of led) expect(r.node.toString()).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+  });
+});
+
+describe("Neutrino pixel timer styling", () => {
+  const timerSelectors: string[] = [];
+  globalRoot.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      if (selector.includes(".nt-console-timer")) timerSelectors.push(selector);
+    }
+  });
+
+  it("scopes the console-style readout to the pixel timer", () => {
+    expect(timerSelectors.length).toBeGreaterThan(10);
+    expect(timerSelectors.every((selector) => selector.startsWith(".nt-pixel .nt-console-timer"))).toBe(true);
+
+    document.body.innerHTML = `
+      <div class="nt-panel nt-pixel">
+        <div class="nt-console-timer"><div id="pixel-led" class="ui-led-display"></div></div>
+      </div>
+      <div class="nt-panel">
+        <div class="nt-console-timer"><div id="smooth-led" class="ui-led-display"></div></div>
+      </div>`;
+    expect([...document.querySelectorAll(".nt-pixel .nt-console-timer .ui-led-display")].map((node) => node.id)).toEqual(["pixel-led"]);
+
+    expect(globalCss).toMatch(
+      /\.nt-pixel \.nt-console-timer \.ui-led-display\s*\{[^}]*display:\s*block/,
+    );
   });
 });

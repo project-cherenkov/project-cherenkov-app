@@ -44,12 +44,14 @@ deliberately not in the navbar.
    `ui-show-*` class that console CSS uses to reveal them, so in classic they are
    `display: none` and also absent from the accessibility tree.
 3. **The Neutrino panel is guarded.** The companion hosts `Button`, `Slider`,
-   `Input` and `ToggleChip`, and must render exactly as before in both its pixel
-   and smooth styles. Every component rule ends in `:not(.nt-panel *)`
-   (`.nt-panel` is the panel root in both styles).
-   `__tests__/console-css.test.ts` fails if a rule is ungated or unguarded, and
-   proves with real selector matching that the guard excludes both panel styles.
-   (Searching the repo for `nt-pixel` also matches `font-pixel`: use `.nt-panel`.)
+   `Input` and `ToggleChip`; the console stylesheet must not restyle them. Every
+   component rule ends in `:not(.nt-panel *)` (`.nt-panel` is the panel root in
+   both styles). The pixel-style timer is the deliberate exception: its timer
+   tab has a narrowly scoped console frame and LED readout in `globals.css`;
+   smooth mode and the rest of the panel are unchanged.
+   `__tests__/console-css.test.ts` checks the console guard and this pixel-only
+   timer scope. (Searching the repo for `nt-pixel` also matches `font-pixel`:
+   use `.nt-panel`.)
 4. Tests assert the original classic class tokens are still present on every
    restyled primitive.
 
