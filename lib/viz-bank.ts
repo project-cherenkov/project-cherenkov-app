@@ -177,6 +177,17 @@ export function collectBankPages(locale: string): BankPage[] {
   return [...editorials, ...materials];
 }
 
+/** Rows of "used in" a bank card shows before it says there are more. */
+export const VIZ_BANK_PREVIEW = 3;
+
+/** The first `max` usages of an entry and how many are left out. */
+export function usagePreview(
+  entry: Pick<VizBankEntry, "usedIn">,
+  max: number = VIZ_BANK_PREVIEW,
+): { shown: VizUsage[]; more: number } {
+  return { shown: entry.usedIn.slice(0, max), more: Math.max(0, entry.usedIn.length - max) };
+}
+
 export function getVizBank(locale: string): VizBank {
   return buildVizBank(collectBankPages(locale), getAllVisualizations());
 }

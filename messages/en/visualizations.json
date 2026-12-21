@@ -1,6 +1,6 @@
 {
   "visualizations": {
-    "eyebrow": "visualizations.bank",
+    "eyebrow": "visualizations.zip",
     "title": "Visualization bank",
     "description": "Every interactive visualization on the site, in one place, with the editorials and materials that use it.",
     "metaTitle": "Visualization bank",
@@ -15,6 +15,9 @@
     "sourceLibraryNote": "A shared visualization: one definition, used by every page listed here.",
     "sourceInlineNote": "Written inside the one page listed here, so it is used nowhere else.",
     "editorial": "Editorial",
+  "editorialShort": "ED",
+  "materialShort": "MAT",
+  "more": "+{count} more",
     "material": "Material",
     "backToBank": "All visualizations",
     "open": "Open",

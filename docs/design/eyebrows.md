@@ -27,6 +27,7 @@ Do not give an eyebrow to a page whose title already says the same thing (Accoun
 | Materials | `reference.md` | Materials are concise written references. |
 | Syllabus | `syllabus.toc` | A syllabus is a contents map of the territory. (`syllabus.txt` is the alternative if `.toc` is too obscure.) |
 | Docs | `docs.zip` | The docs are a bundle of several pages. |
+| Visualization bank | `visualizations.zip` | The bank is a bundle of several visualizations. |
 | Updates | `changelog.md` | The conventional file for chronological change notes. |
 | Not found | `404.md` | The Jekyll and GitHub Pages convention for a custom not-found page. |
 | Runtime error | `error.log` | A record of an error. |

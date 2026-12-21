@@ -1,6 +1,6 @@
 {
   "visualizations": {
-    "eyebrow": "visualizations.bank",
+    "eyebrow": "visualizations.zip",
     "title": "Bank visualisasi",
     "description": "Semua visualisasi interaktif di situs ini dalam satu tempat, beserta editorial dan materi yang memakainya.",
     "metaTitle": "Bank visualisasi",
@@ -15,6 +15,9 @@
     "sourceLibraryNote": "Visualisasi bersama: satu definisi, dipakai oleh setiap halaman yang tercantum di sini.",
     "sourceInlineNote": "Ditulis di dalam satu halaman yang tercantum di sini, jadi tidak dipakai di tempat lain.",
     "editorial": "Editorial",
+  "editorialShort": "ED",
+  "materialShort": "MAT",
+  "more": "+{count} lagi",
     "material": "Materi",
     "backToBank": "Semua visualisasi",
     "open": "Buka",

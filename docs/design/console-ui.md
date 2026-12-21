@@ -426,6 +426,19 @@ element differ.
 - The LED tokens are hex in `globals.css` so the "no new colour" test passes; do
   not copy them into `console.css`.
 
+## Visualization bank (`/visualizations`)
+
+Cards use the editorial card anatomy, without a footer strip (owner decision):
+
+- **Header strip:** the engine's real id (`trajectory-sandbox`) with the LED on the left, the subject chip on the right. No derived `VIZ-NNN` number, so nothing can renumber.
+- **Engine glyph**, then the body: title, the engine's name in words, a three-line description.
+- **Usage readout** (`.ui-uses`): a recessed screen at the foot of the body. Its head says "Used in N pages"; up to three rows (`VIZ_BANK_PREVIEW` in `lib/viz-bank.ts`) name the pages, each with a decorative `ED` or `MAT` tag beside the full kind word (`.ui-vh`, which stays in the accessibility tree); more than three adds a "+N more" row. The entry's own page lists every use. The readout reserves room for the head and three rows in console, so a card with one use is as tall as a card with three; the "+N more" row makes only its own card one line taller (the grid evens out a row).
+- No lamp or "shared / single page" label: the count says it. `source` stays in the data.
+- The page's eyebrow is `visualizations.zip` (a bundle), rendered `$ unzip -l visualizations.zip`.
+- Only published pages count, and a library entry no page uses is not listed (see `lib/viz-bank.ts`).
+
+Not seen in a browser: spacing of the readout, the glyph on hover, and long Indonesian titles.
+
 ## Still to do
 
 The planner, the syllabus subject pages (cards inside a subject), account and auth

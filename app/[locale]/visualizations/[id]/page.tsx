@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Eyebrow } from "@/components/site/eyebrow";
 import { Chip } from "@/components/ui/chip";
-import { cardClasses, interactiveCardClasses } from "@/components/ui/card";
 import { pageShellClasses } from "@/components/ui/page-shell";
 import { VizEngine } from "@/components/viz/viz-engine";
 import { Link } from "@/i18n/routing";
@@ -93,20 +92,26 @@ export default async function VisualizationBankEntryPage({
         <p className="mt-1 text-sm text-muted-foreground">
           {t(entry.source === "library" ? "sourceLibraryNote" : "sourceInlineNote")} {t("usedInHelp")}
         </p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul className="ui-uses mt-4 divide-y divide-border rounded-lg border border-border text-sm">
           {entry.usedIn.map((usage) => (
             <li key={`${usage.kind}-${usage.subject}-${usage.slug}`}>
               <Link
                 href={usage.href}
-                className={`block h-full p-4 ${cardClasses} ${interactiveCardClasses}`}
+                className="group flex min-h-11 items-center gap-3 px-3 py-2 hover:bg-muted/50"
               >
-                <span className="label-mono block">
-                  {t(usage.kind)} · {tSubjects(usage.subject)}
+                <span className="ui-uses-kind">
+                  <span className="ui-vh">{t(usage.kind)}: </span>
+                  <span aria-hidden="true" className="ui-uses-tag hidden ui-show-inline">
+                    {t(usage.kind === "editorial" ? "editorialShort" : "materialShort")}
+                  </span>
                 </span>
-                <span lang={other(usage.titleLang)} className="mt-1 block font-semibold text-foreground">
+                <span lang={other(usage.titleLang)} className="min-w-0 flex-1 font-medium text-foreground group-hover:underline">
                   {usage.title}
                 </span>
-                <span className="mt-2 block text-sm font-medium text-brand">{t("open")} →</span>
+                <span className="label-mono hidden sm:inline">{tSubjects(usage.subject)}</span>
+                <span aria-hidden="true" className="ui-action text-brand">
+                  {t("open")} →
+                </span>
               </Link>
             </li>
           ))}

@@ -9,7 +9,7 @@ vi.mock("#content", () => ({
   visualizations: [],
 }));
 
-import { buildVizBank, inlineEntryId, pageKey, type BankPage } from "./viz-bank";
+import { buildVizBank, inlineEntryId, pageKey, usagePreview, type BankPage } from "./viz-bank";
 
 type Config = BankPage["rawConfig"];
 
@@ -94,5 +94,24 @@ describe("buildVizBank", () => {
       inlineEntryId("editorial", "physics", "alpha"),
       inlineEntryId("editorial", "physics", "zeta"),
     ]);
+  });
+});
+
+describe("usagePreview", () => {
+  const usage = (n: number) => ({ kind: "editorial" as const, subject: "physics" as const, slug: `p${n}`, title: `P${n}`, titleLang: "en", href: `/archive/physics/p${n}` });
+  const entryWith = (n: number) => ({ usedIn: Array.from({ length: n }, (_, i) => usage(i)) });
+
+  it("shows everything up to the limit and reports nothing left over", () => {
+    for (const n of [1, 2, 3]) {
+      const { shown, more } = usagePreview(entryWith(n));
+      expect(shown).toHaveLength(n);
+      expect(more).toBe(0);
+    }
+  });
+
+  it("shows three and counts the rest when there are more", () => {
+    const { shown, more } = usagePreview(entryWith(7));
+    expect(shown.map((u) => u.slug)).toEqual(["p0", "p1", "p2"]);
+    expect(more).toBe(4);
   });
 });
