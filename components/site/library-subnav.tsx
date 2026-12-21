@@ -16,6 +16,7 @@ const TABS = [
   { href: "/materials", labelKey: "materials" },
   { href: "/archive", labelKey: "editorials" },
   { href: "/practice", labelKey: "practice" },
+  { href: "/visualizations", labelKey: "visualizations" },
 ] as const;
 
 export function isTabActive(pathname: string, href: string): boolean {

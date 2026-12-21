@@ -1,0 +1,33 @@
+{
+  "visualizations": {
+    "eyebrow": "visualizations.bank",
+    "title": "Bank visualisasi",
+    "description": "Semua visualisasi interaktif di situs ini dalam satu tempat, beserta editorial dan materi yang memakainya.",
+    "metaTitle": "Bank visualisasi",
+    "metaDescription": "Semua visualisasi interaktif di Project Cherenkov, bisa dipakai penuh secara mandiri, beserta editorial dan materi tempat visualisasi itu muncul.",
+    "empty": "Belum ada visualisasi yang diterbitkan.",
+    "count": "{count, plural, one {# visualisasi} other {# visualisasi}}",
+    "usedIn": "{count, plural, one {Dipakai di # halaman} other {Dipakai di # halaman}}",
+    "usedInHeading": "Di mana visualisasi ini dipakai",
+    "usedInHelp": "Buka salah satu halaman ini untuk membaca penjelasan yang menyertainya.",
+    "sourceLibrary": "Bersama",
+    "sourceInline": "Satu halaman",
+    "sourceLibraryNote": "Visualisasi bersama: satu definisi, dipakai oleh setiap halaman yang tercantum di sini.",
+    "sourceInlineNote": "Ditulis di dalam satu halaman yang tercantum di sini, jadi tidak dipakai di tempat lain.",
+    "editorial": "Editorial",
+    "material": "Materi",
+    "backToBank": "Semua visualisasi",
+    "open": "Buka",
+    "engineLabel": "Jenis",
+    "engines": {
+      "graph-array-stepper": "Larik dan graf langkah demi langkah",
+      "trajectory-sandbox": "Sandbox lintasan",
+      "orbital-sandbox": "Sandbox orbit",
+      "blackbody-spectrum-comparison": "Perbandingan spektrum benda hitam",
+      "relative-period-sandbox": "Sandbox periode relatif",
+      "celestial-sphere-explorer": "Penjelajah bola langit",
+      "composed-scene": "Adegan tersusun",
+      "programmable-scene": "Adegan terprogram"
+    }
+  }
+}

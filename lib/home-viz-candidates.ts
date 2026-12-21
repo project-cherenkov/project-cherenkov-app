@@ -6,6 +6,7 @@ import {
   type Subject,
 } from "@/lib/content";
 import { isHomeVizKey } from "@/lib/home-viz-picks";
+import { getVizBank, pageKey } from "@/lib/viz-bank";
 import { resolveEditorialViz, resolveMaterialViz } from "@/lib/viz-text";
 
 // What the home hero can show: every published editorial or material that has
@@ -24,9 +25,19 @@ export interface HomeVizCandidate {
   description?: string;
   descriptionLang: string;
   vizConfig: ReturnType<typeof getAllEditorials>[number]["vizConfig"];
+  /** The visualization bank entry this page's visualization belongs to. */
+  bankId?: string;
+  /** How many published pages use that visualization (1 unless it is shared). */
+  usedInCount?: number;
 }
 
 export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
+  const bank = getVizBank(locale);
+  const bankInfo = (kind: "editorial" | "material", subject: string, slug: string) => {
+    const bankId = bank.byPage.get(pageKey(kind, subject, slug));
+    const usedInCount = bank.entries.find((entry) => entry.id === bankId)?.usedIn.length ?? 1;
+    return { bankId, usedInCount };
+  };
   const editorials: HomeVizCandidate[] = getAllEditorials()
     .filter((editorial) => editorial.vizConfig.discriminant !== "none")
     .map((editorial) => {
@@ -42,6 +53,7 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
         description: viz.description,
         descriptionLang: viz.lang,
         vizConfig: viz.config,
+        ...bankInfo("editorial", editorial.subject, editorial.slug),
       };
     });
 
@@ -60,6 +72,7 @@ export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
         description: viz.description,
         descriptionLang: viz.lang,
         vizConfig: viz.config,
+        ...bankInfo("material", material.subject, material.slug),
       };
     });
 

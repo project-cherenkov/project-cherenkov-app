@@ -28,11 +28,11 @@ function currentHrefs(html: string): string[] {
 }
 
 describe("LibrarySubnav", () => {
-  it("links to all four sections, in order, inside a labelled <nav>", () => {
+  it("links to all five sections, in order, inside a labelled <nav>", () => {
     const html = render("/syllabus");
     expect(html).toContain('<nav aria-label="librarySections"');
     const hrefs = [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(["/syllabus", "/materials", "/archive", "/practice"]);
+    expect(hrefs).toEqual(["/syllabus", "/materials", "/archive", "/practice", "/visualizations"]);
   });
 
   it.each([
@@ -43,6 +43,8 @@ describe("LibrarySubnav", () => {
     ["/archive/informatics/binary-search-on-answer", "/archive"],
     ["/practice", "/practice"],
     ["/practice/astronomy/topic-1", "/practice"],
+    ["/visualizations", "/visualizations"],
+    ["/visualizations/orbit-sandbox", "/visualizations"],
   ])("marks exactly one tab current on %s", (pathname, expected) => {
     expect(currentHrefs(render(pathname))).toEqual([expected]);
   });

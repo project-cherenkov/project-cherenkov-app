@@ -15,6 +15,7 @@ import studyTools from "./study-tools.json";
 import syllabus from "./syllabus.json";
 import updates from "./updates.json";
 import viz from "./viz.json";
+import visualizations from "./visualizations.json";
 
 // One JSON file per feature area. Each file holds whole top-level namespaces,
 // so `useTranslations("viz")` etc. never need to know which file a string
@@ -36,4 +37,5 @@ export default defineCatalogue(
   syllabus,
   updates,
   viz,
+  visualizations,
 );

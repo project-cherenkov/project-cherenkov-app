@@ -1,0 +1,33 @@
+{
+  "visualizations": {
+    "eyebrow": "visualizations.bank",
+    "title": "Visualization bank",
+    "description": "Every interactive visualization on the site, in one place, with the editorials and materials that use it.",
+    "metaTitle": "Visualization bank",
+    "metaDescription": "Every interactive visualization in Project Cherenkov, fully usable on its own, with the editorials and materials where it appears.",
+    "empty": "No visualizations are published yet.",
+    "count": "{count, plural, one {# visualization} other {# visualizations}}",
+    "usedIn": "{count, plural, one {Used in # page} other {Used in # pages}}",
+    "usedInHeading": "Where this visualization is used",
+    "usedInHelp": "Open any of these pages to read the explanation that goes with it.",
+    "sourceLibrary": "Shared",
+    "sourceInline": "Single page",
+    "sourceLibraryNote": "A shared visualization: one definition, used by every page listed here.",
+    "sourceInlineNote": "Written inside the one page listed here, so it is used nowhere else.",
+    "editorial": "Editorial",
+    "material": "Material",
+    "backToBank": "All visualizations",
+    "open": "Open",
+    "engineLabel": "Type",
+    "engines": {
+      "graph-array-stepper": "Step-through array and graph",
+      "trajectory-sandbox": "Trajectory sandbox",
+      "orbital-sandbox": "Orbital sandbox",
+      "blackbody-spectrum-comparison": "Blackbody spectrum comparison",
+      "relative-period-sandbox": "Relative period sandbox",
+      "celestial-sphere-explorer": "Celestial sphere explorer",
+      "composed-scene": "Composed scene",
+      "programmable-scene": "Programmable scene"
+    }
+  }
+}

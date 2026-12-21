@@ -8,6 +8,8 @@ import { useSession } from "@/lib/auth-client";
 import { ManifoldMascot, type MascotMood } from "@/components/study/manifold-mascot";
 import { CompanionTrail } from "@/components/study/companion-trail";
 import { NtIcon } from "@/components/study/nt-icon";
+import { NeutrinoLoadRing } from "@/components/study/neutrino-load-ring";
+import { usePageLoading } from "@/components/study/use-page-loading";
 import { NeutrinoGlyph, type GlyphKind } from "@/components/study/neutrino-glyph";
 import  { type NtWindowState } from "@/components/study/neutrino-window-controls";
 import { CompanionPanel, type AnswerMode, type Message } from "@/components/study/neutrino-panel";
@@ -171,6 +173,8 @@ export function InPageNeutrino() {
   const showDock = mounted && prefs.enabled;
   const aiEnabled = prefs.aiEnabled;
   const use3d = prefs.rotation === "3d" || (prefs.rotation === "auto" && !fellBack);
+  // The ring around the dock while a page loads (see neutrino-load-ring.tsx).
+  const pageLoad = usePageLoading(showDock && !hiddenForNow);
 
   useEffect(() => {
     setMounted(true);
@@ -799,6 +803,7 @@ export function InPageNeutrino() {
               onSlow={markSlow}
             />
           </button>
+          <NeutrinoLoadRing pixel={prefs.style === "pixel"} phase={pageLoad.phase} progress={pageLoad.progress} size={size} />
           {glyph ? <NeutrinoGlyph kind={glyph} /> : null}
           <span id={helpId} className="sr-only">{t("dragHelp")}</span>
           <button

@@ -5,6 +5,7 @@ import { Pause, Play } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/routing";
+import { buttonVariants } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
 import { VizEngine } from "@/components/viz/viz-engine";
 import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "@/components/viz/placeholder-heights";
@@ -298,24 +299,44 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
 
         {/* The caption stays with the picker on wide screens, before the
             full-width stage. It reserves room for the longest caption (four
-            lines, and the link), so a longer or shorter description does not
-            move the stage or the page below it. */}
-        <div className="ui-pad mt-3 min-h-[10.5rem] text-sm lg:min-h-[8.5rem]">
+            lines) and a row of two buttons that may wrap on a phone, so a
+            longer or shorter description does not move the stage or the page
+            below it. */}
+        <div className="ui-pad mt-3 min-h-[13.5rem] text-sm lg:min-h-[10.75rem]">
           {active.description && (
             <p lang={descLang(active)} className="max-w-prose leading-snug text-foreground/80">
               {active.description}
             </p>
           )}
-          <Link
-            href={`/${active.kind === "material" ? "materials" : "archive"}/${active.subject}/${active.slug}`}
-            className="mt-1 inline-flex min-h-11 items-center font-medium text-brand underline-offset-4 hover:underline"
-          >
-            {t(active.kind === "material" ? "picks.openMaterial" : "picks.openEditorial")}
-            <span className="sr-only">: </span>
-            <span lang={titleLang(active)} className="sr-only">
-              {active.title}
-            </span>
-          </Link>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Link
+              href={`/${active.kind === "material" ? "materials" : "archive"}/${active.subject}/${active.slug}`}
+              className={`${buttonVariants({ size: "sm" })} min-h-11`}
+            >
+              {t(active.kind === "material" ? "picks.openMaterial" : "picks.openEditorial")}
+              <span className="sr-only">: </span>
+              <span lang={titleLang(active)} className="sr-only">
+                {active.title}
+              </span>
+            </Link>
+            {/* The bank lists every page that uses this visualization, so a
+                visualization shared by an editorial and a material reaches
+                both from here. */}
+            {active.bankId ? (
+              <Link
+                href={`/visualizations/${active.bankId}`}
+                className={`${buttonVariants({ variant: "outline", size: "sm" })} min-h-11`}
+              >
+                {(active.usedInCount ?? 1) > 1
+                  ? t("picks.openBankShared", { count: active.usedInCount ?? 1 })
+                  : t("picks.openBank")}
+                <span className="sr-only">: </span>
+                <span lang={titleLang(active)} className="sr-only">
+                  {active.title}
+                </span>
+              </Link>
+            ) : null}
+          </div>
         </div>
       </section>
 

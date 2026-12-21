@@ -12,12 +12,13 @@ import { UpdatesBell, markUpdatesRead, useUnreadUpdates } from "@/components/sit
 import { BrandMark } from "@/components/site/brand-mark";
 import { NavRibbonArt } from "@/components/site/nav-ribbon-art";
 
-// The "Library" bookmark stands for the four sections in library-subnav.tsx.
+// The "Library" bookmark stands for the five sections in library-subnav.tsx.
 const LIBRARY_SECTIONS = [
   { href: "/syllabus", labelKey: "syllabus" },
   { href: "/materials", labelKey: "materials" },
   { href: "/archive", labelKey: "editorials" },
   { href: "/practice", labelKey: "practice" },
+  { href: "/visualizations", labelKey: "visualizations" },
 ] as const;
 
 function drawerRow(active: boolean) {

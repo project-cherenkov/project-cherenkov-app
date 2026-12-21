@@ -5,6 +5,7 @@ import {
   resolveEditorialText,
   resolveMaterialText,
 } from "@/lib/content";
+import { getVizBank } from "@/lib/viz-bank";
 import { getAllDocSlugs, getDocLocales, getDocPage } from "@/lib/docs";
 import { routing } from "@/i18n/routing";
 import { SUBJECTS } from "@/lib/subjects";
@@ -34,6 +35,7 @@ const STATIC_PATHS = [
   "/syllabus",
   ...SUBJECTS.map((subject) => `/syllabus/${subject}`),
   "/materials",
+  "/visualizations",
   "/docs",
   "/updates",
   "/about",
@@ -75,6 +77,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const material of materials) {
     const { locales } = resolveMaterialText(material, DEFAULT_LOCALE);
     add(`/materials/${material.subject}/${material.slug}`, locales);
+  }
+  // The bank lists published content only, and its ids do not depend on the language.
+  for (const entry of getVizBank(DEFAULT_LOCALE).entries) {
+    add(`/visualizations/${entry.id}`, routing.locales);
   }
   for (const slug of getAllDocSlugs()) {
     const locales = getDocLocales(slug);
