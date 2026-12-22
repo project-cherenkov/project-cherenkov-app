@@ -404,7 +404,7 @@
     "styles": {
       "pixel": {
         "label": "Pixel",
-        "help": "The default look for Neutrino."
+        "help": "The previous stepped pixel look."
       },
       "smooth": {
         "label": "Smooth",
@@ -412,7 +412,7 @@
       },
       "gameboy": {
         "label": "Console",
-        "help": "A moulded casing with a recessed screen and deep keys."
+        "help": "The default moulded casing with a recessed screen and deep keys."
       }
     },
     "dataTitle": "Chat data",

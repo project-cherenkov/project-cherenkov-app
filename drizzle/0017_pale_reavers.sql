@@ -1,0 +1,1 @@
+ALTER TABLE "companion_settings" ALTER COLUMN "style" SET DEFAULT 'gameboy';

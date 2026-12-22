@@ -95,6 +95,7 @@ export function minPanelHeight(): number {
 
 export const DEFAULT_PANEL_SIZE: PanelSize = { width: 384, height: 640 };
 export const MIN_PANEL_SIZE: PanelSize = { width: 300, height: minPanelHeight() };
+export const GAMEBOY_MIN_PANEL_SIZE: PanelSize = { width: 300, height: 320 };
 export const PANEL_MARGIN = 16;
 export const PANEL_GAP = 12;
 // Keyboard resizing: one arrow press, and one arrow press with Shift held.
@@ -165,11 +166,12 @@ export function placePanel(
   anchor: { left: number; top: number; size: number },
   viewport: Viewport,
   requested: Partial<PanelSize> = {},
+  minimum: PanelSize = MIN_PANEL_SIZE,
 ): PanelPlacement {
   if (viewport.width < SHEET_BREAKPOINT || viewport.height < SHEET_MAX_HEIGHT) return { mode: "sheet" };
 
-  const width = clamp(requested.width ?? DEFAULT_PANEL_SIZE.width, MIN_PANEL_SIZE.width, viewport.width - PANEL_MARGIN * 2);
-  const height = clamp(requested.height ?? DEFAULT_PANEL_SIZE.height, MIN_PANEL_SIZE.height, viewport.height - PANEL_MARGIN * 2);
+  const width = clamp(requested.width ?? DEFAULT_PANEL_SIZE.width, minimum.width, viewport.width - PANEL_MARGIN * 2);
+  const height = clamp(requested.height ?? DEFAULT_PANEL_SIZE.height, minimum.height, viewport.height - PANEL_MARGIN * 2);
   const maxLeft = viewport.width - width - PANEL_MARGIN;
   const maxTop = viewport.height - height - PANEL_MARGIN;
 
@@ -242,23 +244,24 @@ export function resizeFrame(
   dx: number,
   dy: number,
   viewport: Viewport,
+  minimum: PanelSize = MIN_PANEL_SIZE,
 ): PanelFrame {
   let { left, top, width, height } = start;
   const right = start.left + start.width;
   const bottom = start.top + start.height;
 
   if (edges.includes("left")) {
-    left = clamp(start.left + dx, PANEL_MARGIN, right - MIN_PANEL_SIZE.width);
+    left = clamp(start.left + dx, PANEL_MARGIN, right - minimum.width);
     width = right - left;
   } else if (edges.includes("right")) {
-    width = clamp(start.width + dx, MIN_PANEL_SIZE.width, viewport.width - PANEL_MARGIN - start.left);
+    width = clamp(start.width + dx, minimum.width, viewport.width - PANEL_MARGIN - start.left);
   }
 
   if (edges.includes("top")) {
-    top = clamp(start.top + dy, PANEL_MARGIN, bottom - MIN_PANEL_SIZE.height);
+    top = clamp(start.top + dy, PANEL_MARGIN, bottom - minimum.height);
     height = bottom - top;
   } else if (edges.includes("bottom")) {
-    height = clamp(start.height + dy, MIN_PANEL_SIZE.height, viewport.height - PANEL_MARGIN - start.top);
+    height = clamp(start.height + dy, minimum.height, viewport.height - PANEL_MARGIN - start.top);
   }
 
   return { left, top, width, height };
@@ -275,6 +278,7 @@ export function keyboardResize(
   key: string,
   large: boolean,
   viewport: Viewport,
+  minimum: PanelSize = MIN_PANEL_SIZE,
 ): PanelFrame | null {
   const step = large ? PANEL_KEY_STEP_LARGE : PANEL_KEY_STEP;
   const horizontal = edge === "left" || edge === "right";
@@ -285,11 +289,11 @@ export function keyboardResize(
     : !horizontal && key === "ArrowDown" ? step
     : null;
   if (delta === null) return null;
-  return resizeFrame(start, [edge], horizontal ? delta : 0, horizontal ? 0 : delta, viewport);
+  return resizeFrame(start, [edge], horizontal ? delta : 0, horizontal ? 0 : delta, viewport, minimum);
 }
 
 /** Reads a saved panel size. Anything that is not two finite numbers is ignored. */
-export function parseStoredPanelSize(raw: string | null): PanelSize | null {
+export function parseStoredPanelSize(raw: string | null, minimum: PanelSize = MIN_PANEL_SIZE): PanelSize | null {
   if (!raw) return null;
   try {
     const value = JSON.parse(raw) as { width?: unknown; height?: unknown };
@@ -297,8 +301,8 @@ export function parseStoredPanelSize(raw: string | null): PanelSize | null {
     if (!Number.isFinite(value.width) || !Number.isFinite(value.height)) return null;
     // 4000px is far beyond any real window; it only stops absurd stored values.
     return {
-      width: clamp(Math.round(value.width), MIN_PANEL_SIZE.width, 4000),
-      height: clamp(Math.round(value.height), MIN_PANEL_SIZE.height, 4000),
+      width: clamp(Math.round(value.width), minimum.width, 4000),
+      height: clamp(Math.round(value.height), minimum.height, 4000),
     };
   } catch {
     return null;

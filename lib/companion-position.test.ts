@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DOCK_MARGIN,
+  GAMEBOY_MIN_PANEL_SIZE,
   MAXIMISED_INSET,
   MIN_PANEL_SIZE,
   MINIMISED_PANEL_HEIGHT,
@@ -214,6 +215,21 @@ describe("panel height budget", () => {
 
   it("heals a size stored by an older version", () => {
     expect(parseStoredPanelSize('{"width":300,"height":320}')).toEqual({ width: 300, height: MIN_PANEL_SIZE.height });
+  });
+});
+
+describe("Console panel minimum", () => {
+  it("uses the 300x320 compact mockup size", () => {
+    expect(GAMEBOY_MIN_PANEL_SIZE).toEqual({ width: 300, height: 320 });
+    const start: PanelFrame = { left: 700, top: 100, width: 384, height: 400 };
+    expect(resizeFrame(start, ["left", "top"], 5000, 5000, desktop, GAMEBOY_MIN_PANEL_SIZE)).toMatchObject({
+      width: 300,
+      height: 320,
+    });
+  });
+
+  it("heals stored Console sizes to the compact minimum", () => {
+    expect(parseStoredPanelSize('{"width":200,"height":200}', GAMEBOY_MIN_PANEL_SIZE)).toEqual(GAMEBOY_MIN_PANEL_SIZE);
   });
 });
 

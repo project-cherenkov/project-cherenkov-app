@@ -24,7 +24,7 @@ The study companion's mascot ("the algorithmic manifold", M-01) is a draggable, 
 | `rotation` | `auto`, `3d`, `flat` | `companion_settings.rotation` | `localStorage` (`neutrino-prefs-v1`) |
 | `driftSpeed` | 50–150%, 10% steps | `localStorage` (`neutrino-prefs-v1`) | `localStorage` (`neutrino-prefs-v1`) |
 | `ambientMotion` | boolean | `localStorage` (`neutrino-prefs-v1`) | `localStorage` (`neutrino-prefs-v1`) |
-| `style` | `pixel` (default), `smooth` (the original look) | `companion_settings.style` (migration `0011`) | `localStorage` (`neutrino-prefs-v1`) |
+| `style` | `gameboy` (default console look), `pixel` (the previous stepped look), `smooth` (the original softer look) | `companion_settings.style` (migration `0011`, console migration `0016`) | `localStorage` (`neutrino-prefs-v1`) |
 | `aiEnabled` | boolean | `companion_settings.ai_enabled` (migration `0005_neutrino_ai_toggle`) | `localStorage` (`neutrino-prefs-v1`) |
 
 `aiEnabled` switches off only the AI chat. The chat route also refuses (`403 ai_disabled`) for an account whose row says it is off, before the daily budget is touched, so a stale tab or hand-made request cannot bypass it.

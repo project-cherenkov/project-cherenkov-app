@@ -535,9 +535,9 @@ export const companionSettings = pgTable(
     updatesEnabled: boolean("updates_enabled").notNull().default(true),
     size: text("size").notNull().default("medium"),
     rotation: text("rotation").notNull().default("auto"),
-    // "pixel" (default), "smooth" (the original look) or "gameboy". Keep the CHECK in
+    // "gameboy" (default), "pixel" (the previous stepped look) or "smooth" (the original look). Keep the CHECK in
     // sync with COMPANION_STYLES.
-    style: text("style").notNull().default("pixel"),
+    style: text("style").notNull().default("gameboy"),
     aiBannerDismissed: boolean("ai_banner_dismissed").notNull().default(false),
     faqBannerDismissed: boolean("faq_banner_dismissed").notNull().default(false),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),

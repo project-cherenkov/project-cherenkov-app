@@ -404,7 +404,7 @@
     "styles": {
       "pixel": {
         "label": "Piksel",
-        "help": "Tampilan bawaan Neutrino."
+        "help": "Tampilan piksel bertahap sebelumnya."
       },
       "smooth": {
         "label": "Halus",
@@ -412,7 +412,7 @@
       },
       "gameboy": {
         "label": "Konsol",
-        "help": "Bodi cetak dengan layar cekung dan tombol timbul."
+        "help": "Tampilan bawaan berupa bodi cetak dengan layar cekung dan tombol timbul."
       }
     },
     "dataTitle": "Data obrolan",

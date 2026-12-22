@@ -1,9 +1,8 @@
 # Neutrino gameboy style
 
-Status: **built**, as a third companion style (`gameboy`) beside `pixel` and
-`smooth`. It is **not the default**, and stored `pixel` values are not rewritten.
-The owner intends it to become the default later; `pixel` then receives no new
-design work. The picker calls it "Console" ("Konsol" in Indonesian); the stored
+Status: **built and default**, as a third companion style (`gameboy`) beside
+`pixel` and `smooth`. Stored `pixel` or `smooth` values are not rewritten.
+The previous `pixel` look receives no new design work. The picker calls it "Console" ("Konsol" in Indonesian); the stored
 value stays `gameboy`, so that it is not confused with the site's console
 interface style (`data-ui="console"`).
 
@@ -45,6 +44,13 @@ signed-in student's choice of this style fails to save.
 | Outline on screen | 3 | 9.39 | 6.44 |
 | Focus rim on screen | 3 | 4.23 | 8.62 |
 | Focus rim on casing | 3 | 3.35 | 5.36 |
+
+## Resizing
+
+- The floating panel has width and height edge handles plus a corner grip.
+- Keyboard resizing is available on the width and height separators.
+- The Console minimum is `300 × 320px`; the mockup's `300 × 320px` compact state
+  is the target smallest layout, with the ring removed and the content scrolling.
 
 ## Departures from the brief
 

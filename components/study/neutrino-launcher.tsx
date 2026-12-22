@@ -24,6 +24,7 @@ import {
 import {
   DEFAULT_DOCK_POSITION,
   DOCK_MARGIN,
+  GAMEBOY_MIN_PANEL_SIZE,
   MIN_PANEL_SIZE,
   MINIMISED_PANEL_HEIGHT,
   clampPixels,
@@ -181,7 +182,7 @@ export function InPageNeutrino() {
     try {
       const stored = parseStoredPosition(window.localStorage.getItem(POSITION_KEY));
       if (stored) setPosition(stored);
-      const storedSize = parseStoredPanelSize(window.localStorage.getItem(PANEL_SIZE_KEY));
+      const storedSize = parseStoredPanelSize(window.localStorage.getItem(PANEL_SIZE_KEY), prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE);
       if (storedSize) setPanelSize(storedSize);
     } catch {
       // Storage blocked: the default corner is used.
@@ -362,7 +363,7 @@ export function InPageNeutrino() {
   function onResizeMove(event: PointerEvent<HTMLElement>) {
     const resize = resizeRef.current;
     if (!resize || resize.id !== event.pointerId) return;
-    resize.last = resizeFrame(resize.start, resize.edges, event.clientX - resize.startX, event.clientY - resize.startY, viewport);
+    resize.last = resizeFrame(resize.start, resize.edges, event.clientX - resize.startX, event.clientY - resize.startY, viewport, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE);
     setLiveFrame(resize.last);
   }
 
@@ -378,7 +379,7 @@ export function InPageNeutrino() {
   }
 
   function onResizeKey(event: KeyboardEvent<HTMLElement>, edge: PanelEdge, frame: PanelFrame) {
-    const next = keyboardResize(frame, edge, event.key, event.shiftKey, viewport);
+    const next = keyboardResize(frame, edge, event.key, event.shiftKey, viewport, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE);
     if (!next) return;
     event.preventDefault();
     savePanelSize({ width: next.width, height: next.height });
@@ -602,7 +603,9 @@ export function InPageNeutrino() {
   }
 
   const panelAnchor = dragPx ?? openAnchor ?? px;
-  const placement = open ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}) : null;
+  const placement = open
+    ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE)
+    : null;
   const sheetOpen = placement?.mode === "sheet";
   sheetOpenRef.current = sheetOpen;
   const pixel = prefs.style === "pixel";
@@ -703,6 +706,7 @@ export function InPageNeutrino() {
               freeVertical={placement.freeVertical}
               viewport={viewport}
               pixel={pixel}
+              gameboy={gameboy}
               labels={{ width: t("resize.width"), height: t("resize.height"), corner: t("resize.corner"), hint: t("resize.hint") }}
               onDown={onResizeDown}
               onMove={onResizeMove}
@@ -850,6 +854,7 @@ function ResizeHandles({
   freeVertical,
   viewport,
   pixel,
+  gameboy,
   labels,
   onDown,
   onMove,
@@ -862,6 +867,7 @@ function ResizeHandles({
   freeVertical: "top" | "bottom";
   viewport: Viewport;
   pixel: boolean;
+  gameboy: boolean;
   labels: { width: string; height: string; corner: string; hint: string };
   onDown: (event: PointerEvent<HTMLElement>, edges: PanelEdge[], frame: PanelFrame) => void;
   onMove: (event: PointerEvent<HTMLElement>) => void;
@@ -871,10 +877,11 @@ function ResizeHandles({
 }) {
   const side = freeHorizontal === "left" ? "-left-3" : "-right-3";
   const end = freeVertical === "top" ? "-top-3" : "-bottom-3";
+  const minimum = gameboy ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE;
   // Top-left and bottom-right corners drag along the "\\" diagonal, the others along "/".
   const backslash = (freeHorizontal === "left") === (freeVertical === "top");
   const cornerCursor = backslash ? "cursor-nwse-resize" : "cursor-nesw-resize";
-  const shared = "absolute z-10 touch-none rounded-full hover:bg-foreground/10 focus-visible:bg-foreground/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring";
+  const shared = `absolute z-10 touch-none rounded-full ${gameboy ? "nt-gameboy nt-resize-gameboy" : "hover:bg-foreground/10 focus-visible:bg-foreground/15"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring`;
   const bind = (edges: PanelEdge[]) => ({
     onPointerDown: (event: PointerEvent<HTMLElement>) => onDown(event, edges, frame),
     onPointerMove: onMove,
@@ -890,7 +897,7 @@ function ResizeHandles({
         tabIndex={0}
         aria-orientation="vertical"
         aria-label={labels.width}
-        aria-valuemin={MIN_PANEL_SIZE.width}
+        aria-valuemin={minimum.width}
         aria-valuemax={Math.max(MIN_PANEL_SIZE.width, viewport.width - 32)}
         aria-valuenow={Math.round(frame.width)}
         onKeyDown={(event) => onKey(event, freeHorizontal, frame)}
@@ -902,7 +909,7 @@ function ResizeHandles({
         tabIndex={0}
         aria-orientation="horizontal"
         aria-label={labels.height}
-        aria-valuemin={MIN_PANEL_SIZE.height}
+        aria-valuemin={minimum.height}
         aria-valuemax={Math.max(MIN_PANEL_SIZE.height, viewport.height - 32)}
         aria-valuenow={Math.round(frame.height)}
         onKeyDown={(event) => onKey(event, freeVertical, frame)}

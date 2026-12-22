@@ -120,6 +120,13 @@
       "when": 1797926384311,
       "tag": "0016_companion_style_gameboy",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797928063925,
+      "tag": "0017_pale_reavers",
+      "breakpoints": true
     }
   ]
 }

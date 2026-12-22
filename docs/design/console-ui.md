@@ -484,4 +484,4 @@ pages, tabs inside engines, docs and material reading templates, the 404/error
 screens, and account-synced storage for the setting. The owner has not yet said
 whether to apply the console language to those pages directly or to see a card
 style proposal first; ask. The Game Boy style is documented in
-[neutrino-gameboy](neutrino-gameboy.md) (since built, and not the default).
+[neutrino-gameboy](neutrino-gameboy.md) (built and default for Neutrino).

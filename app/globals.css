@@ -1740,6 +1740,16 @@ html[data-nav-open="true"] .neutrino-dock {
 .nt-gameboy .nt-client details { border: 2px solid var(--gb-line); padding-inline: 8px; margin-bottom: 8px; }
 .nt-gameboy .nt-composer-foot { gap: 8px; }
 .nt-gameboy .nt-composer-foot a { flex: none; white-space: nowrap; }
+/* Console resizing: key-like handles stay visible on both edges and keep the
+   pink focus rim from blending into the casing. */
+.nt-resize-gameboy {
+  border: 2px solid var(--gb-line);
+  background: var(--gb-case);
+  color: var(--gb-text);
+  box-shadow: 0 3px 0 var(--gb-under);
+}
+.nt-resize-gameboy:hover,
+.nt-resize-gameboy:focus-visible { border-color: var(--gb-rim); background: var(--gb-pink); color: var(--gb-ink); }
 /* Short panels (the phone sheet): a smaller face keeps all four buttons in view. */
 @container ntp (min-height: 440px) and (max-height: 599px) {
   .nt-gameboy .nt-console-timer .ui-led-host { width: min(168px, 100%); }

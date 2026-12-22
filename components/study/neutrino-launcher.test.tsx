@@ -71,13 +71,20 @@ function pointer(el: Element, type: string, x: number, y: number) {
 }
 
 describe("style", () => {
-  it("is pixel by default: scoped class, status readout, no original subtitle", async () => {
+  it("is gameboy console by default: console scope and status readout", async () => {
+    await openPanel();
+    const root = panel()!.querySelector(".nt-panel")!;
+    expect(root.classList.contains("nt-gameboy")).toBe(true);
+    expect(root.getAttribute("data-style")).toBe("gameboy");
+    expect(panel()!.querySelector('[role="status"]')!.textContent).toContain("mode: FAQ");
+  });
+
+  it("pixel renders the previous stepped pixel look", async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "pixel" }));
     await openPanel();
     const root = panel()!.querySelector(".nt-panel")!;
     expect(root.classList.contains("nt-pixel")).toBe(true);
     expect(root.getAttribute("data-style")).toBe("pixel");
-    expect(panel()!.querySelector('[role="status"]')!.textContent).toContain("mode: FAQ");
-    expect(panel()!.textContent).not.toContain("FAQ · pre-written answers");
   });
 
   it("smooth renders as it did before: no pixel class, original subtitle, no glyph", async () => {
@@ -91,6 +98,7 @@ describe("style", () => {
   });
 
   it("pixel: every panel icon is a pixel icon, none is lucide, and the skin is scoped to the panel", async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "pixel" }));
     await openPanel();
     const p = panel()!;
     expect(p.querySelectorAll('svg[data-nt-icon="pixel"]').length).toBeGreaterThan(3);
@@ -113,6 +121,7 @@ describe("style", () => {
   });
 
   it("marks FAQ and chat text as exempt from the pixel face", async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "pixel" }));
     await openPanel();
     const exempt = panel()!.querySelectorAll("[data-nt-exempt]");
     expect(exempt.length).toBeGreaterThan(0);
@@ -137,6 +146,12 @@ describe("gameboy style", () => {
     expect(skin.lastElementChild!.matches("nav.nt-tabs")).toBe(true);
     expect(p.querySelector(".nt-client .nt-tabs")).toBeNull();
     expect(p.querySelectorAll('svg[data-nt-icon="pixel"]').length).toBe(0);
+  });
+
+  it("exposes the 300x320 Console resize minimum", async () => {
+    await open();
+    expect(panel()!.querySelector('[aria-label="Panel width"]')!.getAttribute("aria-valuemin")).toBe("300");
+    expect(panel()!.querySelector('[aria-label="Panel height"]')!.getAttribute("aria-valuemin")).toBe("320");
   });
 
   it("offers Maximise, Restore and Close, but no Minimise", async () => {
@@ -166,9 +181,13 @@ describe("window controls (pixel style)", () => {
   const caption = (label: string) => panel()!.querySelector<HTMLButtonElement>(`.nt-caption button[aria-label="${label}"]`);
   const client = () => panel()!.querySelector<HTMLElement>(".nt-client")!;
   const dock = () => document.querySelector<HTMLElement>(".neutrino-dock")!;
+  const openPixelPanel = async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "pixel" }));
+    await openPanel();
+  };
 
   it("shows Minimise, Maximise and Close as one named group, and no separate close button", async () => {
-    await openPanel();
+    await openPixelPanel();
     const group = panel()!.querySelector<HTMLElement>('.nt-caption[role="group"]')!;
     expect(group.getAttribute("aria-label")).toBe("Window controls");
     expect([...group.querySelectorAll("button")].map((b) => b.getAttribute("aria-label"))).toEqual(["Minimise", "Maximise", "Close companion"]);
@@ -176,13 +195,13 @@ describe("window controls (pixel style)", () => {
   });
 
   it("closes from the Close button", async () => {
-    await openPanel();
+    await openPixelPanel();
     act(() => caption("Close companion")!.click());
     expect(panel()).toBeNull();
   });
 
   it("minimise rolls the panel up to its title bar and keeps everything mounted", async () => {
-    await openPanel();
+    await openPixelPanel();
     act(() => byText("Settings")!.click());
     act(() => caption("Minimise")!.click());
     expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("minimised");
@@ -196,7 +215,7 @@ describe("window controls (pixel style)", () => {
   });
 
   it("restore unrolls it to the same size, on the same tab", async () => {
-    await openPanel();
+    await openPixelPanel();
     const before = panel()!.style.height;
     act(() => byText("Settings")!.click());
     act(() => caption("Minimise")!.click());
@@ -208,7 +227,7 @@ describe("window controls (pixel style)", () => {
   });
 
   it("maximise fills the viewport, hides the mascot, and Restore brings both back", async () => {
-    await openPanel();
+    await openPixelPanel();
     act(() => caption("Maximise")!.click());
     expect(panel()!.style.left).toBe("8px");
     expect(panel()!.style.top).toBe("8px");
@@ -222,7 +241,7 @@ describe("window controls (pixel style)", () => {
   });
 
   it("maximises and restores on a double-click of the title bar, but not on a button", async () => {
-    await openPanel();
+    await openPixelPanel();
     const header = panel()!.querySelector<HTMLElement>("header")!;
     act(() => { header.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); });
     expect(panel()!.querySelector(".nt-shell")!.getAttribute("data-window")).toBe("maximised");
@@ -233,7 +252,7 @@ describe("window controls (pixel style)", () => {
   });
 
   it("moves between the three buttons with the arrow keys", async () => {
-    await openPanel();
+    await openPixelPanel();
     caption("Minimise")!.focus();
     key(caption("Minimise")!, "ArrowRight");
     expect(document.activeElement).toBe(caption("Maximise"));
@@ -244,7 +263,7 @@ describe("window controls (pixel style)", () => {
   });
 
   it("always reopens as a normal window", async () => {
-    await openPanel();
+    await openPixelPanel();
     act(() => caption("Minimise")!.click());
     act(() => caption("Close companion")!.click());
     act(() => document.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!.click());

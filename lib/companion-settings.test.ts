@@ -80,10 +80,11 @@ describe("sizes", () => {
 });
 
 describe("style setting", () => {
-  it("defaults to pixel for everyone, including a missing or invalid value", () => {
-    expect(DEFAULT_COMPANION_PREFS.style).toBe("pixel");
-    expect(normalizeCompanionPrefs(undefined).style).toBe("pixel");
-    expect(normalizeCompanionPrefs({ style: "neon" }).style).toBe("pixel");
+  it("defaults to gameboy console for everyone, including a missing or invalid value", () => {
+    expect(DEFAULT_COMPANION_PREFS.style).toBe("gameboy");
+    expect(normalizeCompanionPrefs(undefined).style).toBe("gameboy");
+    expect(normalizeCompanionPrefs({ style: "neon" }).style).toBe("gameboy");
+    expect(normalizeCompanionPrefs({ style: "pixel" }).style).toBe("pixel");
     expect(normalizeCompanionPrefs({ style: "smooth" }).style).toBe("smooth");
   });
 
