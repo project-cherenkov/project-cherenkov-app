@@ -1,0 +1,2 @@
+ALTER TABLE "companion_settings" DROP CONSTRAINT "companion_settings_style_check";--> statement-breakpoint
+ALTER TABLE "companion_settings" ADD CONSTRAINT "companion_settings_style_check" CHECK ("companion_settings"."style" IN ('pixel', 'smooth', 'gameboy'));

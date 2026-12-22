@@ -17,9 +17,9 @@ const CELL = 4; // two base units
  * hide button and is decorative (`aria-hidden`); the panel's status text
  * carries the meaning. Under reduced motion the dots are static.
  */
-export function NeutrinoGlyph({ kind }: { kind: GlyphKind }) {
+export function NeutrinoGlyph({ kind, className }: { kind: GlyphKind; className?: string }) {
   return (
-    <span aria-hidden="true" data-glyph={kind} className="nt-glyph pointer-events-none absolute -left-3 -top-3 z-10 flex items-center justify-center bg-background p-1 text-foreground">
+    <span aria-hidden="true" data-glyph={kind} className={`nt-glyph pointer-events-none absolute -left-3 -top-3 z-10 flex items-center justify-center bg-background p-1 text-foreground ${className ?? ""}`}>
       {kind === "dots" ? (
         <svg width={CELL * 7} height={CELL * 3} viewBox="0 0 7 3" shapeRendering="crispEdges" fill="currentColor">
           <rect className="nt-dot nt-dot-1" x="0" y="0" width="1" height="1" />

@@ -409,6 +409,10 @@
       "smooth": {
         "label": "Halus",
         "help": "Tampilan awal Neutrino yang lebih lembut."
+      },
+      "gameboy": {
+        "label": "Konsol",
+        "help": "Bodi cetak dengan layar cekung dan tombol timbul."
       }
     },
     "dataTitle": "Data obrolan",

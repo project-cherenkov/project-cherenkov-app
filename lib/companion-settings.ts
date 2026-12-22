@@ -23,7 +23,8 @@ export const COMPANION_CHAT_TITLE_MAX = 40;
 export const DEFAULT_COMPANION_NAME = "Neutrino";
 
 // "smooth" is the look Neutrino has always had. "pixel" is the default.
-export const COMPANION_STYLES = ["pixel", "smooth"] as const;
+// "gameboy" is the console-UI casing (docs/design/neutrino-gameboy.md).
+export const COMPANION_STYLES = ["pixel", "smooth", "gameboy"] as const;
 export type CompanionStyle = (typeof COMPANION_STYLES)[number];
 
 export const COMPANION_SIZES = ["small", "medium", "large"] as const;

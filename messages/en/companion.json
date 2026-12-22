@@ -409,6 +409,10 @@
       "smooth": {
         "label": "Smooth",
         "help": "Neutrino’s original, softer look."
+      },
+      "gameboy": {
+        "label": "Console",
+        "help": "A moulded casing with a recessed screen and deep keys."
       }
     },
     "dataTitle": "Chat data",

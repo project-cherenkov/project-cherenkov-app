@@ -120,7 +120,9 @@ describe("placePanel with a chosen size", () => {
   it("never exceeds the viewport or drops below the minimum", () => {
     const huge = floating(corner, desktop, { width: 9000, height: 9000 });
     expect(huge.width).toBe(desktop.width - PANEL_MARGIN * 2);
-    expect(huge.top + huge.height).toBeLessThanOrEqual(corner.top);
+    // Too big for above, below or beside: it keeps the size and covers the mascot.
+    expect(huge.height).toBe(desktop.height - PANEL_MARGIN * 2);
+    expect(huge.overlapsMascot).toBe(true);
     const tiny = floating(corner, desktop, { width: 10, height: 10 });
     expect(tiny.width).toBe(MIN_PANEL_SIZE.width);
     expect(tiny.height).toBe(MIN_PANEL_SIZE.height);
@@ -149,6 +151,46 @@ describe("placePanel with a chosen size", () => {
       const placement = floating({ left: 400, top, size }, short);
       expect(placement.top).toBeGreaterThanOrEqual(PANEL_MARGIN);
       expect(placement.top + placement.height).toBeLessThanOrEqual(short.height - PANEL_MARGIN);
+    }
+  });
+});
+
+describe("placePanel never shrinks a panel to make it fit", () => {
+  const wide = { width: 1440, height: 900 };
+
+  it("goes beside a mascot with too little room above and below", () => {
+    const anchor = { left: wide.width - size - 16, top: 420, size };
+    const placement = floating(anchor, wide);
+    expect(placement).toMatchObject({ width: 384, height: 640, freeHorizontal: "left", freeVertical: "top", overlapsMascot: false });
+    expect(placement.left + placement.width).toBe(anchor.left - 12);
+    expect(placement.top).toBeGreaterThanOrEqual(PANEL_MARGIN);
+    expect(placement.top + placement.height).toBeLessThanOrEqual(wide.height - PANEL_MARGIN);
+  });
+
+  it("goes to the right of a mascot on the left half", () => {
+    const anchor = { left: 16, top: 300, size };
+    const placement = floating(anchor, wide);
+    expect(placement.left).toBe(anchor.left + size + 12);
+    expect(placement.freeHorizontal).toBe("right");
+    expect(placement.freeVertical).toBe("bottom");
+  });
+
+  it("covers the mascot when neither above, below nor beside fits", () => {
+    const narrow = { width: 700, height: 800 };
+    const placement = floating({ left: 312, top: 360, size }, narrow);
+    expect(placement).toMatchObject({ width: 384, height: 640, overlapsMascot: true });
+  });
+
+  it("keeps the same size wherever the mascot goes", () => {
+    for (let left = 16; left <= wide.width - size - 16; left += 97) {
+      for (let top = 16; top <= wide.height - size - 16; top += 61) {
+        const p = floating({ left, top, size }, wide);
+        expect([p.width, p.height]).toEqual([384, 640]);
+        expect(p.left).toBeGreaterThanOrEqual(PANEL_MARGIN);
+        expect(p.top).toBeGreaterThanOrEqual(PANEL_MARGIN);
+        expect(p.left + p.width).toBeLessThanOrEqual(wide.width - PANEL_MARGIN);
+        expect(p.top + p.height).toBeLessThanOrEqual(wide.height - PANEL_MARGIN);
+      }
     }
   });
 });

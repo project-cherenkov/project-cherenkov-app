@@ -162,6 +162,9 @@ export function StudyTimer({
 
   function start() {
     setMessage(null);
+    // Neutrino's gameboy screen keeps its scroll position from the ready state;
+    // go back to the top so the countdown is what appears.
+    containerRef.current?.closest(".nt-gameboy .nt-console-timer")?.scrollTo?.({ top: 0 });
     apply(
       startTimer(Date.now(), clampPreset(preset), {
         subject: target.subject || null,
@@ -321,9 +324,9 @@ export function StudyTimer({
               stateLabel={stateWord}
             />
           </div>
-          <p className="text-sm text-muted-foreground">{t("elapsedFocus", { minutes: focusMinutes })}</p>
+          <p className="ui-timer-elapsed text-sm text-muted-foreground">{t("elapsedFocus", { minutes: focusMinutes })}</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="ui-timer-actions flex flex-wrap items-center justify-center gap-2">
             {!complete ? (
               paused ? (
                 <Button onClick={() => apply(resume(timer, Date.now()))}>{t("resume")}</Button>

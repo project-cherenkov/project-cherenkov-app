@@ -535,7 +535,7 @@ export const companionSettings = pgTable(
     updatesEnabled: boolean("updates_enabled").notNull().default(true),
     size: text("size").notNull().default("medium"),
     rotation: text("rotation").notNull().default("auto"),
-    // "pixel" (default) or "smooth" (the original look). Keep the CHECK in
+    // "pixel" (default), "smooth" (the original look) or "gameboy". Keep the CHECK in
     // sync with COMPANION_STYLES.
     style: text("style").notNull().default("pixel"),
     aiBannerDismissed: boolean("ai_banner_dismissed").notNull().default(false),
@@ -545,7 +545,7 @@ export const companionSettings = pgTable(
   (table) => [
     check("companion_settings_size_check", sql`${table.size} IN ('small', 'medium', 'large')`),
     check("companion_settings_rotation_check", sql`${table.rotation} IN ('auto', '3d', 'flat')`),
-    check("companion_settings_style_check", sql`${table.style} IN ('pixel', 'smooth')`),
+    check("companion_settings_style_check", sql`${table.style} IN ('pixel', 'smooth', 'gameboy')`),
   ],
 );
 

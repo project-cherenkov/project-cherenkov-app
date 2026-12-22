@@ -969,8 +969,9 @@ html[data-nav-open="true"] .neutrino-dock {
 .nt-pixel .nt-search-icon { left: 0.75rem; }
 
 /* The timer is the one Neutrino surface that borrows the console readout.
-   Keep this exception in pixel mode and scoped to the timer tab; the rest of
-   the panel, including smooth mode, keeps its own skin. */
+   Keep this exception to the pixel and gameboy skins, scoped to the timer tab;
+   smooth mode keeps its own skin. Gameboy overrides are at the end of this file. */
+.nt-gameboy .nt-console-timer .ui-frame,
 .nt-pixel .nt-console-timer .ui-frame {
   padding: 0;
   border: 1.5px solid hsl(var(--brand));
@@ -978,6 +979,7 @@ html[data-nav-open="true"] .neutrino-dock {
   background-color: hsl(var(--card));
   box-shadow: 4px 4px 0 hsl(var(--foreground) / 0.25);
 }
+.nt-gameboy .nt-console-timer .ui-frame > .ui-strip,
 .nt-pixel .nt-console-timer .ui-frame > .ui-strip {
   display: flex;
   align-items: center;
@@ -987,25 +989,36 @@ html[data-nav-open="true"] .neutrino-dock {
   border-bottom: 1.5px solid hsl(var(--brand));
   background-color: hsl(var(--muted) / 0.5);
 }
+.nt-gameboy .nt-console-timer .ui-caps,
 .nt-pixel .nt-console-timer .ui-caps { text-transform: uppercase; letter-spacing: 0.04em; }
+.nt-gameboy .nt-console-timer .ui-id,
 .nt-pixel .nt-console-timer .ui-id,
+.nt-gameboy .nt-console-timer .ui-lamp,
 .nt-pixel .nt-console-timer .ui-lamp,
+.nt-gameboy .nt-console-timer .ui-led-tag,
 .nt-pixel .nt-console-timer .ui-led-tag,
+.nt-gameboy .nt-console-timer .ui-led-state,
 .nt-pixel .nt-console-timer .ui-led-state {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
+.nt-gameboy .nt-console-timer .ui-id,
 .nt-pixel .nt-console-timer .ui-id { color: hsl(var(--brand)); font-weight: 700; }
+.nt-gameboy .nt-console-timer .ui-lamp,
 .nt-pixel .nt-console-timer .ui-lamp { display: inline-flex; align-items: center; gap: 0.5rem; }
+.nt-gameboy .nt-console-timer .ui-lamp-box,
 .nt-pixel .nt-console-timer .ui-lamp-box {
   width: 10px;
   height: 10px;
   border: 1.5px solid hsl(var(--muted-foreground));
 }
+.nt-gameboy .nt-console-timer .ui-lamp[data-on="true"] .ui-lamp-box,
 .nt-pixel .nt-console-timer .ui-lamp[data-on="true"] .ui-lamp-box {
   border-color: var(--led-green);
   background-color: var(--led-green);
 }
+.nt-gameboy .nt-console-timer .ui-frame-body,
 .nt-pixel .nt-console-timer .ui-frame-body { padding: 0.875rem; }
+.nt-gameboy .nt-console-timer .ui-vh-led,
 .nt-pixel .nt-console-timer .ui-vh-led {
   position: absolute;
   width: 1px;
@@ -1017,11 +1030,14 @@ html[data-nav-open="true"] .neutrino-dock {
   white-space: nowrap;
   border: 0;
 }
+.nt-gameboy .nt-console-timer .ui-led-host,
 .nt-pixel .nt-console-timer .ui-led-host {
   width: min(18rem, 100%);
   margin-block: 0.5rem 0.75rem;
 }
+.nt-gameboy .nt-console-timer .ui-dup,
 .nt-pixel .nt-console-timer .ui-dup { display: none; }
+.nt-gameboy .nt-console-timer .ui-led-display,
 .nt-pixel .nt-console-timer .ui-led-display {
   --lit: var(--led-focus);
   display: block;
@@ -1033,10 +1049,15 @@ html[data-nav-open="true"] .neutrino-dock {
   background-color: var(--led-tube);
   box-shadow: 0 0 0 5px hsl(var(--card)), 0 0 0 6.5px hsl(var(--brand));
 }
+.nt-gameboy .nt-console-timer .ui-led-display[data-phase="break"],
 .nt-pixel .nt-console-timer .ui-led-display[data-phase="break"] { --lit: var(--led-break); }
+.nt-gameboy .nt-console-timer .ui-led-ring,
 .nt-pixel .nt-console-timer .ui-led-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nt-gameboy .nt-console-timer .ui-led-box,
 .nt-pixel .nt-console-timer .ui-led-box { fill: var(--led-off); }
+.nt-gameboy .nt-console-timer .ui-led-box[data-on="true"],
 .nt-pixel .nt-console-timer .ui-led-box[data-on="true"] { fill: var(--lit); }
+.nt-gameboy .nt-console-timer .ui-led-core,
 .nt-pixel .nt-console-timer .ui-led-core {
   position: absolute;
   inset: 17% 10% 15%;
@@ -1046,6 +1067,7 @@ html[data-nav-open="true"] .neutrino-dock {
   justify-content: center;
   gap: 3.5cqw;
 }
+.nt-gameboy .nt-console-timer .ui-led-tag,
 .nt-pixel .nt-console-timer .ui-led-tag {
   border: 1.5px solid var(--lit);
   padding: 0 10px;
@@ -1055,6 +1077,7 @@ html[data-nav-open="true"] .neutrino-dock {
   line-height: 1.25rem;
   letter-spacing: 0.06em;
 }
+.nt-gameboy .nt-console-timer .ui-led-state,
 .nt-pixel .nt-console-timer .ui-led-state {
   display: inline-flex;
   align-items: center;
@@ -1062,50 +1085,63 @@ html[data-nav-open="true"] .neutrino-dock {
   color: var(--lit);
   font-size: 0.8125rem;
 }
+.nt-gameboy .nt-console-timer .ui-led-state::before,
 .nt-pixel .nt-console-timer .ui-led-state::before {
   width: 8px;
   height: 8px;
   background-color: var(--lit);
   content: "";
 }
+.nt-gameboy .nt-console-timer .ui-led-state[data-off="true"]::before,
 .nt-pixel .nt-console-timer .ui-led-state[data-off="true"]::before {
   border: 1.5px solid var(--lit);
   background-color: transparent;
 }
+.nt-gameboy .nt-console-timer .ui-led-digits,
 .nt-pixel .nt-console-timer .ui-led-digits {
   --sd: 10cqw;
   display: flex;
   align-items: center;
   gap: calc(var(--sd) * 0.2);
 }
+.nt-gameboy .nt-console-timer .ui-led-display[data-six="true"] .ui-led-digits,
 .nt-pixel .nt-console-timer .ui-led-display[data-six="true"] .ui-led-digits { --sd: 7.2cqw; }
+.nt-gameboy .nt-console-timer .ui-led-digit,
 .nt-pixel .nt-console-timer .ui-led-digit {
   width: var(--sd);
   height: calc(var(--sd) * 1.75);
   overflow: visible;
   transform: skewX(-5deg);
 }
+.nt-gameboy .nt-console-timer .ui-led-seg,
 .nt-pixel .nt-console-timer .ui-led-seg { fill: var(--led-off); }
+.nt-gameboy .nt-console-timer .ui-led-seg[data-on="true"],
 .nt-pixel .nt-console-timer .ui-led-seg[data-on="true"] { fill: var(--lit); }
+.nt-gameboy .nt-console-timer .ui-led-colon,
 .nt-pixel .nt-console-timer .ui-led-colon {
   display: grid;
   gap: calc(var(--sd) * 0.4);
   padding: 0 calc(var(--sd) * 0.1);
 }
+.nt-gameboy .nt-console-timer .ui-led-colon i,
 .nt-pixel .nt-console-timer .ui-led-colon i {
   display: block;
   width: calc(var(--sd) * 0.2);
   height: calc(var(--sd) * 0.2);
   background-color: var(--led-off);
 }
+.nt-gameboy .nt-console-timer .ui-led-colon[data-lit="true"] i,
 .nt-pixel .nt-console-timer .ui-led-colon[data-lit="true"] i { background-color: var(--lit); }
 @media (prefers-reduced-motion: no-preference) {
+  .nt-gameboy .nt-console-timer .ui-led-digits[data-blink="true"] .ui-led-colon i,
   .nt-pixel .nt-console-timer .ui-led-digits[data-blink="true"] .ui-led-colon i {
     animation: ui-blink 1s steps(1, end) infinite;
   }
 }
 @media (forced-colors: active), print {
+  .nt-gameboy .nt-console-timer .ui-led-display,
   .nt-pixel .nt-console-timer .ui-led-display { display: none; }
+  .nt-gameboy .nt-console-timer .ui-vh-led,
   .nt-pixel .nt-console-timer .ui-vh-led {
     position: static;
     width: auto;
@@ -1115,6 +1151,7 @@ html[data-nav-open="true"] .neutrino-dock {
     clip: auto;
     white-space: normal;
   }
+  .nt-gameboy .nt-console-timer .ui-dup,
   .nt-pixel .nt-console-timer .ui-dup { display: initial; }
 }
 
@@ -1498,4 +1535,212 @@ html[data-nav-open="true"] .neutrino-dock {
    only inside prefers-reduced-motion: no-preference). */
 @keyframes ui-blink {
   50% { opacity: 0; }
+}
+
+/* ===========================================================================
+   Neutrino gameboy style (docs/design/neutrino-gameboy.md). A moulded casing,
+   a dark bezel, a recessed screen and deep keys, in pink, blue and white.
+
+   Console rules (app/console.css) skip everything inside .nt-panel, so the key
+   shapes are mirrored here. `.nt-gameboy` holds the tokens and control styles
+   (panel, AI notice, mascot extras); `.nt-gameboy.nt-panel` is the casing.
+   The timer layout is shared with the pixel skin above and adjusted below.
+   Green appears only on the focus timer.
+   =========================================================================== */
+.nt-gameboy {
+  --gb-case: #cbeaf6; --gb-lip: #07a7e4; --gb-hi: #ffffff; --gb-line: #0b4c65;
+  --gb-bezel: #0b4c65; --gb-screen: #ffffff; --gb-text: #0b4c65; --gb-key: #ffffff;
+  --gb-under: #0b4c65; --gb-pink: #ef9faf; --gb-ink: #0b2436; --gb-rim: #e73155;
+  --gb-label: #ffffff; --gb-warn: #fef3c7; --gb-warn-line: #92400e;
+  /* The site's tokens (HSL triples), so utility classes follow the casing. */
+  --background: 0 0% 100%;
+  --foreground: 197 80% 22%;
+  --card: 0 0% 100%;
+  --card-foreground: 197 80% 22%;
+  --muted: 199 55% 93%;
+  --muted-foreground: 197 80% 22%;
+  --border: 197 80% 22%;
+  --border-strong: 197 80% 22%;
+  --ring: 348 78% 55%;
+  --warning-bg: 48 96% 89%;
+  --warning-border: 23 83% 31%;
+}
+.dark .nt-gameboy {
+  --gb-case: #184058; --gb-lip: #071a29; --gb-hi: #1f4a66; --gb-line: #07a7e4;
+  --gb-bezel: #0b2436; --gb-screen: #071a29; --gb-text: #effffb; --gb-key: #184058;
+  --gb-under: #071a29; --gb-rim: #ef9faf; --gb-label: #effffb;
+  --gb-warn: #31200c; --gb-warn-line: #fbbf24;
+  --background: 205 71% 9%;
+  --foreground: 165 100% 97%;
+  --card: 203 57% 22%;
+  --card-foreground: 165 100% 97%;
+  --muted: 203 57% 22%;
+  --muted-foreground: 165 100% 97%;
+  --border: 196 94% 46%;
+  --border-strong: 196 94% 46%;
+  --ring: 348 71% 78%;
+  --warning-bg: 33 61% 12%;
+  --warning-border: 43 96% 56%;
+}
+
+/* ---- Casing, header, bezel, screen -------------------------------------- */
+.nt-gameboy-shell { border: 0; border-radius: 16px; background: transparent; }
+.nt-gameboy-shell[data-window="maximised"] { box-shadow: none; }
+.nt-gameboy.nt-panel {
+  gap: 10px;
+  padding: 11px 11px 14px;
+  border: 3px solid var(--gb-line);
+  border-radius: 16px;
+  background: var(--gb-case);
+  color: var(--gb-text);
+  box-shadow: inset 0 3px 0 var(--gb-hi), inset 0 -8px 0 var(--gb-lip);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.8125rem;
+}
+.nt-gameboy * { transition: none !important; scrollbar-width: thin; scrollbar-color: var(--gb-line) transparent; }
+.nt-gameboy :is(h2, h3, legend, button, .nt-font) { font-family: var(--font-console-heading), var(--font-heading), system-ui, sans-serif; }
+.nt-gameboy .nt-header { gap: 8px; padding: 0; border: 0; }
+.nt-gameboy .nt-title > p:first-child { font-size: 1.25rem; line-height: 1.5rem; }
+.nt-gameboy .nt-status { font-family: var(--font-body), system-ui, sans-serif; font-size: 0.6875rem; line-height: 0.875rem; white-space: normal; }
+.nt-gameboy .nt-header-actions { flex: none; gap: 8px; }
+.nt-gameboy .nt-header .nt-tool { min-width: 36px; }
+.nt-gameboy .nt-header .nt-tool span { display: inline; }
+.nt-gameboy .nt-caption { display: flex; gap: 8px; }
+.nt-gameboy .nt-header :is(.nt-tool, button.nt-cap, .nt-header-actions > button) {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-width: 36px; padding: 0 8px;
+  color: var(--gb-text);
+}
+.nt-gameboy .nt-bezel {
+  display: flex; flex: 1 1 0%; flex-direction: column; gap: 6px; min-height: 0;
+  padding: 8px 10px 10px;
+  border-radius: 12px;
+  background: var(--gb-bezel);
+  color: var(--gb-label);
+}
+.nt-gameboy .nt-brand { flex: none; font: 600 0.6875rem/1rem var(--font-console-heading), system-ui, sans-serif; letter-spacing: 0.04em; }
+.nt-gameboy .nt-brand span { color: #ef9faf; }
+.nt-gameboy .nt-client {
+  border: 2px solid var(--gb-line);
+  background: var(--gb-screen);
+  color: var(--gb-text);
+  box-shadow: inset 0 5px 0 rgb(11 76 101 / 0.22);
+}
+
+/* ---- Keys --------------------------------------------------------------- */
+.nt-gameboy button:not(.underline):not(.absolute) {
+  min-height: 40px;
+  margin-bottom: 5px;
+  border: 2px solid var(--gb-line);
+  border-radius: 10px;
+  background-color: var(--gb-key);
+  color: var(--gb-text);
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 rgb(239 255 251 / 0.25), 0 5px 0 var(--gb-under);
+}
+.nt-gameboy button:is([aria-pressed="true"], [type="submit"], .ui-key-primary, .bg-foreground):not(.underline):not(.absolute),
+.nt-gameboy .peer:checked ~ .nt-opt {
+  background-color: var(--gb-pink);
+  color: var(--gb-ink);
+}
+.nt-gameboy button:not(.underline):not(.absolute):hover:not(:disabled) { border-color: var(--gb-rim); filter: none; }
+.nt-gameboy button:not(.underline):not(.absolute):active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--gb-under); }
+.nt-gameboy button:not(.underline):not(.absolute):disabled { border-style: dashed; box-shadow: none; opacity: 0.6; }
+.nt-gameboy button.absolute { border: 2px solid var(--gb-line); border-radius: 6px; }
+.nt-gameboy :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible { outline: 3px solid var(--gb-rim); outline-offset: 2px; }
+.nt-gameboy .peer:focus-visible ~ .nt-opt { outline: 3px solid var(--gb-rim); outline-offset: 2px; }
+.nt-gameboy .nt-opt { border: 2px solid var(--gb-line); border-radius: 10px; margin-bottom: 5px; box-shadow: 0 5px 0 var(--gb-under); }
+
+/* ---- Fields, boxes, slider ---------------------------------------------- */
+.nt-gameboy :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  border: 2px solid var(--gb-line);
+  border-radius: 0;
+  background-color: var(--gb-screen);
+  color: var(--gb-text);
+}
+.nt-gameboy :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--gb-line); }
+.nt-gameboy .nt-frame:not(.nt-avatar) { border-width: 2px; border-radius: 0; }
+.nt-gameboy .nt-frame:not(.nt-avatar):not([class*="danger"]):not([class*="warning"]) { border-color: var(--gb-line); background-color: var(--gb-screen); }
+.nt-gameboy .nt-modebar { border: 0; padding: 8px 8px 0; }
+.nt-gameboy .nt-modebar > .nt-frame { gap: 8px; padding: 0; border: 0; background: transparent; }
+.nt-gameboy .nt-bubble { border: 2px solid var(--gb-line); border-radius: 0; }
+.nt-gameboy .nt-bubble.ml-8 { background-color: var(--gb-pink); color: var(--gb-ink); }
+.nt-gameboy .nt-avatar { border: 2px solid var(--gb-line); }
+.nt-gameboy .nt-dialog { border: 3px solid var(--gb-line); border-radius: 16px; background: var(--gb-screen); color: var(--gb-text); box-shadow: 0 5px 0 var(--gb-under); }
+.nt-gameboy .nt-meter .ui-dup { height: 8px; border: 2px solid var(--gb-line); border-radius: 0; }
+.nt-gameboy .nt-meter .ui-dup > span { background-color: var(--gb-pink); }
+.nt-gameboy [data-slider-part="track"] { background: var(--gb-case); }
+.nt-gameboy [data-slider-part="range"] { background: var(--gb-pink); }
+.nt-gameboy [data-slider-part="thumb"] { width: 1.25rem; height: 1.25rem; border: 2px solid var(--gb-line); border-radius: 6px; background: var(--gb-key); box-shadow: 0 3px 0 var(--gb-under); }
+
+/* ---- The three main keys, on the casing --------------------------------- */
+.nt-gameboy .nt-tabs { gap: 8px; padding: 0; border: 0; }
+.nt-gameboy .nt-tabs > button { min-width: 0; line-height: 1.2; }
+
+/* ---- Mascot extras (outside the panel) ---------------------------------- */
+.nt-dock-gameboy { border: 2px solid var(--gb-line); background: var(--gb-key); color: var(--gb-text); box-shadow: 0 3px 0 var(--gb-under); }
+.nt-glyph.nt-glyph-gameboy { border: 2px solid var(--gb-line); border-radius: 10px; background: var(--gb-pink); color: var(--gb-ink); box-shadow: 0 3px 0 var(--gb-under); }
+
+/* ---- Timer: adjustments to the shared layout ---------------------------- */
+.nt-gameboy .nt-console-timer { padding: 10px; }
+.nt-gameboy .nt-console-timer :is(.ui-id, .ui-lamp, .ui-led-tag, .ui-led-state) { font-family: var(--font-console-mono), ui-monospace, monospace; }
+.nt-gameboy .nt-console-timer .ui-frame-body { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.nt-gameboy .nt-console-timer .ui-frame-body > section:has(.ui-led-host) { display: flex; flex-direction: column; gap: 8px; }
+.nt-gameboy .nt-console-timer .ui-frame-body > * ,
+.nt-gameboy .nt-console-timer section:has(.ui-led-host) > * { margin-block: 0; }
+.nt-gameboy .nt-console-timer .ui-led-host { width: min(200px, 100%); margin: 4px auto 8px; }
+.nt-gameboy .nt-console-timer .ui-timer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nt-gameboy .nt-console-timer .ui-timer-actions > button { width: 100%; height: auto; min-width: 0; white-space: normal; line-height: 1.2; }
+.nt-gameboy .nt-console-timer .ui-timer-actions > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.nt-gameboy .nt-console-timer .grid:has(label) { grid-template-columns: 1fr 1fr; }
+.nt-gameboy .nt-console-timer .grid > label:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.nt-gameboy .nt-console-timer .grid select { min-width: 0; width: 100%; }
+
+/* Tall panels only: room for a larger face with all the buttons under it. */
+@container ntp (min-height: 760px) {
+  .nt-gameboy .nt-console-timer .ui-led-host { width: min(288px, 100%); }
+}
+@container ntp (max-width: 339px) {
+  .nt-gameboy .nt-avatar { display: none; }
+  .nt-gameboy .nt-header :is(.nt-tool, button.nt-cap) { padding: 0 6px; }
+  /* Icon-only Float (it keeps its accessible name), so the mode line fits. */
+  .nt-gameboy .nt-header .nt-tool span { display: none; }
+  .nt-gameboy .nt-title { display: block; }
+  .nt-gameboy .nt-title > p:first-child { font-size: 1rem; line-height: 1.125rem; }
+  .nt-gameboy .nt-title > .nt-status { white-space: normal; font-size: 0.625rem; line-height: 0.75rem; }
+}
+/* Smallest tier: no ring; phase, state and seven-segment digits only. */
+@container ntp (max-height: 439px) {
+  .nt-gameboy.nt-panel { gap: 6px; padding: 6px 6px 11px; }
+  .nt-gameboy .nt-brand { display: none; }
+  .nt-gameboy .nt-bezel { padding: 5px; }
+  .nt-gameboy .nt-header :is(.nt-tool, button.nt-cap, .nt-header-actions > button) { height: 36px; min-height: 36px; }
+  .nt-gameboy .nt-tabs > button { min-height: 36px; }
+  .nt-gameboy .nt-console-timer { padding: 6px; }
+  .nt-gameboy .nt-console-timer:has(.ui-led-host) :is(.ui-frame > .ui-strip, .ui-timer-elapsed) { display: none; }
+  .nt-gameboy .nt-console-timer:has(.ui-led-host) .ui-frame { border: 0; background: transparent; box-shadow: none; }
+  .nt-gameboy .nt-console-timer:has(.ui-led-host) .ui-frame-body { gap: 6px; padding: 0; }
+  .nt-gameboy .nt-console-timer .ui-led-host { aspect-ratio: auto; width: min(200px, 100%); margin: 0 auto; }
+  .nt-gameboy .nt-console-timer .ui-led-display { position: static; border-radius: 10px; box-shadow: none; }
+  .nt-gameboy .nt-console-timer .ui-led-ring { display: none; }
+  .nt-gameboy .nt-console-timer .ui-led-core { position: static; gap: 4px; padding: 5px; }
+  .nt-gameboy .nt-console-timer .ui-led-digits,
+  .nt-gameboy .nt-console-timer .ui-led-display[data-six="true"] .ui-led-digits { --sd: 18px; }
+  .nt-gameboy .nt-console-timer .ui-timer-actions > button { min-height: 36px; }
+}
+
+/* High contrast: shadows disappear, so outlines carry the shapes. */
+@media (forced-colors: active) {
+  .nt-gameboy.nt-panel, .nt-gameboy .nt-bezel, .nt-gameboy .nt-client { border: 2px solid CanvasText; box-shadow: none; }
+  .nt-gameboy button:is([aria-pressed="true"]), .nt-gameboy .peer:checked ~ .nt-opt { background-color: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+
+/* Links drawn as buttons (FAQ actions, Settings) and the Settings sections. */
+.nt-gameboy .nt-client a[class*="rounded"][class*="border"] { border: 2px solid var(--gb-line); border-radius: 10px; margin-bottom: 4px; background: var(--gb-key); box-shadow: 0 4px 0 var(--gb-under); }
+.nt-gameboy .nt-client details { border: 2px solid var(--gb-line); padding-inline: 8px; margin-bottom: 8px; }
+.nt-gameboy .nt-composer-foot { gap: 8px; }
+.nt-gameboy .nt-composer-foot a { flex: none; white-space: nowrap; }
+/* Short panels (the phone sheet): a smaller face keeps all four buttons in view. */
+@container ntp (min-height: 440px) and (max-height: 599px) {
+  .nt-gameboy .nt-console-timer .ui-led-host { width: min(168px, 100%); }
 }

@@ -80,7 +80,7 @@ Status: `current` (kept up to date), `review` (dated findings; not edited afterw
 | Agent writing and revision workflows | `agents/README.md` and the versioned instructions it indexes |
 | Colour | `design/colour.md` |
 | Console interface style | `design/console-ui.md` |
-| Neutrino Game Boy style (proposal, not built): palette, contrast, open decisions | `design/neutrino-gameboy.md` | current |
+| Neutrino gameboy style (built, not the default): decisions, contrast, departures | `design/neutrino-gameboy.md` | current |
 | Mascot | `design/neutrino-mascot.md` |
 | Mark, wordmark and type | `design/visual-identity.md` |
 | Syllabus sources | `product/syllabus-sources.md` |

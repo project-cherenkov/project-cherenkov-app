@@ -232,9 +232,9 @@ describe("Neutrino pixel timer styling", () => {
     }
   });
 
-  it("scopes the console-style readout to the pixel timer", () => {
+  it("scopes the console-style readout to the pixel and gameboy timers", () => {
     expect(timerSelectors.length).toBeGreaterThan(10);
-    expect(timerSelectors.every((selector) => selector.startsWith(".nt-pixel .nt-console-timer"))).toBe(true);
+    expect(timerSelectors.every((selector) => /^\.nt-(pixel|gameboy) \.nt-console-timer/.test(selector))).toBe(true);
 
     document.body.innerHTML = `
       <div class="nt-panel nt-pixel">

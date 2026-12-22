@@ -13,6 +13,7 @@ import { FaqMessages } from "@/components/study/faq-messages";
 import { NeutrinoFaq } from "@/components/study/neutrino-faq";
 import { NeutrinoChatList } from "@/components/study/neutrino-chat-list";
 import { ChatMeter } from "@/components/study/chat-meter";
+import { Copy, Square, X } from "lucide-react";
 import { useChatList } from "@/components/study/use-chat-list";
 import { useOwnKey } from "@/components/study/use-own-key";
 import {
@@ -123,6 +124,10 @@ export function CompanionPanel({
   const t = useTranslations("companion");
   const [tab, setTab] = useState<"ask" | "timer" | "settings">("ask");
   const pixel = chatStyle === "pixel";
+  const gameboy = chatStyle === "gameboy";
+  // Styles that draw their own window: window keys, double-click to maximise,
+  // a live status line and the console-shaped timer.
+  const windowed = pixel || gameboy;
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<ChatError | null>(null);
   const [keyDraft, setKeyDraft] = useState("");
@@ -254,11 +259,28 @@ export function CompanionPanel({
     void send({ retry: true, key });
   }
 
-  const statusText = tab !== "ask" ? t("subtitle") : pixel ? (mode === "ai" && aiEnabled ? t("statusAi") : t("statusFaq")) : mode === "ai" && aiEnabled ? t("subtitleAi") : t("subtitleFaq");
-  // The window controls exist in the pixel style, and only where the panel is a
-  // window of ours (not the Picture-in-Picture window, which has an OS frame).
-  const captions = pixel && windowState !== undefined && onMinimise !== undefined;
+  const statusText = tab !== "ask" ? t("subtitle") : windowed ? (mode === "ai" && aiEnabled ? t("statusAi") : t("statusFaq")) : mode === "ai" && aiEnabled ? t("subtitleAi") : t("subtitleFaq");
+  // The window controls exist in the pixel and gameboy styles, and only where the
+  // panel is a window of ours (not the Picture-in-Picture window, which has an OS
+  // frame). The gameboy style offers no Minimise: Float takes its place.
+  const captions = windowed && windowState !== undefined && onMinimise !== undefined;
+  // In the gameboy style, a Float key that cannot work is not shown.
+  const showFloat = openFloating !== undefined && (!gameboy || (typeof window !== "undefined" && "documentPictureInPicture" in window));
   const canTryPersonalKey = !ownKey && (error === "provider_quota" || error === "provider_unavailable" || error === "configuration" || error === "cherenkov_limit");
+
+  const tabs = (
+      <nav aria-label={t("tools")} className="nt-tabs grid shrink-0 grid-cols-3 gap-1 border-b border-border p-2">
+        <button type="button" onClick={() => setTab("ask")} aria-pressed={tab === "ask"} className={tabClass(tab === "ask")}>
+          <NtIcon name="ask" className="h-4 w-4" /> {t("askTab")}
+        </button>
+        <button type="button" onClick={() => setTab("timer")} aria-pressed={tab === "timer"} className={tabClass(tab === "timer")}>
+          <NtIcon name="book" className="h-4 w-4" /> {t("timerTab")}
+        </button>
+        <button type="button" onClick={() => setTab("settings")} aria-pressed={tab === "settings"} className={tabClass(tab === "settings")}>
+          <NtIcon name="settings" className="h-4 w-4" /> {t("settingsTab")}
+        </button>
+      </nav>
+  );
 
   return (
     // The outer box is the size container the compact tiers in globals.css
@@ -266,7 +288,7 @@ export function CompanionPanel({
     // .nt-panel scrolls as a last resort when even the tight tier cannot fit.
     <NtStyleProvider value={chatStyle}>
     <div className={`nt-container relative ${embedded ? "h-full" : "h-screen"}`}>
-    <div data-style={chatStyle} data-window={captions ? windowState : undefined} className={`nt-panel ${pixel ? "nt-pixel" : ""} flex h-full flex-col overflow-hidden bg-background text-foreground`}>
+    <div data-style={chatStyle} data-window={captions ? windowState : undefined} className={`nt-panel ${pixel ? "nt-pixel" : ""}${gameboy ? "nt-gameboy" : ""} flex h-full flex-col overflow-hidden bg-background text-foreground`}>
       <header
         // A double-click on the title bar maximises, or restores, like a desktop window.
         onDoubleClick={captions ? (event) => {
@@ -282,13 +304,13 @@ export function CompanionPanel({
           </span>
           <div className="nt-title min-w-0">
             <p className="nt-font truncate text-sm font-semibold">{name}</p>
-            <p role={pixel ? "status" : undefined} title={statusText} className="nt-font nt-status text-xs text-muted-foreground">
+            <p role={windowed ? "status" : undefined} title={statusText} className="nt-font nt-status text-xs text-muted-foreground">
               {statusText}
             </p>
           </div>
         </div>
         <div className="nt-header-actions flex items-center gap-1">
-          {openFloating ? (
+          {showFloat ? (
             <button type="button" onClick={openFloating} className="nt-tool inline-flex h-11 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("openFloating")} title={t("openFloating")}>
               <NtIcon name="external" className="h-4 w-4" />
               <span className="hidden min-[360px]:inline">{t("floatingShort")}</span>
@@ -297,7 +319,8 @@ export function CompanionPanel({
           {captions ? (
             <NtWindowControls
               state={windowState}
-              onMinimise={() => onMinimise?.()}
+              onMinimise={gameboy ? undefined : () => onMinimise?.()}
+              glyphs={gameboy ? { maximise: <Square aria-hidden className="h-4 w-4" />, restore: <Copy aria-hidden className="h-4 w-4" />, close: <X aria-hidden className="h-4 w-4" /> } : undefined}
               onMaximise={() => onMaximise?.()}
               onRestore={() => onRestore?.()}
               onClose={close}
@@ -314,23 +337,18 @@ export function CompanionPanel({
       {/* Everything under the title bar scrolls as one when even the tight tier
           cannot fit, so the title bar (and the window controls in it) never
           scroll out of reach. */}
+      {/* The gameboy screen sits in a dark bezel. For the other styles the
+          wrapper is display:contents, so it changes nothing there, and it is
+          always rendered so that switching style keeps the panel's state. */}
+      <div className={gameboy ? "nt-bezel" : "contents"}>
+      {gameboy ? <p aria-hidden="true" className="nt-brand"><span>●</span> CHERENKOV</p> : null}
       <div className={`nt-client min-h-0 flex-1 flex-col overflow-y-auto ${windowState === "minimised" && captions ? "hidden" : "flex"}`}>
       {floatingUnsupported ? <p role="status" className="nt-frame shrink-0 border-b border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{t("unsupported")}</p> : null}
 
-      <nav aria-label={t("tools")} className="nt-tabs grid shrink-0 grid-cols-3 gap-1 border-b border-border p-2">
-        <button type="button" onClick={() => setTab("ask")} aria-pressed={tab === "ask"} className={tabClass(tab === "ask")}>
-          <NtIcon name="ask" className="h-4 w-4" /> {t("askTab")}
-        </button>
-        <button type="button" onClick={() => setTab("timer")} aria-pressed={tab === "timer"} className={tabClass(tab === "timer")}>
-          <NtIcon name="book" className="h-4 w-4" /> {t("timerTab")}
-        </button>
-        <button type="button" onClick={() => setTab("settings")} aria-pressed={tab === "settings"} className={tabClass(tab === "settings")}>
-          <NtIcon name="settings" className="h-4 w-4" /> {t("settingsTab")}
-        </button>
-      </nav>
+      {gameboy ? null : tabs}
 
       {tab === "timer" ? (
-        <div className={`min-h-40 flex-1 overflow-y-auto p-4 [&_.text-7xl]:text-5xl [&_.space-y-6]:space-y-3 ${pixel ? "nt-console-timer" : ""}`}>
+        <div className={`min-h-40 flex-1 overflow-y-auto p-4 [&_.text-7xl]:text-5xl [&_.space-y-6]:space-y-3 ${windowed ? "nt-console-timer" : ""}`}>
           <StudyTimer signedIn={signedIn} subjects={[]} planItems={[]} showFocusView={false} />
         </div>
       ) : tab === "settings" ? (
@@ -519,9 +537,11 @@ export function CompanionPanel({
         </>
       </div>
       </div>
+      </div>
+      {gameboy ? tabs : null}
     </div>
       {aiNoticeOpen ? (
-        <div className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-background/90 p-4" role="dialog" aria-modal="true" aria-labelledby="neutrino-ai-notice-title">
+        <div className={`${gameboy ? "nt-gameboy " : ""}absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-background/90 p-4`} role="dialog" aria-modal="true" aria-labelledby="neutrino-ai-notice-title">
           <div className="nt-frame nt-dialog w-full max-w-md space-y-4 rounded-xl border border-border bg-background p-5 shadow-xl">
             <div>
               <h2 id="neutrino-ai-notice-title" className="text-base font-semibold">{t("aiNoticeTitle")}</h2>

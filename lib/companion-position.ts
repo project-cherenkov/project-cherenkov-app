@@ -56,9 +56,8 @@ export function parseStoredPosition(raw: string | null): DockPosition | null {
 // ---------------------------------------------------------------------------
 // The panel that opens beside the mascot.
 //
-// The panel is attached to the mascot like a speech bubble: the edge that
-// faces the mascot (above or below it) and the side that lines up with it stay
-// put, and the two *free* edges move. That is why resizing needs no "snap
+// The panel is attached to the mascot like a speech bubble: the edges that
+// face or line up with the mascot stay put, and the two *free* edges move. That is why resizing needs no "snap
 // back" afterwards: dragging a free edge changes the size, and placing the
 // panel again with that size puts it exactly where the drag left it.
 // ---------------------------------------------------------------------------
@@ -141,18 +140,27 @@ export type PanelPlacement =
   | ({
       mode: "floating";
       // Which side edge and which top/bottom edge the user can drag. The
-      // opposite two are attached to the mascot.
+      // opposite two face the mascot (or line up with it).
       freeHorizontal: "left" | "right";
       freeVertical: "top" | "bottom";
+      // True only when there is no room above, below or beside the mascot. The
+      // caller must then stack the panel above the mascot, or the mascot (later
+      // in the DOM) would cover the window keys.
+      overlapsMascot: boolean;
     } & PanelFrame);
 
 // Phones (narrow or short windows) get a bottom sheet; everything else gets a panel anchored beside the
-// mascot, on the side (above or below) that has more room.
+// mascot.
 export const SHEET_BREAKPOINT = 640;
 // A short window (a phone held sideways) cannot hold a floating panel plus its
 // margins and the mascot, so it gets the sheet too.
 export const SHEET_MAX_HEIGHT = 520;
 
+/**
+ * Where the panel goes. Moving the mascot never changes the panel's size: only
+ * a viewport smaller than the panel clamps it. In order of preference the panel
+ * sits above or below the mascot, then beside it, and finally over it.
+ */
 export function placePanel(
   anchor: { left: number; top: number; size: number },
   viewport: Viewport,
@@ -161,32 +169,65 @@ export function placePanel(
   if (viewport.width < SHEET_BREAKPOINT || viewport.height < SHEET_MAX_HEIGHT) return { mode: "sheet" };
 
   const width = clamp(requested.width ?? DEFAULT_PANEL_SIZE.width, MIN_PANEL_SIZE.width, viewport.width - PANEL_MARGIN * 2);
-  const wanted = clamp(requested.height ?? DEFAULT_PANEL_SIZE.height, MIN_PANEL_SIZE.height, viewport.height - PANEL_MARGIN * 2);
+  const height = clamp(requested.height ?? DEFAULT_PANEL_SIZE.height, MIN_PANEL_SIZE.height, viewport.height - PANEL_MARGIN * 2);
+  const maxLeft = viewport.width - width - PANEL_MARGIN;
+  const maxTop = viewport.height - height - PANEL_MARGIN;
 
-  // Horizontal: line the panel up with the mascot's own side, so a mascot in
-  // the right half has its panel growing leftwards (and the other way round).
+  // The mascot's own half of the screen decides which way the panel grows.
   const rightSide = anchor.left + anchor.size / 2 > viewport.width / 2;
+  const lowerHalf = anchor.top + anchor.size / 2 > viewport.height / 2;
   const alignedLeft = rightSide ? anchor.left + anchor.size - width : anchor.left;
-  const left = clamp(alignedLeft, PANEL_MARGIN, viewport.width - width - PANEL_MARGIN);
+  const horizontal = rightSide ? "left" : "right";
 
-  // Vertical: above or below the mascot, whichever has more room. The height
-  // never reaches into the mascot unless neither side has room for the minimum.
+  // 1. Above or below, on the side with more room.
   const above = anchor.top - PANEL_GAP - PANEL_MARGIN;
   const below = viewport.height - (anchor.top + anchor.size + PANEL_GAP) - PANEL_MARGIN;
   const placeAbove = above >= below;
-  const room = placeAbove ? above : below;
-  const height = Math.max(Math.min(wanted, room), MIN_PANEL_SIZE.height);
-  const desiredTop = placeAbove ? anchor.top - PANEL_GAP - height : anchor.top + anchor.size + PANEL_GAP;
-  const top = clamp(desiredTop, PANEL_MARGIN, viewport.height - height - PANEL_MARGIN);
+  if (height <= (placeAbove ? above : below)) {
+    return {
+      mode: "floating",
+      left: clamp(alignedLeft, PANEL_MARGIN, maxLeft),
+      top: placeAbove ? anchor.top - PANEL_GAP - height : anchor.top + anchor.size + PANEL_GAP,
+      width,
+      height,
+      freeHorizontal: horizontal,
+      freeVertical: placeAbove ? "top" : "bottom",
+      overlapsMascot: false,
+    };
+  }
 
+  // Beside or over the mascot, the panel lines up with the mascot's top or
+  // bottom edge and grows towards the middle of the screen.
+  const top = clamp(lowerHalf ? anchor.top + anchor.size - height : anchor.top, PANEL_MARGIN, maxTop);
+  const freeVertical = lowerHalf ? "top" : "bottom";
+
+  // 2. Beside it.
+  const roomLeft = anchor.left - PANEL_GAP - PANEL_MARGIN;
+  const roomRight = viewport.width - (anchor.left + anchor.size + PANEL_GAP) - PANEL_MARGIN;
+  const placeLeft = roomLeft >= roomRight;
+  if (width <= (placeLeft ? roomLeft : roomRight)) {
+    return {
+      mode: "floating",
+      left: placeLeft ? anchor.left - PANEL_GAP - width : anchor.left + anchor.size + PANEL_GAP,
+      top,
+      width,
+      height,
+      freeHorizontal: placeLeft ? "left" : "right",
+      freeVertical,
+      overlapsMascot: false,
+    };
+  }
+
+  // 3. Over it.
   return {
     mode: "floating",
-    left,
+    left: clamp(alignedLeft, PANEL_MARGIN, maxLeft),
     top,
     width,
     height,
-    freeHorizontal: rightSide ? "left" : "right",
-    freeVertical: placeAbove ? "top" : "bottom",
+    freeHorizontal: horizontal,
+    freeVertical,
+    overlapsMascot: true,
   };
 }
 

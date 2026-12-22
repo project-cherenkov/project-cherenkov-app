@@ -120,6 +120,48 @@ describe("style", () => {
   });
 });
 
+describe("gameboy style", () => {
+  const open = async () => {
+    window.localStorage.setItem("neutrino-prefs-v1", JSON.stringify({ style: "gameboy" }));
+    await openPanel();
+    return panel()!;
+  };
+  const byLabel = (label: string) => panel()!.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
+
+  it("has its own scope, the mode line, and the main keys below the screen", async () => {
+    const p = await open();
+    const skin = p.querySelector(".nt-panel")!;
+    expect(skin.classList.contains("nt-gameboy")).toBe(true);
+    expect(skin.classList.contains("nt-pixel")).toBe(false);
+    expect(p.querySelector('[role="status"]')!.textContent).toContain("mode: FAQ");
+    expect(skin.lastElementChild!.matches("nav.nt-tabs")).toBe(true);
+    expect(p.querySelector(".nt-client .nt-tabs")).toBeNull();
+    expect(p.querySelectorAll('svg[data-nt-icon="pixel"]').length).toBe(0);
+  });
+
+  it("offers Maximise, Restore and Close, but no Minimise", async () => {
+    await open();
+    expect(byLabel("Minimise")).toBeNull();
+    act(() => byLabel("Maximise")!.click());
+    expect(byLabel("Restore")).not.toBeNull();
+    expect(byLabel("Close companion")).not.toBeNull();
+  });
+
+  it("shows Float only where floating is supported", async () => {
+    await open();
+    expect(byLabel("Open floating window")).toBeNull();
+    act(() => root.unmount());
+    root = createRoot(container);
+    Object.defineProperty(window, "documentPictureInPicture", { value: {}, configurable: true });
+    try {
+      await open();
+      expect(panel()!.querySelector(".nt-tool")).not.toBeNull();
+    } finally {
+      delete (window as { documentPictureInPicture?: unknown }).documentPictureInPicture;
+    }
+  });
+});
+
 describe("window controls (pixel style)", () => {
   const caption = (label: string) => panel()!.querySelector<HTMLButtonElement>(`.nt-caption button[aria-label="${label}"]`);
   const client = () => panel()!.querySelector<HTMLElement>(".nt-client")!;

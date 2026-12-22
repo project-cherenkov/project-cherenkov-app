@@ -1,6 +1,6 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 /**
  * The three states of the Neutrino window (pixel style only).
@@ -59,13 +59,17 @@ export function NtWindowControls({
   onRestore,
   onClose,
   labels,
+  glyphs,
 }: {
   state: NtWindowState;
-  onMinimise: () => void;
+  /** Left out by a style that offers no Minimise. */
+  onMinimise?: () => void;
   onMaximise: () => void;
   onRestore: () => void;
   onClose: () => void;
   labels: NtWindowLabels;
+  /** Replaces the pixel glyphs. */
+  glyphs?: { maximise: ReactNode; restore: ReactNode; close: ReactNode };
 }) {
   const minimised = state === "minimised";
   const middle = state === "normal" ? "maximise" : "restore";
@@ -87,18 +91,20 @@ export function NtWindowControls({
 
   return (
     <div role="group" aria-label={labels.group} onKeyDown={onKeyDown} className="nt-caption">
-      <button
-        type="button"
-        // Already rolled up: stay focusable (so focus is never lost under the
-        // pointer or the keyboard) but do nothing, and say so.
-        aria-disabled={minimised ? true : undefined}
-        onClick={() => { if (!minimised) onMinimise(); }}
-        title={labels.minimise}
-        aria-label={labels.minimise}
-        className="nt-cap nt-cap-min"
-      >
-        <CaptionGlyph name="minimise" />
-      </button>
+      {onMinimise ? (
+        <button
+          type="button"
+          // Already rolled up: stay focusable (so focus is never lost under the
+          // pointer or the keyboard) but do nothing, and say so.
+          aria-disabled={minimised ? true : undefined}
+          onClick={() => { if (!minimised) onMinimise(); }}
+          title={labels.minimise}
+          aria-label={labels.minimise}
+          className="nt-cap nt-cap-min"
+        >
+          <CaptionGlyph name="minimise" />
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={() => (state === "normal" ? onMaximise() : onRestore())}
@@ -106,10 +112,10 @@ export function NtWindowControls({
         aria-label={state === "normal" ? labels.maximise : labels.restore}
         className="nt-cap nt-cap-max"
       >
-        <CaptionGlyph name={middle} />
+        {glyphs ? glyphs[middle] : <CaptionGlyph name={middle} />}
       </button>
       <button type="button" onClick={onClose} title={labels.close} aria-label={labels.close} className="nt-cap nt-cap-close">
-        <CaptionGlyph name="close" />
+        {glyphs ? glyphs.close : <CaptionGlyph name="close" />}
       </button>
     </div>
   );

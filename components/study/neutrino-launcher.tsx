@@ -605,17 +605,22 @@ export function InPageNeutrino() {
   const placement = open ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}) : null;
   const sheetOpen = placement?.mode === "sheet";
   sheetOpenRef.current = sheetOpen;
-  // The window state only exists in the pixel style (that is where the controls
-  // are), so switching to smooth from Settings can never strand a rolled-up panel.
-  const win: NtWindowState = prefs.style === "pixel" ? windowState : "normal";
+  const pixel = prefs.style === "pixel";
+  const gameboy = prefs.style === "gameboy";
+  // The window state only exists where the controls do, so switching style can
+  // never strand a rolled-up panel (gameboy has no Minimise to roll one up).
+  const win: NtWindowState =
+    pixel ? windowState : gameboy && windowState !== "minimised" ? windowState : "normal";
+  // The mascot's extras (speech bubble, its close key, the hide key).
+  const dockSkin = pixel ? "nt-dock-pixel " : gameboy ? "nt-gameboy nt-dock-gameboy " : "";
   const normalFrame: PanelFrame | null = placement?.mode === "floating" ? (liveFrame ?? placement) : null;
   const frame: PanelFrame | null =
     normalFrame && placement?.mode === "floating" ? windowFrame(normalFrame, win, placement.freeVertical, viewport) : normalFrame;
 
-  // Pixel punctuation beside the mascot (pixel style only). Decorative: the
+  // Punctuation beside the mascot (not in the smooth style). Decorative: the
   // panel's status text stays authoritative.
   const glyph: GlyphKind | null =
-    prefs.style !== "pixel" || !open ? null
+    prefs.style === "smooth" || !open ? null
     : busy ? "dots"
     : activity.error ? "alert"
     : activity.tab === "ask" && mode === "ai" && aiEnabled && signedIn ? "question"
@@ -641,6 +646,7 @@ export function InPageNeutrino() {
               ? win === "maximised" ? "fixed inset-2 z-50 focus:outline-none"
               : win === "minimised" ? "fixed inset-x-2 bottom-2 z-50 focus:outline-none"
               : "fixed inset-x-2 bottom-2 z-50 h-[min(36rem,calc(100dvh-1rem))] focus:outline-none"
+              : placement.overlapsMascot ? "fixed z-[51] focus:outline-none"
               : "fixed z-50 focus:outline-none"
           }
           style={
@@ -649,7 +655,7 @@ export function InPageNeutrino() {
             : undefined
           }
         >
-          <div data-window={prefs.style === "pixel" ? win : undefined} className={`${prefs.style === "pixel" ? "nt-shell nt-unfold " : ""}h-full overflow-hidden rounded-xl border border-border bg-background shadow-2xl`}>
+          <div data-window={pixel || gameboy ? win : undefined} className={`${pixel ? "nt-shell nt-unfold " : gameboy ? "nt-gameboy-shell " : ""}h-full overflow-hidden rounded-xl border border-border bg-background shadow-2xl`}>
             <CompanionPanel
               name={prefs.name}
               signedIn={signedIn}
@@ -696,7 +702,7 @@ export function InPageNeutrino() {
               freeHorizontal={placement.freeHorizontal}
               freeVertical={placement.freeVertical}
               viewport={viewport}
-              pixel={prefs.style === "pixel"}
+              pixel={pixel}
               labels={{ width: t("resize.width"), height: t("resize.height"), corner: t("resize.corner"), hint: t("resize.hint") }}
               onDown={onResizeDown}
               onMove={onResizeMove}
@@ -763,14 +769,14 @@ export function InPageNeutrino() {
         >
           {introVisible && !open ? (
             <div className={`absolute top-1/2 z-10 -translate-y-1/2 ${introSide === "left" ? "right-full mr-3" : "left-full ml-3"}`}>
-              <button type="button" onClick={onClick} className={`${prefs.style === "pixel" ? "nt-dock-pixel " : ""}whitespace-nowrap rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-foreground shadow-lg`}>
+              <button type="button" onClick={onClick} className={`${dockSkin}whitespace-nowrap rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-foreground shadow-lg`}>
                 {t("introPrompt")}
               </button>
               <button
                 type="button"
                 onClick={() => { setIntroVisible(false); try { window.localStorage.setItem(INTRO_KEY, "1"); } catch { /* Dismissed for this visit. */ } }}
                 aria-label={t("dismissIntro")}
-                className={`${prefs.style === "pixel" ? "nt-dock-pixel " : ""}neutrino-focus absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-foreground shadow`}
+                className={`${dockSkin}neutrino-focus absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-foreground shadow`}
               >
                 <NtIcon name="close" className="h-3 w-3" />
               </button>
@@ -803,15 +809,15 @@ export function InPageNeutrino() {
               onSlow={markSlow}
             />
           </button>
-          <NeutrinoLoadRing pixel={prefs.style === "pixel"} phase={pageLoad.phase} progress={pageLoad.progress} size={size} />
-          {glyph ? <NeutrinoGlyph kind={glyph} /> : null}
+          <NeutrinoLoadRing pixel={prefs.style !== "smooth"} phase={pageLoad.phase} progress={pageLoad.progress} size={size} />
+          {glyph ? <NeutrinoGlyph kind={glyph} className={gameboy ? "nt-gameboy nt-glyph-gameboy" : undefined} /> : null}
           <span id={helpId} className="sr-only">{t("dragHelp")}</span>
           <button
             type="button"
             onClick={hideUntilReload}
             aria-label={t("hideNow")}
             title={t("hideNow")}
-            className={`${prefs.style === "pixel" ? "nt-dock-pixel " : ""}neutrino-focus pointer-events-none absolute -right-3 -top-3 flex h-6 w-6 [@media(pointer:coarse)]:pointer-events-auto [@media(pointer:coarse)]:opacity-100 items-center justify-center rounded-full border border-border bg-background text-foreground opacity-0 shadow transition-opacity before:absolute before:-right-2.5 before:-top-2.5 before:bottom-0 before:left-0 before:content-[''] focus-visible:pointer-events-auto focus-visible:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100`}
+            className={`${dockSkin}neutrino-focus pointer-events-none absolute -right-3 -top-3 flex h-6 w-6 [@media(pointer:coarse)]:pointer-events-auto [@media(pointer:coarse)]:opacity-100 items-center justify-center rounded-full border border-border bg-background text-foreground opacity-0 shadow transition-opacity before:absolute before:-right-2.5 before:-top-2.5 before:bottom-0 before:left-0 before:content-[''] focus-visible:pointer-events-auto focus-visible:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100`}
           >
             <NtIcon name="close" className="h-3.5 w-3.5" />
           </button>
@@ -835,7 +841,7 @@ export function InPageNeutrino() {
 
 // The drag handles of the floating panel. Only the two edges that face away
 // from the mascot (and the corner between them) can be dragged, because the
-// other two are attached to the mascot. They sit just outside the panel so
+// other two face it or line up with it (see placePanel). They sit just outside the panel so
 // they never cover its scrollbar or its buttons. Each edge is also a
 // keyboard-operable separator: focus it and use the arrow keys.
 function ResizeHandles({
