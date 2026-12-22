@@ -2,26 +2,23 @@
   "visualizations": {
     "eyebrow": "visualizations.zip",
     "title": "Visualization bank",
-    "description": "Every interactive visualization on the site, in one place, with the editorials and materials that use it.",
+    "description": "The interactive engines behind the site's visualizations. Open one, set it up your own way, and see which pages use it.",
     "metaTitle": "Visualization bank",
-    "metaDescription": "Every interactive visualization in Project Cherenkov, fully usable on its own, with the editorials and materials where it appears.",
-    "empty": "No visualizations are published yet.",
-    "count": "{count, plural, one {# visualization} other {# visualizations}}",
+    "metaDescription": "The interactive visualization engines of Project Cherenkov, with the editorials and materials that use each one.",
+    "empty": "No visualization engines are available yet.",
+    "count": "{count, plural, one {# engine} other {# engines}}",
     "usedIn": "{count, plural, one {Used in # page} other {Used in # pages}}",
-    "usedInHeading": "Where this visualization is used",
+    "notUsed": "Not used in any page yet",
+    "usedInHeading": "Where this engine is used",
     "usedInHelp": "Open any of these pages to read the explanation that goes with it.",
-    "sourceLibrary": "Shared",
-    "sourceInline": "Single page",
-    "sourceLibraryNote": "A shared visualization: one definition, used by every page listed here.",
-    "sourceInlineNote": "Written inside the one page listed here, so it is used nowhere else.",
     "editorial": "Editorial",
-  "editorialShort": "ED",
-  "materialShort": "MAT",
-  "more": "+{count} more",
+    "editorialShort": "ED",
     "material": "Material",
+    "materialShort": "MAT",
+    "more": "+{count} more",
     "backToBank": "All visualizations",
     "open": "Open",
-    "engineLabel": "Type",
+    "noExample": "No published page sets this engine up yet.",
     "engines": {
       "graph-array-stepper": "Step-through array and graph",
       "trajectory-sandbox": "Trajectory sandbox",
@@ -31,6 +28,205 @@
       "celestial-sphere-explorer": "Celestial sphere explorer",
       "composed-scene": "Composed scene",
       "programmable-scene": "Programmable scene"
+    },
+    "engineDescriptions": {
+      "blackbody-spectrum-comparison": "Compare the Rayleigh–Jeans law with Planck's law on one wavelength axis while you change a body's temperature.",
+      "celestial-sphere-explorer": "Place a star and an observer on the celestial sphere and read the star's position in three coordinate systems.",
+      "graph-array-stepper": "Step through an algorithm on an array one move at a time, with pointers and a note for each step.",
+      "orbital-sandbox": "Change an orbit's eccentricity and the planet's mass to see the orbit, the star's wobble and the transit dip together.",
+      "relative-period-sandbox": "See how the length of a day, or the time between two planets lining up, depends on what the motion is measured against.",
+      "trajectory-sandbox": "Launch a projectile with your own speed and angle and see where it lands."
+    },
+    "engineIntros": {
+      "blackbody-spectrum-comparison": "This engine draws the Rayleigh–Jeans law and Planck's law for the same body on one wavelength axis. Raise and lower the temperature and watch the peak move. Try a cool star and a hot one, and look at where the classical curve leaves Planck's far behind at short wavelengths.",
+      "celestial-sphere-explorer": "One star on one sphere, read in equatorial, horizontal and ecliptic coordinates. Change the observer's latitude, the sidereal time and the star, and see how each coordinate system describes the same point. Try moving the observer to the equator, then to a pole.",
+      "graph-array-stepper": "A step-through of an algorithm on an array. Each step shows where the pointers are and why. Try to predict the next move before you press next.",
+      "orbital-sandbox": "A schematic planet orbit, with the star's wobble around the barycentre and the light curve of a transit. Set the eccentricity and the mass ratio, then play the orbit and scrub through it. Try a circular orbit, then a very eccentric one, and compare how fast the planet moves near the star and far from it.",
+      "relative-period-sandbox": "One idea in two modes. In Earth-day mode, Earth's rotation against the stars gives the sidereal day, and the Sun's apparent motion stretches it into the solar day. In planetary-orbits mode, two orbital periods give a synodic period. Change the periods and watch the recurrence interval follow.",
+      "trajectory-sandbox": "A projectile launched from the ground. Set the launch speed and angle and watch the path, the range and the peak height. Try two different angles that land in the same place."
+    },
+    "playground": {
+      "heading": "Try it yourself",
+      "intro": "Pick a setup from a page, or choose Custom and set your own values. Changing a value restarts the engine from the new starting values; the engine's own sliders work as usual.",
+      "setup": "Setup",
+      "setupDefault": "Default",
+      "setupCustom": "Custom",
+      "setupPage": "{title} ({kind})",
+      "setupChanged": "Setup changed to {name}.",
+      "settings": "Settings",
+      "reset": "Reset to defaults",
+      "resetDone": "Settings reset to the defaults.",
+      "presetsOnly": "You can switch between the setups the pages use. Editing the values of this engine is not available yet.",
+      "quick": "Quick values",
+      "notApplied": "Not applied",
+      "challengePrompt": "Land the projectile inside the target zone.",
+      "json": {
+        "label": "Configuration as JSON",
+        "hint": "Copy it to keep or share a setup. Paste a setup here and apply it; anything the engine cannot use is refused.",
+        "copy": "Copy",
+        "copied": "Copied to the clipboard.",
+        "copyFailed": "Could not copy. Select the text and copy it yourself.",
+        "apply": "Apply",
+        "applied": "Applied the pasted setup.",
+        "edited": "Edited. Apply to use it."
+      },
+      "errors": {
+        "notNumber": "Enter a number.",
+        "outOfRange": "Use a value from {min} to {max}.",
+        "notOption": "Choose one of the listed options.",
+        "outsideSliderRange": "This value must lie inside the slider's range, {min} to {max}. Widen the range first.",
+        "rangeOrder": "The lowest value must be smaller than the highest.",
+        "stepTooWide": "The step is wider than the whole range ({span}).",
+        "unreachableTarget": "No speed and angle the sliders allow can land at that distance. Change the distance, or widen the speed and angle ranges.",
+        "invalid": "The engine cannot use this combination of values.",
+        "notObject": "The configuration must be a JSON object, like {example}.",
+        "notJson": "That text is not valid JSON.",
+        "tooLarge": "That is too large. The limit is {kb} KB."
+      },
+      "engines": {
+        "trajectory-sandbox": {
+          "controls": {
+            "gravity": "Gravity",
+            "speed": "Starting speed",
+            "angle": "Starting angle",
+            "speedMin": "Slowest launch",
+            "speedMax": "Fastest launch",
+            "angleMin": "Lowest angle",
+            "angleMax": "Highest angle",
+            "target": "Set a landing target",
+            "targetRange": "Target distance",
+            "targetTolerance": "Tolerance"
+          },
+          "hints": {
+            "gravity": "Normally fixed at 9.8 m/s² on the page. The physics is the same for any value: no air, flat ground, constant gravity.",
+            "target": "Adds a challenge: land within the tolerance of the target distance. It is only accepted if some speed and angle the sliders allow can reach it.",
+            "targetTolerance": "How far from the target still counts, measured along the ground."
+          },
+          "quick": {
+            "moon": "Moon",
+            "mars": "Mars",
+            "earth": "Earth",
+            "jupiter": "Jupiter"
+          },
+          "options": {}
+        },
+        "orbital-sandbox": {
+          "controls": {
+            "eccentricity": "Eccentricity",
+            "eccentricityMin": "Eccentricity slider: lowest",
+            "eccentricityMax": "Eccentricity slider: highest",
+            "massRatio": "Planet-to-star mass ratio",
+            "massRatioMin": "Mass ratio slider: lowest",
+            "massRatioMax": "Mass ratio slider: highest",
+            "transitDepth": "Transit depth",
+            "periodSeconds": "Playback time per orbit",
+            "semiMajorAxisPx": "Orbit size"
+          },
+          "hints": {
+            "eccentricity": "0 is a circle. Near 1 the orbit is very elongated, and from 1 it is no longer an ellipse, so the limit is 0.95.",
+            "massRatio": "Sets how far the star wobbles. The picture is a small-mass approximation, so the limit is 0.2.",
+            "transitDepth": "The fraction of the star's light the planet blocks at mid-transit. 0.01 is 1%.",
+            "periodSeconds": "How long one orbit takes on screen. It is not a physical period.",
+            "semiMajorAxisPx": "Schematic pixels, not AU. The drawing shrinks to fit the canvas, so a larger value stops making a larger orbit once it fills it."
+          },
+          "quick": {},
+          "options": {}
+        },
+        "blackbody-spectrum-comparison": {
+          "controls": {
+            "temperature": "Starting temperature",
+            "temperatureMin": "Slider: lowest temperature",
+            "temperatureMax": "Slider: highest temperature",
+            "temperatureStep": "Slider step"
+          },
+          "hints": {},
+          "quick": {
+            "sun": "Sun",
+            "sirius": "Sirius A",
+            "betelgeuse": "Betelgeuse"
+          },
+          "options": {}
+        },
+        "relative-period-sandbox": {
+          "controls": {
+            "mode": "Starting mode",
+            "allowModeSwitch": "Let the reader switch mode",
+            "siderealRotation": "Earth's rotation period (sidereal)",
+            "earthOrbitPeriod": "Earth's orbital period",
+            "periodA": "Orbital period of planet A",
+            "periodB": "Orbital period of planet B"
+          },
+          "hints": {
+            "allowModeSwitch": "Pages usually lock the instrument to one mode, so that it asks one question."
+          },
+          "quick": {
+            "venus": "Venus",
+            "mars": "Mars",
+            "jupiter": "Jupiter"
+          },
+          "options": {
+            "earth-day": "Earth's day",
+            "planetary-orbits": "Two planets' orbits"
+          }
+        }
+      },
+      "setups": {
+        "heading": "Save and share",
+        "nameLabel": "Name for this setup",
+        "saveNew": "Save as new",
+        "saveChanges": "Save changes",
+        "delete": "Delete",
+        "saved": "Saved “{name}”.",
+        "updated": "Saved the changes to “{name}”.",
+        "deleted": "Deleted “{name}”. The values on screen are kept.",
+        "usage": "{count} of {max} setups saved · {used} KB of {limit} KB used",
+        "signIn": "Sign in to save setups and share them by link.",
+        "signInLink": "Sign in",
+        "loadError": "Could not load your saved setups.",
+        "saveFirstToShare": "Save a setup first. Only a saved setup can be shared by link.",
+        "shareHeading": "Share “{name}”",
+        "shareNote": "Anyone with the link can open this setup. It shows the setup only, not who made it. Saving changes later updates what the link shows.",
+        "shareLink": "Share link",
+        "shareCreate": "Create share link",
+        "shareStop": "Stop sharing",
+        "shareCopy": "Copy link",
+        "shareCopied": "Link copied.",
+        "shareCopyFailed": "Could not copy. Select the link and copy it yourself.",
+        "shareCreated": "Share link created.",
+        "shareStopped": "Sharing stopped. The old link no longer works.",
+        "saveFirst": "Save your changes before sharing, so the link shows what you see.",
+        "sharedOpened": "Opened a shared setup: “{name}”. Edit it freely, and save it to keep your own copy.",
+        "sharedMissing": "This shared setup is not available any more.",
+        "errors": {
+          "bad_name": "Give the setup a name of 1 to 60 characters.",
+          "bad_config": "That setup is not valid.",
+          "bad_engine": "This engine does not support saved setups.",
+          "config_too_large": "This setup is too large to save. The limit is {kb} KB.",
+          "setup_limit": "You have reached the limit of {max} saved setups. Delete one to save another.",
+          "storage_limit": "Your saved setups already use the {limit} KB available. Delete one to save another.",
+          "not_found": "That setup no longer exists.",
+          "unavailable": "Could not reach the server. Try again."
+        }
+      },
+      "setupSaved": "Saved: {name}"
+    },
+    "setupsData": {
+      "title": "Saved visualization setups",
+      "description": "Setups you saved in the visualization playground. The site runs on a small free database, so each account has a fixed allowance.",
+      "count": "Saved setups",
+      "countValue": "{count} of {max}",
+      "size": "Space used",
+      "sizeValue": "{used} KB of {limit} KB",
+      "shared": "Shared by link",
+      "limits": "Each account can keep up to {max} setups and {limit} KB of setup data in all. One setup can be up to {each} KB. Names are not counted.",
+      "empty": "You have not saved any setups.",
+      "deleteAll": "Delete all saved setups",
+      "deleteConfirm": "Delete {count} saved setups? Their share links stop working too.",
+      "deleteYes": "Yes, delete them",
+      "cancel": "Cancel",
+      "done": "All saved setups deleted.",
+      "error": "Could not load or change your saved setups.",
+      "signIn": "Sign in to see and manage saved setups."
     }
   }
 }

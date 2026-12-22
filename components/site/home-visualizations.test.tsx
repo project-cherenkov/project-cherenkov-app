@@ -104,28 +104,21 @@ describe("HomeVisualizations (server render)", () => {
     expect(out).toContain("Open the material");
   });
 
-  it("links the active pick to its bank entry, saying how many pages share it", () => {
+  it("links the active pick to its engine's playground with an invitation to try it", () => {
     const shared = [
       candidate("astronomy/celestial-sphere", "Celestial Coordinate Systems", {
         kind: "material",
         bankId: "celestial-sphere-explorer",
-        usedInCount: 2,
       }),
     ];
     const out = renderToStaticMarkup(<HomeVisualizations candidates={shared} />);
     expect(out).toContain('href="/visualizations/celestial-sphere-explorer"');
-    expect(out).toContain("Used in 2 pages");
+    expect(out).toContain("Try this engine");
+    expect(out).not.toContain("See where it is used");
     expect(out).toContain('href="/materials/astronomy/celestial-sphere"');
   });
 
-  it("offers the plain bank link when only one page uses the visualization", () => {
-    const single = [candidate("physics/projectile-range-symmetry", "Projectile", { bankId: "editorial--physics--projectile-range-symmetry", usedInCount: 1 })];
-    const out = renderToStaticMarkup(<HomeVisualizations candidates={single} />);
-    expect(out).toContain('href="/visualizations/editorial--physics--projectile-range-symmetry"');
-    expect(out).toContain("See where it is used");
-  });
-
-  it("shows no bank link for a pick that has no bank entry", () => {
+  it("shows no engine link for a pick whose engine is not in the bank", () => {
     expect(html()).not.toContain("/visualizations/");
   });
 

@@ -78,9 +78,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const { locales } = resolveMaterialText(material, DEFAULT_LOCALE);
     add(`/materials/${material.subject}/${material.slug}`, locales);
   }
-  // The bank lists published content only, and its ids do not depend on the language.
+  // One page per bank engine, used or not; the ids do not depend on the language.
   for (const entry of getVizBank(DEFAULT_LOCALE).entries) {
-    add(`/visualizations/${entry.id}`, routing.locales);
+    add(`/visualizations/${entry.engine}`, routing.locales);
   }
   for (const slug of getAllDocSlugs()) {
     const locales = getDocLocales(slug);

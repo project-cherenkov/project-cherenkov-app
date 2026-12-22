@@ -6,7 +6,7 @@ import { VizBankCard } from "@/components/site/viz-bank-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { pageShellClasses } from "@/components/ui/page-shell";
 import { pageMetadata } from "@/lib/seo-metadata";
-import { getVizBank } from "@/lib/viz-bank";
+import { getVizBank, sortEntriesByName } from "@/lib/viz-bank";
 
 export async function generateMetadata({
   params,
@@ -31,7 +31,12 @@ export default async function VisualizationBankPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("visualizations");
-  const { entries } = getVizBank(locale);
+  // Alphabetical by the engine's name as the visitor reads it.
+  const entries = sortEntriesByName(
+    getVizBank(locale).entries,
+    (engine) => t(`engines.${engine}` as never),
+    locale,
+  );
 
   return (
     <div className={pageShellClasses("wide") + " py-10"}>
@@ -52,7 +57,7 @@ export default async function VisualizationBankPage({
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((entry) => (
-            <li key={entry.id} className="min-w-0">
+            <li key={entry.engine} className="min-w-0">
               <VizBankCard entry={entry} locale={locale} />
             </li>
           ))}

@@ -428,16 +428,54 @@ element differ.
 
 ## Visualization bank (`/visualizations`)
 
-Cards use the editorial card anatomy, without a footer strip (owner decision):
+The unit is the **engine**, not a page's visualization: one card per engine, six of them
+(`BANK_ENGINES` in `lib/viz-bank.ts`). `composed-scene` and `programmable-scene` are authoring
+tools and are never listed. Cards are in alphabetical order of the engine's name in the visitor's
+language, and an engine no published page uses is still listed. Cards use the editorial card anatomy,
+without a footer strip (owner decision):
 
-- **Header strip:** the engine's real id (`trajectory-sandbox`) with the LED on the left, the subject chip on the right. No derived `VIZ-NNN` number, so nothing can renumber.
-- **Engine glyph**, then the body: title, the engine's name in words, a three-line description.
-- **Usage readout** (`.ui-uses`): a recessed screen at the foot of the body. Its head says "Used in N pages"; up to three rows (`VIZ_BANK_PREVIEW` in `lib/viz-bank.ts`) name the pages, each with a decorative `ED` or `MAT` tag beside the full kind word (`.ui-vh`, which stays in the accessibility tree); more than three adds a "+N more" row. The entry's own page lists every use. The readout reserves room for the head and three rows in console, so a card with one use is as tall as a card with three; the "+N more" row makes only its own card one line taller (the grid evens out a row).
-- No lamp or "shared / single page" label: the count says it. `source` stays in the data.
+- **Header strip:** the engine's real id (`trajectory-sandbox`) with the LED on the left, then up to two subject chips (`VIZ_BANK_CHIPS`) for the pages that use it; none when no page does. No derived `VIZ-NNN` number, so nothing can renumber.
+- **Engine glyph**, then the body: the engine's name, and one sentence on what it lets you explore (`visualizations.engineDescriptions`).
+- **Usage readout** (`.ui-uses`): a recessed screen at the foot of the body. Its head says "Used in N pages", or "Not used in any page yet"; up to three rows (`VIZ_BANK_PREVIEW`) name the pages, each with a decorative `ED` or `MAT` tag beside the full kind word (`.ui-vh`, which stays in the accessibility tree); more than three adds a "+N more" row. The engine's own page lists every use. The readout reserves room for the head and three rows in console, so a card with one use is as tall as a card with three; the "+N more" row makes only its own card one line taller (the grid evens out a row).
 - The page's eyebrow is `visualizations.zip` (a bundle), rendered `$ unzip -l visualizations.zip`.
-- Only published pages count, and a library entry no page uses is not listed (see `lib/viz-bank.ts`).
+- Only published pages count (see `lib/viz-bank.ts`); a library reference is followed to its real engine first.
+- `/visualizations/<engine>` is the engine's page. The home picker's second button ("Try this engine") links to it.
 
-Not seen in a browser: spacing of the readout, the glyph on hover, and long Indonesian titles.
+Not seen in a browser: spacing of the readout, the glyph on hover, and long Indonesian names.
+
+### The engine's page: the playground
+
+`/visualizations/<engine>` shows the live engine in its usual frame with a settings panel beside it
+(wide screens) or below it (narrow). It adds no CSS: the panel is a `ui-frame` with a `FrameStrip`
+and a `ui-flat` card, its fields are `Field` + `Input`/`Select`/`Textarea`/`Switch` (so `.ui-field`
+reaches them), and its buttons are `Button` (`.ui-key`).
+
+- The **setup** select lists Default, one setup per published page that uses the engine (named by the
+  page's title and kind), and Custom. Editing any field switches to Custom; Custom keeps the student's
+  values while they look at a page's setup. An engine with no editor yet (`lib/viz-playground/specs.ts`)
+  lists only the pages' setups and says so.
+- Every edit is checked (`lib/viz-playground/validate.ts`): the field's bounds, the relations the spec
+  states, then the engine's own type guard. A refused edit is not applied, the last valid setup keeps
+  running, and the reason shows beside the field and once in an alert. Nothing that changes while a
+  number is typed is in a live region; only an action (changing setup, reset, copy, apply) is announced,
+  once, in a polite status line.
+- The engines read their configuration only as starting values, so a change remounts the engine
+  (`key`). The panel's fields are remounted only when the setup is replaced from outside.
+- The JSON box copies the setup and applies pasted text. Pasted text is parsed, size-limited
+  (`MAX_CONFIG_BYTES`) and checked like a control edit; it is never rendered as markup.
+- A new engine needs a spec (`lib/viz-playground/specs/<engine>.ts`) with labels in both languages;
+  `lib/viz-playground/specs.test.ts` fails until the labels exist and every bound passes the guard.
+
+Signed-in students can also save a setup under a name, update or delete it, and share it by link
+(`components/site/viz-playground/saved-setups.tsx`, API under `app/api/viz-setups`, table `viz_setups`).
+A link is `?setup=<token>` on the engine's page: read after load so the page stays static, fetched
+without sign-in, and checked like pasted JSON. Only a saved setup with no unsaved edits can be shared,
+so the link shows what the student sees. The allowance (20 setups, 64 KB in all, 8 KB each) is in
+`lib/viz-setups-limits.ts` with the reasoning for the free Neon database; the account page's Data
+section (`setups-data.tsx`) shows the student their usage and the limits.
+
+Not seen in a browser: the panel at 320, 390 and 1280 px, both interface styles, light and dark, and
+long Indonesian labels.
 
 ## Still to do
 

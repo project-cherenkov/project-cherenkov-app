@@ -25,19 +25,15 @@ export interface HomeVizCandidate {
   description?: string;
   descriptionLang: string;
   vizConfig: ReturnType<typeof getAllEditorials>[number]["vizConfig"];
-  /** The visualization bank entry this page's visualization belongs to. */
+  /** The bank engine this page's visualization uses: the id of its playground page. */
   bankId?: string;
-  /** How many published pages use that visualization (1 unless it is shared). */
-  usedInCount?: number;
 }
 
 export function getHomeVizCandidates(locale: string): HomeVizCandidate[] {
   const bank = getVizBank(locale);
-  const bankInfo = (kind: "editorial" | "material", subject: string, slug: string) => {
-    const bankId = bank.byPage.get(pageKey(kind, subject, slug));
-    const usedInCount = bank.entries.find((entry) => entry.id === bankId)?.usedIn.length ?? 1;
-    return { bankId, usedInCount };
-  };
+  const bankInfo = (kind: "editorial" | "material", subject: string, slug: string) => ({
+    bankId: bank.byPage.get(pageKey(kind, subject, slug)),
+  });
   const editorials: HomeVizCandidate[] = getAllEditorials()
     .filter((editorial) => editorial.vizConfig.discriminant !== "none")
     .map((editorial) => {

@@ -635,6 +635,39 @@ export const companionChatMessages = pgTable(
   ],
 );
 
+// A signed-in student's saved playground setups (the visualization bank's
+// engine pages). `config` is the engine's own configuration, checked against
+// the engine's guard before it is stored; `size_bytes` is its compact JSON size,
+// kept so the account's usage is one sum. A setup is private until the student
+// shares it: `share_token` (128 random bits) is then the only way in, and
+// clearing it ends the sharing. Every query is filtered by the authenticated
+// user's id, except the read of a shared setup, which is by token alone.
+// Limits live in lib/viz-setups.ts (VIZ_SETUP_MAX_*) and must stay in sync with
+// the size check below. Cascades from the user, so deleting an account deletes them.
+export const vizSetups = pgTable(
+  "viz_setups",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    engine: text("engine").notNull(),
+    name: text("name").notNull(),
+    config: jsonb("config").$type<Record<string, unknown>>().notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    shareToken: text("share_token"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (table) => [
+    index("viz_setups_user_updated_idx").on(table.userId, table.updatedAt),
+    uniqueIndex("viz_setups_share_token_idx").on(table.shareToken),
+    check("viz_setups_name_check", sql`char_length(${table.name}) between 1 and 60`),
+    check("viz_setups_size_check", sql`${table.sizeBytes} between 2 and 8192`),
+    check("viz_setups_config_check", sql`jsonb_typeof(${table.config}) = 'object'`),
+  ],
+);
+
 // A student's own "I understood this" flag on a material or editorial. Kept
 // separate from the mastery estimate. Keyed by subject as well as slug: slugs
 // are only unique within a subject folder.

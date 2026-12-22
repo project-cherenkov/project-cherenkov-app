@@ -2,26 +2,23 @@
   "visualizations": {
     "eyebrow": "visualizations.zip",
     "title": "Bank visualisasi",
-    "description": "Semua visualisasi interaktif di situs ini dalam satu tempat, beserta editorial dan materi yang memakainya.",
+    "description": "Mesin interaktif di balik visualisasi di situs ini. Buka satu, atur dengan caramu sendiri, dan lihat halaman mana yang memakainya.",
     "metaTitle": "Bank visualisasi",
-    "metaDescription": "Semua visualisasi interaktif di Project Cherenkov, bisa dipakai penuh secara mandiri, beserta editorial dan materi tempat visualisasi itu muncul.",
-    "empty": "Belum ada visualisasi yang diterbitkan.",
-    "count": "{count, plural, one {# visualisasi} other {# visualisasi}}",
+    "metaDescription": "Mesin visualisasi interaktif di Project Cherenkov, beserta editorial dan materi yang memakai masing-masing mesin.",
+    "empty": "Belum ada mesin visualisasi yang tersedia.",
+    "count": "{count, plural, one {# mesin} other {# mesin}}",
     "usedIn": "{count, plural, one {Dipakai di # halaman} other {Dipakai di # halaman}}",
-    "usedInHeading": "Di mana visualisasi ini dipakai",
+    "notUsed": "Belum dipakai di halaman mana pun",
+    "usedInHeading": "Di mana mesin ini dipakai",
     "usedInHelp": "Buka salah satu halaman ini untuk membaca penjelasan yang menyertainya.",
-    "sourceLibrary": "Bersama",
-    "sourceInline": "Satu halaman",
-    "sourceLibraryNote": "Visualisasi bersama: satu definisi, dipakai oleh setiap halaman yang tercantum di sini.",
-    "sourceInlineNote": "Ditulis di dalam satu halaman yang tercantum di sini, jadi tidak dipakai di tempat lain.",
     "editorial": "Editorial",
-  "editorialShort": "ED",
-  "materialShort": "MAT",
-  "more": "+{count} lagi",
+    "editorialShort": "ED",
     "material": "Materi",
+    "materialShort": "MAT",
+    "more": "+{count} lagi",
     "backToBank": "Semua visualisasi",
     "open": "Buka",
-    "engineLabel": "Jenis",
+    "noExample": "Belum ada halaman terbit yang mengatur mesin ini.",
     "engines": {
       "graph-array-stepper": "Larik dan graf langkah demi langkah",
       "trajectory-sandbox": "Sandbox lintasan",
@@ -31,6 +28,205 @@
       "celestial-sphere-explorer": "Penjelajah bola langit",
       "composed-scene": "Adegan tersusun",
       "programmable-scene": "Adegan terprogram"
+    },
+    "engineDescriptions": {
+      "blackbody-spectrum-comparison": "Bandingkan hukum Rayleigh–Jeans dengan hukum Planck pada satu sumbu panjang gelombang sambil mengubah suhu benda.",
+      "celestial-sphere-explorer": "Letakkan bintang dan pengamat pada bola langit, lalu baca posisi bintang dalam tiga sistem koordinat.",
+      "graph-array-stepper": "Telusuri sebuah algoritma pada larik langkah demi langkah, lengkap dengan penunjuk dan catatan di tiap langkah.",
+      "orbital-sandbox": "Ubah eksentrisitas orbit dan massa planet untuk melihat orbit, goyangan bintang, dan penurunan cahaya saat transit sekaligus.",
+      "relative-period-sandbox": "Lihat bagaimana panjang sehari, atau selang waktu dua planet kembali sejajar, bergantung pada acuan pengukuran gerak.",
+      "trajectory-sandbox": "Luncurkan proyektil dengan kecepatan dan sudut pilihanmu, lalu lihat di mana ia mendarat."
+    },
+    "engineIntros": {
+      "blackbody-spectrum-comparison": "Mesin ini menggambar hukum Rayleigh–Jeans dan hukum Planck untuk benda yang sama pada satu sumbu panjang gelombang. Naikkan dan turunkan suhu, lalu lihat puncaknya bergeser. Coba bintang dingin dan bintang panas, dan perhatikan di mana kurva klasik menyimpang jauh dari kurva Planck pada panjang gelombang pendek.",
+      "celestial-sphere-explorer": "Satu bintang pada satu bola, dibaca dalam koordinat ekuatorial, horizon, dan ekliptika. Ubah lintang pengamat, waktu sideris, dan bintangnya, lalu lihat bagaimana tiap sistem koordinat menggambarkan titik yang sama. Coba pindahkan pengamat ke ekuator, lalu ke kutub.",
+      "graph-array-stepper": "Penelusuran algoritma pada sebuah larik. Setiap langkah menunjukkan posisi penunjuk dan alasannya. Coba tebak langkah berikutnya sebelum menekan tombol berikutnya.",
+      "orbital-sandbox": "Orbit planet yang disederhanakan, lengkap dengan goyangan bintang di sekitar barisentrum dan kurva cahaya saat transit. Atur eksentrisitas dan perbandingan massa, lalu putar orbitnya dan geser waktunya. Coba orbit lingkaran, lalu orbit yang sangat lonjong, dan bandingkan seberapa cepat planet bergerak di dekat bintang dan di tempat yang jauh darinya.",
+      "relative-period-sandbox": "Satu gagasan dalam dua mode. Pada mode hari Bumi, rotasi Bumi terhadap bintang memberi hari sideris, dan gerak semu Matahari memperpanjangnya menjadi hari surya. Pada mode orbit planet, dua periode orbit memberi periode sinodis. Ubah periodenya dan lihat selang kembalinya mengikuti.",
+      "trajectory-sandbox": "Proyektil yang diluncurkan dari tanah. Atur kecepatan dan sudut peluncuran, lalu amati lintasan, jangkauan, dan tinggi puncaknya. Coba dua sudut berbeda yang mendarat di tempat yang sama."
+    },
+    "playground": {
+      "heading": "Coba sendiri",
+      "intro": "Pilih pengaturan dari sebuah halaman, atau pilih Kustom dan atur nilainya sendiri. Mengubah nilai memulai ulang mesin dari nilai awal yang baru; penggeser di dalam mesin tetap berfungsi seperti biasa.",
+      "setup": "Pengaturan",
+      "setupDefault": "Bawaan",
+      "setupCustom": "Kustom",
+      "setupPage": "{title} ({kind})",
+      "setupChanged": "Pengaturan diubah ke {name}.",
+      "settings": "Setelan",
+      "reset": "Kembalikan ke bawaan",
+      "resetDone": "Setelan dikembalikan ke bawaan.",
+      "presetsOnly": "Kamu bisa berpindah antar pengaturan yang dipakai halaman-halaman. Mengubah nilai mesin ini belum tersedia.",
+      "quick": "Nilai cepat",
+      "notApplied": "Tidak diterapkan",
+      "challengePrompt": "Daratkan proyektil di dalam zona sasaran.",
+      "json": {
+        "label": "Konfigurasi sebagai JSON",
+        "hint": "Salin untuk menyimpan atau membagikan sebuah pengaturan. Tempel pengaturan di sini lalu terapkan; apa pun yang tidak bisa dipakai mesin akan ditolak.",
+        "copy": "Salin",
+        "copied": "Disalin ke papan klip.",
+        "copyFailed": "Tidak bisa menyalin. Pilih teksnya dan salin sendiri.",
+        "apply": "Terapkan",
+        "applied": "Pengaturan yang ditempel diterapkan.",
+        "edited": "Sudah diubah. Terapkan untuk memakainya."
+      },
+      "errors": {
+        "notNumber": "Masukkan angka.",
+        "outOfRange": "Pakai nilai dari {min} sampai {max}.",
+        "notOption": "Pilih salah satu pilihan yang tersedia.",
+        "outsideSliderRange": "Nilai ini harus berada di dalam rentang penggeser, {min} sampai {max}. Lebarkan rentangnya dulu.",
+        "rangeOrder": "Nilai terendah harus lebih kecil dari nilai tertinggi.",
+        "stepTooWide": "Langkahnya lebih lebar dari seluruh rentang ({span}).",
+        "unreachableTarget": "Tidak ada kecepatan dan sudut dari penggeser yang bisa mendarat di jarak itu. Ubah jaraknya, atau lebarkan rentang kecepatan dan sudut.",
+        "invalid": "Mesin tidak bisa memakai kombinasi nilai ini.",
+        "notObject": "Konfigurasi harus berupa objek JSON, seperti {example}.",
+        "notJson": "Teks itu bukan JSON yang valid.",
+        "tooLarge": "Terlalu besar. Batasnya {kb} KB."
+      },
+      "engines": {
+        "trajectory-sandbox": {
+          "controls": {
+            "gravity": "Gravitasi",
+            "speed": "Kecepatan awal",
+            "angle": "Sudut awal",
+            "speedMin": "Peluncuran paling lambat",
+            "speedMax": "Peluncuran paling cepat",
+            "angleMin": "Sudut terendah",
+            "angleMax": "Sudut tertinggi",
+            "target": "Pasang sasaran pendaratan",
+            "targetRange": "Jarak sasaran",
+            "targetTolerance": "Toleransi"
+          },
+          "hints": {
+            "gravity": "Di halaman biasanya tetap 9,8 m/s². Fisikanya sama untuk nilai apa pun: tanpa udara, tanah datar, gravitasi tetap.",
+            "target": "Menambah tantangan: mendarat dalam toleransi dari jarak sasaran. Hanya diterima jika ada kecepatan dan sudut dari penggeser yang bisa mencapainya.",
+            "targetTolerance": "Seberapa jauh dari sasaran yang masih dihitung, diukur sepanjang tanah."
+          },
+          "quick": {
+            "moon": "Bulan",
+            "mars": "Mars",
+            "earth": "Bumi",
+            "jupiter": "Jupiter"
+          },
+          "options": {}
+        },
+        "orbital-sandbox": {
+          "controls": {
+            "eccentricity": "Eksentrisitas",
+            "eccentricityMin": "Penggeser eksentrisitas: terendah",
+            "eccentricityMax": "Penggeser eksentrisitas: tertinggi",
+            "massRatio": "Perbandingan massa planet terhadap bintang",
+            "massRatioMin": "Penggeser perbandingan massa: terendah",
+            "massRatioMax": "Penggeser perbandingan massa: tertinggi",
+            "transitDepth": "Kedalaman transit",
+            "periodSeconds": "Waktu putar per orbit",
+            "semiMajorAxisPx": "Ukuran orbit"
+          },
+          "hints": {
+            "eccentricity": "0 adalah lingkaran. Mendekati 1 orbitnya sangat lonjong, dan mulai dari 1 bukan lagi elips, jadi batasnya 0,95.",
+            "massRatio": "Menentukan seberapa jauh bintang bergoyang. Gambarnya adalah pendekatan massa kecil, jadi batasnya 0,2.",
+            "transitDepth": "Bagian cahaya bintang yang terhalang planet di tengah transit. 0,01 berarti 1%.",
+            "periodSeconds": "Lama satu orbit di layar. Bukan periode fisik.",
+            "semiMajorAxisPx": "Piksel skematis, bukan SA. Gambar mengecil agar muat di kanvas, jadi nilai yang lebih besar tidak lagi membuat orbit lebih besar setelah memenuhinya."
+          },
+          "quick": {},
+          "options": {}
+        },
+        "blackbody-spectrum-comparison": {
+          "controls": {
+            "temperature": "Suhu awal",
+            "temperatureMin": "Penggeser: suhu terendah",
+            "temperatureMax": "Penggeser: suhu tertinggi",
+            "temperatureStep": "Langkah penggeser"
+          },
+          "hints": {},
+          "quick": {
+            "sun": "Matahari",
+            "sirius": "Sirius A",
+            "betelgeuse": "Betelgeuse"
+          },
+          "options": {}
+        },
+        "relative-period-sandbox": {
+          "controls": {
+            "mode": "Mode awal",
+            "allowModeSwitch": "Izinkan pembaca berganti mode",
+            "siderealRotation": "Periode rotasi Bumi (sideris)",
+            "earthOrbitPeriod": "Periode orbit Bumi",
+            "periodA": "Periode orbit planet A",
+            "periodB": "Periode orbit planet B"
+          },
+          "hints": {
+            "allowModeSwitch": "Halaman biasanya mengunci instrumen pada satu mode, supaya hanya satu pertanyaan yang diajukan."
+          },
+          "quick": {
+            "venus": "Venus",
+            "mars": "Mars",
+            "jupiter": "Jupiter"
+          },
+          "options": {
+            "earth-day": "Hari Bumi",
+            "planetary-orbits": "Orbit dua planet"
+          }
+        }
+      },
+      "setups": {
+        "heading": "Simpan dan bagikan",
+        "nameLabel": "Nama untuk pengaturan ini",
+        "saveNew": "Simpan sebagai baru",
+        "saveChanges": "Simpan perubahan",
+        "delete": "Hapus",
+        "saved": "“{name}” disimpan.",
+        "updated": "Perubahan pada “{name}” disimpan.",
+        "deleted": "“{name}” dihapus. Nilai di layar tetap dipertahankan.",
+        "usage": "{count} dari {max} pengaturan tersimpan · terpakai {used} KB dari {limit} KB",
+        "signIn": "Masuk untuk menyimpan pengaturan dan membagikannya lewat tautan.",
+        "signInLink": "Masuk",
+        "loadError": "Tidak bisa memuat pengaturan tersimpanmu.",
+        "saveFirstToShare": "Simpan pengaturan dulu. Hanya pengaturan yang tersimpan yang bisa dibagikan lewat tautan.",
+        "shareHeading": "Bagikan “{name}”",
+        "shareNote": "Siapa pun yang punya tautan bisa membuka pengaturan ini. Yang terlihat hanya pengaturannya, bukan siapa pembuatnya. Menyimpan perubahan nanti memperbarui isi tautan.",
+        "shareLink": "Tautan berbagi",
+        "shareCreate": "Buat tautan berbagi",
+        "shareStop": "Hentikan berbagi",
+        "shareCopy": "Salin tautan",
+        "shareCopied": "Tautan disalin.",
+        "shareCopyFailed": "Tidak bisa menyalin. Pilih tautannya dan salin sendiri.",
+        "shareCreated": "Tautan berbagi dibuat.",
+        "shareStopped": "Berbagi dihentikan. Tautan lama tidak lagi berfungsi.",
+        "saveFirst": "Simpan perubahanmu sebelum berbagi, supaya tautan menampilkan apa yang kamu lihat.",
+        "sharedOpened": "Membuka pengaturan yang dibagikan: “{name}”. Ubah sesukamu, dan simpan untuk memiliki salinanmu sendiri.",
+        "sharedMissing": "Pengaturan yang dibagikan ini tidak tersedia lagi.",
+        "errors": {
+          "bad_name": "Beri pengaturan nama sepanjang 1 sampai 60 karakter.",
+          "bad_config": "Pengaturan itu tidak valid.",
+          "bad_engine": "Mesin ini belum mendukung pengaturan tersimpan.",
+          "config_too_large": "Pengaturan ini terlalu besar untuk disimpan. Batasnya {kb} KB.",
+          "setup_limit": "Kamu sudah mencapai batas {max} pengaturan tersimpan. Hapus satu untuk menyimpan yang lain.",
+          "storage_limit": "Pengaturan tersimpanmu sudah memakai seluruh {limit} KB yang tersedia. Hapus satu untuk menyimpan yang lain.",
+          "not_found": "Pengaturan itu sudah tidak ada.",
+          "unavailable": "Tidak bisa menghubungi server. Coba lagi."
+        }
+      },
+      "setupSaved": "Tersimpan: {name}"
+    },
+    "setupsData": {
+      "title": "Pengaturan visualisasi tersimpan",
+      "description": "Pengaturan yang kamu simpan di taman bermain visualisasi. Situs ini memakai basis data gratis yang kecil, jadi setiap akun punya jatah tetap.",
+      "count": "Pengaturan tersimpan",
+      "countValue": "{count} dari {max}",
+      "size": "Ruang terpakai",
+      "sizeValue": "{used} KB dari {limit} KB",
+      "shared": "Dibagikan lewat tautan",
+      "limits": "Setiap akun bisa menyimpan hingga {max} pengaturan dan {limit} KB data pengaturan secara keseluruhan. Satu pengaturan paling besar {each} KB. Nama tidak dihitung.",
+      "empty": "Kamu belum menyimpan pengaturan apa pun.",
+      "deleteAll": "Hapus semua pengaturan tersimpan",
+      "deleteConfirm": "Hapus {count} pengaturan tersimpan? Tautan berbaginya juga berhenti berfungsi.",
+      "deleteYes": "Ya, hapus",
+      "cancel": "Batal",
+      "done": "Semua pengaturan tersimpan dihapus.",
+      "error": "Tidak bisa memuat atau mengubah pengaturan tersimpanmu.",
+      "signIn": "Masuk untuk melihat dan mengelola pengaturan tersimpan."
     }
   }
 }

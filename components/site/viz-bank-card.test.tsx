@@ -48,29 +48,43 @@ const usage = (n: number, kind: VizUsage["kind"] = "editorial"): VizUsage => ({
   href: `/archive/physics/page-${n}`,
 });
 
-function entry(uses: VizUsage[]): VizBankEntry {
+function entry(uses: VizUsage[], over: Partial<VizBankEntry> = {}): VizBankEntry {
   return {
-    id: "projectile",
-    source: "library",
-    title: "Projectile range",
     engine: "trajectory-sandbox",
-    subject: "physics",
-    config: { discriminant: "none", value: {} } as VizBankEntry["config"],
-    description: "Two angles, one landing place.",
-    descriptionLang: "en",
+    subjects: uses.length ? ["physics"] : [],
     usedIn: uses,
+    presets: [],
+    ...over,
   };
 }
 
-const html = (uses: VizUsage[]) => renderToStaticMarkup(<VizBankCard entry={entry(uses)} locale="en" />);
+const html = (uses: VizUsage[], over: Partial<VizBankEntry> = {}) =>
+  renderToStaticMarkup(<VizBankCard entry={entry(uses, over)} locale="en" />);
 
 describe("VizBankCard", () => {
-  it("links to the entry's own page and names the visualization, its type and subject", () => {
+  it("links to the engine's page and names the engine, says what it lets you explore, and shows the subject", () => {
     const out = html([usage(1)]);
-    expect(out).toContain('href="/visualizations/projectile"');
-    expect(out).toContain("Projectile range");
+    expect(out).toContain('href="/visualizations/trajectory-sandbox"');
     expect(out).toContain("Trajectory sandbox");
+    expect(out).toContain("Launch a projectile with your own speed and angle");
     expect(out).toContain("Physics");
+  });
+
+  it("shows at most two subject chips, and none for an engine no page uses", () => {
+    const many = html([usage(1)], { subjects: ["astronomy", "informatics", "physics"] });
+    expect(many).toContain("Astronomy");
+    expect(many).toContain("Informatics");
+    expect(many).not.toContain("Physics");
+    const unused = html([]);
+    expect(unused).not.toContain("Physics");
+    expect(unused).not.toContain("label-code");
+  });
+
+  it("says plainly that an unused engine is not used in any page yet, with no rows", () => {
+    const out = html([]);
+    expect(out).toContain("Not used in any page yet");
+    expect(out).not.toContain("ui-uses-row");
+    expect(out).not.toContain("Used in 0");
   });
 
   it("puts the real engine id in the header strip and draws the engine glyph, as decoration", () => {

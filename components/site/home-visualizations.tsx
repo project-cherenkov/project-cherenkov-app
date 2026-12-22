@@ -319,17 +319,14 @@ export function HomeVisualizations({ candidates }: { candidates: HomeVizCandidat
                 {active.title}
               </span>
             </Link>
-            {/* The bank lists every page that uses this visualization, so a
-                visualization shared by an editorial and a material reaches
-                both from here. */}
+            {/* The engine's playground: the student can set the same engine up
+                their own way, and it lists every page that uses it. */}
             {active.bankId ? (
               <Link
                 href={`/visualizations/${active.bankId}`}
                 className={`${buttonVariants({ variant: "outline", size: "sm" })} min-h-11`}
               >
-                {(active.usedInCount ?? 1) > 1
-                  ? t("picks.openBankShared", { count: active.usedInCount ?? 1 })
-                  : t("picks.openBank")}
+                {t("picks.openBank")}
                 <span className="sr-only">: </span>
                 <span lang={titleLang(active)} className="sr-only">
                   {active.title}

@@ -7,28 +7,43 @@ import {
   resolveMaterialText,
   type Subject,
 } from "@/lib/content";
-import { getAllVisualizations, libraryRefSlug } from "@/lib/viz-library";
-import { resolveEditorialViz, resolveMaterialViz, type ResolvedViz } from "@/lib/viz-text";
+import { resolveEditorialViz, resolveMaterialViz } from "@/lib/viz-text";
 
-// The visualization bank: every visualization a reader can actually reach,
-// with the pages that use it. Built from PUBLISHED editorials and materials
-// only (the same visibility rule as the sitemap and the home page), so it can
-// never show a draft or an unfinished library entry.
+// The visualization bank: the engines a student can try for themselves, with
+// the published pages that use each one.
 //
-// Two kinds of entry:
-//  - "library": a standalone visualization (content/visualizations/<slug>.json)
-//    that one or more pages reference. Used in every page that references it.
-//  - "inline": a visualization written inside one editorial's or material's own
-//    frontmatter. It is used in exactly that one page. Listed too, so the bank
-//    is not empty until somebody moves a visualization into the library.
+// The unit is the ENGINE (the discriminant in components/viz/viz-engine.tsx),
+// not a page's visualization. Two pages that use the same engine with
+// different data are one entry here, because what a student can do with them
+// is the same: open the engine and set it up their own way.
 //
-// A library entry that no published page references is deliberately NOT listed:
-// velite.config.ts says such an entry is invisible to readers until a page
-// uses it, and a public bank must not weaken that.
+// Two engines are deliberately not listed: `composed-scene` and
+// `programmable-scene`. They are authoring tools (the scene builder writes
+// them), not instruments a student explores, so the bank leaves them out even
+// when a published page uses one.
+//
+// Built from PUBLISHED editorials and materials only (the same visibility
+// rule as the sitemap and the home page). A library reference is resolved to
+// its real engine before pages are grouped, so a page that points at a library
+// entry counts under that entry's engine.
 
 type VizConfig = Editorial["vizConfig"];
-export type VizBankSource = "library" | "inline";
 export type VizUsageKind = "editorial" | "material";
+
+/** The engines the bank lists, in the fixed order of their ids (alphabetical). */
+export const BANK_ENGINES = [
+  "blackbody-spectrum-comparison",
+  "celestial-sphere-explorer",
+  "graph-array-stepper",
+  "orbital-sandbox",
+  "relative-period-sandbox",
+  "trajectory-sandbox",
+] as const;
+export type BankEngine = (typeof BANK_ENGINES)[number];
+
+export function isBankEngine(id: string): id is BankEngine {
+  return (BANK_ENGINES as readonly string[]).includes(id);
+}
 
 export interface VizUsage {
   kind: VizUsageKind;
@@ -41,22 +56,29 @@ export interface VizUsage {
   href: string;
 }
 
-export interface VizBankEntry {
-  /** Used in the URL: the library slug, or `<kind>--<subject>--<slug>` for an inline one. */
+/**
+ * How one published page sets the engine up. The student can start from it.
+ * Its name is the page's title.
+ */
+export interface VizPreset {
+  /** `<kind>--<subject>--<slug>`: unique, and stable across languages. */
   id: string;
-  source: VizBankSource;
-  title: string;
-  /** Language of `title` when it is not the visitor's (inline entries take their page's title). */
-  titleLang?: string;
-  /** The real engine discriminant, never "library" or "none". */
-  engine: string;
-  subject?: Subject;
-  /** What to render: already resolved, with step notes in the primary page's language. */
+  usage: VizUsage;
+  /** Already resolved (library reference followed, step notes in the page's language). */
   config: VizConfig;
   description?: string;
   descriptionLang: string;
-  /** Always at least one: pages that use it, editorials first, newest first. */
+}
+
+export interface VizBankEntry {
+  /** The engine's discriminant; also the id in the URL. */
+  engine: BankEngine;
+  /** Subjects of the pages that use it, distinct and alphabetical. Empty when none does. */
+  subjects: Subject[];
+  /** Every published page that uses the engine: editorials first, then materials. */
   usedIn: VizUsage[];
+  /** One per page in `usedIn`, in the same order. */
+  presets: VizPreset[];
 }
 
 /** One published page, reduced to what the bank needs. Built by `collectBankPages`. */
@@ -65,80 +87,51 @@ export interface BankPage {
   /** The page's own, unresolved vizConfig (a `library` reference stays one). */
   rawConfig: VizConfig;
   /** After library resolution and translation. */
-  resolved: ResolvedViz;
+  resolved: { config: VizConfig; description?: string; lang: string };
 }
 
 export interface VizBank {
+  /** Always one entry per bank engine, in `BANK_ENGINES` order. */
   entries: VizBankEntry[];
-  /** `<kind>:<subject>/<slug>` of a page -> the id of the bank entry it uses. */
-  byPage: Map<string, string>;
+  /** `<kind>:<subject>/<slug>` of a page -> the engine its visualization uses. */
+  byPage: Map<string, BankEngine>;
 }
 
 export const pageKey = (kind: VizUsageKind, subject: string, slug: string) => `${kind}:${subject}/${slug}`;
 
-export function inlineEntryId(kind: VizUsageKind, subject: string, slug: string): string {
-  return `${kind}--${subject}--${slug}`;
+export function presetId(usage: Pick<VizUsage, "kind" | "subject" | "slug">): string {
+  return `${usage.kind}--${usage.subject}--${usage.slug}`;
 }
 
-type LibraryMeta = { slug: string; title: string; subject?: Subject };
-
-/** Pure: the bank for a list of pages and the library's metadata. */
-export function buildVizBank(pages: readonly BankPage[], library: readonly LibraryMeta[]): VizBank {
-  const libraryBySlug = new Map(library.map((entry) => [entry.slug, entry]));
-  const shared = new Map<string, VizBankEntry>();
-  const entries: VizBankEntry[] = [];
-  const byPage = new Map<string, string>();
+/** Pure: the bank for a list of pages. Every engine gets an entry, used or not. */
+export function buildVizBank(pages: readonly BankPage[]): VizBank {
+  const byEngine = new Map<BankEngine, VizPreset[]>(BANK_ENGINES.map((engine) => [engine, []]));
+  const byPage = new Map<string, BankEngine>();
 
   for (const page of pages) {
     const { usage, rawConfig, resolved } = page;
     // Nothing to show: no visualization, or a library reference whose target is gone.
     if (rawConfig.discriminant === "none" || resolved.config.discriminant === "none") continue;
-    const key = pageKey(usage.kind, usage.subject, usage.slug);
-
-    const librarySlug = libraryRefSlug(rawConfig);
-    if (librarySlug !== undefined) {
-      const meta = libraryBySlug.get(librarySlug);
-      if (!meta) continue;
-      const existing = shared.get(librarySlug);
-      if (existing) {
-        existing.usedIn.push(usage);
-      } else {
-        const created: VizBankEntry = {
-          id: librarySlug,
-          source: "library",
-          title: meta.title,
-          engine: resolved.config.discriminant,
-          subject: meta.subject,
-          config: resolved.config,
-          description: resolved.description,
-          descriptionLang: resolved.lang,
-          usedIn: [usage],
-        };
-        shared.set(librarySlug, created);
-        entries.push(created);
-      }
-      byPage.set(key, librarySlug);
-      continue;
-    }
-
-    const id = inlineEntryId(usage.kind, usage.subject, usage.slug);
-    entries.push({
-      id,
-      source: "inline",
-      title: usage.title,
-      titleLang: usage.titleLang,
-      engine: resolved.config.discriminant,
-      subject: usage.subject,
+    const engine = resolved.config.discriminant;
+    if (!isBankEngine(engine)) continue;
+    byEngine.get(engine)!.push({
+      id: presetId(usage),
+      usage,
       config: resolved.config,
       description: resolved.description,
       descriptionLang: resolved.lang,
-      usedIn: [usage],
     });
-    byPage.set(key, id);
+    byPage.set(pageKey(usage.kind, usage.subject, usage.slug), engine);
   }
 
-  // Most reused first, then by title, so the order does not depend on file order.
-  entries.sort((a, b) => b.usedIn.length - a.usedIn.length || a.title.localeCompare(b.title));
+  const entries = BANK_ENGINES.map((engine): VizBankEntry => {
+    // Editorials before materials; within a kind the caller's order (newest first) is kept.
+    const presets = [...byEngine.get(engine)!].sort(
+      (a, b) => Number(a.usage.kind === "material") - Number(b.usage.kind === "material"),
+    );
+    const subjects = [...new Set(presets.map((preset) => preset.usage.subject))].sort();
+    return { engine, subjects, usedIn: presets.map((preset) => preset.usage), presets };
+  });
   return { entries, byPage };
 }
 
@@ -180,6 +173,9 @@ export function collectBankPages(locale: string): BankPage[] {
 /** Rows of "used in" a bank card shows before it says there are more. */
 export const VIZ_BANK_PREVIEW = 3;
 
+/** Subject chips on a bank card: at most two, so the header strip never wraps into a column. */
+export const VIZ_BANK_CHIPS = 2;
+
 /** The first `max` usages of an entry and how many are left out. */
 export function usagePreview(
   entry: Pick<VizBankEntry, "usedIn">,
@@ -188,10 +184,24 @@ export function usagePreview(
   return { shown: entry.usedIn.slice(0, max), more: Math.max(0, entry.usedIn.length - max) };
 }
 
-export function getVizBank(locale: string): VizBank {
-  return buildVizBank(collectBankPages(locale), getAllVisualizations());
+/**
+ * The entries ordered alphabetically by the engine's name as the visitor reads
+ * it (so Indonesian order follows the Indonesian names, not the English ids).
+ */
+export function sortEntriesByName(
+  entries: readonly VizBankEntry[],
+  nameOf: (engine: BankEngine) => string,
+  locale: string,
+): VizBankEntry[] {
+  const collator = new Intl.Collator(locale);
+  return [...entries].sort((a, b) => collator.compare(nameOf(a.engine), nameOf(b.engine)));
 }
 
-export function getVizBankEntry(id: string, locale: string): VizBankEntry | undefined {
-  return getVizBank(locale).entries.find((entry) => entry.id === id);
+export function getVizBank(locale: string): VizBank {
+  return buildVizBank(collectBankPages(locale));
+}
+
+export function getVizBankEntry(engine: string, locale: string): VizBankEntry | undefined {
+  if (!isBankEngine(engine)) return undefined;
+  return getVizBank(locale).entries.find((entry) => entry.engine === engine);
 }

@@ -9,10 +9,21 @@ vi.mock("#content", () => ({
   visualizations: [],
 }));
 
-import { buildVizBank, inlineEntryId, pageKey, usagePreview, type BankPage } from "./viz-bank";
+import {
+  BANK_ENGINES,
+  buildVizBank,
+  isBankEngine,
+  pageKey,
+  presetId,
+  sortEntriesByName,
+  usagePreview,
+  type BankPage,
+} from "./viz-bank";
 
 type Config = BankPage["rawConfig"];
 
+const orbit: Config = { discriminant: "orbital-sandbox", value: {} };
+const scene: Config = { discriminant: "composed-scene", value: {} };
 const none: Config = { discriminant: "none", value: {} };
 const stepper: Config = { discriminant: "graph-array-stepper", value: { steps: [] } };
 const ref = (slug: string): Config => ({ discriminant: "library", value: { slug } });
@@ -32,67 +43,100 @@ function page(
   };
 }
 
-const orbit: Config = { discriminant: "orbital-sandbox", value: {} };
 
 describe("buildVizBank", () => {
-  it("gives a page with its own visualization one inline entry that is used in that page only", () => {
-    const { entries, byPage } = buildVizBank([page("editorial", "a", stepper)], []);
-    expect(entries).toHaveLength(1);
-    expect(entries[0]).toMatchObject({
-      id: inlineEntryId("editorial", "physics", "a"),
-      source: "inline",
-      title: "Title a",
-      engine: "graph-array-stepper",
-    });
-    expect(entries[0]!.usedIn.map((u) => u.href)).toEqual(["/archive/physics/a"]);
-    expect(byPage.get(pageKey("editorial", "physics", "a"))).toBe(entries[0]!.id);
+  it("always has one entry per bank engine, in id order, even with no pages", () => {
+    const { entries, byPage } = buildVizBank([]);
+    expect(entries.map((e) => e.engine)).toEqual([...BANK_ENGINES]);
+    expect(entries.every((e) => e.usedIn.length === 0 && e.presets.length === 0 && e.subjects.length === 0)).toBe(true);
+    expect(byPage.size).toBe(0);
+    expect([...BANK_ENGINES]).toEqual([...BANK_ENGINES].sort());
   });
 
-  it("merges every page that references one library visualization into a single entry", () => {
-    const bank = buildVizBank(
-      [page("editorial", "e1", ref("orbit"), orbit), page("material", "m1", ref("orbit"), orbit)],
-      [{ slug: "orbit", title: "Orbit sandbox", subject: "astronomy" }],
-    );
-    expect(bank.entries).toHaveLength(1);
-    const entry = bank.entries[0]!;
-    expect(entry).toMatchObject({ id: "orbit", source: "library", title: "Orbit sandbox", engine: "orbital-sandbox" });
-    expect(entry.usedIn.map((u) => u.href)).toEqual(["/archive/physics/e1", "/materials/physics/m1"]);
-    expect(bank.byPage.get(pageKey("editorial", "physics", "e1"))).toBe("orbit");
-    expect(bank.byPage.get(pageKey("material", "physics", "m1"))).toBe("orbit");
+  it("groups pages by engine, whatever data each page gives it", () => {
+    const a = page("editorial", "a", stepper);
+    const b = page("material", "b", stepper);
+    const c = page("editorial", "c", orbit);
+    const { entries, byPage } = buildVizBank([a, b, c]);
+    const stepperEntry = entries.find((e) => e.engine === "graph-array-stepper")!;
+    expect(stepperEntry.usedIn.map((u) => u.slug)).toEqual(["a", "b"]);
+    expect(entries.find((e) => e.engine === "orbital-sandbox")!.usedIn.map((u) => u.slug)).toEqual(["c"]);
+    expect(byPage.get(pageKey("material", "physics", "b"))).toBe("graph-array-stepper");
+  });
+
+  it("makes one preset per page, named by the page and carrying that page's resolved config", () => {
+    const first = page("editorial", "a", stepper);
+    const { entries } = buildVizBank([first]);
+    const entry = entries.find((e) => e.engine === "graph-array-stepper")!;
+    expect(entry.presets).toHaveLength(1);
+    expect(entry.presets[0]).toMatchObject({
+      id: presetId(first.usage),
+      usage: { title: "Title a" },
+      config: stepper,
+      description: "About a",
+    });
+  });
+
+  it("counts a page that references a library entry under the entry's real engine", () => {
+    const { entries } = buildVizBank([page("editorial", "e1", ref("orbit"), orbit), page("material", "m1", ref("orbit"), orbit)]);
+    expect(entries.find((e) => e.engine === "orbital-sandbox")!.usedIn).toHaveLength(2);
+    expect(entries.find((e) => e.engine === "orbital-sandbox")!.presets[0]!.config).toBe(orbit);
   });
 
   it("skips pages with no visualization and references whose target is gone", () => {
-    const bank = buildVizBank(
-      [
-        page("editorial", "plain", none),
-        page("editorial", "broken", ref("missing"), none),
-        page("editorial", "unknown-slug", ref("not-in-library"), orbit),
-      ],
-      [{ slug: "orbit", title: "Orbit sandbox" }],
-    );
-    expect(bank.entries).toEqual([]);
+    const bank = buildVizBank([page("editorial", "plain", none), page("editorial", "broken", ref("missing"), none)]);
+    expect(bank.entries.every((e) => e.usedIn.length === 0)).toBe(true);
     expect(bank.byPage.size).toBe(0);
   });
 
-  it("never lists a library entry that no page uses", () => {
-    const bank = buildVizBank([], [{ slug: "unfinished", title: "Unfinished" }]);
-    expect(bank.entries).toEqual([]);
+  it("does not list the scene engines, even when a published page uses one", () => {
+    const bank = buildVizBank([page("editorial", "s", scene)]);
+    expect(bank.entries.map((e) => e.engine)).not.toContain("composed-scene");
+    expect(bank.byPage.size).toBe(0);
+    expect(isBankEngine("composed-scene")).toBe(false);
+    expect(isBankEngine("programmable-scene")).toBe(false);
+    expect(isBankEngine("orbital-sandbox")).toBe(true);
   });
 
-  it("puts the most reused entries first, then sorts by title", () => {
-    const bank = buildVizBank(
-      [
-        page("editorial", "zeta", stepper),
-        page("editorial", "alpha", stepper),
-        page("editorial", "e1", ref("orbit"), orbit),
-        page("material", "m1", ref("orbit"), orbit),
-      ],
-      [{ slug: "orbit", title: "Orbit sandbox" }],
-    );
-    expect(bank.entries.map((e) => e.id)).toEqual([
-      "orbit",
-      inlineEntryId("editorial", "physics", "alpha"),
-      inlineEntryId("editorial", "physics", "zeta"),
+  it("lists editorials before materials and keeps the given order within a kind", () => {
+    const { entries } = buildVizBank([
+      page("material", "m1", stepper),
+      page("editorial", "e1", stepper),
+      page("material", "m2", stepper),
+      page("editorial", "e2", stepper),
+    ]);
+    expect(entries.find((e) => e.engine === "graph-array-stepper")!.usedIn.map((u) => u.slug)).toEqual(["e1", "e2", "m1", "m2"]);
+  });
+
+  it("gives the distinct subjects of the pages that use the engine, alphabetically", () => {
+    const { entries } = buildVizBank([
+      page("editorial", "a", stepper, stepper, "physics"),
+      page("editorial", "b", stepper, stepper, "informatics"),
+      page("material", "c", stepper, stepper, "physics"),
+    ]);
+    expect(entries.find((e) => e.engine === "graph-array-stepper")!.subjects).toEqual(["informatics", "physics"]);
+  });
+});
+
+describe("sortEntriesByName", () => {
+  it("orders by the name the visitor reads, not by the id", () => {
+    const { entries } = buildVizBank([]);
+    const names: Record<string, string> = {
+      "blackbody-spectrum-comparison": "Z last",
+      "celestial-sphere-explorer": "B",
+      "graph-array-stepper": "A first",
+      "orbital-sandbox": "D",
+      "relative-period-sandbox": "C",
+      "trajectory-sandbox": "E",
+    };
+    const sorted = sortEntriesByName(entries, (engine) => names[engine]!, "en");
+    expect(sorted.map((e) => e.engine)).toEqual([
+      "graph-array-stepper",
+      "celestial-sphere-explorer",
+      "relative-period-sandbox",
+      "orbital-sandbox",
+      "trajectory-sandbox",
+      "blackbody-spectrum-comparison",
     ]);
   });
 });

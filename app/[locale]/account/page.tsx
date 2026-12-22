@@ -20,6 +20,7 @@ import { EmailVerification } from "@/components/account/email-verification";
 import { PasswordSettings } from "@/components/account/password-settings";
 import { CompanionPreferences } from "@/components/study/companion-preferences";
 import { CalendarExport } from "@/components/planner/calendar-export";
+import { SetupsData } from "@/components/site/viz-playground/setups-data";
 import { CompanionData } from "@/components/study/companion-data";
 import { DEFAULT_COMPANION_PREFS, normalizeCompanionPrefs } from "@/lib/companion-settings";
 import { db } from "@/lib/db";
@@ -207,7 +208,10 @@ export default async function AccountPage() {
             <h2 id="settings-data" className="heading-section mb-4">{tc("sectionData")}</h2>
             <div className="ui-frame ui-unit">
               <FrameStrip index={num("section-data")} label={ts("data")} />
-              <div className="ui-frame-body"><CompanionData signedIn /></div>
+              <div className="ui-frame-body space-y-4">
+                <CompanionData signedIn />
+                <SetupsData signedIn />
+              </div>
             </div>
           </section>
 
