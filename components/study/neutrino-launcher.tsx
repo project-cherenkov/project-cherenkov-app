@@ -23,10 +23,12 @@ import {
 
 import {
   DEFAULT_DOCK_POSITION,
+  DEFAULT_PANEL_SIZE,
   DOCK_MARGIN,
   GAMEBOY_MIN_PANEL_SIZE,
   MIN_PANEL_SIZE,
   MINIMISED_PANEL_HEIGHT,
+  PANEL_MARGIN,
   clampPixels,
   keyboardResize,
   parseStoredPanelSize,
@@ -53,6 +55,8 @@ const POSITION_KEY = "neutrino-position-v1";
 const HIDDEN_KEY = "neutrino-hidden-v1";
 const INTRO_KEY = "neutrino-intro-dismissed-v1";
 const INTRO_VISIBLE_MS = 6000;
+const SHEET_INSET = 16;
+const DEFAULT_SHEET_HEIGHT = 576;
 // How much horizontal room the intro bubble needs beside the mascot (its width
 // plus the gap and a margin from the screen edge).
 const INTRO_ROOM_PX = 230;
@@ -158,13 +162,14 @@ export function InPageNeutrino() {
   }, [introVisible, open]);
   const panelRef = useRef<HTMLElement>(null);
   const dragRef = useRef<{ id: number; startX: number; startY: number; left: number; top: number; moved: boolean; last: { left: number; top: number } } | null>(null);
-  const resizeRef = useRef<{ id: number; startX: number; startY: number; start: PanelFrame; edges: PanelEdge[]; last: PanelFrame } | null>(null);
+  const resizeRef = useRef<{ id: number; startX: number; startY: number; start: PanelFrame; edges: PanelEdge[]; minimum: PanelSize; sheet: boolean; last: PanelFrame } | null>(null);
   const suppressClickUntil = useRef(0);
   const restoreFocus = useRef(false);
   const previousPath = useRef(pathname);
   const driftTimer = useRef<number | null>(null);
 
   const size = COMPANION_SIZE_PX[prefs.size];
+  const minimum = prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE;
   const positionRef = useRef(position);
   positionRef.current = position;
   const sizeRef = useRef(size);
@@ -352,18 +357,26 @@ export function InPageNeutrino() {
     resetDockMotion();
   }
 
-  function onResizeDown(event: PointerEvent<HTMLElement>, edges: PanelEdge[], frame: PanelFrame) {
+  function onResizeDown(event: PointerEvent<HTMLElement>, edges: PanelEdge[], frame: PanelFrame, minimum: PanelSize, sheet: boolean) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    resizeRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, start: frame, edges, last: frame };
+    resizeRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, start: frame, edges, minimum, sheet, last: frame };
     setLiveFrame(frame);
   }
 
   function onResizeMove(event: PointerEvent<HTMLElement>) {
     const resize = resizeRef.current;
     if (!resize || resize.id !== event.pointerId) return;
-    resize.last = resizeFrame(resize.start, resize.edges, event.clientX - resize.startX, event.clientY - resize.startY, viewport, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE);
+    const dx = event.clientX - resize.startX;
+    const dy = event.clientY - resize.startY;
+    resize.last = resizeFrame(resize.start, resize.edges, dx, dy, viewport, resize.minimum);
+    if (resize.sheet && resize.edges.some((edge) => edge === "left" || edge === "right")) {
+      const widthDelta = resize.edges.includes("left") ? -dx : dx;
+      const maxWidth = Math.max(resize.minimum.width, viewport.width - SHEET_INSET * 2);
+      resize.last.width = Math.max(resize.minimum.width, Math.min(maxWidth, resize.start.width + widthDelta));
+      resize.last.left = (viewport.width - resize.last.width) / 2;
+    }
     setLiveFrame(resize.last);
   }
 
@@ -375,11 +388,20 @@ export function InPageNeutrino() {
     // A click on a handle (or the first half of a double-click) must not freeze
     // the current, possibly screen-clamped, size as the student's chosen size.
     const changed = resize.last.width !== resize.start.width || resize.last.height !== resize.start.height;
-    if (commit && changed) savePanelSize({ width: resize.last.width, height: resize.last.height });
+    if (commit && changed) {
+      savePanelSize({
+        width: resize.edges.some((edge) => edge === "left" || edge === "right")
+          ? resize.last.width
+          : panelSize?.width ?? DEFAULT_PANEL_SIZE.width,
+        height: resize.edges.some((edge) => edge === "top" || edge === "bottom")
+          ? resize.last.height
+          : panelSize?.height ?? DEFAULT_PANEL_SIZE.height,
+      });
+    }
   }
 
-  function onResizeKey(event: KeyboardEvent<HTMLElement>, edge: PanelEdge, frame: PanelFrame) {
-    const next = keyboardResize(frame, edge, event.key, event.shiftKey, viewport, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE);
+  function onResizeKey(event: KeyboardEvent<HTMLElement>, edge: PanelEdge, frame: PanelFrame, minimum: PanelSize) {
+    const next = keyboardResize(frame, edge, event.key, event.shiftKey, viewport, minimum);
     if (!next) return;
     event.preventDefault();
     savePanelSize({ width: next.width, height: next.height });
@@ -604,7 +626,7 @@ export function InPageNeutrino() {
 
   const panelAnchor = dragPx ?? openAnchor ?? px;
   const placement = open
-    ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}, prefs.style === "gameboy" ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE)
+    ? placePanel({ ...panelAnchor, size }, viewport, panelSize ?? {}, minimum)
     : null;
   const sheetOpen = placement?.mode === "sheet";
   sheetOpenRef.current = sheetOpen;
@@ -619,6 +641,24 @@ export function InPageNeutrino() {
   const normalFrame: PanelFrame | null = placement?.mode === "floating" ? (liveFrame ?? placement) : null;
   const frame: PanelFrame | null =
     normalFrame && placement?.mode === "floating" ? windowFrame(normalFrame, win, placement.freeVertical, viewport) : normalFrame;
+  const sheetMaximumHeight = Math.max(0, viewport.height - PANEL_MARGIN - SHEET_INSET);
+  const sheetMaximumWidth = Math.max(0, viewport.width - SHEET_INSET * 2);
+  const sheetMinimum: PanelSize = {
+    width: Math.min(minimum.width, sheetMaximumWidth),
+    height: Math.min(minimum.height, sheetMaximumHeight),
+  };
+  const sheetWidth = Math.max(sheetMinimum.width, Math.min(panelSize?.width ?? sheetMaximumWidth, sheetMaximumWidth));
+  const sheetHeight = Math.max(sheetMinimum.height, Math.min(panelSize?.height ?? DEFAULT_SHEET_HEIGHT, sheetMaximumHeight));
+  const defaultSheetFrame: PanelFrame | null = placement?.mode === "sheet"
+    ? {
+        left: (viewport.width - sheetWidth) / 2,
+        top: viewport.height - SHEET_INSET - sheetHeight,
+        width: sheetWidth,
+        height: sheetHeight,
+      }
+    : null;
+  const sheetFrame = placement?.mode === "sheet" ? liveFrame ?? defaultSheetFrame : null;
+  const frameForResize = normalFrame ?? sheetFrame;
 
   // Punctuation beside the mascot (not in the smooth style). Decorative: the
   // panel's status text stays authoritative.
@@ -648,12 +688,14 @@ export function InPageNeutrino() {
             placement.mode === "sheet"
               ? win === "maximised" ? "fixed inset-2 z-50 focus:outline-none"
               : win === "minimised" ? "fixed inset-x-2 bottom-2 z-50 focus:outline-none"
-              : "fixed inset-x-2 bottom-2 z-50 h-[min(36rem,calc(100dvh-1rem))] focus:outline-none"
+              : "fixed z-50 focus:outline-none"
               : placement.overlapsMascot ? "fixed z-[51] focus:outline-none"
               : "fixed z-50 focus:outline-none"
           }
           style={
             frame ? { left: frame.left, top: frame.top, width: frame.width, height: frame.height }
+            : placement.mode === "sheet" && win === "normal" && sheetFrame
+              ? { left: sheetFrame.left, top: sheetFrame.top, width: sheetFrame.width, height: sheetFrame.height }
             : placement.mode === "sheet" && win === "minimised" ? { height: MINIMISED_PANEL_HEIGHT }
             : undefined
           }
@@ -699,14 +741,16 @@ export function InPageNeutrino() {
             />
           </div>
 
-          {placement.mode === "floating" && frame && win === "normal" ? (
+          {frameForResize && win === "normal" ? (
             <ResizeHandles
-              frame={frame}
-              freeHorizontal={placement.freeHorizontal}
-              freeVertical={placement.freeVertical}
+              frame={frameForResize}
+              freeHorizontal={placement.mode === "floating" ? placement.freeHorizontal : "left"}
+              freeVertical={placement.mode === "floating" ? placement.freeVertical : "top"}
               viewport={viewport}
               pixel={pixel}
               gameboy={gameboy}
+              sheet={placement.mode === "sheet"}
+              minimum={placement.mode === "sheet" ? sheetMinimum : minimum}
               labels={{ width: t("resize.width"), height: t("resize.height"), corner: t("resize.corner"), hint: t("resize.hint") }}
               onDown={onResizeDown}
               onMove={onResizeMove}
@@ -843,11 +887,9 @@ export function InPageNeutrino() {
   );
 }
 
-// The drag handles of the floating panel. Only the two edges that face away
-// from the mascot (and the corner between them) can be dragged, because the
-// other two face it or line up with it (see placePanel). They sit just outside the panel so
-// they never cover its scrollbar or its buttons. Each edge is also a
-// keyboard-operable separator: focus it and use the arrow keys.
+// Floating panels expose the two edges facing away from the mascot and their
+// corner. Mobile sheets expose both sides, the top edge, and one diagonal
+// corner. Edge handles are keyboard-operable separators.
 function ResizeHandles({
   frame,
   freeHorizontal,
@@ -855,6 +897,8 @@ function ResizeHandles({
   viewport,
   pixel,
   gameboy,
+  sheet,
+  minimum,
   labels,
   onDown,
   onMove,
@@ -868,28 +912,79 @@ function ResizeHandles({
   viewport: Viewport;
   pixel: boolean;
   gameboy: boolean;
+  sheet: boolean;
+  minimum: PanelSize;
   labels: { width: string; height: string; corner: string; hint: string };
-  onDown: (event: PointerEvent<HTMLElement>, edges: PanelEdge[], frame: PanelFrame) => void;
+  onDown: (event: PointerEvent<HTMLElement>, edges: PanelEdge[], frame: PanelFrame, minimum: PanelSize, sheet: boolean) => void;
   onMove: (event: PointerEvent<HTMLElement>) => void;
   onUp: (event: PointerEvent<HTMLElement>, commit: boolean) => void;
-  onKey: (event: KeyboardEvent<HTMLElement>, edge: PanelEdge, frame: PanelFrame) => void;
+  onKey: (event: KeyboardEvent<HTMLElement>, edge: PanelEdge, frame: PanelFrame, minimum: PanelSize) => void;
   onReset: () => void;
 }) {
   const side = freeHorizontal === "left" ? "-left-3" : "-right-3";
   const end = freeVertical === "top" ? "-top-3" : "-bottom-3";
-  const minimum = gameboy ? GAMEBOY_MIN_PANEL_SIZE : MIN_PANEL_SIZE;
   // Top-left and bottom-right corners drag along the "\\" diagonal, the others along "/".
   const backslash = (freeHorizontal === "left") === (freeVertical === "top");
   const cornerCursor = backslash ? "cursor-nwse-resize" : "cursor-nesw-resize";
   const shared = `absolute z-10 touch-none rounded-full ${gameboy ? "nt-gameboy nt-resize-gameboy" : "hover:bg-foreground/10 focus-visible:bg-foreground/15"} focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring`;
   const bind = (edges: PanelEdge[]) => ({
-    onPointerDown: (event: PointerEvent<HTMLElement>) => onDown(event, edges, frame),
+    onPointerDown: (event: PointerEvent<HTMLElement>) => onDown(event, edges, frame, minimum, sheet),
     onPointerMove: onMove,
     onPointerUp: (event: PointerEvent<HTMLElement>) => onUp(event, true),
     onPointerCancel: (event: PointerEvent<HTMLElement>) => onUp(event, false),
     onDoubleClick: onReset,
     title: labels.hint,
   });
+  if (sheet) {
+    return (
+      <>
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label={labels.width}
+          aria-valuemin={minimum.width}
+          aria-valuemax={Math.max(minimum.width, viewport.width - SHEET_INSET * 2)}
+          aria-valuenow={Math.round(frame.width)}
+          onKeyDown={(event) => onKey(event, "left", frame, minimum)}
+          {...bind(["left"])}
+          className={`${shared} -left-5 top-1/2 h-11 w-10 -translate-y-1/2 cursor-ew-resize before:absolute before:left-1/2 before:top-1/2 before:h-10 before:w-1 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-border-strong before:content-['']`}
+        />
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label={labels.width}
+          aria-valuemin={minimum.width}
+          aria-valuemax={Math.max(minimum.width, viewport.width - SHEET_INSET * 2)}
+          aria-valuenow={Math.round(frame.width)}
+          onKeyDown={(event) => onKey(event, "right", frame, minimum)}
+          {...bind(["right"])}
+          className={`${shared} -right-5 top-1/2 h-11 w-10 -translate-y-1/2 cursor-ew-resize before:absolute before:left-1/2 before:top-1/2 before:h-10 before:w-1 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-border-strong before:content-['']`}
+        />
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="horizontal"
+          aria-label={labels.height}
+          aria-valuemin={minimum.height}
+          aria-valuemax={Math.max(minimum.height, viewport.height - PANEL_MARGIN - SHEET_INSET)}
+          aria-valuenow={Math.round(frame.height)}
+          onKeyDown={(event) => onKey(event, "top", frame, minimum)}
+          {...bind(["top"])}
+          className={`${shared} -top-5 left-1/2 h-10 w-16 -translate-x-1/2 cursor-ns-resize before:absolute before:left-1/2 before:top-1/2 before:h-1 before:w-10 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-border-strong before:content-['']`}
+        />
+        <div
+          aria-hidden="true"
+          data-resize-corner="true"
+          {...bind(["left", "top"])}
+          className={`${shared} -left-5 -top-5 flex h-11 w-11 items-center justify-center text-muted-foreground cursor-nwse-resize`}
+        >
+          <NtIcon name="grip" style={pixel ? "pixel" : "smooth"} className="h-5 w-5" />
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div
@@ -900,7 +995,7 @@ function ResizeHandles({
         aria-valuemin={minimum.width}
         aria-valuemax={Math.max(MIN_PANEL_SIZE.width, viewport.width - 32)}
         aria-valuenow={Math.round(frame.width)}
-        onKeyDown={(event) => onKey(event, freeHorizontal, frame)}
+        onKeyDown={(event) => onKey(event, freeHorizontal, frame, minimum)}
         {...bind([freeHorizontal])}
         className={`${shared} ${side} inset-y-6 w-3 cursor-ew-resize`}
       />
@@ -912,7 +1007,7 @@ function ResizeHandles({
         aria-valuemin={minimum.height}
         aria-valuemax={Math.max(MIN_PANEL_SIZE.height, viewport.height - 32)}
         aria-valuenow={Math.round(frame.height)}
-        onKeyDown={(event) => onKey(event, freeVertical, frame)}
+        onKeyDown={(event) => onKey(event, freeVertical, frame, minimum)}
         {...bind([freeVertical])}
         className={`${shared} ${end} inset-x-6 h-3 cursor-ns-resize`}
       />

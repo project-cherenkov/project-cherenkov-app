@@ -363,6 +363,51 @@ describe("answer mode", () => {
 });
 
 describe("resizing the panel", () => {
+  it("resizes the mobile sheet vertically and remembers only its height", async () => {
+    Object.defineProperty(window, "innerWidth", { value: 390, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: 844, configurable: true });
+    await openPanel();
+
+    expect(document.querySelectorAll('[role="separator"][aria-label="Panel width"]').length).toBe(2);
+    const height = separator("Panel height")!;
+    expect(height.getAttribute("aria-valuenow")).toBe("576");
+    const top = parseFloat(panel()!.style.top);
+
+    pointer(height, "pointerdown", 195, top);
+    pointer(height, "pointermove", 195, top - 50);
+    expect(panel()!.style.height).toBe("626px");
+    pointer(height, "pointerup", 195, top - 50);
+
+    expect(JSON.parse(window.localStorage.getItem("neutrino-panel-size-v1")!)).toEqual({ width: 384, height: 626 });
+    expect(panel()!.style.top).toBe(`${top - 50}px`);
+  });
+
+  it("resizes the mobile sheet width from its edge and diagonal corner", async () => {
+    Object.defineProperty(window, "innerWidth", { value: 390, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: 844, configurable: true });
+    await openPanel();
+
+    const section = panel()!;
+    const leftHandle = document.querySelectorAll<HTMLElement>('[role="separator"][aria-label="Panel width"]')[0]!;
+    pointer(leftHandle, "pointerdown", 16, 500);
+    pointer(leftHandle, "pointermove", 36, 500);
+    pointer(leftHandle, "pointerup", 36, 500);
+    expect(section.style.left).toBe("26px");
+    expect(section.style.width).toBe("338px");
+    expect(parseFloat(section.style.left) + parseFloat(section.style.width) / 2).toBe(195);
+
+    const top = parseFloat(section.style.top);
+    const bottom = top + parseFloat(section.style.height);
+    const corner = section.querySelector<HTMLElement>("[data-resize-corner]")!;
+    pointer(corner, "pointerdown", 36, top);
+    pointer(corner, "pointermove", 56, top + 20);
+    pointer(corner, "pointerup", 56, top + 20);
+    expect(section.style.left).toBe("36px");
+    expect(section.style.width).toBe("318px");
+    expect(parseFloat(section.style.top)).toBe(top + 20);
+    expect(parseFloat(section.style.top) + parseFloat(section.style.height)).toBe(bottom);
+  });
+
   it("offers handles on the edges that face away from a mascot in the bottom-right corner", async () => {
     await openPanel();
     expect(separator("Panel width")).toBeTruthy();
