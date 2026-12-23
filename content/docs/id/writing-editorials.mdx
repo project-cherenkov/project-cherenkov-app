@@ -3,7 +3,7 @@ title: "Menulis sebuah editorial"
 description: "Cara menambahkan editorial atau materi: lokasi berkas, bidang frontmatter, MDX dan matematika, serta tempat visualisasi ditaruh."
 section: contributing
 order: 10
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-23"
 ---
 
 Editorial dan materi adalah berkas MDX biasa yang di-commit ke repositori. Konten tidak memakai basis data. Berkas di bawah `content/` dikompilasi saat build.
@@ -29,7 +29,9 @@ Editorial dan materi adalah berkas MDX biasa yang di-commit ke repositori. Konte
 | `publishedAt` | Tanggal ISO, 2020 atau lebih baru. Tanggal yang lebih awal ditolak sebagai data placeholder. |
 | `updatedAt` | Tanggal ISO opsional untuk pembaruan editorial atau visualisasi terakhir. Kembali ke `publishedAt` bila dihilangkan. |
 | `status` | `published` (bawaan) atau `draft`. Editorial draf hanya terlihat oleh penyunting dan disembunyikan dari orang lain. |
-| `author` | Siapa yang menulisnya. |
+| `authors` | Daftar penulis utama, misalnya `["Nama"]`. Nama pertama tampil di kartu. Kuncinya jamak: `author` tunggal diabaikan. |
+| `coAuthors` | Daftar penulis pendamping, opsional. |
+| `vizDescription` | Keterangan satu kalimat untuk visualisasi. |
 | `syllabusTopic` | Opsional. Id topik, atau id subtopik, dari silabus bidang yang sama. |
 | `practiceLinks` | Opsional. Daftar `{ title, url, checkedOn }` untuk soal latihan di situs lain (misalnya TLX). `url` harus `https://`. Lihat di bawah. |
 
@@ -65,13 +67,16 @@ Pakai `practiceLinks` untuk menunjuk soal milik pihak lain. Hanya tautan: jangan
 
 ## Memilih mesin visualisasi
 
-Setel `vizConfig.discriminant` ke salah satu dari `graph-array-stepper`, `trajectory-sandbox`, `orbital-sandbox`, `blackbody-spectrum-comparison`, `relative-period-sandbox`, `composed-scene`, atau `programmable-scene`. Lima yang pertama dikonfigurasi di frontmatter. Dua yang terakhir dibangun secara visual di [pembangun adegan](/docs/scene-builder). Salin dari contoh nyata berikut:
+Setel `vizConfig.discriminant` ke salah satu dari `graph-array-stepper`, `trajectory-sandbox`, `orbital-sandbox`, `blackbody-spectrum-comparison`, `relative-period-sandbox`, `celestial-sphere-explorer`, `composed-scene`, `programmable-scene`, atau `library`. Enam yang pertama dikonfigurasi di frontmatter. Dua berikutnya dibangun secara visual di [pembangun adegan](/docs/scene-builder). `library` menampilkan adegan tersimpan berdasarkan slug, sebagai `value: { slug: "..." }`. Salin dari contoh nyata berikut:
 
 - `content/editorials/informatics/binary-search-on-answer.mdx` untuk `graph-array-stepper`
 - `content/editorials/physics/projectile-range-symmetry.mdx` untuk `trajectory-sandbox`
 - `content/editorials/astronomy/eccentric-transit-duration.mdx` untuk `orbital-sandbox`
 - `content/editorials/astronomy/why-classical-blackbody-radiation-fails.mdx` untuk `blackbody-spectrum-comparison`
 - `content/editorials/astronomy/why-a-sidereal-day-is-shorter.mdx` untuk `relative-period-sandbox`
+- `content/materials/astronomy/celestial-sphere.mdx` untuk `celestial-sphere-explorer`, yang boleh menaruh satu `<Interactive stage="..." />` untuk setiap tampilannya
+
+Konfigurasi yang sudah terbit juga muncul sebagai pengaturan di halaman mesinnya di bawah `/visualizations`, tempat pembaca mengubah dan menyimpannya. Nilainya harus berada dalam batas panel pengaturan halaman itu; `pnpm test` memeriksanya.
 
 ## Menambahkan tantangan pada trajectory sandbox
 
@@ -93,7 +98,7 @@ Keystatic belum mengenal `challenge`, sehingga editorial yang memilikinya tidak 
 
 ## Materi
 
-Materi lebih pendek dan tanpa nama penulis. Ia punya `title`, `subject`, `topic` (id topik atau id subtopik silabus), `summary` (hingga 280 karakter), dan isi. Paling banyak satu materi per topik atau subtopik. Visualisasi bersifat opsional: setel `vizConfig` dengan cara yang sama seperti editorial (tiga mesin pertama; pembangun adegan hanya menulis editorial) dan taruh `<Interactive />` di tempat yang sesuai. Dengan `discriminant: none`, atau tanpa `vizConfig` sama sekali, materi tidak punya visualisasi. Lihat `content/materials/informatics/binary-search.mdx` sebagai contoh.
+Materi lebih pendek dan tidak menampilkan nama penulis. Ia punya `title`, `subject`, `topic` (id topik atau id subtopik silabus), `summary` (hingga 280 karakter), dan isi. Paling banyak satu materi per topik atau subtopik. Skema mengizinkan materi tanpa visualisasi (`discriminant: none`, atau tanpa `vizConfig`), tetapi materi yang terbit semestinya punya. Setel `vizConfig` dengan cara yang sama seperti editorial. Pembangun adegan hanya menyimpan ke editorial, jadi untuk materi yang adegannya dibuat di sana, simpan adegan itu ke pustaka dan rujuk dengan `library`. Lalu taruh `<Interactive />` di tempat yang sesuai. Lihat `content/materials/informatics/binary-search.mdx` sebagai contoh.
 
 ## Memeriksa pekerjaanmu
 
@@ -101,7 +106,7 @@ Jalankan `pnpm generate` untuk memvalidasi frontmatter dan `pnpm test` untuk mem
 
 ## Bahasa
 
-Sebuah editorial atau materi ditulis dalam satu bahasa, yang ditentukan oleh bidang opsional `language` (`en` secara bawaan). Untuk menerjemahkannya, tambahkan berkas di sebelahnya bernama `<slug>.id.mdx` (atau `.en.mdx`) yang hanya memuat `title`, `hook` (`summary` untuk materi), dan isi yang sudah diterjemahkan. Pembaca dalam bahasa itu mendapat terjemahannya; yang lain melihat aslinya disertai pemberitahuan. Kamu tidak pernah mematikan pemberitahuan itu secara manual: ia muncul hanya selama terjemahannya belum ada.
+Sebuah editorial atau materi ditulis dalam satu bahasa, yang ditentukan oleh bidang opsional `language` (`en` secara bawaan). Untuk menerjemahkannya, tambahkan berkas di sebelahnya bernama `<slug>.id.mdx` (atau `.en.mdx`) yang hanya memuat `title`, `hook` (`summary` untuk materi), dan isi yang sudah diterjemahkan. Semua yang berstatus `published` wajib punya terjemahan Indonesia, jika tidak `pnpm test` gagal. Pembaca dalam bahasa itu mendapat terjemahannya; bila belum ada, mereka melihat aslinya disertai pemberitahuan. Kamu tidak pernah mematikan pemberitahuan itu secara manual: ia muncul hanya selama terjemahannya belum ada.
 
 Dua teks lain yang dibaca pembaca berada di frontmatter berkas asli, sehingga terjemahan membawa salinannya sendiri. `vizDescription` (editorial) adalah keterangan satu kalimat untuk visualisasi. `vizNotes` adalah daftar catatan langkah pada `graph-array-stepper`, satu entri per langkah dengan urutan yang sama, dengan string kosong untuk langkah yang tidak punya catatan. Terjemahan harus menyertakan masing-masing yang dimiliki berkas asli, dan `pnpm test` memeriksanya, agar halaman terjemahan tidak pernah mencampur kedua bahasa.
 

@@ -82,7 +82,10 @@
         "notObject": "The configuration must be a JSON object, like {example}.",
         "notJson": "That text is not valid JSON.",
         "tooLarge": "That is too large. The limit is {kb} KB.",
-        "notInteger": "Use a whole number."
+        "notInteger": "Use a whole number.",
+        "listFormat": "Enter 2 to 16 whole numbers from -999 to 999, separated by commas.",
+        "notSorted": "The numbers must be in ascending order, or binary search does not work.",
+        "notBinary": "Use only 0s followed by 1s."
       },
       "engines": {
         "trajectory-sandbox": {
@@ -201,6 +204,22 @@
             "vega": "Vega",
             "polaris": "Polaris"
           }
+        },
+        "graph-array-stepper": {
+          "controls": {
+            "algorithm": "Search for",
+            "array": "Array",
+            "target": "Target value"
+          },
+          "hints": {
+            "algorithm": "Both use the half-open window [lo, hi). Changing these writes a new walk-through.",
+            "array": "2 to 16 whole numbers in ascending order, separated by commas. Press Enter to apply."
+          },
+          "quick": {},
+          "options": {
+            "lower-bound": "First value ≥ target",
+            "first-true": "First 1 in a 0/1 array"
+          }
         }
       },
       "setups": {
@@ -245,7 +264,17 @@
         "rename": "Rename",
         "renamed": "Renamed to “{name}”."
       },
-      "setupSaved": "Saved: {name}"
+      "setupSaved": "Saved: {name}",
+      "stepNotes": {
+        "lowerBoundLeft": "Window [{lo}, {hi}). mid = {mid}, and a[{mid}] = {value} ≥ {target}, so the answer is at mid or before it: hi = {next}.",
+        "lowerBoundRight": "Window [{lo}, {hi}). mid = {mid}, and a[{mid}] = {value} < {target}, so every index up to {mid} is too small: lo = {next}.",
+        "lowerBoundFound": "lo = hi = {lo}, so the window is empty. The answer is {lo}: a[{lo}] = {value} is the first value ≥ {target}.",
+        "lowerBoundNone": "lo = hi = {lo}, one past the last cell. No value is ≥ {target}, so the search returns {lo}.",
+        "firstTrueLeft": "Window [{lo}, {hi}): P({mid}) = 1 (true), so the first true position is at or before index {mid}: hi = {next}.",
+        "firstTrueRight": "Window [{lo}, {hi}): P({mid}) = 0 (false), so the first true position is after index {mid}: lo = {next}.",
+        "firstTrueFound": "The window is empty. Index {lo} is the first true position, so the search returns {lo}.",
+        "firstTrueNone": "The window is empty and no position is true, so the search returns {lo}, one past the last cell."
+      }
     },
     "setupsData": {
       "title": "Saved visualization setups",

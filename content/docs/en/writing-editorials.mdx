@@ -3,7 +3,7 @@ title: "Writing an editorial"
 description: "How to add an editorial or a material: file locations, frontmatter fields, MDX and math, and where the visualization goes."
 section: contributing
 order: 10
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-23"
 ---
 
 Editorials and materials are plain MDX files committed to the repository. Content has no database. Files under `content/` are compiled at build time.
@@ -29,7 +29,9 @@ Editorials and materials are plain MDX files committed to the repository. Conten
 | `publishedAt` | An ISO date, 2020 or later. Earlier dates are rejected as placeholder data. |
 | `updatedAt` | Optional ISO date for the last editorial or visualization update. Falls back to `publishedAt` when omitted. |
 | `status` | `published` (the default) or `draft`. Draft editorials are visible to editors only and hidden from everyone else. |
-| `author` | Who wrote it. |
+| `authors` | A list of the main authors, for example `["Name"]`. The first appears on the card. The key is plural: a singular `author` is ignored. |
+| `coAuthors` | Optional list of co-authors. |
+| `vizDescription` | The visualization's one-sentence caption. |
 | `syllabusTopic` | Optional. A topic id, or a subtopic id, from the syllabus for the same subject. |
 | `practiceLinks` | Optional. A list of `{ title, url, checkedOn }` for practice problems on other sites (for example TLX). `url` must be `https://`. See below. |
 
@@ -65,13 +67,16 @@ Use `practiceLinks` to point at problems that belong to someone else. Link only:
 
 ## Choosing a visualization engine
 
-Set `vizConfig.discriminant` to one of `graph-array-stepper`, `trajectory-sandbox`, `orbital-sandbox`, `blackbody-spectrum-comparison`, `relative-period-sandbox`, `composed-scene` or `programmable-scene`. The first five are configured in frontmatter. The last two are built visually in [the scene builder](/docs/scene-builder). Copy from these real examples:
+Set `vizConfig.discriminant` to one of `graph-array-stepper`, `trajectory-sandbox`, `orbital-sandbox`, `blackbody-spectrum-comparison`, `relative-period-sandbox`, `celestial-sphere-explorer`, `composed-scene`, `programmable-scene` or `library`. The first six are configured in frontmatter. The next two are built visually in [the scene builder](/docs/scene-builder). `library` shows a saved scene by its slug, as `value: { slug: "..." }`. Copy from these real examples:
 
 - `content/editorials/informatics/binary-search-on-answer.mdx` for `graph-array-stepper`
 - `content/editorials/physics/projectile-range-symmetry.mdx` for `trajectory-sandbox`
 - `content/editorials/astronomy/eccentric-transit-duration.mdx` for `orbital-sandbox`
 - `content/editorials/astronomy/why-classical-blackbody-radiation-fails.mdx` for `blackbody-spectrum-comparison`
 - `content/editorials/astronomy/why-a-sidereal-day-is-shorter.mdx` for `relative-period-sandbox`
+- `content/materials/astronomy/celestial-sphere.mdx` for `celestial-sphere-explorer`, which may place one `<Interactive stage="..." />` for each of its views
+
+A published configuration also appears as a setup on the engine's page under `/visualizations`, where readers change and save it. Its values must fit the limits of that page's settings panel; `pnpm test` checks this.
 
 ## Adding a challenge to a trajectory sandbox
 
@@ -93,7 +98,7 @@ Keystatic does not know about `challenge` yet, so an editorial that has one cann
 
 ## Materials
 
-A material is shorter and unsigned. It has a `title`, `subject`, `topic` (a syllabus topic id or subtopic id), `summary` (up to 280 characters) and a body. There is at most one material per topic or subtopic. A visualization is optional: set `vizConfig` the same way as for an editorial (the first three engines; the scene builder only writes editorials) and place `<Interactive />` where it belongs. With `discriminant: none`, or no `vizConfig` at all, a material simply has no visualization. See `content/materials/informatics/binary-search.mdx` for an example.
+A material is shorter and shows no byline. It has a `title`, `subject`, `topic` (a syllabus topic id or subtopic id), `summary` (up to 280 characters) and a body. There is at most one material per topic or subtopic. The schema allows a material without a visualization (`discriminant: none`, or no `vizConfig`), but a published material should have one. Set `vizConfig` the same way as for an editorial. The scene builder saves into editorials only, so for a material built there, save the scene to the library and reference it with `library`. Then place `<Interactive />` where it belongs. See `content/materials/informatics/binary-search.mdx` for an example.
 
 ## Checking your work
 
@@ -101,7 +106,7 @@ Run `pnpm generate` to validate frontmatter and `pnpm test` to check that every 
 
 ## Languages
 
-An editorial or material is written in one language, set by the optional `language` field (`en` by default). To translate it, add a file next to it named `<slug>.id.mdx` (or `.en.mdx`) holding only the translated `title`, `hook` (`summary` for a material) and body. Readers in that language get the translation; everyone else sees the original with a notice. You never switch the notice off by hand: it appears only while the translation is missing.
+An editorial or material is written in one language, set by the optional `language` field (`en` by default). To translate it, add a file next to it named `<slug>.id.mdx` (or `.en.mdx`) holding only the translated `title`, `hook` (`summary` for a material) and body. Anything `published` must have its Indonesian translation, or `pnpm test` fails. Readers in that language get the translation; where one is missing, they see the original with a notice. You never switch the notice off by hand: it appears only while the translation is missing.
 
 Two more pieces of reader-facing text live in the original's frontmatter, so a translation carries its own copy of them. `vizDescription` (editorials) is the visualization's one-sentence caption. `vizNotes` is the list of step notes of a `graph-array-stepper`, one entry per step in the same order, with an empty string for a step that has no note. A translation must supply each of these that the original has, and `pnpm test` checks it, so that a translated page never mixes the two languages.
 

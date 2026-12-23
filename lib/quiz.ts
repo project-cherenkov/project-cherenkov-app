@@ -2,7 +2,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { quizQuestions, topics } from "@/lib/db/schema";
 import { SUBJECTS, type Subject } from "@/lib/subjects";
-import { getPlannerTopicIds } from "@/lib/syllabus";
+import { getQuizTopicIds } from "@/lib/syllabus";
 import { parseQuestionContent, type QuestionContent } from "@/lib/quiz-types";
 import type { QuestionDifficulty } from "@/lib/planner-vocab";
 
@@ -28,10 +28,10 @@ export interface AvailableQuizTopic {
   questionCount: number;
 }
 
-const PLANNER_TOPIC_IDS_BY_SUBJECT = new Map(
-  SUBJECTS.map((subject) => [subject, new Set(getPlannerTopicIds(subject))] as const),
+const QUIZ_TOPIC_IDS_BY_SUBJECT = new Map(
+  SUBJECTS.map((subject) => [subject, new Set(getQuizTopicIds(subject))] as const),
 );
-const PLANNER_TOPIC_IDS = [...new Set(SUBJECTS.flatMap(getPlannerTopicIds))];
+const QUIZ_TOPIC_IDS = [...new Set(SUBJECTS.flatMap(getQuizTopicIds))];
 
 // Topic discovery only reads public question content, never answer keys.
 export async function getAvailableQuizTopics(): Promise<AvailableQuizTopic[]> {
@@ -48,7 +48,7 @@ export async function getAvailableQuizTopics(): Promise<AvailableQuizTopic[]> {
     .where(
       and(
         inArray(topics.subject, SUBJECTS),
-        inArray(topics.syllabusTopicId, PLANNER_TOPIC_IDS),
+        inArray(topics.syllabusTopicId, QUIZ_TOPIC_IDS),
         eq(quizQuestions.status, "reviewed"),
         eq(quizQuestions.archived, false),
       ),
@@ -59,7 +59,7 @@ export async function getAvailableQuizTopics(): Promise<AvailableQuizTopic[]> {
     const syllabusTopicId = row.syllabusTopicId;
     if (
       !syllabusTopicId ||
-      !PLANNER_TOPIC_IDS_BY_SUBJECT.get(row.subject)?.has(syllabusTopicId) ||
+      !QUIZ_TOPIC_IDS_BY_SUBJECT.get(row.subject)?.has(syllabusTopicId) ||
       !parseQuestionContent(row.content)
     ) {
       continue;

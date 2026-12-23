@@ -27,7 +27,7 @@ import {
   type SubmitQuizAttemptInput,
 } from "@/lib/quiz-scoring";
 import { toServerQuestion } from "@/lib/quiz-types";
-import { getPlannerTopicLocation } from "@/lib/syllabus";
+import { getQuizTopicLocation } from "@/lib/syllabus";
 
 export type SubmitQuizResult =
   | {
@@ -216,7 +216,7 @@ export async function submitQuizAttempt(
     .from(topics)
     .where(eq(topics.id, input.topicId))
     .limit(1);
-  if (!topic?.syllabusTopicId || !getPlannerTopicLocation(topic.subject, topic.syllabusTopicId)) {
+  if (!topic?.syllabusTopicId || !getQuizTopicLocation(topic.subject, topic.syllabusTopicId)) {
     return { ok: false, reason: "no_valid_answers" };
   }
 

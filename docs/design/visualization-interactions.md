@@ -65,17 +65,22 @@ Lesson pages are behind a login. The actual interactive runtime was not inspecte
 
 ### 3.1 Architecture
 
-`components/viz/viz-engine.tsx` dispatches on `vizConfig.discriminant` to one of five engines. Each is loaded with `next/dynamic` and `ssr: false`, so an editorial page only downloads the engine it uses. Each engine has a type guard that rejects an invalid config before render (`isGraphArrayStepperConfig`, `isTrajectorySandboxConfig`, `isOrbitalSandboxConfig`, `isComposedSceneConfig`, `isProgrammableSceneConfig`). The `vizConfig.value` field in `velite.config.ts` is `s.record(s.string(), s.unknown())`, so the schema itself is open and validation happens in the guards.
+`components/viz/viz-engine.tsx` dispatches on `vizConfig.discriminant` to one of six engines. Each is loaded with `next/dynamic` and `ssr: false`, so an editorial page only downloads the engine it uses. Each engine has a type guard that rejects an invalid config before render (`isGraphArrayStepperConfig`, `isTrajectorySandboxConfig`, `isOrbitalSandboxConfig`, `isComposedSceneConfig`, `isProgrammableSceneConfig`, plus those for the blackbody, relative-period and celestial-sphere engines). The `vizConfig.value` field in `velite.config.ts` is `s.record(s.string(), s.unknown())`, so the schema itself is open and validation happens in the guards.
 
 | Engine | Renders with | Interaction |
 |---|---|---|
 | `graph-array-stepper` | SVG | Playback controls |
 | `trajectory-sandbox` | Canvas 2D | Two sliders (speed, angle), a draggable launch handle, playback, and an optional challenge |
 | `orbital-sandbox` | Canvas 2D for the orbit, SVG for the light curve | Sliders + playback (rAF loop) |
+| `blackbody-spectrum-comparison` | Canvas 2D | Law choice, temperature slider, wavelength cursor |
+| `relative-period-sandbox` | Canvas 2D | Mode and period sliders, playback |
+| `celestial-sphere-explorer` | Canvas 2D | View tabs, sliders, camera drag, sidereal-time playback |
 | `composed-scene` | Canvas 2D via a template registry | Sliders/toggles bound to params, timeline steps (with a glide between adjacent steps) + playback |
 | `programmable-scene` | Same canvas renderer, driven by a bounded Blockly-authored interpreter | Controls read by the program |
 
 `setupCanvasForDpr` (`components/viz/shared/canvas-dpr.ts`) sizes the canvas buffer for every canvas engine.
+
+An engine reads its config as starting values only. On the public engine pages it reports what the reader changes with its own controls through the optional `onValuesChange` prop (`components/viz/shared/values-listener.ts`), from event handlers and never on mount. A "reset" control goes back to the config the engine mounted with. Added 2026-12-23.
 
 ### 3.2 Strengths worth keeping
 

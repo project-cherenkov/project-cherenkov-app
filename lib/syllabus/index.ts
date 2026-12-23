@@ -187,8 +187,8 @@ export function describeTopicCoverage(
 
 // --- Planner view -----------------------------------------------------------
 //
-// The planner, quiz bank, mastery estimates and study timer know only the
-// PRIMARY source's topics. Anything that feeds them must use these instead of
+// The planner, mastery estimates and study timer know only the PRIMARY
+// source's topics. (The quiz bank has its own, wider catalogue: see below.) Anything that feeds them must use these instead of
 // SYLLABI / getSyllabus / getAllSyllabi, which also list topics that come only
 // from another source (for example IPhO-only physics topics). Subtopics follow
 // their parent topic.
@@ -238,22 +238,73 @@ export function getPlannerTopicIds(subject: string): string[] {
   );
 }
 
-// Options for a quiz-question topic <select>. Quizzes attach to PLANNER topics
-// only (the planner, quiz bank and mastery estimates all work at topic level),
-// so unlike topicSelectOptions this lists no subtopics and no IPhO-only topic.
-export function plannerTopicSelectOptions(
+export function getPlannerTopicCount(subject: Subject): number {
+  return getPlannerTopicIds(subject).length;
+}
+
+// --- Quiz catalogue ----------------------------------------------------------
+//
+// Which topics can carry quiz questions: authoring, validation, syncing,
+// practice routes and scoring. This is NOT the planner catalogue. Physics takes
+// questions on every theory topic, including IPhO-only ones; the other subjects
+// stay on their planner topics. Practical sections never take questions, and
+// subtopics roll up to their topic.
+const ALL_THEORY_QUIZ_SUBJECTS: ReadonlySet<Subject> = new Set<Subject>(["physics"]);
+
+export function getQuizSyllabus(subject: string): SubjectSyllabus | undefined {
+  if (!isKnownSubject(subject)) return undefined;
+  const syllabus = ALL_THEORY_QUIZ_SUBJECTS.has(subject)
+    ? SYLLABI[subject]
+    : toPlannerSyllabus(SYLLABI[subject]);
+  return { ...syllabus, sections: syllabus.sections.filter((entry) => entry.part === "theory") };
+}
+
+export function getQuizSyllabi(): SubjectSyllabus[] {
+  return SUBJECTS.map((subject) => getQuizSyllabus(subject)!);
+}
+
+export function getQuizTopicIds(subject: string): string[] {
+  return (
+    getQuizSyllabus(subject)?.sections.flatMap((section) =>
+      section.topics.map((topic) => topic.id),
+    ) ?? []
+  );
+}
+
+export function getQuizTopicCount(subject: Subject): number {
+  return getQuizTopicIds(subject).length;
+}
+
+export function getQuizTopicLocation(
+  subject: string,
+  topicId: string,
+): LocatedTopic | undefined {
+  const located = getTopicLocation(subject, topicId);
+  if (!located) return undefined;
+  return getQuizTopicIds(subject).includes(located.topic.id) ? located : undefined;
+}
+
+// True for a topic that takes quiz questions but must stay out of the planner.
+// The `topics` table holds rows for these, so planner reads of that table have
+// to drop them. Rows with no syllabus id (legacy) are not affected.
+export function isQuizOnlyTopic(subject: string, syllabusTopicId: string | null): boolean {
+  if (!syllabusTopicId) return false;
+  return (
+    getQuizTopicLocation(subject, syllabusTopicId) !== undefined &&
+    getPlannerTopicLocation(subject, syllabusTopicId) === undefined
+  );
+}
+
+// Options for a quiz-question topic <select>: topic level only, no subtopics.
+export function quizTopicSelectOptions(
   subject: Subject,
 ): { label: string; value: string }[] {
   return (
-    getPlannerSyllabus(subject)?.sections.flatMap((section) =>
+    getQuizSyllabus(subject)?.sections.flatMap((section) =>
       section.topics.map((topic) => ({
         label: `${section.name.en} › ${topic.name.en}`,
         value: topic.id,
       })),
     ) ?? []
   );
-}
-
-export function getPlannerTopicCount(subject: Subject): number {
-  return getPlannerTopicIds(subject).length;
 }

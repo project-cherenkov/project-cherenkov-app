@@ -3,7 +3,7 @@ title: "Pembangun adegan"
 description: "Bangun visualisasi interaktif tanpa menulis kode: adegan tersusun dari bentuk dan penggeser, atau adegan terprogram dari blok."
 section: contributing
 order: 30
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-23"
 ---
 
 Pembangun adegan memungkinkanmu membuat visualisasi secara visual, tanpa menulis frontmatter dengan tangan. Ia berada di `/keystatic/scene-builder` dan hanya terbuka bagi penyunting. Pilih Engine di bagian atas.
@@ -31,7 +31,11 @@ Program berjalan di dalam kotak pasir. Ia tidak bisa menjalankan kode sembarang,
 
 ## Memulai visualisasi baru
 
-Pakai tombol "+ New visualization" di layar Keystatic mana pun. Tombol itu menanyakan bidang, slug, judul, dan mesin, membuat editorial draf yang ditandai dengan jelas, dan membuka pembangun padanya. Draf itu perlu diselesaikan sebelum diterbitkan.
+Pakai tombol "+ New visualization" di layar Keystatic mana pun. Tombol ini memulai adegan pustaka baru (di bawah).
+
+## Pustaka
+
+Adegan juga bisa disimpan berdiri sendiri, sebagai `content/visualizations/<slug>.json`, dan ditampilkan di banyak halaman. "+ New visualization" meminta judul, slug, bidang, dan mesin, lalu tidak menulis apa pun sampai kamu menekan "Save to library". Untuk menampilkan adegan pustaka, setel mesin halaman ke "Library visualization" dan masukkan slugnya. `/keystatic/scene-builder/library` mendaftar adegan beserta halaman yang memakainya.
 
 ## Menyimpan
 

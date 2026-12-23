@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 22 November 2026. This policy describes what Project Cherenkov ("we") does with personal data. It was drafted by the project team, is not legal advice, and should be reviewed by a qualified lawyer before launch. An Indonesian version is published on the site at `/id/privacy`; if the two differ, please tell us.
+Last updated: 23 December 2026. This policy describes what Project Cherenkov ("we") does with personal data. It was drafted by the project team, is not legal advice, and should be reviewed by a qualified lawyer before launch. An Indonesian version is published on the site at `/id/privacy`; if the two differ, please tell us.
 
 ## 1. Who is responsible
 
@@ -11,6 +11,8 @@ Project Cherenkov is a student-run project. The website is available at https://
 Without an account we collect nothing about you beyond ordinary server logs kept by our hosting provider. If you submit a quiz, we process your answers on the server to calculate your score and show feedback, but do not save the answers or result to our database. The study timer, the "try it first" preference, site search and the visualizations you choose for the home page ("Your picks") run in your browser and are not sent to us.
 
 With an account we store your email address, your sign-in credentials (passwords are stored hashed; if you use Google sign-in we receive your Google account email and name), and the study data you create: quiz answers and retries, study sessions (when, how long, subject), pages you marked as understood, and planner settings and self-ratings, and which visualizations you chose for the home page. You can see this on your Progress and Missed questions pages and delete individual study sessions there.
+
+If you save a setup in the visualization playground, we store which engine it is for, the name you give it and its settings. Saved setups are kept until you delete them (one by one, or all at once from your Account page) or delete your account. A setup is private unless you create a share link for it. Anyone who has the link can see the setup, including its name, without signing in; we do not show them who made it, so do not put personal information in the name. This lasts until you stop sharing or delete the setup, and if you save changes to a shared setup the link shows the new version. Stopping sharing does not take back a copy someone has already made.
 
 We use your account email address to send you emails about your account: a message to verify the address when you create an account, a one-time link if you request a password reset, and security notices, such as a message telling you that your password was changed. The email address, the message and delivery metadata are shared with Resend, our email service provider, for this purpose only.
 

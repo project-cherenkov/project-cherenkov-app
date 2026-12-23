@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-Terakhir diperbarui: 22 November 2026. Kebijakan ini menjelaskan apa yang dilakukan Project Cherenkov ("kami") terhadap data pribadi. Dokumen ini disusun oleh tim proyek, bukan nasihat hukum, dan perlu ditinjau oleh ahli hukum sebelum peluncuran. Jika versi Indonesia dan Inggris berbeda, mohon beri tahu kami.
+Terakhir diperbarui: 23 Desember 2026. Kebijakan ini menjelaskan apa yang dilakukan Project Cherenkov ("kami") terhadap data pribadi. Dokumen ini disusun oleh tim proyek, bukan nasihat hukum, dan perlu ditinjau oleh ahli hukum sebelum peluncuran. Jika versi Indonesia dan Inggris berbeda, mohon beri tahu kami.
 
 ## 1. Siapa yang bertanggung jawab
 
@@ -11,6 +11,8 @@ Project Cherenkov adalah proyek yang dijalankan siswa/mahasiswa. Situs web terse
 Tanpa akun, kami tidak mengumpulkan data tentang Anda selain log server biasa yang disimpan penyedia hosting. Pengatur waktu belajar, preferensi "coba dulu", pencarian situs, dan visualisasi yang Anda pilih untuk beranda ("Pilihanmu") berjalan di peramban Anda dan tidak dikirim kepada kami.
 
 Dengan akun, kami menyimpan alamat email, kredensial masuk (kata sandi disimpan dalam bentuk hash; jika Anda masuk dengan Google, kami menerima email dan nama akun Google Anda), serta data belajar yang Anda buat: jawaban kuis dan percobaan ulang, sesi belajar (kapan, berapa lama, mata pelajaran), halaman yang ditandai sudah dipahami, serta pengaturan dan penilaian diri di perencana, dan visualisasi yang Anda pilih untuk beranda. Anda bisa melihatnya di halaman Progres dan Soal yang Salah, dan menghapus sesi belajar satu per satu di sana.
+
+Jika Anda menyimpan pengaturan di taman bermain visualisasi, kami menyimpan mesin yang dipakai, nama yang Anda berikan, dan nilai pengaturannya. Pengaturan tersimpan disimpan sampai Anda menghapusnya (satu per satu, atau sekaligus dari halaman Akun) atau menghapus akun. Pengaturan bersifat pribadi kecuali Anda membuat tautan berbagi untuknya. Siapa pun yang memiliki tautan tersebut dapat melihat pengaturan itu, termasuk namanya, tanpa masuk; kami tidak menampilkan siapa pembuatnya, jadi jangan mencantumkan data pribadi pada nama. Ini berlaku sampai Anda berhenti membagikan atau menghapus pengaturan tersebut, dan jika Anda menyimpan perubahan pada pengaturan yang dibagikan, tautan akan menampilkan versi terbaru. Berhenti membagikan tidak menarik kembali salinan yang sudah dibuat orang lain.
 
 Kami menggunakan alamat email akun Anda untuk mengirim email tentang akun Anda: pesan untuk memverifikasi alamat saat Anda membuat akun, tautan satu kali jika Anda meminta pengaturan ulang kata sandi, dan pemberitahuan keamanan, misalnya pesan bahwa kata sandi Anda telah diganti. Alamat email, isi pesan, dan metadata pengiriman dibagikan kepada Resend, penyedia layanan email kami, hanya untuk tujuan ini.
 

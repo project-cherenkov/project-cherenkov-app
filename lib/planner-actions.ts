@@ -23,6 +23,7 @@ import {
   type SetPlanItemDoneResult,
 } from "@/lib/plan-service";
 import { planItemDoneDeps, planServiceDeps } from "@/lib/plan-db";
+import { isQuizOnlyTopic } from "./syllabus";
 
 export type GeneratePlanResult =
   | { ok: true }
@@ -63,12 +64,22 @@ function isValidIsoDate(value: string): boolean {
   return normalized === value;
 }
 
+// The topics table also holds quiz-only rows; they are never scheduled.
+function plannableTopics<S extends string>(
+  rows: { id: string; subject: S; order: number; syllabusTopicId: string | null }[],
+) {
+  return rows
+    .filter((row) => !isQuizOnlyTopic(row.subject, row.syllabusTopicId))
+    .map(({ id, subject, order }) => ({ id, subject, order }));
+}
+
 const realDeps: PlanGenerationDeps = {
   async getAllTopics() {
-    return db
-      .select({ id: topics.id, subject: topics.subject, order: topics.order })
+    const rows = await db
+      .select({ id: topics.id, subject: topics.subject, order: topics.order, syllabusTopicId: topics.syllabusTopicId })
       .from(topics)
       .orderBy(asc(topics.subject), asc(topics.order), asc(topics.id));
+    return plannableTopics(rows);
   },
   async getExistingPlan(userId) {
     const [row] = await db
@@ -117,10 +128,11 @@ const realDeps: PlanGenerationDeps = {
     return db.transaction(async (tx) => {
       const txDeps: PlanGenerationTxDeps = {
         async getAllTopics() {
-          return tx
-            .select({ id: topics.id, subject: topics.subject, order: topics.order })
+          const rows = await tx
+            .select({ id: topics.id, subject: topics.subject, order: topics.order, syllabusTopicId: topics.syllabusTopicId })
             .from(topics)
             .orderBy(asc(topics.subject), asc(topics.order), asc(topics.id));
+          return plannableTopics(rows);
         },
         async getExistingPlan(userId) {
           const [row] = await tx

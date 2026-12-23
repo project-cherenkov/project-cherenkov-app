@@ -1,6 +1,7 @@
 import { eq, and, desc } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { quizAttempts, topics, studyPlans, planItems } from "@/lib/db/schema";
+import { isQuizOnlyTopic } from "./syllabus";
 
 export const MASTERY_THRESHOLD = 0.8;
 
@@ -93,7 +94,8 @@ export async function getAllProgress(
     attemptsByTopic.set(attempt.topicId, list);
   }
 
-  return [...allTopics]
+  return allTopics
+    .filter((topic) => !isQuizOnlyTopic(topic.subject, topic.syllabusTopicId))
     .sort(compareTopicsBySubjectOrder)
     .map((topic) => ({
       topic,
@@ -124,7 +126,7 @@ export async function getTopicBySubjectAndId(
     .where(and(eq(topics.subject, subject), eq(topics.id, topicId)))
     .limit(1);
 
-  return topic ?? null;
+  return topic && !isQuizOnlyTopic(topic.subject, topic.syllabusTopicId) ? topic : null;
 }
 
 export interface PlanItemWithTopic {

@@ -82,7 +82,10 @@
         "notObject": "Konfigurasi harus berupa objek JSON, seperti {example}.",
         "notJson": "Teks itu bukan JSON yang valid.",
         "tooLarge": "Terlalu besar. Batasnya {kb} KB.",
-        "notInteger": "Gunakan bilangan bulat."
+        "notInteger": "Gunakan bilangan bulat.",
+        "listFormat": "Masukkan 2 sampai 16 bilangan bulat dari -999 sampai 999, dipisahkan koma.",
+        "notSorted": "Bilangan harus berurutan naik, jika tidak pencarian biner tidak berlaku.",
+        "notBinary": "Gunakan hanya angka 0 lalu angka 1."
       },
       "engines": {
         "trajectory-sandbox": {
@@ -201,6 +204,22 @@
             "vega": "Vega",
             "polaris": "Polaris"
           }
+        },
+        "graph-array-stepper": {
+          "controls": {
+            "algorithm": "Yang dicari",
+            "array": "Larik",
+            "target": "Nilai target"
+          },
+          "hints": {
+            "algorithm": "Keduanya memakai jendela setengah terbuka [lo, hi). Mengubahnya membuat penelusuran baru.",
+            "array": "2 sampai 16 bilangan bulat berurutan naik, dipisahkan koma. Tekan Enter untuk menerapkan."
+          },
+          "quick": {},
+          "options": {
+            "lower-bound": "Nilai pertama ≥ target",
+            "first-true": "Angka 1 pertama pada larik 0/1"
+          }
         }
       },
       "setups": {
@@ -245,7 +264,17 @@
         "rename": "Ganti nama",
         "renamed": "Nama diganti menjadi “{name}”."
       },
-      "setupSaved": "Tersimpan: {name}"
+      "setupSaved": "Tersimpan: {name}",
+      "stepNotes": {
+        "lowerBoundLeft": "Jendela [{lo}, {hi}). mid = {mid}, dan a[{mid}] = {value} ≥ {target}, sehingga jawabannya ada di mid atau sebelumnya: hi = {next}.",
+        "lowerBoundRight": "Jendela [{lo}, {hi}). mid = {mid}, dan a[{mid}] = {value} < {target}, jadi setiap indeks sampai {mid} terlalu kecil: lo = {next}.",
+        "lowerBoundFound": "lo = hi = {lo}, jadi jendelanya kosong. Jawabannya {lo}: a[{lo}] = {value} adalah nilai pertama yang ≥ {target}.",
+        "lowerBoundNone": "lo = hi = {lo}, satu sel setelah sel terakhir. Tidak ada nilai yang ≥ {target}, sehingga pencarian mengembalikan {lo}.",
+        "firstTrueLeft": "Jendela [{lo}, {hi}): P({mid}) = 1 (true), jadi posisi true pertama berada di indeks {mid} atau sebelumnya: hi = {next}.",
+        "firstTrueRight": "Jendela [{lo}, {hi}): P({mid}) = 0 (false), jadi posisi true pertama berada setelah indeks {mid}: lo = {next}.",
+        "firstTrueFound": "Jendelanya kosong. Indeks {lo} adalah posisi true pertama, sehingga pencarian mengembalikan {lo}.",
+        "firstTrueNone": "Jendelanya kosong dan tidak ada posisi yang true, sehingga pencarian mengembalikan {lo}, satu sel setelah sel terakhir."
+      }
     },
     "setupsData": {
       "title": "Pengaturan visualisasi tersimpan",

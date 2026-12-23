@@ -230,8 +230,8 @@ describe("Playground", () => {
   });
 
   it("offers only the pages' setups for an engine that has no editor yet", () => {
-    const stepper: PlaygroundPreset = { ...page, id: "material--informatics--binary-search", name: "Stepper", config: { discriminant: "graph-array-stepper", value: {} } as any };
-    mount(<Playground engine="graph-array-stepper" presets={[stepper]} locale="en" />);
+    const stepper: PlaygroundPreset = { ...page, id: "material--informatics--binary-search", name: "Stepper", config: { discriminant: "composed-scene", value: {} } as any };
+    mount(<Playground engine="composed-scene" presets={[stepper]} locale="en" />);
     expect([...byLabel("Setup").options].map((o) => o.text)).toEqual(["Stepper (Editorial)"]);
     expect(host!.textContent).toContain("Editing the values of this engine is not available yet.");
     expect(host!.querySelector('input[type="number"]')).toBeNull();
@@ -239,7 +239,7 @@ describe("Playground", () => {
   });
 
   it("says so, rather than showing an empty engine, when there is nothing to show", () => {
-    mount(<Playground engine="graph-array-stepper" presets={[]} locale="en" />);
+    mount(<Playground engine="composed-scene" presets={[]} locale="en" />);
     expect(host!.querySelector('[data-testid="engine"]')).toBeNull();
     expect(host!.textContent).toContain("No published page sets this engine up yet.");
   });

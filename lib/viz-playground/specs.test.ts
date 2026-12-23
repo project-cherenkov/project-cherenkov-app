@@ -17,7 +17,7 @@ import type { Config, Control, PlaygroundSpec } from "./types";
 import { cloneConfig, validateEdit, validateFull, visibleControls } from "./validate";
 
 const specs = Object.values(PLAYGROUND_SPECS) as PlaygroundSpec[];
-const CONTEXT = { challengePrompt: "Land in the target zone." };
+const CONTEXT = { challengePrompt: "Land in the target zone.", stepNote: () => "" };
 
 // The problems that mean "this field's value is not allowed by the panel or the engine".
 const HARD = ["notNumber", "outOfRange", "notOption", "invalid", "notObject"];
@@ -25,7 +25,7 @@ const HARD = ["notNumber", "outOfRange", "notOption", "invalid", "notObject"];
 describe("playground specs", () => {
   it("has a spec for every engine whose editor exists, and says which still lack one", () => {
     expect(specs.map((s) => s.engine).sort()).toEqual(
-      ["blackbody-spectrum-comparison", "celestial-sphere-explorer", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
+      ["blackbody-spectrum-comparison", "celestial-sphere-explorer", "graph-array-stepper", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
     );
     for (const engine of BANK_ENGINES) expect(getPlaygroundSpec(engine)?.engine ?? engine).toBe(engine);
     expect(getPlaygroundSpec("composed-scene")).toBeUndefined();
@@ -106,6 +106,7 @@ function prepare(spec: PlaygroundSpec, config: Config, control: Control): Config
 function valuesToTry(control: Control): (number | boolean | string)[] {
   if (control.kind === "number") return [control.min, control.max];
   if (control.kind === "toggle") return [true, false];
+  if (control.kind === "list") return ["0, 1", "0, 0, 0, 1, 1, 1"].filter((text) => control.checkInput({ array: [0, 1], steps: [] }, text) === null);
   return [...control.options];
 }
 

@@ -58,11 +58,23 @@ export function GraphArrayStepper({
   // D3 owns the math (scale/positioning); React owns every
   // DOM node — D3 never touches the DOM directly, which keeps it safe to mix
   // with React's own reconciliation.
+  // Cells never get narrower than their number: a long array on a phone scrolls
+  // sideways inside its own box instead of printing values over each other.
+  const longest = Math.max(1, ...array.map((value) => String(value).length));
+  const svgWidth = Math.max(width, Math.ceil((array.length * (longest * 9 + 4)) / 0.86));
   const scale = scaleBand<number>()
     .domain(array.map((_, i) => i))
-    .range([0, width])
+    .range([0, svgWidth])
     .padding(0.14);
   const cellWidth = scale.bandwidth();
+
+  // In a scrolling array, keep the cell this step is about in view.
+  const focus = step?.highlight?.[0];
+  const focusCentre = focus === undefined ? null : (scale(focus) ?? 0) + cellWidth / 2;
+  useEffect(() => {
+    const el = containerRef.current;
+    if (el && focusCentre !== null && svgWidth > width) el.scrollLeft = focusCentre - width / 2;
+  }, [focusCentre, svgWidth, width]);
 
   // Group pointers that land on the same index so labels don't overlap.
   const pointersByIndex = new Map<number, string[]>();
@@ -85,7 +97,7 @@ export function GraphArrayStepper({
       <div className="my-auto flex flex-col gap-4">
         <div ref={containerRef} className="w-full overflow-x-auto">
           <svg
-            width={width}
+            width={svgWidth}
             height={CELL_HEIGHT + 40}
             role="img"
             lang={step?.note ? noteLang : undefined}

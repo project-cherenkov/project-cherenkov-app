@@ -2,8 +2,9 @@ import { defineSyllabus, inSources, practical, section, topic } from "../define"
 import type { SubjectSyllabus } from "../types";
 
 // Two sources, listed in `sources` below. The FIRST (OSN) is the primary one:
-// the planner, quiz bank and mastery estimates are built on its topics only, so
-// every topic that is not in it (the IPhO-only ones) is invisible to them.
+// the planner and mastery estimates are built on its topics only, so every
+// topic that is not in it (the IPhO-only ones) is invisible to them. The quiz
+// bank covers every theory topic (see getQuizSyllabus in ../index.ts).
 //
 // OSN (Indonesian, official). English names of OSN topics are unofficial
 // glosses. Transcribed from the "Cabang Fisika" scope table (Teori +

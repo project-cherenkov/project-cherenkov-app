@@ -25,7 +25,7 @@ On the Account page: enter the current password and a new one. All other session
 
 ## Account deletion
 
-On the Account page, in two steps. Step one asks for a confirmation email (accounts with a password also type it). Step two is the emailed link, valid for one hour, which deletes the account only while signed in as that same account. Deleting the user removes the account, sessions, planner, quiz, study-session, companion and home-pick rows by `ON DELETE CASCADE`; this was checked against the applied migrations in `drizzle/`. Leftover reset and deletion tokens are removed afterwards.
+On the Account page, in two steps. Step one asks for a confirmation email (accounts with a password also type it). Step two is the emailed link, valid for one hour, which deletes the account only while signed in as that same account. Deleting the user removes the account, sessions, planner, quiz, study-session, companion, home-pick and saved visualization setup rows by `ON DELETE CASCADE`; this was checked against the applied migrations in `drizzle/`. Leftover reset and deletion tokens are removed afterwards.
 
 ## Account linking
 

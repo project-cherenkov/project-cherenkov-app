@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/auth-guard";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { getAvailableQuizTopics } from "@/lib/quiz";
 import { SUBJECTS } from "@/lib/subjects";
-import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
+import { getQuizTopicLocation, localize } from "@/lib/syllabus";
 import { pageShellClasses } from "@/components/ui/page-shell";
 import { cardClasses } from "@/components/ui/card";
 
@@ -43,7 +43,7 @@ export default async function PracticePage() {
     subject,
     topics: topics.flatMap((topic) => {
       if (topic.subject !== subject) return [];
-      const location = getPlannerTopicLocation(subject, topic.syllabusTopicId);
+      const location = getQuizTopicLocation(subject, topic.syllabusTopicId);
       if (!location) return [];
       return [
         {

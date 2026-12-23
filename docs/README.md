@@ -82,6 +82,7 @@ Status: `current` (kept up to date), `review` (dated findings; not edited afterw
 | Agent writing and revision workflows | `agents/README.md` and the versioned instructions it indexes |
 | Colour | `design/colour.md` |
 | Console interface style | `design/console-ui.md` |
+| Visualization engines, their pages and the playground | `design/console-ui.md` ("Visualization bank") and `design/visualization-interactions.md` |
 | Neutrino console style (built and default): decisions, contrast, departures | `design/neutrino-gameboy.md` | current |
 | Mascot | `design/neutrino-mascot.md` |
 | Mark, wordmark and type | `design/visual-identity.md` |

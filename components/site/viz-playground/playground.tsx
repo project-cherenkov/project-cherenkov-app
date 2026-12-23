@@ -86,7 +86,7 @@ export function Playground({
   const selectedSaved = savedList.find((setup) => savedKey(setup.id) === selection);
   // A saved setup was valid when it was saved; the engine or its limits may have changed since.
   const broken = spec && selectedSaved && validateFull(spec, selectedSaved.config).length > 0 ? selectedSaved : null;
-  const config: Config | null = useMemo(() => {
+  const source: Config | null = useMemo(() => {
     if (selection === CUSTOM) return custom;
     if (preset) return preset.config.value as Config;
     const savedSetup = savedList.find((setup) => savedKey(setup.id) === selection);
@@ -94,6 +94,18 @@ export function Playground({
     return spec ? spec.defaults : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- savedList is derived from saved.state
   }, [selection, custom, preset, spec, saved.state]);
+
+  const writeContext = useMemo(
+    () => ({
+      challengePrompt: t("challengePrompt"),
+      stepNote: (key: string, values: Record<string, number>) => t(`stepNotes.${key}` as never, values as never),
+    }),
+    [t],
+  );
+  const config = useMemo(
+    () => (source && spec?.localize ? spec.localize(source, writeContext) : source),
+    [source, spec, writeContext],
+  );
 
   const replaceSetup = useCallback((nextSelection: string, nextCustom: Config | null, message: string) => {
     setSelection(nextSelection);
@@ -125,19 +137,19 @@ export function Playground({
     replaceSetup(DEFAULT, cloneConfig(spec.defaults), t("resetDone"));
   }
 
-  const challengePrompt = t("challengePrompt");
   function edit(control: Control, value: number | boolean | string): boolean {
     if (!spec || !config) return false;
     // A part of a larger stored value (the minutes of a time) must be checked as typed:
     // once written, 75 minutes would already have become the next hour.
     const typed = control.kind === "number" && control.integer ? checkValue(control, value as number) : null;
-    if (typed) {
-      setIssues([typed]);
+    const refused = typed ?? (control.kind === "list" ? control.checkInput(config, value as string) : null);
+    if (refused) {
+      setIssues([refused]);
       return false;
     }
     let next: Config;
     if (control.kind === "number") next = control.write(config, value as number);
-    else if (control.kind === "toggle") next = control.write(config, value as boolean, { challengePrompt });
+    else if (control.kind === "toggle") next = control.write(config, value as boolean, writeContext);
     else next = control.write(config, value as string);
     const found = validateEdit(spec, next, control.id);
     if (found.length > 0) {

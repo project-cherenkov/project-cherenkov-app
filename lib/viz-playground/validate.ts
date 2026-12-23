@@ -30,6 +30,8 @@ export function checkValue(control: NumberControl, value: number): Issue | null 
 
 function checkControl(control: Control, config: Config): Issue | null {
   if (control.kind === "number") return checkValue(control, control.read(config));
+  // A list is checked as typed (`checkInput`). A hand-written setup may hold any array the engine draws.
+  if (control.kind === "list") return null;
   if (control.kind === "select") {
     return optionsOf(control, config).includes(control.read(config)) ? null : { control: control.id, message: "notOption" };
   }

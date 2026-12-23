@@ -226,3 +226,21 @@ describe("the engines' own controls reach the playground", () => {
     expect(host.textContent).toContain("Use a value from 0 to 59.");
   });
 });
+
+describe("the stepper generates a walk-through from what the student types", () => {
+  it("applies an array on Enter, writes notes and saves them", async () => {
+    await mount("graph-array-stepper");
+    for (let i = 0; i < 50 && !host.querySelector("[data-viz-frame] svg"); i++) await flush();
+    expect(json().steps[0].note).toContain("Window [0, 8)");
+    type(field("Array"), "1, 4, 9, 16, 25");
+    expect(json().array).toHaveLength(8); // not applied while typing
+    key(field("Array"), "Enter");
+    expect(json()).toMatchObject({ array: [1, 4, 9, 16, 25], generator: { id: "lower-bound", target: 10 } });
+    expect(json().steps.at(-1).note).toContain("The answer is 3");
+    expect((await savedConfig()).steps.at(-1).note).toContain("first value ≥ 10");
+    type(field("Array"), "5, 2");
+    key(field("Array"), "Enter");
+    expect(host.textContent).toContain("ascending order");
+    expect(json().array).toEqual([1, 4, 9, 16, 25]);
+  });
+});

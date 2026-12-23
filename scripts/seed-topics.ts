@@ -1,5 +1,6 @@
-// Seeds the planner's `topics` table from the SYLLABUS (lib/syllabus), one row
-// per theory topic, keyed by (subject, syllabus_topic_id). Replaces the older
+// Seeds the `topics` table from the quiz catalogue (lib/syllabus), one row per
+// theory topic, keyed by (subject, syllabus_topic_id). Some rows are quiz-only
+// (IPhO-only physics); planner reads drop them with isQuizOnlyTopic. Replaces the older
 // editorial-driven seed (lib/seed/derive-topics.ts): the planner schedules
 // syllabus topics, and an editorial is only attached to a topic when its
 // `syllabusTopic` frontmatter points there.
@@ -20,10 +21,10 @@ import { getAllEditorials } from "../lib/content";
 import { db } from "../lib/db";
 import { deriveSyllabusTopics } from "../lib/seed/derive-syllabus-topics";
 import { seedSyllabusTopics } from "../lib/seed/seed-db";
-import { getPlannerSyllabi } from "../lib/syllabus";
+import { getQuizSyllabi } from "../lib/syllabus";
 
 async function main() {
-  const derived = deriveSyllabusTopics(getPlannerSyllabi(), getAllEditorials());
+  const derived = deriveSyllabusTopics(getQuizSyllabi(), getAllEditorials());
   const report = await seedSyllabusTopics(db, derived);
 
   console.log(

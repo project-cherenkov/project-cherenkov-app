@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { getPlannerTopicCount } from "../syllabus";
+import { getPlannerTopicIds, getQuizTopicCount } from "../syllabus";
 import { QUESTION_DIFFICULTIES } from "../planner-vocab";
 import { getBankCoverage, validateQuizBank } from ".";
 import { loadQuizBank } from "./load";
@@ -25,8 +25,8 @@ describe("validateQuizBank", () => {
 
   it("flags each kind of defect", () => {
     const cases: [string, Record<string, unknown>][] = [
-      ["no planner topic", { topicId: "not-a-topic", key: "physics.not-a-topic.basic.1" }],
-      ["no planner topic", { subject: "astronomy", topicId: "sidereal-synodic-periods", key: "astronomy.sidereal-synodic-periods.basic.1" }],
+      ["no quiz topic", { topicId: "not-a-topic", key: "physics.not-a-topic.basic.1" }],
+      ["no quiz topic", { subject: "astronomy", topicId: "sidereal-synodic-periods", key: "astronomy.sidereal-synodic-periods.basic.1" }],
       ["unknown difficulty", { difficulty: undefined as unknown as BankQuestion["difficulty"] }],
       ["exactly one choice", { correctChoiceIndex: 2 }],
       ["exactly one choice", { correctChoiceIndex: -1 }],
@@ -121,10 +121,11 @@ describe("the shipped quiz content (content/quiz)", () => {
     }
   });
 
-  it("covers every physics topic at every difficulty", () => {
+  it("covers every OSN physics topic at every difficulty", () => {
     const physics = getBankCoverage(QUIZ_BANK).filter((row) => row.subject === "physics");
-    expect(physics).toHaveLength(getPlannerTopicCount("physics"));
-    for (const row of physics) {
+    expect(physics).toHaveLength(getQuizTopicCount("physics"));
+    const osn = new Set(getPlannerTopicIds("physics"));
+    for (const row of physics.filter((entry) => osn.has(entry.topicId))) {
       for (const d of QUESTION_DIFFICULTIES) {
         expect(row.counts[d], `${row.topicId} / ${d}`).toBeGreaterThanOrEqual(1);
       }
@@ -134,7 +135,7 @@ describe("the shipped quiz content (content/quiz)", () => {
   it("does not hide topics without questions from the coverage report", () => {
     const all = getBankCoverage(QUIZ_BANK);
     const total = (["informatics", "physics", "astronomy"] as const).reduce(
-      (n, s) => n + getPlannerTopicCount(s),
+      (n, s) => n + getQuizTopicCount(s),
       0,
     );
     expect(all).toHaveLength(total);
@@ -142,10 +143,11 @@ describe("the shipped quiz content (content/quiz)", () => {
     expect(empty?.counts).toEqual({ basic: 0, intermediate: 0, advanced: 0 });
   });
 
-  it("the coverage report lists only OSN-based topics, never an IPhO-only one", () => {
+  it("the coverage report lists every physics theory topic and no practical section", () => {
     const rows = getBankCoverage(QUIZ_BANK).filter((row) => row.subject === "physics");
-    expect(rows.some((row) => row.topicId === "relativity")).toBe(false);
-    expect(rows.some((row) => row.topicId === "kinematics")).toBe(true);
+    expect(rows).toHaveLength(33);
+    expect(rows.some((row) => row.topicId === "relativity")).toBe(true);
+    expect(rows.some((row) => row.topicId.startsWith("practical-"))).toBe(false);
   });
 
   it("keeps the correct answer from always sitting in the same position", () => {

@@ -3,7 +3,7 @@ title: "The scene builder"
 description: "Build interactive visualizations without writing code: composed scenes from shapes and sliders, or programmable scenes from blocks."
 section: contributing
 order: 30
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-23"
 ---
 
 The scene builder lets you make a visualization visually, without writing frontmatter by hand. It lives at `/keystatic/scene-builder` and is open to editors only. Choose an Engine at the top.
@@ -31,7 +31,11 @@ The program runs in a sandbox. It cannot run arbitrary code, loops are capped, a
 
 ## Starting a new visualization
 
-Use the "+ New visualization" button on any Keystatic screen. It asks for a subject, slug, title and engine, creates a clearly marked draft editorial, and opens the builder on it. The draft needs finishing before it is published.
+Use the "+ New visualization" button on any Keystatic screen. It starts a new library scene (below).
+
+## The library
+
+A scene can also be saved on its own, as `content/visualizations/<slug>.json`, and shown on any number of pages. "+ New visualization" asks for a title, slug, subject and engine and writes nothing until you press "Save to library". To show a library scene, set a page's engine to "Library visualization" and enter the slug. `/keystatic/scene-builder/library` lists the scenes and the pages that use them.
 
 ## Saving
 

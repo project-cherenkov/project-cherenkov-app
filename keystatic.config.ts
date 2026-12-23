@@ -2,7 +2,7 @@ import { config, collection, singleton, fields } from "@keystatic/core";
 import { QUESTION_DIFFICULTIES, QUESTION_STATUSES } from "./lib/planner-vocab";
 import { quizKeyPattern } from "./lib/quiz-bank/key";
 import { QUESTION_TYPES, MAX_STATEMENTS } from "./lib/quiz-types";
-import { plannerTopicSelectOptions, topicSelectOptions } from "./lib/syllabus";
+import { quizTopicSelectOptions, topicSelectOptions } from "./lib/syllabus";
 
 // Stage presets of the celestial-sphere-explorer engine (see its types.ts).
 const CELESTIAL_STAGES = ["overview", "equatorial", "horizontal", "ecliptic", "compare"] as const;
@@ -601,7 +601,7 @@ function materialSchema(subject: "astronomy" | "physics" | "informatics") {
 // per subject) are checked by lib/quiz-bank/load.ts + validateQuizBank, which
 // run in `pnpm test` and therefore in CI.
 function quizQuestionSchema(subject: "astronomy" | "physics" | "informatics") {
-  const options = plannerTopicSelectOptions(subject);
+  const options = quizTopicSelectOptions(subject);
   const idPattern = {
     regex: quizKeyPattern(subject),
     message: `Use <subject>.<topic>.<difficulty>.<number>, e.g. ${subject}.some-topic.basic.1`,

@@ -23,7 +23,7 @@ Every file has these. The Question ID equals the file name without `.yaml`; the 
 
 ```yaml
 questionId: <subject>.<topic-id>.<difficulty>.<n>
-topic: <planner topic id>
+topic: <quiz topic id>      # physics: any theory topic; other subjects: planner topics
 difficulty: basic            # basic | intermediate | advanced (see "Difficulty levels")
 status: draft                # draft | reviewed
 archived: false

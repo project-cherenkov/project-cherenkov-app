@@ -15,6 +15,8 @@ export type Config = Record<string, unknown>;
 export interface WriteContext {
   /** The prompt of a landing-target challenge, in the visitor's language. */
   challengePrompt: string;
+  /** A note for a generated walk-through step, in the visitor's language. */
+  stepNote: (key: string, values: Record<string, number>) => string;
 }
 
 interface ControlBase {
@@ -58,7 +60,16 @@ export interface SelectControl extends ControlBase {
   write: (config: Config, value: string) => Config;
 }
 
-export type Control = NumberControl | ToggleControl | SelectControl;
+/** Several numbers typed as one line, for example an array. */
+export interface ListControl extends ControlBase {
+  kind: "list";
+  read: (config: Config) => string;
+  /** Why this text cannot be written, or null. Checked before `write`. */
+  checkInput: (config: Config, text: string) => Issue | null;
+  write: (config: Config, text: string) => Config;
+}
+
+export type Control = NumberControl | ToggleControl | SelectControl | ListControl;
 
 export interface Issue {
   /** The control the problem belongs to; absent for a problem with the configuration as a whole. */
@@ -73,6 +84,8 @@ export interface PlaygroundSpec {
   /** The engine's own starting configuration (what an empty field means, written out). */
   defaults: Config;
   controls: readonly Control[];
+  /** Fills in generated prose in the visitor's language. Must leave hand-written text alone. */
+  localize?: (config: Config, context: WriteContext) => Config;
   /** Names the part of the configuration the fields edit, when they edit one part at a time. */
   scopeOf?: (config: Config) => string;
   /** Relations between fields that the engine's guard does not state, for example "the start lies inside the slider's range". */

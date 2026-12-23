@@ -6,7 +6,7 @@ import { Link } from "@/i18n/routing";
 import { QuizSession } from "@/components/quiz/quiz-session";
 import { getCurrentUser } from "@/lib/auth-guard";
 import { getAvailableQuizTopics, getQuizQuestionsForTopic } from "@/lib/quiz";
-import { getPlannerTopicLocation, localize } from "@/lib/syllabus";
+import { getQuizTopicLocation, localize } from "@/lib/syllabus";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { pageShellClasses } from "@/components/ui/page-shell";
 // The quiz renders prompts and choices through MarkdownText, which needs the
@@ -23,7 +23,7 @@ async function findPracticeTopic(subject: string, topicId: string) {
   );
   if (!available) return null;
 
-  const location = getPlannerTopicLocation(subject, available.syllabusTopicId);
+  const location = getQuizTopicLocation(subject, available.syllabusTopicId);
   return location ? { available, location } : null;
 }
 

@@ -73,7 +73,7 @@ describe("public quiz question read (answer-key privacy)", () => {
 });
 
 describe("available quiz topic discovery", () => {
-  it("counts only parseable questions on primary-syllabus topics and exposes no question content", async () => {
+  it("counts only parseable questions on quiz-catalogue topics and exposes no question content", async () => {
     const astronomySyllabusTopicId = getPlannerTopicIds("astronomy")[0]!;
     const physicsSyllabusTopicId = getPlannerTopicIds("physics")[0]!;
     fixture.rows = [
@@ -140,6 +140,15 @@ describe("available quiz topic discovery", () => {
       "topicId",
     ]);
     expect(JSON.stringify(topics)).not.toContain("content");
+  });
+
+  it("serves a quiz-only (IPhO) physics topic, but never a practical section", async () => {
+    const row = { subject: "physics", order: 20, content: { type: "numeric_response", unit: "m" } };
+    fixture.rows = [
+      { ...row, topicId: "rel", syllabusTopicId: "relativity" },
+      { ...row, topicId: "lab", syllabusTopicId: "practical-mechanics" },
+    ];
+    expect((await getAvailableQuizTopics()).map((t) => t.topicId)).toEqual(["rel"]);
   });
 
   it("returns no quiz choices when there are no eligible questions", async () => {

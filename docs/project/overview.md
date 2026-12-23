@@ -20,6 +20,8 @@ Today the project is Indonesia-first: the syllabus is the OSN syllabus, the plan
 | Materials | Self-contained explanations of a topic or subtopic's essential concepts: definitions, relationships, key results, derivations, procedures and common traps. Every published material has a meaningful interactive visualization. | `content/materials/<subject>/*.mdx` |
 | Editorials | Independent investigations of a question, case, phenomenon or problem. Each uses an interactive visualization to let readers examine its central reasoning and develops the argument through a proof, derivation or other appropriate reasoning. | `content/editorials/<subject>/*.mdx` |
 
+Alongside them, `/visualizations` lists the visualization engines. Readers can try their own values there and, signed in, save and share the setups.
+
 ## How materials and editorials relate
 
 Materials and editorials are complementary, not dependent on one another or a mandatory sequence. A material establishes the essential conceptual framework for a syllabus topic or subtopic; an editorial begins with a particular question or situation and investigates it. An editorial should be independently understandable, may link to a related material for broader foundations, and should add an investigation rather than repeat the material. A topic can have either, both or neither. Both formats require meaningful interactive visualizations before publication, but the visualization serves a different purpose in each: conceptual clarification in a material, focused exploration in an editorial.
@@ -40,7 +42,7 @@ The subjects are informatics, physics and astronomy, and no others. The identity
 
 ## Language
 
-Main writing (editorials and materials) is in English. The interface and the planner are bilingual, English and Indonesian. The tagline and the motto are not translated; see [product identity](product-identity.md).
+Main writing (editorials and materials) is in English, and published pieces have Indonesian translations. The interface and the planner are bilingual, English and Indonesian. The tagline and the motto are not translated; see [product identity](product-identity.md).
 
 ## Openness
 

@@ -38,6 +38,8 @@ step depending on which context you're configuring.
 | `BETTER_AUTH_SECRET` | Required *if* using accounts | With `DATABASE_URL` | Free |
 | `BETTER_AUTH_URL` | Required *if* using accounts | With `DATABASE_URL` | Free |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | "Continue with Google" button | Optional | Free |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | "Continue with GitHub" sign-in for site accounts (a separate app from the Keystatic one). Callback: `<BETTER_AUTH_URL>/api/auth/callback/github`. | Optional | Free |
+| `AI_TRAINING_CRAWLERS` | `disallow` asks AI training crawlers not to crawl, in `robots.txt` (see `app/robots.ts`). | Optional | Free |
 | `GEMINI_API_KEY` | Neutrino's signed-in study chat | Optional; without it, chat needs a user's one-request key | Gemini API usage limits apply |
 | `RESEND_API_KEY` / `EMAIL_FROM` | Account emails: verification, password reset, "password changed" notices and account-deletion confirmation. Both must be set; with neither, all of those are off and their pages 404. `EMAIL_FROM` must be a sender on a domain verified at the provider, e.g. `Project Cherenkov <no-reply@mail.projectcherenkov.dev>`. See `engineering/email-and-domain.md`. | Optional | Free tier at Resend (provider is a swappable choice; see `lib/email.ts`) |
 | `EMAIL_REPLY_TO` | A monitored address replies should go to. Unset means no Reply-To header. | Optional | Free |

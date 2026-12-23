@@ -452,15 +452,20 @@ reaches them), and its buttons are `Button` (`.ui-key`).
 
 - The **setup** select lists Default, one setup per published page that uses the engine (named by the
   page's title and kind), and Custom. Editing any field switches to Custom; Custom keeps the student's
-  values while they look at a page's setup. An engine with no editor yet (`lib/viz-playground/specs.ts`)
-  lists only the pages' setups and says so.
+  values while they look at a page's setup. All six listed engines have an editor
+  (`lib/viz-playground/specs.ts`); an engine without one would list only the pages' setups and say so.
 - Every edit is checked (`lib/viz-playground/validate.ts`): the field's bounds, the relations the spec
   states, then the engine's own type guard. A refused edit is not applied, the last valid setup keeps
   running, and the reason shows beside the field and once in an alert. Nothing that changes while a
   number is typed is in a live region; only an action (changing setup, reset, copy, apply) is announced,
   once, in a polite status line.
-- The engines read their configuration only as starting values, so a change remounts the engine
-  (`key`). The panel's fields are remounted only when the setup is replaced from outside.
+- The engines read their configuration only as starting values, so a panel edit remounts the engine
+  (`key`). Changes made with the engine's own controls do the reverse: the engine reports them, keeps
+  running, and the panel and JSON follow. The caption is rendered by the playground, so losing it
+  does not remount the engine.
+- The array stepper's steps are generated from a typed array (`lib/viz-playground/algorithms/`), never
+  edited by hand. A list field applies on Enter or on leaving it. Long arrays scroll inside the
+  engine, which keeps the highlighted cell in view.
 - The JSON box copies the setup and applies pasted text. Pasted text is parsed, size-limited
   (`MAX_CONFIG_BYTES`) and checked like a control edit; it is never rendered as markup.
 - A new engine needs a spec (`lib/viz-playground/specs/<engine>.ts`) with labels in both languages;
@@ -474,8 +479,9 @@ so the link shows what the student sees. The allowance (20 setups, 64 KB in all,
 `lib/viz-setups-limits.ts` with the reasoning for the free Neon database; the account page's Data
 section (`setups-data.tsx`) shows the student their usage and the limits.
 
-Not seen in a browser: the panel at 320, 390 and 1280 px, both interface styles, light and dark, and
-long Indonesian labels.
+Checked in headless Chromium on 2026-12-23 (before the stepper generator): no horizontal overflow at
+320, 390 or 1280 px. Every engine page was loaded in console light; the celestial sphere and trajectory
+pages also in classic and dark. Only a 320 px Indonesian screenshot was looked at. No real phone.
 
 ## Still to do
 

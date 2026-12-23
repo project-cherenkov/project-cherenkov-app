@@ -3,7 +3,7 @@ title: "Menyunting dengan Keystatic"
 description: "Memakai penyunting konten di peramban: apa yang bisa disunting, siapa yang bisa mengaksesnya, dan bagaimana simpanannya menjadi commit."
 section: contributing
 order: 20
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-23"
 ---
 
 Keystatic adalah penyunting situs di dalam peramban, tersedia di `/keystatic`. Ia membaca dan menulis berkas MDX yang sama dengan yang dijelaskan di [Menulis sebuah editorial](/docs/writing-editorials), sehingga ia cara yang lebih ramah untuk menyuntingnya dan tidak punya penyimpanan sendiri.
@@ -12,6 +12,8 @@ Keystatic adalah penyunting situs di dalam peramban, tersedia di `/keystatic`. I
 
 - Editorial, dengan satu koleksi per bidang.
 - Materi, dengan satu koleksi per bidang.
+- Soal kuis, satu koleksi per bidang.
+- Entri di halaman Pembaruan.
 - Daftar tim yang ditampilkan di halaman Tentang.
 
 Setiap koleksi terikat pada satu bidang, sehingga penyunting tidak bisa menaruh berkas di folder yang salah.
@@ -26,6 +28,6 @@ Dalam mode GitHub, simpanan masuk sebagai commit pada cabang baru di repositori.
 
 ## Keterbatasan yang diketahui
 
-Formulir editorial tidak dapat menampilkan konfigurasi kedua mesin yang dibangun secara visual. Buat dan sunting keduanya dengan [pembangun adegan](/docs/scene-builder), dan sunting teksnya di berkas MDX.
+Formulir editorial tidak dapat menampilkan konfigurasi kedua mesin yang dibangun secara visual, atau `challenge` pada lintasan. Buat dan sunting keduanya dengan [pembangun adegan](/docs/scene-builder), dan sunting teksnya di berkas MDX.
 
 Untuk rincian penyiapan (variabel lingkungan, aplikasi OAuth, dan penerapan), lihat catatan pengembang di folder `docs/` repositori di GitHub.

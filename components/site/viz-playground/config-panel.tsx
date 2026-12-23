@@ -7,7 +7,7 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { Config, Control, Issue, NumberControl, PlaygroundSpec } from "@/lib/viz-playground/types";
+import type { Config, Control, Issue, ListControl, NumberControl, PlaygroundSpec } from "@/lib/viz-playground/types";
 import { optionsOf, visibleControls } from "@/lib/viz-playground/validate";
 
 // The generic settings panel: it renders whatever the engine's spec lists, and
@@ -73,6 +73,19 @@ export function ConfigPanel({ spec, config, issues, onEdit, syncKey = 0 }: Confi
               error={error}
               quickLabel={(id) => tc(`quick.${id}`)}
               quickHeading={t("quick")}
+              onEdit={onEdit}
+            />
+          );
+        }
+        if (control.kind === "list") {
+          return (
+            <ListField
+              key={`${control.id}-${control.read(config)}`}
+              control={control}
+              value={control.read(config)}
+              label={labelOf(control.id)}
+              hint={control.hint ? tc(`hints.${control.id}`) : undefined}
+              error={error}
               onEdit={onEdit}
             />
           );
@@ -217,5 +230,45 @@ function NumberField({
         </div>
       ) : null}
     </div>
+  );
+}
+
+// Applied on Enter or on leaving the field: half-typed lists would be refused at every comma.
+function ListField({
+  control,
+  value,
+  label,
+  hint,
+  error,
+  onEdit,
+}: {
+  control: ListControl;
+  value: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  onEdit: ConfigPanelProps["onEdit"];
+}) {
+  const [text, setText] = useState(value);
+  const apply = () => {
+    if (text !== value) onEdit(control, text);
+  };
+  return (
+    <Field label={label} hint={hint} error={error} announceError={false}>
+      {(props) => (
+        <Input
+          {...props}
+          type="text"
+          autoComplete="off"
+          spellCheck={false}
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          onBlur={apply}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") apply();
+          }}
+        />
+      )}
+    </Field>
   );
 }

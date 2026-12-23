@@ -43,7 +43,7 @@ describe("checkSetupConfig (the server never trusts the client)", () => {
   });
 
   it("refuses an engine that has no editor, and engines that do not exist", () => {
-    expect(checkSetupConfig("graph-array-stepper", {})).toEqual({ ok: false, error: "bad_engine" });
+    expect(checkSetupConfig("programmable-scene", {})).toEqual({ ok: false, error: "bad_engine" });
     expect(checkSetupConfig("composed-scene", {})).toEqual({ ok: false, error: "bad_engine" });
     expect(checkSetupConfig("nope", {})).toEqual({ ok: false, error: "bad_engine" });
   });
@@ -111,6 +111,6 @@ describe("names, ids and tokens", () => {
     expect(isSetupId("0b7e1c36-3f4d-4a39-9d1b-0e5f6a7b8c9d")).toBe(true);
     expect(isSetupId("1; drop table viz_setups")).toBe(false);
     expect(isSavableEngine("orbital-sandbox")).toBe(true);
-    expect(isSavableEngine("graph-array-stepper")).toBe(false);
+    expect(isSavableEngine("programmable-scene")).toBe(false);
   });
 });

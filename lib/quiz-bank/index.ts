@@ -1,5 +1,5 @@
 import type { Subject } from "../subjects";
-import { getPlannerSyllabi, getPlannerTopicIds } from "../syllabus";
+import { getQuizSyllabi, getQuizTopicIds } from "../syllabus";
 import { QUESTION_DIFFICULTIES, type QuestionDifficulty } from "../planner-vocab";
 import { quizKeyPattern, quizKeyPrefix } from "./key";
 import { isQuestionType, validateAuthoredShape } from "../quiz-types";
@@ -32,8 +32,8 @@ export function validateQuizBank(bank: BankQuestion[]): string[] {
       problems.push(`${where}: key does not match its subject/topic/difficulty (expected prefix "${expectedKey}")`);
     }
 
-    if (!getPlannerTopicIds(q.subject).includes(q.topicId)) {
-      problems.push(`${where}: no planner topic "${q.topicId}" in ${q.subject}`);
+    if (!getQuizTopicIds(q.subject).includes(q.topicId)) {
+      problems.push(`${where}: no quiz topic "${q.topicId}" in ${q.subject}`);
     }
     if (!(QUESTION_DIFFICULTIES as readonly string[]).includes(q.difficulty)) {
       problems.push(`${where}: missing or unknown difficulty`);
@@ -68,7 +68,7 @@ export interface TopicCoverage {
 // Archived questions are not served, so they do not count.
 export function getBankCoverage(bank: BankQuestion[]): TopicCoverage[] {
   const rows: TopicCoverage[] = [];
-  for (const syllabus of getPlannerSyllabi()) {
+  for (const syllabus of getQuizSyllabi()) {
     for (const section of syllabus.sections) {
       for (const topic of section.topics) {
         const counts = { basic: 0, intermediate: 0, advanced: 0 };
