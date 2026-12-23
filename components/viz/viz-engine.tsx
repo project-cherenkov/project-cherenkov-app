@@ -16,6 +16,7 @@ import { hasStage, isCelestialSphereExplorerConfig, isStageId } from "./celestia
 import { cardClasses, unitClasses } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { NearViewport } from "./shared/near-viewport";
+import type { ValuesListener } from "./shared/values-listener";
 import { VIZ_PLACEHOLDER_DEFAULT, VIZ_PLACEHOLDER_HEIGHT } from "./placeholder-heights";
 
 // Each engine is its own dynamic import (ssr: false — they're all
@@ -103,6 +104,7 @@ export function VizEngine({
   description,
   contentLang,
   stage,
+  onValuesChange,
 }: {
   editorial: VizEditorial;
   description?: string;
@@ -112,8 +114,13 @@ export function VizEngine({
   // A placement's stage (`<Interactive stage="horizontal" />`). Only engines
   // with stages read it; the celestial-sphere explorer is the first.
   stage?: string;
+  // The playground listens for what the reader changes with the engine's own
+  // controls. Engines with nothing to report ignore it.
+  onValuesChange?: ValuesListener;
 }) {
-  const inner = <VizEngineBase editorial={editorial} contentLang={contentLang} stage={stage} />;
+  const inner = (
+    <VizEngineBase editorial={editorial} contentLang={contentLang} stage={stage} onValuesChange={onValuesChange} />
+  );
   if (!description || editorial.vizConfig.discriminant === "none") return inner;
   return (
     <figure className="m-0">
@@ -127,10 +134,12 @@ function VizEngineBase({
   editorial,
   contentLang,
   stage,
+  onValuesChange,
 }: {
   editorial: VizEditorial;
   contentLang?: string;
   stage?: string;
+  onValuesChange?: ValuesListener;
 }) {
   const { discriminant, value } = editorial.vizConfig;
   switch (discriminant) {
@@ -150,7 +159,7 @@ function VizEngineBase({
       }
       return (
         <VizFrame engine={discriminant}>
-          <TrajectorySandbox config={value} />
+          <TrajectorySandbox config={value} onValuesChange={onValuesChange} />
         </VizFrame>
       );
 
@@ -160,7 +169,7 @@ function VizEngineBase({
       }
       return (
         <VizFrame engine={discriminant}>
-          <OrbitalSandbox config={value} />
+          <OrbitalSandbox config={value} onValuesChange={onValuesChange} />
         </VizFrame>
       );
 
@@ -170,7 +179,7 @@ function VizEngineBase({
       }
       return (
         <VizFrame engine={discriminant}>
-          <BlackbodySpectrumComparison config={value} />
+          <BlackbodySpectrumComparison config={value} onValuesChange={onValuesChange} />
         </VizFrame>
       );
 
@@ -180,7 +189,7 @@ function VizEngineBase({
       }
       return (
         <VizFrame engine={discriminant}>
-          <RelativePeriodSandbox config={value} />
+          <RelativePeriodSandbox config={value} onValuesChange={onValuesChange} />
         </VizFrame>
       );
 
@@ -215,7 +224,7 @@ function VizEngineBase({
       return (
         <VizFrame engine={discriminant}>
           <NearViewport placeholderClassName="h-96">
-            <CelestialSphereExplorer config={value} stage={placement} />
+            <CelestialSphereExplorer config={value} stage={placement} onValuesChange={onValuesChange} />
           </NearViewport>
         </VizFrame>
       );

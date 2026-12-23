@@ -8,9 +8,9 @@ These documents describe responsibilities and workflows. They do not replace the
 
 | Task | Instructions |
 | --- | --- |
-| Create a new editorial | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.1-2026-11-21.md) |
-| Create a new material | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.1-2026-11-21.md) |
-| Revise an existing editorial or material | [Revision Agent Instructions](CHERENKOV-REVISION-AGENT-INSTRUCTIONS-v1.1-2026-11-21.md), together with the [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.1-2026-11-21.md) |
+| Create a new editorial | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
+| Create a new material | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
+| Revise an existing editorial or material | [Revision Agent Instructions](CHERENKOV-REVISION-AGENT-INSTRUCTIONS-v1.2-2026-12-23.md), together with the [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
 | Author, review or validate a quiz question | [Quiz authoring](../engineering/quiz-authoring.md), together with the current [OSN stage calibration](../engineering/osn-stage-calibration.md) |
 | Change the database schema or add a migration | [Database migrations](../engineering/database-migrations.md) |
 
@@ -33,7 +33,7 @@ Every migration is created with `pnpm db:generate`. Do not create or edit files 
 
 ## Snapshot limitations
 
-The current instruction files are versioned snapshots dated 2026-11-21. Earlier versions are retained as historical snapshots.
+The current instruction files are versioned snapshots dated 2026-12-23. Earlier versions are retained as historical snapshots.
 
 - The Writer Agent Instructions include syllabus and content-registry snapshots. Treat them as orientation, not live registries. Verify topic IDs, existing content, frontmatter rules and visualization capabilities against the current repository before authoring whenever repository access is available.
 - The Revision Agent Instructions include starting notes about specific pieces in Section 4. Those notes describe the state at the time of writing; they are not diagnoses of the current files. Always inspect the current target and make a fresh diagnosis. The rest of the revision methodology remains the reusable workflow unless superseded by a newer version.
@@ -41,6 +41,8 @@ The current instruction files are versioned snapshots dated 2026-11-21. Earlier 
 
 ## Version history
 
+- **Writer v2.2 (2026-12-23):** brought in line with the current schema and tests (`authors`/`coAuthors`, material provenance fields, required translations), added the celestial-sphere engine and its staged placements, the public-preset limits and new-engine registration, and refreshed the calibration table and content registry.
+- **Revision v1.2 (2026-12-23):** replaced the starting notes, most of which had already been applied; corrected the translation and frontmatter rules.
 - **Writer v2.1 (2026-11-21):** makes visualization mandatory for published materials and editorials; establishes explanation-first authoring and separates conceptual visualization in materials from investigative visualization in editorials.
 - **Revision v1.1 (2026-11-21):** adds explicit review criteria against decorative or spectacle-led visualization and checks that explanations stand independently.
 - **Writer v2.0 and Revision v1.0 (2026-11-17):** retained as historical snapshots.

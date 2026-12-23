@@ -25,7 +25,7 @@ const HARD = ["notNumber", "outOfRange", "notOption", "invalid", "notObject"];
 describe("playground specs", () => {
   it("has a spec for every engine whose editor exists, and says which still lack one", () => {
     expect(specs.map((s) => s.engine).sort()).toEqual(
-      ["blackbody-spectrum-comparison", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
+      ["blackbody-spectrum-comparison", "celestial-sphere-explorer", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
     );
     for (const engine of BANK_ENGINES) expect(getPlaygroundSpec(engine)?.engine ?? engine).toBe(engine);
     expect(getPlaygroundSpec("composed-scene")).toBeUndefined();
@@ -91,6 +91,11 @@ describe("playground specs", () => {
 });
 
 function prepare(spec: PlaygroundSpec, config: Config, control: Control): Config {
+  // The celestial panel edits one stage at a time: pick a stage that shows this control.
+  if (spec.engine === "celestial-sphere-explorer") {
+    const stage = { frame: "compare", sunLongitude: "ecliptic" }[control.id];
+    return stage ? { ...config, defaultStage: stage } : config;
+  }
   if (control.when && !control.when(config)) {
     const toggle = spec.controls.find((c) => c.kind === "toggle" && c.id === "target");
     if (toggle && toggle.kind === "toggle") return toggle.write(config, true, CONTEXT);

@@ -47,7 +47,7 @@
     },
     "playground": {
       "heading": "Coba sendiri",
-      "intro": "Pilih pengaturan dari sebuah halaman, atau pilih Kustom dan atur nilainya sendiri. Mengubah nilai memulai ulang mesin dari nilai awal yang baru; penggeser di dalam mesin tetap berfungsi seperti biasa.",
+      "intro": "Pilih pengaturan dari sebuah halaman, atau pilih Kustom dan atur nilaimu sendiri. Mengubah nilai di sini memulai ulang mesin; menggerakkan kontrol pada mesin memperbarui pengaturan ini.",
       "setup": "Pengaturan",
       "setupDefault": "Bawaan",
       "setupCustom": "Kustom",
@@ -81,7 +81,8 @@
         "invalid": "Mesin tidak bisa memakai kombinasi nilai ini.",
         "notObject": "Konfigurasi harus berupa objek JSON, seperti {example}.",
         "notJson": "Teks itu bukan JSON yang valid.",
-        "tooLarge": "Terlalu besar. Batasnya {kb} KB."
+        "tooLarge": "Terlalu besar. Batasnya {kb} KB.",
+        "notInteger": "Gunakan bilangan bulat."
       },
       "engines": {
         "trajectory-sandbox": {
@@ -168,6 +169,38 @@
             "earth-day": "Hari Bumi",
             "planetary-orbits": "Orbit dua planet"
           }
+        },
+        "celestial-sphere-explorer": {
+          "controls": {
+            "stage": "Tampilan yang diubah",
+            "star": "Bintang",
+            "frame": "Sistem koordinat",
+            "latitude": "Lintang pengamat",
+            "lstHours": "Waktu sideris lokal: jam",
+            "lstMinutes": "Waktu sideris lokal: menit",
+            "sunLongitude": "Bujur ekliptika Matahari",
+            "obliquity": "Kemiringan ekliptika",
+            "yaw": "Putaran kamera",
+            "pitch": "Kemiringan kamera"
+          },
+          "hints": {
+            "stage": "Pengaturan di bawah berlaku untuk tampilan ini. Mesin terbuka pada tampilan ini.",
+            "star": "Titik yang kamu atur dengan penggeser asensio rekta dan deklinasi bukan bagian dari pengaturan, dan tidak disimpan.",
+            "obliquity": "Satu nilai untuk semua tampilan. Nilai untuk Bumi sekitar 23,44°."
+          },
+          "quick": {},
+          "options": {
+            "overview": "Ikhtisar",
+            "equatorial": "Ekuatorial",
+            "horizontal": "Horizon",
+            "ecliptic": "Ekliptika",
+            "compare": "Bandingkan",
+            "all": "Semua",
+            "sirius": "Sirius",
+            "betelgeuse": "Betelgeuse",
+            "vega": "Vega",
+            "polaris": "Polaris"
+          }
         }
       },
       "setups": {
@@ -206,7 +239,11 @@
           "storage_limit": "Pengaturan tersimpanmu sudah memakai seluruh {limit} KB yang tersedia. Hapus satu untuk menyimpan yang lain.",
           "not_found": "Pengaturan itu sudah tidak ada.",
           "unavailable": "Tidak bisa menghubungi server. Coba lagi."
-        }
+        },
+        "broken": "Pengaturan tersimpan “{name}” tidak bisa lagi dipakai oleh mesin ini, jadi yang ditampilkan adalah bawaan.",
+        "brokenDelete": "Hapus pengaturan tersimpan ini",
+        "rename": "Ganti nama",
+        "renamed": "Nama diganti menjadi “{name}”."
       },
       "setupSaved": "Tersimpan: {name}"
     },

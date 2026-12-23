@@ -7,7 +7,7 @@ import {
   cleanSetupName,
   isSavableEngine,
 } from "@/lib/viz-setups";
-import { deleteAllSetups, insertSetup, listSetups } from "@/lib/viz-setups-store";
+import { deleteAllSetups, listSetups, withSetupLock } from "@/lib/viz-setups-store";
 import { failure, readJsonObject, toDto, unauthenticated, unavailable, usageOf } from "@/lib/viz-setups-api";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +46,15 @@ export async function POST(request: Request) {
   const checked = checkSetupConfig(body.engine, body.config);
   if (!checked.ok) return failure(checked.error);
   try {
-    const rows = await listSetups(user.id);
-    const usage = usageOf(rows);
-    const full = checkSetupRoom({ count: usage.count, totalBytes: usage.bytes, newBytes: checked.sizeBytes, isNew: true });
-    if (full) return failure(full);
-    const row = await insertSetup(user.id, { engine: body.engine, name, config: checked.config, sizeBytes: checked.sizeBytes });
-    return NextResponse.json({ setup: toDto(row), usage: usageOf([...rows, row]) }, { status: 201 });
+    const engine = body.engine;
+    return await withSetupLock(user.id, async (setups) => {
+      const rows = await setups.list();
+      const usage = usageOf(rows);
+      const full = checkSetupRoom({ count: usage.count, totalBytes: usage.bytes, newBytes: checked.sizeBytes, isNew: true });
+      if (full) return failure(full);
+      const row = await setups.insert({ engine, name, config: checked.config, sizeBytes: checked.sizeBytes });
+      return NextResponse.json({ setup: toDto(row), usage: usageOf([...rows, row]) }, { status: 201 });
+    });
   } catch {
     return unavailable();
   }

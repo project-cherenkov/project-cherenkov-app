@@ -35,6 +35,7 @@ import {
   modeOf,
 } from "./types";
 import type { PeriodRange, RelativePeriodMode, RelativePeriodSandboxConfig } from "./types";
+import type { ValuesListener } from "@/components/viz/shared/values-listener";
 
 // Two columns (canvas about 65%, controls about 35%) need room; below this
 // container width the canvas stacks above the controls at about 4:3. Measured
@@ -44,7 +45,13 @@ const WIDE_MIN_WIDTH = 880;
 // A readout on a facing event counts as "pointing at" within this angle.
 const FACING_TOLERANCE_RAD = (0.5 * Math.PI) / 180;
 
-export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandboxConfig }) {
+export function RelativePeriodSandbox({
+  config,
+  onValuesChange,
+}: {
+  config: RelativePeriodSandboxConfig;
+  onValuesChange?: ValuesListener;
+}) {
   const t = useTranslations("viz");
   const locale = useLocale();
   const initial = useMemo(() => initialPeriodsOf(config), [config]);
@@ -174,6 +181,15 @@ export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandbo
     setMode(next);
     setU(0);
     setIsPlaying(false);
+    onValuesChange?.({ mode: next });
+  }
+
+  // A period slider: the value on screen, and the config key it is saved under.
+  function periodChanged(key: string, set: (value: number) => void) {
+    return (value: number) => {
+      set(value);
+      onValuesChange?.({ [key]: value });
+    };
   }
 
   function setPhase(next: number) {
@@ -272,7 +288,7 @@ export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandbo
                 value={siderealRotation}
                 range={SIDEREAL_ROTATION_RANGE}
                 text={days(siderealRotation, 6)}
-                onChange={setSiderealRotation}
+                onChange={periodChanged("siderealRotationDays", setSiderealRotation)}
               />
               <PeriodSlider
                 id={`${ids}-orb`}
@@ -281,7 +297,7 @@ export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandbo
                 value={earthOrbitPeriod}
                 range={EARTH_ORBIT_PERIOD_RANGE}
                 text={days(earthOrbitPeriod, 4)}
-                onChange={setEarthOrbitPeriod}
+                onChange={periodChanged("earthOrbitPeriodDays", setEarthOrbitPeriod)}
               />
             </>
           ) : (
@@ -293,7 +309,7 @@ export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandbo
                 value={periodA}
                 range={PERIOD_A_RANGE}
                 text={days(periodA, 1)}
-                onChange={setPeriodA}
+                onChange={periodChanged("periodADays", setPeriodA)}
               />
               <PeriodSlider
                 id={`${ids}-b`}
@@ -302,7 +318,7 @@ export function RelativePeriodSandbox({ config }: { config: RelativePeriodSandbo
                 value={periodB}
                 range={PERIOD_B_RANGE}
                 text={days(periodB, 1)}
-                onChange={setPeriodB}
+                onChange={periodChanged("periodBDays", setPeriodB)}
               />
             </>
           )}

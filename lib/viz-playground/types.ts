@@ -33,6 +33,8 @@ export interface NumberControl extends ControlBase {
   min: number;
   max: number;
   step: number;
+  /** Only whole numbers (the engine's guard refuses fractions). */
+  integer?: boolean;
   /** What the engine uses when the configuration leaves the field out. */
   read: (config: Config) => number;
   write: (config: Config, value: number) => Config;
@@ -48,7 +50,10 @@ export interface ToggleControl extends ControlBase {
 
 export interface SelectControl extends ControlBase {
   kind: "select";
+  /** Every value the control can ever offer (each needs a label). */
   options: readonly string[];
+  /** The ones that make sense for this configuration, when that is fewer. */
+  optionsFor?: (config: Config) => readonly string[];
   read: (config: Config) => string;
   write: (config: Config, value: string) => Config;
 }
@@ -68,6 +73,8 @@ export interface PlaygroundSpec {
   /** The engine's own starting configuration (what an empty field means, written out). */
   defaults: Config;
   controls: readonly Control[];
+  /** Names the part of the configuration the fields edit, when they edit one part at a time. */
+  scopeOf?: (config: Config) => string;
   /** Relations between fields that the engine's guard does not state, for example "the start lies inside the slider's range". */
   rules?: (config: Config) => Issue[];
   /** The engine's type guard. */

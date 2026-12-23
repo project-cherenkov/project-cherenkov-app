@@ -26,17 +26,10 @@ const columns = {
   updatedAt: vizSetups.updatedAt,
 };
 
-export async function listSetups(userId: string): Promise<SetupRow[]> {
-  return db.select(columns).from(vizSetups).where(eq(vizSetups.userId, userId)).orderBy(sql`${vizSetups.updatedAt} desc`);
-}
+type Executor = Pick<typeof db, "select">;
 
-export async function findSetup(userId: string, id: string): Promise<SetupRow | undefined> {
-  const [row] = await db
-    .select(columns)
-    .from(vizSetups)
-    .where(and(eq(vizSetups.id, id), eq(vizSetups.userId, userId)))
-    .limit(1);
-  return row;
+export async function listSetups(userId: string, executor: Executor = db): Promise<SetupRow[]> {
+  return executor.select(columns).from(vizSetups).where(eq(vizSetups.userId, userId)).orderBy(sql`${vizSetups.updatedAt} desc`);
 }
 
 export async function findShared(token: string) {
@@ -48,25 +41,40 @@ export async function findShared(token: string) {
   return row;
 }
 
-export async function insertSetup(
-  userId: string,
-  values: { engine: string; name: string; config: Record<string, unknown>; sizeBytes: number },
-): Promise<SetupRow> {
-  const [row] = await db.insert(vizSetups).values({ userId, ...values }).returning(columns);
-  return row!;
+type NewSetup = { engine: string; name: string; config: Record<string, unknown>; sizeBytes: number };
+type SetupChanges = Partial<{ name: string; config: Record<string, unknown>; sizeBytes: number; shareToken: string | null }>;
+
+/** The reads and writes available while one account's setups are locked. */
+export interface LockedSetups {
+  list: () => Promise<SetupRow[]>;
+  insert: (values: NewSetup) => Promise<SetupRow>;
+  update: (id: string, values: SetupChanges) => Promise<SetupRow | undefined>;
 }
 
-export async function updateSetup(
-  userId: string,
-  id: string,
-  values: Partial<{ name: string; config: Record<string, unknown>; sizeBytes: number; shareToken: string | null }>,
-): Promise<SetupRow | undefined> {
-  const [row] = await db
-    .update(vizSetups)
-    .set({ ...values, updatedAt: new Date() })
-    .where(and(eq(vizSetups.id, id), eq(vizSetups.userId, userId)))
-    .returning(columns);
-  return row;
+/**
+ * Runs `work` in a transaction that holds a per-account advisory lock, so that
+ * "check the limits, then write" cannot interleave with the same account's other
+ * requests. Other accounts are not blocked; the lock ends with the transaction.
+ */
+export async function withSetupLock<T>(userId: string, work: (setups: LockedSetups) => Promise<T>): Promise<T> {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`viz_setups:${userId}`}))`);
+    return work({
+      list: () => listSetups(userId, tx),
+      insert: async (values) => {
+        const [row] = await tx.insert(vizSetups).values({ userId, ...values }).returning(columns);
+        return row!;
+      },
+      update: async (id, values) => {
+        const [row] = await tx
+          .update(vizSetups)
+          .set({ ...values, updatedAt: new Date() })
+          .where(and(eq(vizSetups.id, id), eq(vizSetups.userId, userId)))
+          .returning(columns);
+        return row;
+      },
+    });
+  });
 }
 
 export async function deleteSetup(userId: string, id: string): Promise<boolean> {

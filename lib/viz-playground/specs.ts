@@ -1,5 +1,6 @@
 import type { BankEngine } from "@/lib/viz-bank";
 import { blackbodySpec } from "./specs/blackbody-spectrum-comparison";
+import { celestialSphereSpec } from "./specs/celestial-sphere-explorer";
 import { orbitalSpec } from "./specs/orbital-sandbox";
 import { relativePeriodSpec } from "./specs/relative-period-sandbox";
 import { trajectorySpec } from "./specs/trajectory-sandbox";
@@ -13,6 +14,7 @@ import type { PlaygroundSpec } from "./types";
 // engine component, so nothing here pulls a visualization into a bundle.
 export const PLAYGROUND_SPECS: Partial<Record<BankEngine, PlaygroundSpec>> = {
   "blackbody-spectrum-comparison": blackbodySpec,
+  "celestial-sphere-explorer": celestialSphereSpec,
   "orbital-sandbox": orbitalSpec,
   "relative-period-sandbox": relativePeriodSpec,
   "trajectory-sandbox": trajectorySpec,

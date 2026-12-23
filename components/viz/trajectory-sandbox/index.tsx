@@ -28,6 +28,7 @@ import {
   speedRangeOf,
 } from "./types";
 import type { TrajectorySandboxConfig } from "./types";
+import type { ValuesListener } from "@/components/viz/shared/values-listener";
 
 const SCRUB_STEPS = 200;
 // How many missed launches before the hint appears.
@@ -47,8 +48,11 @@ type AttemptResult = { landingX: number; hit: boolean; shortByM: number } | null
 
 export function TrajectorySandbox({
   config,
+  onValuesChange,
 }: {
   config: TrajectorySandboxConfig;
+  /** Told what the reader changed with the engine's own controls. Published pages pass nothing. */
+  onValuesChange?: ValuesListener;
 }) {
   const t = useTranslations("viz");
   // Safe: isTrajectorySandboxConfig (types.ts) validates config.physicsType
@@ -267,6 +271,20 @@ export function TrajectorySandbox({
     ctx.stroke();
   }, [width, simTime, initial, speed, angleDeg, config.gravity, physics, flightTime, challenge]);
 
+  // Every control that moves the launch goes through these two, so whoever is
+  // listening hears about the reader's changes and never about the initial values.
+  function changeSpeed(next: number) {
+    if (next === speed) return;
+    setSpeed(next);
+    onValuesChange?.({ initial: { speed: next, angleDeg } });
+  }
+
+  function changeAngle(next: number) {
+    if (next === angleDeg) return;
+    setAngleDeg(next);
+    onValuesChange?.({ initial: { speed, angleDeg: next } });
+  }
+
   // Dragging / keyboard on the launch handle. All three routes (drag,
   // arrow keys, angle slider) write the same `angleDeg` state, so they stay
   // in sync by construction, and the existing [speed, angleDeg] effect above
@@ -275,7 +293,7 @@ export function TrajectorySandbox({
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    setAngleDeg(
+    changeAngle(
       angleFromPointer({ x: clientX - rect.left, y: clientY - rect.top }, angleRange, ANGLE_STEP),
     );
   }
@@ -290,7 +308,7 @@ export function TrajectorySandbox({
     }
     if (next === null) return;
     e.preventDefault();
-    setAngleDeg(snapToStep(clamp(next, angleRange[0], angleRange[1]), angleRange, ANGLE_STEP));
+    changeAngle(snapToStep(clamp(next, angleRange[0], angleRange[1]), angleRange, ANGLE_STEP));
   }
 
   const handlePos = handleCentre(angleDeg);
@@ -328,7 +346,7 @@ export function TrajectorySandbox({
           min={speedRange[0]}
           max={speedRange[1]}
           step={SPEED_STEP}
-          onChange={setSpeed}
+          onChange={changeSpeed}
         />
         <SliderField
           label={`θ = ${angleDeg.toFixed(0)}°`}
@@ -338,7 +356,7 @@ export function TrajectorySandbox({
           min={angleRange[0]}
           max={angleRange[1]}
           step={ANGLE_STEP}
-          onChange={setAngleDeg}
+          onChange={changeAngle}
         />
       </div>
 

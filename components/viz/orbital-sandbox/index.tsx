@@ -14,13 +14,20 @@ import {
   transitHalfWidthSeconds,
 } from "./physics-functions";
 import type { OrbitalSandboxConfig } from "./types";
+import type { ValuesListener } from "@/components/viz/shared/values-listener";
 
 const SCRUB_STEPS = 200;
 const CANVAS_HEIGHT = 220;
 const LIGHT_CURVE_HEIGHT = 64;
 const PADDING_PX = 20;
 
-export function OrbitalSandbox({ config }: { config: OrbitalSandboxConfig }) {
+export function OrbitalSandbox({
+  config,
+  onValuesChange,
+}: {
+  config: OrbitalSandboxConfig;
+  onValuesChange?: ValuesListener;
+}) {
   const t = useTranslations("viz");
   const massRatioDefault = config.massRatio ?? 0.05;
   const transitDepth = config.transitDepth ?? 0.01;
@@ -153,7 +160,10 @@ export function OrbitalSandbox({ config }: { config: OrbitalSandboxConfig }) {
           min={config.eccentricityRange?.[0] ?? 0}
           max={config.eccentricityRange?.[1] ?? 0.85}
           step={0.01}
-          onChange={setEccentricity}
+          onChange={(next) => {
+            setEccentricity(next);
+            onValuesChange?.({ eccentricity: next });
+          }}
         />
         <SliderField
           label={`M_planet / M_star ≈ ${massRatio.toFixed(3)}`}
@@ -163,7 +173,10 @@ export function OrbitalSandbox({ config }: { config: OrbitalSandboxConfig }) {
           min={config.massRatioRange?.[0] ?? 0}
           max={config.massRatioRange?.[1] ?? 0.2}
           step={0.005}
-          onChange={setMassRatio}
+          onChange={(next) => {
+            setMassRatio(next);
+            onValuesChange?.({ massRatio: next });
+          }}
         />
       </div>
 

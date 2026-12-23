@@ -4,12 +4,13 @@ vi.mock("#content", () => ({ editorials: [], materials: [], editorialTranslation
 
 const store = vi.hoisted(() => ({
   listSetups: vi.fn(),
-  findSetup: vi.fn(),
+  existingRow: vi.fn(), // test helper, not part of the store: the one row already saved
   findShared: vi.fn(),
   insertSetup: vi.fn(),
   updateSetup: vi.fn(),
   deleteSetup: vi.fn(),
   deleteAllSetups: vi.fn(),
+  withSetupLock: vi.fn(),
 }));
 const auth = vi.hoisted(() => ({ getCurrentUser: vi.fn() }));
 vi.mock("@/lib/viz-setups-store", () => store);
@@ -29,6 +30,19 @@ beforeEach(() => {
   vi.resetAllMocks();
   auth.getCurrentUser.mockResolvedValue({ id: "u1" });
   store.listSetups.mockResolvedValue([]);
+  // The stand-in for the locked transaction uses the same mocks. `list` answers with
+  // whatever `existingRow` returns as well, so a test can set up one existing row.
+  store.withSetupLock.mockImplementation(async (userId: string, work: (setups: unknown) => unknown) =>
+    work({
+      list: async () => {
+        const rows = await store.listSetups(userId);
+        const one = await store.existingRow(userId, ID);
+        return one && !rows.some((r: { id: string }) => r.id === one.id) ? [...rows, one] : rows;
+      },
+      insert: (values: unknown) => store.insertSetup(userId, values),
+      update: (id: string, values: unknown) => store.updateSetup(userId, id, values),
+    }),
+  );
 });
 
 describe("saved setups API", () => {
@@ -74,10 +88,10 @@ describe("saved setups API", () => {
   });
 
   it("answers 404 for a setup that is not the caller's, exactly as for one that does not exist", async () => {
-    store.findSetup.mockResolvedValue(undefined);
+    store.existingRow.mockResolvedValue(undefined);
     const other = await PATCH(json("PATCH", { name: "Hi" }), params({ id: ID }));
     expect(other.status).toBe(404);
-    expect(store.findSetup).toHaveBeenCalledWith("u1", ID);
+    expect(store.existingRow).toHaveBeenCalledWith("u1", ID);
     store.deleteSetup.mockResolvedValue(false);
     expect((await deleteSetupRoute(new Request("http://x"), params({ id: ID }))).status).toBe(404);
     expect((await PATCH(json("PATCH", {}), params({ id: "not-a-uuid" }))).status).toBe(404);
@@ -85,12 +99,12 @@ describe("saved setups API", () => {
   });
 
   it("starts sharing with a fresh token, keeps an existing one, and stops it by clearing", async () => {
-    store.findSetup.mockResolvedValue(row());
+    store.existingRow.mockResolvedValue(row());
     store.updateSetup.mockImplementation(async (_u: string, _i: string, values: { shareToken?: string | null }) => row({ shareToken: values.shareToken ?? null }));
     await PATCH(json("PATCH", { shared: true }), params({ id: ID }));
     const token = store.updateSetup.mock.calls[0]![2].shareToken as string;
     expect(token).toMatch(/^[A-Za-z0-9_-]{22}$/);
-    store.findSetup.mockResolvedValue(row({ shareToken: token }));
+    store.existingRow.mockResolvedValue(row({ shareToken: token }));
     await PATCH(json("PATCH", { shared: true }), params({ id: ID }));
     expect(store.updateSetup.mock.calls[1]![2].shareToken).toBe(token);
     await PATCH(json("PATCH", { shared: false }), params({ id: ID }));
@@ -98,7 +112,7 @@ describe("saved setups API", () => {
   });
 
   it("checks a replacement configuration against the engine the setup was saved for", async () => {
-    store.findSetup.mockResolvedValue(row());
+    store.existingRow.mockResolvedValue(row());
     const response = await PATCH(json("PATCH", { config: { temperatureK: -3 } }), params({ id: ID }));
     expect(response.status).toBe(400);
     expect(store.updateSetup).not.toHaveBeenCalled();

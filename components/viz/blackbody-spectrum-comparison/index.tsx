@@ -29,6 +29,7 @@ import {
   temperatureStepOf,
 } from "./types";
 import type { BlackbodySpectrumComparisonConfig } from "./types";
+import type { ValuesListener } from "@/components/viz/shared/values-listener";
 
 // Where the cursor starts: the violet end of visible light, where at 6000 K
 // the classical curve is already about 67 times too high, and clear of the
@@ -51,8 +52,10 @@ function clampNm(value: number): number {
 
 export function BlackbodySpectrumComparison({
   config,
+  onValuesChange,
 }: {
   config: BlackbodySpectrumComparisonConfig;
+  onValuesChange?: ValuesListener;
 }) {
   const t = useTranslations("viz");
   const locale = useLocale();
@@ -233,7 +236,11 @@ export function BlackbodySpectrumComparison({
           max={rangeMax}
           step={step}
           value={[temperatureK]}
-          onValueChange={([v]) => setTemperatureK(v ?? temperatureK)}
+          onValueChange={([v]) => {
+            const next = v ?? temperatureK;
+            setTemperatureK(next);
+            onValuesChange?.({ temperatureK: next });
+          }}
         />
         <span className="label-mono">
           {t("blackbodyPeakWavelength")}: {formatInteger(peakNm, locale)} nm

@@ -43,9 +43,14 @@ describe("checkSetupConfig (the server never trusts the client)", () => {
   });
 
   it("refuses an engine that has no editor, and engines that do not exist", () => {
-    expect(checkSetupConfig("celestial-sphere-explorer", {})).toEqual({ ok: false, error: "bad_engine" });
+    expect(checkSetupConfig("graph-array-stepper", {})).toEqual({ ok: false, error: "bad_engine" });
     expect(checkSetupConfig("composed-scene", {})).toEqual({ ok: false, error: "bad_engine" });
     expect(checkSetupConfig("nope", {})).toEqual({ ok: false, error: "bad_engine" });
+  });
+
+  it("accepts the celestial sphere, including its empty default, and refuses unknown keys", () => {
+    expect(checkSetupConfig("celestial-sphere-explorer", {}).ok).toBe(true);
+    expect(checkSetupConfig("celestial-sphere-explorer", { zoom: 2 })).toEqual({ ok: false, error: "bad_config" });
   });
 
   it("refuses anything the playground would refuse", () => {

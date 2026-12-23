@@ -28,7 +28,7 @@ Editorials are organised by `principle`, the general idea they teach. An `errorT
 
 ## The editorial format
 
-The editorial explanation establishes the question, idea and reasoning before the visualization is designed. The interaction then lets readers inspect or test a relationship central to the argument; it does not supply missing reasoning. Materials follow the same explanation-first principle, with a smaller visualization that clarifies the topic's conceptual structure. The authoring workflow and format standards are in [the Writer Agent Instructions](../agents/CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.1-2026-11-21.md) and [the in-app writing guide](../../content/docs/en/writing-editorials.mdx).
+The editorial explanation establishes the question, idea and reasoning before the visualization is designed. The interaction then lets readers inspect or test a relationship central to the argument; it does not supply missing reasoning. Materials follow the same explanation-first principle, with a smaller visualization that clarifies the topic's conceptual structure. The authoring workflow and format standards are in [the Writer Agent Instructions](../agents/CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) and [the in-app writing guide](../../content/docs/en/writing-editorials.mdx).
 
 ## The planner and Neutrino
 

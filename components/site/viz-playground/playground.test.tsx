@@ -230,16 +230,16 @@ describe("Playground", () => {
   });
 
   it("offers only the pages' setups for an engine that has no editor yet", () => {
-    const celestial: PlaygroundPreset = { ...page, id: "material--astronomy--celestial-sphere", name: "Celestial", config: { discriminant: "celestial-sphere-explorer", value: {} } as any };
-    mount(<Playground engine="celestial-sphere-explorer" presets={[celestial]} locale="en" />);
-    expect([...byLabel("Setup").options].map((o) => o.text)).toEqual(["Celestial (Editorial)"]);
+    const stepper: PlaygroundPreset = { ...page, id: "material--informatics--binary-search", name: "Stepper", config: { discriminant: "graph-array-stepper", value: {} } as any };
+    mount(<Playground engine="graph-array-stepper" presets={[stepper]} locale="en" />);
+    expect([...byLabel("Setup").options].map((o) => o.text)).toEqual(["Stepper (Editorial)"]);
     expect(host!.textContent).toContain("Editing the values of this engine is not available yet.");
     expect(host!.querySelector('input[type="number"]')).toBeNull();
     expect(button("Reset to defaults")).toBeUndefined();
   });
 
   it("says so, rather than showing an empty engine, when there is nothing to show", () => {
-    mount(<Playground engine="celestial-sphere-explorer" presets={[]} locale="en" />);
+    mount(<Playground engine="graph-array-stepper" presets={[]} locale="en" />);
     expect(host!.querySelector('[data-testid="engine"]')).toBeNull();
     expect(host!.textContent).toContain("No published page sets this engine up yet.");
   });
@@ -363,5 +363,51 @@ describe("Playground: saved setups and share links", () => {
     mount(<Playground engine="blackbody-spectrum-comparison" presets={[]} locale="en" />);
     await flush();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("Playground: a saved setup the engine can no longer use, and renaming", () => {
+  const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+  const usage = { count: 1, maxCount: 20, bytes: 20, maxBytes: 65536 };
+  const setup = (config: object, name = "Old") => ({ id: "s1", engine: "blackbody-spectrum-comparison", name, config, sizeBytes: 20, shareToken: null, updatedAt: "2026-12-22" });
+
+  async function open(config: object) {
+    useSession.mockReturnValue({ data: { user: {} } });
+    const calls: { method: string; body?: any }[] = [];
+    let current = [setup(config)];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => {
+      const method = init?.method ?? "GET";
+      calls.push({ method, body: init?.body ? JSON.parse(init.body as string) : undefined });
+      if (method === "DELETE") current = [];
+      if (method === "PATCH") current = [setup(config, "New name")];
+      return { ok: true, status: 200, json: async () => ({ setups: current, usage, setup: current[0] }) };
+    }));
+    mount(<Playground engine="blackbody-spectrum-comparison" presets={[]} locale="en" />);
+    await flush();
+    const select = byLabel("Setup");
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, "saved:s1");
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    return calls;
+  }
+
+  it("keeps it away from the engine, says why, and deletes it on request", async () => {
+    const calls = await open({ temperatureK: -5 });
+    expect(engineConfig().temperatureK).not.toBe(-5);
+    expect(host!.textContent).toContain("can no longer be used");
+    expect(button("Save changes")).toBeUndefined();
+    act(() => button("Delete this saved setup")!.click());
+    await flush();
+    expect(calls.some((c) => c.method === "DELETE")).toBe(true);
+    expect(host!.textContent).not.toContain("can no longer be used");
+  });
+
+  it("renames the selected setup from the name field", async () => {
+    const calls = await open({ temperatureK: 5000 });
+    type(byLabel("Name for this setup"), "New name");
+    act(() => button("Rename")!.click());
+    await flush();
+    expect(calls.find((c) => c.method === "PATCH")!.body).toEqual({ name: "New name" });
   });
 });

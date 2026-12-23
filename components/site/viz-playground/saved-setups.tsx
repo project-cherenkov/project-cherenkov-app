@@ -25,6 +25,7 @@ export interface SavedSetupsProps {
   edited: boolean;
   onSaveNew: (name: string) => Promise<string | null>;
   onSaveChanges: () => Promise<string | null>;
+  onRename: (name: string) => Promise<string | null>;
   onDelete: () => Promise<string | null>;
   onShare: (shared: boolean) => Promise<string | null>;
   announce: (message: string) => void;
@@ -96,6 +97,16 @@ export function SavedSetups(props: SavedSetupsProps) {
               onClick={() => void run(props.onSaveChanges, t("updated", { name: base.name }))}
             >
               {t("saveChanges")}
+            </Button>
+            {/* The name field above names a new setup or renames this one. */}
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              disabled={busy || name.trim() === "" || name.trim() === base.name}
+              onClick={() => void run(() => props.onRename(name), t("renamed", { name: name.trim() }), () => setName(""))}
+            >
+              {t("rename")}
             </Button>
             <Button
               type="button"

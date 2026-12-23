@@ -15,7 +15,7 @@ import { useSession } from "@/lib/auth-client";
 import { MAX_CONFIG_BYTES } from "@/lib/viz-playground/limits";
 import { getPlaygroundSpec } from "@/lib/viz-playground/specs";
 import type { Config, Control, Issue } from "@/lib/viz-playground/types";
-import { cloneConfig, parseConfigText, validateEdit } from "@/lib/viz-playground/validate";
+import { checkValue, cloneConfig, parseConfigText, validateEdit, validateFull } from "@/lib/viz-playground/validate";
 import { ConfigPanel } from "./config-panel";
 import { SavedSetups } from "./saved-setups";
 import { useSavedSetups } from "./use-saved-setups";
@@ -69,6 +69,8 @@ export function Playground({
   const [engineEpoch, setEngineEpoch] = useState(0);
   // ... but the panel's fields only when the setup was replaced from outside, or they would lose focus while typing.
   const [panelEpoch, setPanelEpoch] = useState(0);
+  // The engine's own controls changed a value: number fields re-read it, but nothing else remounts.
+  const [engineSync, setEngineSync] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   // The saved setup the custom values came from, so "Save changes" knows what to replace.
   const [baseId, setBaseId] = useState<string | null>(null);
@@ -81,11 +83,14 @@ export function Playground({
   const savedList = saved.state.status === "ready" ? saved.state.setups : [];
 
   const preset = presets.find((p) => presetKey(p.id) === selection);
+  const selectedSaved = savedList.find((setup) => savedKey(setup.id) === selection);
+  // A saved setup was valid when it was saved; the engine or its limits may have changed since.
+  const broken = spec && selectedSaved && validateFull(spec, selectedSaved.config).length > 0 ? selectedSaved : null;
   const config: Config | null = useMemo(() => {
     if (selection === CUSTOM) return custom;
     if (preset) return preset.config.value as Config;
     const savedSetup = savedList.find((setup) => savedKey(setup.id) === selection);
-    if (savedSetup) return savedSetup.config;
+    if (savedSetup && !(spec && validateFull(spec, savedSetup.config).length > 0)) return savedSetup.config;
     return spec ? spec.defaults : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- savedList is derived from saved.state
   }, [selection, custom, preset, spec, saved.state]);
@@ -123,6 +128,13 @@ export function Playground({
   const challengePrompt = t("challengePrompt");
   function edit(control: Control, value: number | boolean | string): boolean {
     if (!spec || !config) return false;
+    // A part of a larger stored value (the minutes of a time) must be checked as typed:
+    // once written, 75 minutes would already have become the next hour.
+    const typed = control.kind === "number" && control.integer ? checkValue(control, value as number) : null;
+    if (typed) {
+      setIssues([typed]);
+      return false;
+    }
     let next: Config;
     if (control.kind === "number") next = control.write(config, value as number);
     else if (control.kind === "toggle") next = control.write(config, value as boolean, { challengePrompt });
@@ -139,6 +151,20 @@ export function Playground({
     setSelection(CUSTOM);
     setEngineEpoch((n) => n + 1);
     return true;
+  }
+
+  // What the engine's own controls changed. It is already on screen, so the
+  // engine keeps running (no new key); the panel and the JSON follow it.
+  function capture(patch: Record<string, unknown>) {
+    if (!spec || !config) return;
+    const next: Config = { ...cloneConfig(config), ...cloneConfig(patch) };
+    if (JSON.stringify(next) === JSON.stringify(config)) return;
+    if (!spec.guard(next)) return;
+    setIssues([]);
+    setCustom(next);
+    if (selection.startsWith("saved:")) setBaseId(selection.slice("saved:".length));
+    setSelection(CUSTOM);
+    setEngineSync((n) => n + 1);
   }
 
   const options = [
@@ -182,7 +208,8 @@ export function Playground({
     };
   }, [engine, spec, replaceSetup]);
 
-  const base = baseId ? savedList.find((setup) => setup.id === baseId) ?? null : null;
+  // A broken setup is never the target of "Save changes"; the notice below offers to delete it.
+  const base = baseId && baseId !== broken?.id ? savedList.find((setup) => setup.id === baseId) ?? null : null;
   const edited = selection === CUSTOM && base !== null;
   const result = (r: { ok: boolean; error?: string }) => (r.ok ? null : (r as { error: string }).error);
 
@@ -198,12 +225,17 @@ export function Playground({
         <h2 id="viz-playground" className="heading-section mb-3">
           {t("heading")}
         </h2>
-        <VizEngine
-          key={engineEpoch}
-          editorial={{ vizConfig: shown }}
-          description={caption}
-          contentLang={captionLang}
-        />
+        {/* The caption is rendered here, not by VizEngine: VizEngine wraps the engine only
+            when there is a caption, so losing it (preset to Custom) would remount the engine. */}
+        <figure className="m-0">
+          <VizEngine
+            key={engineEpoch}
+            editorial={{ vizConfig: shown }}
+            contentLang={captionLang}
+            onValuesChange={spec ? capture : undefined}
+          />
+          {caption ? <figcaption className="mt-2 text-sm leading-snug text-foreground/80">{caption}</figcaption> : null}
+        </figure>
       </div>
 
       <div className="ui-frame ui-unit lg:mt-11">
@@ -224,7 +256,14 @@ export function Playground({
             </Field>
             {spec ? (
               <>
-                <ConfigPanel key={`panel-${panelEpoch}`} spec={spec} config={config} issues={issues} onEdit={edit} />
+                <ConfigPanel
+                  key={`panel-${panelEpoch}`}
+                  spec={spec}
+                  config={config}
+                  issues={issues}
+                  onEdit={edit}
+                  syncKey={engineSync}
+                />
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" variant="outline" onClick={reset} className="min-h-11">
                     {t("reset")}
@@ -242,6 +281,25 @@ export function Playground({
                   onAnnounce={setAnnouncement}
                 />
               </>
+            ) : null}
+            {broken ? (
+              <div className="space-y-2">
+                <Notice tone="danger">{t("setups.broken", { name: broken.name })}</Notice>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  className="min-h-11"
+                  onClick={() =>
+                    void saved.remove(broken.id).then((r) => {
+                      if (!r.ok) return setAnnouncement(t("setups.errors.unavailable"));
+                      setBaseId(null);
+                      replaceSetup(DEFAULT, null, t("setups.deleted", { name: broken.name }));
+                    })
+                  }
+                >
+                  {t("setups.brokenDelete")}
+                </Button>
+              </div>
             ) : null}
             {sharedNotice === "opened" ? <Notice>{t("setups.sharedOpened", { name: sharedName })}</Notice> : null}
             {sharedNotice === "missing" ? <Notice tone="danger">{t("setups.sharedMissing")}</Notice> : null}
@@ -266,6 +324,10 @@ export function Playground({
                   const r = await saved.update(base.id, { config });
                   if (r.ok) setSelection(savedKey(base.id));
                   return result(r);
+                }}
+                onRename={async (name) => {
+                  if (!base) return "not_found";
+                  return result(await saved.update(base.id, { name }));
                 }}
                 onDelete={async () => {
                   if (!base) return "not_found";

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import type { Config, Control, Issue, NumberControl, PlaygroundSpec } from "@/lib/viz-playground/types";
-import { visibleControls } from "@/lib/viz-playground/validate";
+import { optionsOf, visibleControls } from "@/lib/viz-playground/validate";
 
 // The generic settings panel: it renders whatever the engine's spec lists, and
 // reports each change to the playground, which decides whether it is allowed.
@@ -27,9 +27,13 @@ export interface ConfigPanelProps {
   issues: readonly Issue[];
   /** Returns whether the edit was applied. */
   onEdit: (control: Control, value: number | boolean | string) => boolean;
+  /** Changes when the engine's own controls changed values, so number fields re-read them. */
+  syncKey?: number;
 }
 
-export function ConfigPanel({ spec, config, issues, onEdit }: ConfigPanelProps) {
+export function ConfigPanel({ spec, config, issues, onEdit, syncKey = 0 }: ConfigPanelProps) {
+  // Which part of the configuration the fields are editing (a stage, say).
+  const scope = spec.scopeOf?.(config) ?? "";
   const t = useTranslations("visualizations.playground");
   const tc = ((key: string, values?: Record<string, string | number>) => t(`engines.${spec.engine}.${key}` as never, values as never)) as Translate;
   const te = ((key: string, values?: Record<string, string | number>) => t(`errors.${key}` as never, values as never)) as Translate;
@@ -60,7 +64,8 @@ export function ConfigPanel({ spec, config, issues, onEdit }: ConfigPanelProps) 
         if (control.kind === "number") {
           return (
             <NumberField
-              key={control.id}
+              // Remounted, and so re-read, only when the value changed from outside the field.
+              key={`${control.id}-${scope}-${syncKey}`}
               control={control}
               value={control.read(config)}
               label={labelOf(control.id)}
@@ -87,7 +92,7 @@ export function ConfigPanel({ spec, config, issues, onEdit }: ConfigPanelProps) 
                   value={control.read(config)}
                   onChange={(event) => onEdit(control, event.target.value)}
                 >
-                  {control.options.map((option) => (
+                  {optionsOf(control, config).map((option) => (
                     <option key={option} value={option}>
                       {tc(`options.${option}`)}
                     </option>

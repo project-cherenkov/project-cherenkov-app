@@ -388,7 +388,7 @@ element differ.
   `PasswordSettings` renders nothing then.
 - Sections are `ui-frame` units with a numbered strip: ID plate (decorative initial,
   never a photo), Access, Theme and Interface, the calendar's two strips, Neutrino,
-  Chat data and a danger unit (danger tokens, hatched shadow, the word
+  Saved data and a danger unit (danger tokens, hatched shadow, the word
   "Irreversible"). Headings and strips use console mono.
 - Neutrino settings (`companion-preferences.tsx`, `own-key-settings.tsx`,
   `companion-data.tsx`) use the shared `.ui-field` and `.ui-key`, plus two
@@ -400,7 +400,7 @@ element differ.
   component renders inside `.nt-panel` (`variant="compact"`), where every one of
   these hooks is inert; `components/study/neutrino-settings-hooks.test.tsx`
   renders it in both places against the real stylesheet.
-- Chat data: `ChatMeter` keeps its `role="meter"`; the classic bar carries
+- Saved data: `ChatMeter` keeps its `role="meter"`; the classic bar carries
   `ui-dup` and a 20-cell `.ui-meter` (hidden, aria-hidden) is added for console,
   rounded by `coverageCells` so it never reads empty or full by rounding. The
   data card carries `ui-flat`, so it loses its own edge inside the frame.

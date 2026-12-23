@@ -47,7 +47,7 @@
     },
     "playground": {
       "heading": "Try it yourself",
-      "intro": "Pick a setup from a page, or choose Custom and set your own values. Changing a value restarts the engine from the new starting values; the engine's own sliders work as usual.",
+      "intro": "Pick a setup from a page, or choose Custom and set your own values. Changing a value here restarts the engine; moving the engine's own controls updates these settings.",
       "setup": "Setup",
       "setupDefault": "Default",
       "setupCustom": "Custom",
@@ -81,7 +81,8 @@
         "invalid": "The engine cannot use this combination of values.",
         "notObject": "The configuration must be a JSON object, like {example}.",
         "notJson": "That text is not valid JSON.",
-        "tooLarge": "That is too large. The limit is {kb} KB."
+        "tooLarge": "That is too large. The limit is {kb} KB.",
+        "notInteger": "Use a whole number."
       },
       "engines": {
         "trajectory-sandbox": {
@@ -168,6 +169,38 @@
             "earth-day": "Earth's day",
             "planetary-orbits": "Two planets' orbits"
           }
+        },
+        "celestial-sphere-explorer": {
+          "controls": {
+            "stage": "View being edited",
+            "star": "Star",
+            "frame": "Coordinate system",
+            "latitude": "Observer latitude",
+            "lstHours": "Local sidereal time: hours",
+            "lstMinutes": "Local sidereal time: minutes",
+            "sunLongitude": "Sun's ecliptic longitude",
+            "obliquity": "Obliquity",
+            "yaw": "Camera turn",
+            "pitch": "Camera tilt"
+          },
+          "hints": {
+            "stage": "The settings below apply to this view. The engine opens on it.",
+            "star": "A point you set with the right ascension and declination sliders is not part of the setup, and is not saved.",
+            "obliquity": "One value for all views. Earth's is about 23.44°."
+          },
+          "quick": {},
+          "options": {
+            "overview": "Overview",
+            "equatorial": "Equatorial",
+            "horizontal": "Horizontal",
+            "ecliptic": "Ecliptic",
+            "compare": "Compare",
+            "all": "All",
+            "sirius": "Sirius",
+            "betelgeuse": "Betelgeuse",
+            "vega": "Vega",
+            "polaris": "Polaris"
+          }
         }
       },
       "setups": {
@@ -206,7 +239,11 @@
           "storage_limit": "Your saved setups already use the {limit} KB available. Delete one to save another.",
           "not_found": "That setup no longer exists.",
           "unavailable": "Could not reach the server. Try again."
-        }
+        },
+        "broken": "The saved setup “{name}” can no longer be used by this engine, so the default is shown.",
+        "brokenDelete": "Delete this saved setup",
+        "rename": "Rename",
+        "renamed": "Renamed to “{name}”."
       },
       "setupSaved": "Saved: {name}"
     },

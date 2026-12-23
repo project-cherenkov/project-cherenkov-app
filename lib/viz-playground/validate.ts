@@ -1,5 +1,5 @@
 import { jsonByteLength, MAX_CONFIG_BYTES } from "./limits";
-import type { Config, Control, Issue, PlaygroundSpec } from "./types";
+import type { Config, Control, Issue, NumberControl, PlaygroundSpec, SelectControl } from "./types";
 
 export function isPlainObject(value: unknown): value is Config {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -14,17 +14,24 @@ export function visibleControls(spec: PlaygroundSpec, config: Config): Control[]
   return spec.controls.filter((control) => !control.when || control.when(config));
 }
 
-function checkControl(control: Control, config: Config): Issue | null {
-  if (control.kind === "number") {
-    const value = control.read(config);
-    if (typeof value !== "number" || !Number.isFinite(value)) return { control: control.id, message: "notNumber" };
-    if (value < control.min || value > control.max) {
-      return { control: control.id, message: "outOfRange", values: { min: control.min, max: control.max } };
-    }
-    return null;
+export function optionsOf(control: SelectControl, config: Config): readonly string[] {
+  return control.optionsFor?.(config) ?? control.options;
+}
+
+/** The problem with one number for one field, before or after it is written into a configuration. */
+export function checkValue(control: NumberControl, value: number): Issue | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return { control: control.id, message: "notNumber" };
+  if (value < control.min || value > control.max) {
+    return { control: control.id, message: "outOfRange", values: { min: control.min, max: control.max } };
   }
+  if (control.integer && !Number.isInteger(value)) return { control: control.id, message: "notInteger" };
+  return null;
+}
+
+function checkControl(control: Control, config: Config): Issue | null {
+  if (control.kind === "number") return checkValue(control, control.read(config));
   if (control.kind === "select") {
-    return control.options.includes(control.read(config)) ? null : { control: control.id, message: "notOption" };
+    return optionsOf(control, config).includes(control.read(config)) ? null : { control: control.id, message: "notOption" };
   }
   return null;
 }

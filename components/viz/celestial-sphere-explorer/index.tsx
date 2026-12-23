@@ -28,6 +28,7 @@ import {
   OBLIQUITY_RANGE,
   PITCH_RANGE,
   STAR_IDS,
+  STAGE_IDS,
   SUN_LAMBDA_RANGE,
   defaultStageOf,
   hasStage,
@@ -38,8 +39,10 @@ import {
   type CelestialSphereExplorerConfig,
   type FrameChoice,
   type StageId,
+  type StagePreset,
   type StarId,
 } from "./types";
+import type { ValuesListener } from "@/components/viz/shared/values-listener";
 
 // Two columns need room; below this container width everything stacks in the
 // order canvas, controls, readouts. Measured on the instrument itself because
@@ -128,8 +131,10 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 export function CelestialSphereExplorer({
   config,
   stage,
+  onValuesChange,
 }: {
   config: CelestialSphereExplorerConfig;
+  onValuesChange?: ValuesListener;
   /** A placement's stage. Omitted: a bare tag, which shows every stage behind tabs when the config allows. */
   stage?: StageId;
 }) {
@@ -152,8 +157,13 @@ export function CelestialSphereExplorer({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
   const previousReadouts = useRef(new Map<string, number | string>());
+  // What "Reset view" and "Reset time" go back to. In the playground the config
+  // follows the reader's own changes, so resetting to the live one would do nothing.
+  const [mountConfig] = useState(config);
+  const cameraMoved = useRef(false);
 
   const resolved = useMemo(() => resolveStage(config, state.stage), [config, state.stage]);
+  const atMount = resolveStage(mountConfig, state.stage);
   const layout = layoutFor(state.stage, state.frame);
   const observerStage = layout.observer;
   const wide = rootWidth >= WIDE_MIN_WIDTH;
@@ -387,10 +397,42 @@ export function CelestialSphereExplorer({
     return () => clearTimeout(timer);
   }, [liveSource, state.playing]);
 
+  // ---- Reporting the reader's changes
+  //
+  // The changed values go into the preset of the stage on screen, and that
+  // stage becomes the default, so reopening the setup shows the same thing.
+  // The star follows the reader across tabs, so it is written with them.
+  function report(changes: StagePreset, options: { stage?: StageId; starId?: StarId; obliquityDeg?: number } = {}) {
+    if (!onValuesChange) return;
+    const target = options.stage ?? state.stage;
+    // With no `stages`, all five exist. Writing only one would remove the rest.
+    const stages: Partial<Record<StageId, StagePreset>> =
+      config.stages ?? Object.fromEntries(STAGE_IDS.map((id) => [id, {}]));
+    const preset: StagePreset = { ...stages[target], ...changes };
+    const starId = options.starId ?? state.starId;
+    if (starId !== resolveStage(config, target).star) preset.star = starId;
+    onValuesChange({
+      defaultStage: target,
+      stages: { ...stages, [target]: preset },
+      ...(options.obliquityDeg === undefined ? {} : { obliquityDeg: options.obliquityDeg }),
+    });
+  }
+
+  // The camera is changed by many small functional updates (drag, arrow keys),
+  // so it is reported once React has applied them, and only after a user action.
+  useEffect(() => {
+    if (!cameraMoved.current) return;
+    cameraMoved.current = false;
+    const round = (deg: number) => Math.round(deg * 10) / 10;
+    report({ camera: { yawDeg: round(state.camera.yawDeg), pitchDeg: round(state.camera.pitchDeg) } });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a camera change is a reason to report
+  }, [state.camera]);
+
   // ---- Interaction
 
   const update = useCallback((patch: Partial<State>) => setState((s) => ({ ...s, ...patch })), []);
   const rotate = useCallback((dYaw: number, dPitch: number) => {
+    cameraMoved.current = true;
     setState((s) => ({
       ...s,
       camera: {
@@ -441,14 +483,18 @@ export function CelestialSphereExplorer({
   function changeStar(value: string) {
     if (value === "custom") return;
     setState((s) => ({ ...s, starId: value as StarId, custom: null }));
+    report({}, { starId: value as StarId });
+  }
+
+  // A time the reader chose (not one Play is passing through).
+  function setTime(minutes: number) {
+    const lstMinutes = ((Math.round(minutes) % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+    update({ lstMinutes, playing: false });
+    report({ lstMinutes });
   }
 
   function nudgeLst(direction: -1 | 1) {
-    setState((s) => ({
-      ...s,
-      playing: false,
-      lstMinutes: (((Math.round(s.lstMinutes) + direction * 60) % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY,
-    }));
+    setTime(Math.round(state.lstMinutes) + direction * 60);
   }
 
   const frameOptions: { id: FrameChoice; label: string }[] = [
@@ -495,7 +541,10 @@ export function CelestialSphereExplorer({
                   name={`${ids}-frame`}
                   value={option.id}
                   checked={state.frame === option.id}
-                  onChange={() => update({ frame: option.id })}
+                  onChange={() => {
+                    update({ frame: option.id });
+                    report({ frame: option.id });
+                  }}
                   className="sr-only"
                 />
                 {option.label}
@@ -542,7 +591,10 @@ export function CelestialSphereExplorer({
           max={LATITUDE_RANGE.max}
           step={1}
           value={state.latDeg}
-          onChange={(value) => update({ latDeg: value })}
+          onChange={(value) => {
+            update({ latDeg: value });
+            report({ latitudeDeg: value });
+          }}
         />
       )}
 
@@ -557,7 +609,10 @@ export function CelestialSphereExplorer({
             max={SUN_LAMBDA_RANGE.max}
             step={1}
             value={state.sunLambdaDeg}
-            onChange={(value) => update({ sunLambdaDeg: value })}
+            onChange={(value) => {
+              update({ sunLambdaDeg: value });
+              report({ sunLambdaDeg: value });
+            }}
           />
           <LabeledSlider
             id={`${ids}-eps`}
@@ -568,7 +623,10 @@ export function CelestialSphereExplorer({
             max={OBLIQUITY_RANGE.max}
             step={0.1}
             value={state.epsDeg}
-            onChange={(value) => update({ epsDeg: value })}
+            onChange={(value) => {
+              update({ epsDeg: value });
+              report({}, { obliquityDeg: value });
+            }}
           />
         </>
       )}
@@ -588,12 +646,12 @@ export function CelestialSphereExplorer({
           isPlaying={state.playing}
           onPlayPause={() => {
             if (reducedMotion) return;
-            if (state.playing) update({ lstMinutes: Math.round(state.lstMinutes) % MINUTES_PER_DAY, playing: false });
+            if (state.playing) setTime(state.lstMinutes);
             else update({ playing: true });
           }}
           onStep={nudgeLst}
-          onScrub={(value) => update({ lstMinutes: value, playing: false })}
-          onReset={() => update({ lstMinutes: resolved.lstMinutes, playing: false })}
+          onScrub={setTime}
+          onReset={() => setTime(atMount.lstMinutes)}
           label={`${t("celestialLst")} (θ): ${lstText}`}
           scrubLabel={t("celestialLst")}
           stepBackLabel={t("celestialStepBack")}
@@ -642,7 +700,10 @@ export function CelestialSphereExplorer({
         />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => update({ camera: resolved.camera })}>
+        <Button variant="outline" size="sm" onClick={() => {
+            cameraMoved.current = true;
+            update({ camera: { ...atMount.camera } });
+          }}>
           {t("celestialResetView")}
         </Button>
       </div>
@@ -666,7 +727,10 @@ export function CelestialSphereExplorer({
   return (
     <div ref={rootRef} className="flex flex-col gap-3" role="group" aria-label={t("celestialTitle")}>
       {switcher ? (
-        <Tabs value={state.stage} onValueChange={(next) => setState((s) => loadStage(config, s, next as StageId))}>
+        <Tabs value={state.stage} onValueChange={(next) => {
+            setState((s) => loadStage(config, s, next as StageId));
+            report({}, { stage: next as StageId });
+          }}>
           <TabsList aria-label={t("celestialStages")} className="h-auto flex-wrap justify-start">
             {offered.map((id) => (
               <TabsTrigger key={id} value={id}>
