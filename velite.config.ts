@@ -33,6 +33,7 @@ export const vizEngines = [
   "composed-scene",
   "programmable-scene",
   "celestial-sphere-explorer",
+  "earth-precession-sandbox",
   // A reference to a standalone visualization in content/visualizations/
   // (value: { slug }). Resolved to the referenced visualization's real
   // engine + config before anything renders (lib/viz-library.ts), so no
@@ -56,6 +57,7 @@ export const libraryVizEngines = [
   "composed-scene",
   "programmable-scene",
   "celestial-sphere-explorer",
+  "earth-precession-sandbox",
 ] as const;
 
 const subjects = ["informatics", "physics", "astronomy"] as const;

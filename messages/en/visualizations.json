@@ -20,6 +20,7 @@
     "open": "Open",
     "noExample": "No published page sets this engine up yet.",
     "engines": {
+      "earth-precession-sandbox": "Earth precession sandbox",
       "graph-array-stepper": "Step-through array and graph",
       "trajectory-sandbox": "Trajectory sandbox",
       "orbital-sandbox": "Orbital sandbox",
@@ -30,6 +31,7 @@
       "programmable-scene": "Programmable scene"
     },
     "engineDescriptions": {
+      "earth-precession-sandbox": "Turn Earth's axis through thousands of years and watch what moves against the fixed stars.",
       "blackbody-spectrum-comparison": "Compare the Rayleigh–Jeans law with Planck's law on one wavelength axis while you change a body's temperature.",
       "celestial-sphere-explorer": "Place a star and an observer on the celestial sphere and read the star's position in three coordinate systems.",
       "graph-array-stepper": "Step through an algorithm on an array one move at a time, with pointers and a note for each step.",
@@ -38,6 +40,7 @@
       "trajectory-sandbox": "Launch a projectile with your own speed and angle and see where it lands."
     },
     "engineIntros": {
+      "earth-precession-sandbox": "Earth's rotation axis slowly traces a cone, and the celestial equator turns with it. Change the time and watch the axis on one side and the sky on the other. Try half a cycle, about 12,960 years, and see where the north celestial pole has gone.",
       "blackbody-spectrum-comparison": "This engine draws the Rayleigh–Jeans law and Planck's law for the same body on one wavelength axis. Raise and lower the temperature and watch the peak move. Try a cool star and a hot one, and look at where the classical curve leaves Planck's far behind at short wavelengths.",
       "celestial-sphere-explorer": "One star on one sphere, read in equatorial, horizontal and ecliptic coordinates. Change the observer's latitude, the sidereal time and the star, and see how each coordinate system describes the same point. Try moving the observer to the equator, then to a pole.",
       "graph-array-stepper": "A step-through of an algorithm on an array. Each step shows where the pointers are and why. Try to predict the next move before you press next.",
@@ -149,6 +152,16 @@
             "sirius": "Sirius A",
             "betelgeuse": "Betelgeuse"
           },
+          "options": {}
+        },
+        "earth-precession-sandbox": {
+          "controls": {
+            "epochOffset": "Years from 2026",
+            "showTropicalSigns": "Show tropical sign divisions",
+            "elapsed": "Elapsed time from reference"
+          },
+          "hints": {},
+          "quick": {},
           "options": {}
         },
         "relative-period-sandbox": {

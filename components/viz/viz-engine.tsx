@@ -13,6 +13,7 @@ import { isRelativePeriodSandboxConfig } from "./relative-period-sandbox/types";
 import { isComposedSceneConfig } from "./composed-scene/types";
 import { isProgrammableSceneConfig } from "./programmable-scene/types";
 import { hasStage, isCelestialSphereExplorerConfig, isStageId } from "./celestial-sphere-explorer/types";
+import { isEarthPrecessionSandboxConfig } from "./earth-precession-sandbox/types";
 import { cardClasses, unitClasses } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { NearViewport } from "./shared/near-viewport";
@@ -64,6 +65,10 @@ const ProgrammableScene = dynamic(
 const CelestialSphereExplorer = dynamic(
   () => import("./celestial-sphere-explorer").then((m) => m.CelestialSphereExplorer),
   { ssr: false, loading: () => <VizSkeleton engine="celestial-sphere-explorer" /> },
+);
+const EarthPrecessionSandbox = dynamic(
+  () => import("./earth-precession-sandbox").then((m) => m.EarthPrecessionSandbox),
+  { ssr: false, loading: () => <VizSkeleton engine="earth-precession-sandbox" /> },
 );
 
 type VizEditorial = Pick<Editorial, "vizConfig">;
@@ -226,6 +231,16 @@ function VizEngineBase({
           <NearViewport placeholderClassName="h-96">
             <CelestialSphereExplorer config={value} stage={placement} onValuesChange={onValuesChange} />
           </NearViewport>
+        </VizFrame>
+      );
+
+    case "earth-precession-sandbox":
+      if (!isEarthPrecessionSandboxConfig(value)) {
+        return <VizConfigError engine={discriminant} />;
+      }
+      return (
+        <VizFrame engine={discriminant}>
+          <EarthPrecessionSandbox config={value} onValuesChange={onValuesChange} />
         </VizFrame>
       );
 

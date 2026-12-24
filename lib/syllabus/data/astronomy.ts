@@ -108,6 +108,8 @@ export const astronomy: SubjectSyllabus = defineSyllabus({
         [
           subtopic("sidereal-synodic-periods", "Periode Sideris dan Sinodis", "Sidereal and synodic periods",
             "Periods measured against a distant celestial reference versus a moving one; the mean solar day; recurrence times of planetary configurations such as opposition."),
+          subtopic("precession", "Presesi", "Precession",
+            "The slow conical motion of Earth's rotation axis; the movement of the celestial poles and equinoxes against the stars; the epoch of coordinates; nutation as a smaller periodic motion."),
         ]),
       topic("space-exploration", "Eksplorasi Antariksa", "Space exploration",
         "Satellite trajectories and transfers; human exploration of the Solar System (Q); planetary missions (Q); gravitational sling-shot effect; space-based instruments (Q)."),

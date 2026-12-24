@@ -1,0 +1,82 @@
+---
+title: "Precession"
+subject: astronomy
+status: draft
+topic: precession
+summary: "Understand how gravitational torque changes Earth's rotation axis, how precession moves the celestial poles and equinoxes, and why astronomical coordinates depend on their epoch."
+vizConfig:
+  discriminant: earth-precession-sandbox
+  value:
+    mode: material
+    elapsedYears: 0
+publishedAt: ""
+authors: [""]
+coAuthors: []
+---
+
+## What it is
+
+Earth's rotation axis does not point in exactly the same direction forever. Over thousands of years, it slowly turns around the pole of the ecliptic, tracing a cone. This motion is called *precession*. It changes the direction of the celestial poles and shifts the equinoxes against the background stars.
+
+Earth's rotation makes it slightly wider around the equator than from pole to pole. The Moon and Sun pull gravitationally on this equatorial bulge. Their torque redirects Earth's rotation axis, producing the slow conical motion. The angle between the rotation axis and the ecliptic pole remains approximately constant, about 23.4 degrees.
+
+The two panels below show the same motion from different perspectives. Change the elapsed time and watch Earth's axis move around the ecliptic pole, then compare it with the path of the north celestial pole against the fixed stars.
+
+<Interactive />
+
+## Key results
+
+The source gives an average movement of the vernal equinox of about 50 arcseconds per year along the ecliptic. The corresponding full precession cycle is roughly 26,000 years. Treating that average rate as constant gives
+
+$$
+\omega = 50''\,\mathrm{yr}^{-1}
+$$
+
+and an approximate cycle length
+
+$$
+P = \frac{360\times 3600}{50}\,\mathrm{yr}
+  = 25{,}920\,\mathrm{yr}.
+$$
+
+For a time interval short enough that the average rate is a useful approximation, the accumulated angular displacement is
+
+$$
+\Delta\lambda \approx \omega\Delta t.
+$$
+
+Precession changes the orientation of the celestial equator. Consequently, a star's right ascension and declination depend on the coordinate epoch. Star catalogues therefore specify the epoch of their coordinates; a commonly used reference is J2000.0.
+
+A smaller periodic motion is superimposed on the smooth precession. The Moon's orbital plane itself changes orientation, completing a cycle in about 18.6 years. This produces *nutation*, a much smaller variation in Earth's precessional motion. The source describes its coordinate effects as fractions of an arcminute.
+
+## Worked example
+
+Estimate the movement of the vernal equinox over 2,000 years using the average rate of 50 arcseconds per year.
+
+$$
+\Delta\lambda \approx 50''\,\mathrm{yr}^{-1}\times 2{,}000\,\mathrm{yr}
+=100{,}000''.
+$$
+
+Since one degree contains 3,600 arcseconds,
+
+$$
+\Delta\lambda \approx \frac{100{,}000}{3{,}600}^\circ
+=27.78^\circ.
+$$
+
+The equinox has therefore shifted by roughly 28 degrees along the ecliptic relative to the stellar background. This is an average-rate estimate, not a precise reconstruction of the sky at a historical date.
+
+## Common traps
+
+- **Confusing precession with daily rotation.** Daily rotation produces the apparent daily motion of the sky. Precession changes the direction of Earth's rotation axis over millennia.
+- **Treating Polaris as a permanent pole star.** The north celestial pole moves against the stars, so a different star will lie closer to it in another era.
+- **Confusing a coordinate change with stellar motion.** Precession changes the equatorial reference frame. Stars also have their own proper motions, which are a separate physical effect.
+- **Treating the approximate cycle as exact.** The 25,920-year value follows from a constant 50-arcsecond-per-year model. The textbook describes the cycle as roughly 26,000 years, and precise coordinate work uses more complete, time-dependent models.
+- **Treating nutation as another name for precession.** Precession is the long-term conical motion; nutation is a smaller periodic variation superimposed on it.
+
+The visualization holds the average precession rate and obliquity constant. It illustrates the geometry and accumulated change, but does not calculate nutation or exact historical star positions.
+
+## Further reading
+
+Karttunen et al., *Fundamental Astronomy*, 6th edition, Chapter 2, Section 2.9, “Perturbations of Coordinates.”

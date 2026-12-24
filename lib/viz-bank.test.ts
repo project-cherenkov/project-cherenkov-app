@@ -124,6 +124,7 @@ describe("sortEntriesByName", () => {
     const names: Record<string, string> = {
       "blackbody-spectrum-comparison": "Z last",
       "celestial-sphere-explorer": "B",
+      "earth-precession-sandbox": "F",
       "graph-array-stepper": "A first",
       "orbital-sandbox": "D",
       "relative-period-sandbox": "C",
@@ -136,6 +137,7 @@ describe("sortEntriesByName", () => {
       "relative-period-sandbox",
       "orbital-sandbox",
       "trajectory-sandbox",
+      "earth-precession-sandbox",
       "blackbody-spectrum-comparison",
     ]);
   });

@@ -20,6 +20,7 @@
     "open": "Buka",
     "noExample": "Belum ada halaman terbit yang mengatur mesin ini.",
     "engines": {
+      "earth-precession-sandbox": "Sandbox presesi Bumi",
       "graph-array-stepper": "Larik dan graf langkah demi langkah",
       "trajectory-sandbox": "Sandbox lintasan",
       "orbital-sandbox": "Sandbox orbit",
@@ -30,6 +31,7 @@
       "programmable-scene": "Adegan terprogram"
     },
     "engineDescriptions": {
+      "earth-precession-sandbox": "Putar sumbu Bumi selama ribuan tahun dan amati apa yang bergeser terhadap bintang tetap.",
       "blackbody-spectrum-comparison": "Bandingkan hukum Rayleigh–Jeans dengan hukum Planck pada satu sumbu panjang gelombang sambil mengubah suhu benda.",
       "celestial-sphere-explorer": "Letakkan bintang dan pengamat pada bola langit, lalu baca posisi bintang dalam tiga sistem koordinat.",
       "graph-array-stepper": "Telusuri sebuah algoritma pada larik langkah demi langkah, lengkap dengan penunjuk dan catatan di tiap langkah.",
@@ -38,6 +40,7 @@
       "trajectory-sandbox": "Luncurkan proyektil dengan kecepatan dan sudut pilihanmu, lalu lihat di mana ia mendarat."
     },
     "engineIntros": {
+      "earth-precession-sandbox": "Sumbu rotasi Bumi perlahan menyapu sebuah kerucut, dan ekuator langit ikut berputar. Ubah waktunya lalu amati sumbu di satu sisi dan langit di sisi lain. Coba setengah siklus, sekitar 12.960 tahun, dan lihat ke mana kutub langit utara berpindah.",
       "blackbody-spectrum-comparison": "Mesin ini menggambar hukum Rayleigh–Jeans dan hukum Planck untuk benda yang sama pada satu sumbu panjang gelombang. Naikkan dan turunkan suhu, lalu lihat puncaknya bergeser. Coba bintang dingin dan bintang panas, dan perhatikan di mana kurva klasik menyimpang jauh dari kurva Planck pada panjang gelombang pendek.",
       "celestial-sphere-explorer": "Satu bintang pada satu bola, dibaca dalam koordinat ekuatorial, horizon, dan ekliptika. Ubah lintang pengamat, waktu sideris, dan bintangnya, lalu lihat bagaimana tiap sistem koordinat menggambarkan titik yang sama. Coba pindahkan pengamat ke ekuator, lalu ke kutub.",
       "graph-array-stepper": "Penelusuran algoritma pada sebuah larik. Setiap langkah menunjukkan posisi penunjuk dan alasannya. Coba tebak langkah berikutnya sebelum menekan tombol berikutnya.",
@@ -149,6 +152,16 @@
             "sirius": "Sirius A",
             "betelgeuse": "Betelgeuse"
           },
+          "options": {}
+        },
+        "earth-precession-sandbox": {
+          "controls": {
+            "epochOffset": "Tahun dari 2026",
+            "showTropicalSigns": "Tampilkan pembagian tanda tropis",
+            "elapsed": "Waktu sejak acuan"
+          },
+          "hints": {},
+          "quick": {},
           "options": {}
         },
         "relative-period-sandbox": {

@@ -147,6 +147,7 @@ function vizConfigConditional(
         { label: "Composed scene", value: "composed-scene" },
         { label: "Programmable scene", value: "programmable-scene" },
         { label: "Celestial sphere explorer", value: "celestial-sphere-explorer" },
+        { label: "Earth precession sandbox", value: "earth-precession-sandbox" },
         { label: "Library visualization", value: "library" },
         { label: "None", value: "none" },
       ],
@@ -384,6 +385,32 @@ function vizConfigConditional(
           >,
           { description: 'Place <Interactive stage="horizontal" /> in the body to put one stage at one spot.' },
         ),
+      }),
+      // Flat fields for both presentations; fill in only the ones for the mode
+      // chosen. Leave the other mode's year field empty: the engine's guard
+      // refuses a config that carries both.
+      "earth-precession-sandbox": fields.object({
+        mode: fields.select({
+          label: "Presentation",
+          options: [
+            { label: "Editorial (equinox and tropical signs)", value: "editorial" },
+            { label: "Material (precession geometry)", value: "material" },
+          ],
+          defaultValue: "material",
+        }),
+        epochOffsetYears: fields.number({
+          label: "Starting epoch offset (years from 2026)",
+          description: "Editorial only: -2000 to 12000. Leave empty for a material.",
+        }),
+        showTropicalSigns: fields.checkbox({
+          label: "Show tropical sign divisions at the start",
+          description: "Editorial only. Leave unticked for a material.",
+          defaultValue: false,
+        }),
+        elapsedYears: fields.number({
+          label: "Starting elapsed time (years)",
+          description: "Material only: 0 to 25920. Leave empty for an editorial.",
+        }),
       }),
       none: fields.empty(),
     },

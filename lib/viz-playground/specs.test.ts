@@ -25,7 +25,7 @@ const HARD = ["notNumber", "outOfRange", "notOption", "invalid", "notObject"];
 describe("playground specs", () => {
   it("has a spec for every engine whose editor exists, and says which still lack one", () => {
     expect(specs.map((s) => s.engine).sort()).toEqual(
-      ["blackbody-spectrum-comparison", "celestial-sphere-explorer", "graph-array-stepper", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
+      ["blackbody-spectrum-comparison", "celestial-sphere-explorer", "earth-precession-sandbox", "graph-array-stepper", "orbital-sandbox", "relative-period-sandbox", "trajectory-sandbox"],
     );
     for (const engine of BANK_ENGINES) expect(getPlaygroundSpec(engine)?.engine ?? engine).toBe(engine);
     expect(getPlaygroundSpec("composed-scene")).toBeUndefined();
@@ -95,6 +95,10 @@ function prepare(spec: PlaygroundSpec, config: Config, control: Control): Config
   if (spec.engine === "celestial-sphere-explorer") {
     const stage = { frame: "compare", sunLongitude: "ecliptic" }[control.id];
     return stage ? { ...config, defaultStage: stage } : config;
+  }
+  // Each precession presentation has its own fields: pick the one that shows this control.
+  if (spec.engine === "earth-precession-sandbox" && control.id !== "elapsed") {
+    return { mode: "editorial", epochOffsetYears: 0, showTropicalSigns: true };
   }
   if (control.when && !control.when(config)) {
     const toggle = spec.controls.find((c) => c.kind === "toggle" && c.id === "target");

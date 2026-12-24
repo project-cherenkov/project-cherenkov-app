@@ -34,6 +34,7 @@ export type VizUsageKind = "editorial" | "material";
 export const BANK_ENGINES = [
   "blackbody-spectrum-comparison",
   "celestial-sphere-explorer",
+  "earth-precession-sandbox",
   "graph-array-stepper",
   "orbital-sandbox",
   "relative-period-sandbox",

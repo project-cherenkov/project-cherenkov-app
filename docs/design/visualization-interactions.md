@@ -75,6 +75,7 @@ Lesson pages are behind a login. The actual interactive runtime was not inspecte
 | `blackbody-spectrum-comparison` | Canvas 2D | Law choice, temperature slider, wavelength cursor |
 | `relative-period-sandbox` | Canvas 2D | Mode and period sliders, playback |
 | `celestial-sphere-explorer` | Canvas 2D | View tabs, sliders, camera drag, sidereal-time playback |
+| `earth-precession-sandbox` | Canvas 2D | Time slider, tropical-sign toggle (editorial), reset |
 | `composed-scene` | Canvas 2D via a template registry | Sliders/toggles bound to params, timeline steps (with a glide between adjacent steps) + playback |
 | `programmable-scene` | Same canvas renderer, driven by a bounded Blockly-authored interpreter | Controls read by the program |
 

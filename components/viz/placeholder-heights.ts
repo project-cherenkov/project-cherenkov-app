@@ -10,5 +10,6 @@ export const VIZ_PLACEHOLDER_HEIGHT: Record<string, string> = {
   "orbital-sandbox": "min-h-[24rem] lg:min-h-[37.5rem]",
   "blackbody-spectrum-comparison": "min-h-[28rem] lg:min-h-[51.75rem]",
   "relative-period-sandbox": "min-h-[32rem] lg:min-h-[74.5rem]",
+  "earth-precession-sandbox": "min-h-[32rem] lg:min-h-[51rem]",
 };
 export const VIZ_PLACEHOLDER_DEFAULT = "min-h-64";

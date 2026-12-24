@@ -30,6 +30,13 @@ const PATHS: Record<string, React.ReactNode> = {
       <path className="ui-trace" d="M60 6 V46" fill="none" strokeWidth="1.5" />
     </>
   ),
+  "earth-precession-sandbox": (
+    <>
+      <ellipse className="ui-trace" cx="60" cy="12" rx="18" ry="6" fill="none" strokeWidth="1.5" />
+      <path className="ui-trace" d="M42 12 L60 46 L78 12" fill="none" strokeWidth="1.5" />
+      <path className="ui-trace" d="M60 46 L73 8" fill="none" strokeWidth="1.5" />
+    </>
+  ),
   "composed-scene": (
     <>
       <rect className="ui-trace" x="22" y="12" width="30" height="26" fill="none" strokeWidth="1.5" />
