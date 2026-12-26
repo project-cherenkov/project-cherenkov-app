@@ -33,7 +33,7 @@ export interface YearRange {
   step: number;
 }
 
-export const EPOCH_OFFSET_RANGE: YearRange = { min: -2000, max: 12000, step: 10 };
+export const EPOCH_OFFSET_RANGE: YearRange = { min: -2000, max: 49840, step: 10 };
 export const ELAPSED_RANGE: YearRange = { min: 0, max: 25920, step: 10 };
 
 /** What the engine shows if it is ever handed something the guard refuses. */

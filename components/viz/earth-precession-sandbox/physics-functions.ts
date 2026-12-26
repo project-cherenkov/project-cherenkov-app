@@ -134,6 +134,32 @@ export function spheroidOutline(axis: Vec3, polar: number): { angle: number; sem
   };
 }
 
+// ---- Virgo: the brighter stars at their real places, as ecliptic (longitude,
+// latitude) for the 2026 equinox. The lines are a common stick figure, not the
+// IAU boundary.
+
+const VIRGO = {
+  beta: direction(177.53, 0.69),
+  eta: direction(185.19, 1.36),
+  gamma: direction(190.5, 2.79),
+  delta: direction(191.82, 8.61),
+  epsilon: direction(190.3, 16.21),
+  theta: direction(198.6, 1.74),
+  alpha: direction(204.2, -2.05),
+  zeta: direction(202.5, 8.64),
+  iota: direction(214.16, 7.2),
+  mu: direction(220.49, 9.67),
+};
+
+export const VIRGO_STARS: Vec3[] = Object.values(VIRGO);
+export const VIRGO_SPICA: Vec3 = VIRGO.alpha;
+export const VIRGO_LINES: Vec3[][] = [
+  [VIRGO.beta, VIRGO.eta, VIRGO.gamma, VIRGO.theta, VIRGO.alpha],
+  [VIRGO.gamma, VIRGO.delta, VIRGO.epsilon],
+  [VIRGO.delta, VIRGO.zeta, VIRGO.alpha],
+  [VIRGO.alpha, VIRGO.iota, VIRGO.mu],
+];
+
 // ---- Fixed stars: an even spread, the same on every load. Not a catalogue.
 
 export function fixedStars(count: number, maxLatitudeDeg = 90): Vec3[] {

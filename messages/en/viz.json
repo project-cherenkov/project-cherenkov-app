@@ -209,12 +209,17 @@
     "precessionCycleValue": "{years} years (about {rounded})",
     "precessionYearsValue": "{years} years",
     "precessionEpochValue": "{years} years from 2026",
+    "precessionVirgo": "Virgo",
+    "precessionVirgoConstellation": "Virgo constellation",
+    "precessionNoteVirgo": "Virgo’s stars are at their real positions; the other background stars are illustrative. The lines are not the official boundary.",
+    "precessionPlayDisabled": "Play is off because your system asks for reduced motion. Use the slider instead.",
+    "precessionVirgoSign": "Virgo sign (tropical)",
     "precessionNoteStars": "The star background is fixed in this model.",
     "precessionNoteBulgeTorque": "The Earth bulge and torque arrows are schematic.",
     "precessionNoteBulge": "The Earth bulge is schematic.",
     "precessionNoteRate": "The precession rate is an average approximation.",
     "precessionAltMaterial": "After {years} years from the reference orientation, Earth's north rotation axis has advanced to precession phase {phase}. It remains {tilt} from the ecliptic pole. The celestial-sphere panel shows the corresponding north celestial pole position against the fixed stars.",
-    "precessionAltEditorial": "At {years} years from 2026, the vernal equinox is displaced by {drift} against the fixed-star background. Earth's rotation axis remains {tilt} from the ecliptic pole. Tropical sign divisions {signs}.",
+    "precessionAltEditorial": "At {years} years from 2026, the vernal equinox is displaced by {drift} against the fixed-star background. Earth's rotation axis remains {tilt} from the ecliptic pole. Tropical sign divisions {signs}. The Virgo constellation is drawn among the fixed stars.",
     "precessionAltSignsShown": "follow the equinox",
     "precessionAltSignsHidden": "are hidden"
   }

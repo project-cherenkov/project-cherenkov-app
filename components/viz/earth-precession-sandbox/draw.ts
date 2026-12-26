@@ -6,6 +6,9 @@ import type { SceneColors } from "./colors";
 import {
   ECLIPTIC_POLE,
   OBLIQUITY_DEG,
+  VIRGO_LINES,
+  VIRGO_SPICA,
+  VIRGO_STARS,
   add,
   axisVector,
   direction,
@@ -41,6 +44,8 @@ export interface SceneStrings {
   rotationAxis: string;
   equatorialBulge: string;
   torque: string;
+  virgo: string;
+  virgoSign: string;
 }
 
 export interface PanelOptions {
@@ -185,6 +190,19 @@ class Panel {
     ctx.globalAlpha = 1;
   }
 
+  /** Stick figure at full strength, so it stays readable on the far side. */
+  virgo() {
+    const { ctx, px } = this;
+    const color = this.options.colors.text;
+    for (const line of VIRGO_LINES) this.curve(line, color, [], 1.25, false);
+    ctx.fillStyle = color;
+    for (const star of VIRGO_STARS) {
+      ctx.beginPath();
+      ctx.arc(...this.at(star), (star === VIRGO_SPICA ? 4.5 : 2.75) * px, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
   /** Queued; `prefer` is the side (screen x, y) to try first. */
   label(text: string, at: Vec3, color: string, prefer: Point = [1, -1]) {
     this.labels.push({ text, at: this.at(at), color, prefer });
@@ -256,7 +274,13 @@ export function drawSkyPanel(ctx: CanvasRenderingContext2D, options: PanelOption
     const boundaries = sectorBoundaries(state.equinoxLongitudeDeg);
     boundaries.forEach((start, i) => {
       const arc = Array.from({ length: 11 }, (_, k) => direction(start + 3 * k));
-      panel.fill([origin, ...arc], colors.secondary, i % 2 === 0 ? 0.16 : 0.06);
+      // Virgo is the sixth sign from the equinox: 150 to 180 degrees.
+      const isVirgo = i === 5;
+      panel.fill([origin, ...arc], isVirgo ? colors.primary : colors.secondary, isVirgo ? 0.35 : i % 2 === 0 ? 0.16 : 0.06);
+      if (isVirgo) {
+        panel.curve([origin, ...arc, origin], colors.primary, [], 2, false);
+        panel.label(strings.virgoSign, direction(start + 15), colors.primary, [-1, -1]);
+      }
       // The first boundary (at the equinox) is heavier.
       panel.curve([origin, direction(start)], colors.secondary, DASH.sector, i === 0 ? 2.5 : 1.25, false);
     });
@@ -265,6 +289,11 @@ export function drawSkyPanel(ctx: CanvasRenderingContext2D, options: PanelOption
   panel.stars(mode === "editorial" ? STARS_BAND : STARS_ALL);
   panel.curve(panel.circle(origin, ECLIPTIC_POLE, 1), colors.grid, DASH.ecliptic, 2);
   panel.curve(panel.circle(origin, state.axis, 1), colors.secondary, DASH.equator, 2);
+
+  if (mode === "editorial") {
+    panel.virgo();
+    panel.label(strings.virgo, VIRGO_SPICA, colors.text, [-1, 1]);
+  }
 
   if (mode === "material") {
     const centre = scale(ECLIPTIC_POLE, Math.cos(toRadians(OBLIQUITY_DEG)));

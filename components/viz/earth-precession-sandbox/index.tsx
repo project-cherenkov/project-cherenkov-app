@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -25,6 +25,16 @@ const WIDE_MIN_WIDTH = 600;
 const STACKED_CANVAS_MAX = 460;
 // Screen readers hear the values once the slider settles, not on every step.
 const ANNOUNCE_DELAY_MS = 500;
+// The editorial slider is two laps long, so it plays twice as fast.
+const PLAY_YEARS_PER_SECOND = { editorial: 2000, material: 1000 };
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia?.(REDUCED_MOTION);
+  query?.addEventListener("change", onChange);
+  return () => query?.removeEventListener("change", onChange);
+}
+const readReducedMotion = () => window.matchMedia?.(REDUCED_MOTION).matches ?? false;
 
 export function EarthPrecessionSandbox({
   config,
@@ -52,6 +62,11 @@ export function EarthPrecessionSandbox({
   const [themeVersion, setThemeVersion] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const changed = useRef(false);
+  const [playRequested, setPlaying] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, readReducedMotion, () => false);
+  const isPlaying = playRequested && !reducedMotion;
+  // Unrounded position, so slow frames are not lost to the slider step.
+  const playhead = useRef(initialYears);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLCanvasElement>(null);
@@ -71,6 +86,22 @@ export function EarthPrecessionSandbox({
     return () => observer.disconnect();
   }, []);
 
+  // Playback moves forward in time and stops at the end of the slider. It is
+  // not reported through onValuesChange, which excludes playback position.
+  useEffect(() => {
+    if (!isPlaying) return;
+    let last: number | undefined;
+    let frame = requestAnimationFrame(function tick(now) {
+      const elapsed = last === undefined ? 0 : (now - last) / 1000;
+      last = now;
+      playhead.current = Math.min(range.max, playhead.current + elapsed * PLAY_YEARS_PER_SECOND[start.mode]);
+      setYears(Math.round(playhead.current / range.step) * range.step);
+      if (playhead.current >= range.max) setPlaying(false);
+      else frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isPlaying, range, start.mode]);
+
   // The canvases hold resolved colours, so a light/dark switch needs a redraw.
   useEffect(() => {
     const observer = new MutationObserver(() => setThemeVersion((v) => v + 1));
@@ -88,6 +119,8 @@ export function EarthPrecessionSandbox({
       rotationAxis: t("precessionRotationAxis"),
       equatorialBulge: t("precessionEquatorialBulge"),
       torque: t("precessionTorque"),
+      virgo: t("precessionVirgoConstellation"),
+      virgoSign: t("precessionVirgoSign"),
     };
     for (const [canvas, draw] of [
       [skyRef.current, drawSkyPanel],
@@ -141,15 +174,16 @@ export function EarthPrecessionSandbox({
     : `${t("precessionElapsed")}: ${yearsText}. ${t("precessionPhase")}: ${phaseText}.`;
 
   useEffect(() => {
-    if (!changed.current) return;
+    if (!changed.current || isPlaying) return;
     const timer = setTimeout(() => setAnnouncement(spoken), ANNOUNCE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [spoken]);
+  }, [spoken, isPlaying]);
 
   // ---- Interaction: the only places that report a change.
 
   function changeYears(next: number) {
     changed.current = true;
+    setPlaying(false);
     setYears(next);
     onValuesChange?.({ [yearsKey]: next });
   }
@@ -161,9 +195,20 @@ export function EarthPrecessionSandbox({
 
   function reset() {
     changed.current = true;
+    setPlaying(false);
     setYears(initialYears);
     setShowSigns(initialSigns);
     onValuesChange?.(editorial ? { [yearsKey]: initialYears, showTropicalSigns: initialSigns } : { [yearsKey]: initialYears });
+  }
+
+  function togglePlay() {
+    changed.current = true;
+    if (!isPlaying) {
+      // From the end, Play starts over.
+      playhead.current = years >= range.max ? range.min : years;
+      setYears(playhead.current);
+    }
+    setPlaying(!isPlaying);
   }
 
   const skyLegend: LegendItem[] = [
@@ -172,8 +217,14 @@ export function EarthPrecessionSandbox({
     { label: t("precessionCelestialEquator"), mark: "equator" },
     ...(editorial
       ? [
+          { label: t("precessionVirgoConstellation"), mark: "constellation" } as LegendItem,
           { label: t("precessionVernalEquinox"), mark: "diamond" } as LegendItem,
-          ...(showSigns ? [{ label: t("precessionTropicalSigns"), mark: "sector" } as LegendItem] : []),
+          ...(showSigns
+            ? [
+                { label: t("precessionTropicalSigns"), mark: "sector" } as LegendItem,
+                { label: t("precessionVirgoSign"), mark: "virgoSign" } as LegendItem,
+              ]
+            : []),
         ]
       : [
           { label: t("precessionEclipticPole"), mark: "square" } as LegendItem,
@@ -234,11 +285,33 @@ export function EarthPrecessionSandbox({
           ) : (
             <span />
           )}
-          <Button variant="ghost" size="sm" onClick={reset}>
-            <RotateCcw className="mr-1 h-4 w-4" aria-hidden="true" />
-            {t("reset")}
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={togglePlay}
+              disabled={reducedMotion}
+              aria-describedby={reducedMotion ? `${ids}-motion` : undefined}
+            >
+              {isPlaying ? (
+                <Pause className="mr-1 h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Play className="mr-1 h-4 w-4" aria-hidden="true" />
+              )}
+              {isPlaying ? t("pause") : t("play")}
+            </Button>
+            <Button variant="ghost" size="sm" onClick={reset}>
+              <RotateCcw className="mr-1 h-4 w-4" aria-hidden="true" />
+              {t("reset")}
+            </Button>
+          </div>
         </div>
+
+        {reducedMotion ? (
+          <p id={`${ids}-motion`} className="text-xs text-muted-foreground print:hidden">
+            {t("precessionPlayDisabled")}
+          </p>
+        ) : null}
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
           {editorial ? (
@@ -259,6 +332,7 @@ export function EarthPrecessionSandbox({
 
       <div className="flex flex-col gap-1 text-xs text-muted-foreground">
         <p>{t("precessionNoteStars")}</p>
+        {editorial ? <p>{t("precessionNoteVirgo")}</p> : null}
         <p>{editorial ? t("precessionNoteBulge") : t("precessionNoteBulgeTorque")}</p>
         <p>{t("precessionNoteRate")}</p>
       </div>
@@ -270,7 +344,7 @@ export function EarthPrecessionSandbox({
   );
 }
 
-type Mark = "star" | "ecliptic" | "equator" | "path" | "sector" | "diamond" | "dot" | "square" | "axis" | "torque";
+type Mark = "star" | "ecliptic" | "equator" | "path" | "sector" | "diamond" | "dot" | "square" | "axis" | "torque" | "constellation" | "virgoSign";
 
 interface LegendItem {
   label: string;
@@ -323,6 +397,13 @@ function Swatch({ mark }: { mark: Mark }) {
       <>
         {line(primary)}
         <path d="M18 6 L11 2 L11 10 Z" fill={primary} />
+      </>
+    ),
+    virgoSign: <rect x="2" y="1" width="14" height="10" fill={primary} fillOpacity="0.35" stroke={primary} />,
+    constellation: (
+      <>
+        <path d="M2 9 L8 3 L16 7" fill="none" stroke={ink} />
+        <path d="M2 9h0M8 3h0M16 7h0" stroke={ink} strokeWidth="4" strokeLinecap="round" />
       </>
     ),
     torque: <path d="M9 0 V8 M5 6 L9 11 L13 6" fill="none" stroke={secondary} strokeWidth="2" />,

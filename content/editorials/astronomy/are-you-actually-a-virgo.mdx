@@ -2,11 +2,11 @@
 title: "Are You Actually a Virgo?"
 subject: astronomy
 status: published
-hook: "Two thousand years ago, the spring equinox met a different patch of stars. So what does your zodiac sign actually track?"
+hook: "Born on September 10? Your horoscope says Virgo, but the Sun was standing in front of the stars of Leo. Which one is wrong?"
 tags: ["earth-precession", "zodiac", "constellations", "celestial-sphere"]
 principle: "precession-of-earths-rotation-axis"
 errorType: "equating-zodiac-signs-with-astronomical-constellations"
-vizDescription: "At 2,000 years before the present, a 50-arcsecond-per-year model places the vernal equinox 27.78° east of its present position against the fixed-star background."
+vizDescription: "Today the tropical Virgo sign overlaps the Virgo constellation by only about 6°. At 2,000 years in the past, the whole 30° sign lies inside the constellation."
 vizConfig:
   discriminant: earth-precession-sandbox
   value:
@@ -21,17 +21,23 @@ syllabusTopic: precession
 
 ## The problem
 
-Imagine comparing a sky map from two thousand years ago with one made today. The stars would still form recognizable patterns, but the point where the Sun crosses the celestial equator at the March equinox would sit against a different part of the background. The difference is not subtle: using the average rate of precession, the marker has shifted by almost 28 degrees along the ecliptic.
+Suppose your birthday is September 10. A horoscope page will tell you that you are a Virgo.
 
-Yet the seasons still arrive, and the familiar zodiac names remain in use. If the spring equinox is still the beginning of spring, what has moved? And when someone says they are a Virgo, are they naming a season-based division, a region of the actual sky, or something else?
+Now check the sky. On September 10, the Sun is in front of the constellation Leo. You cannot see the stars behind it in daylight, but their positions are well known. The Sun does not cross into Virgo until about September 16.
+
+So is the horoscope wrong, or are we asking the word "Virgo" to mean two different things? And if the two disagree today, did they ever agree? Make a guess before reading on.
 
 ## The idea
 
-The word *zodiac* is often used as though it referred to one fixed map. In fact, three different systems are easy to mix up. The tropical zodiac divides the ecliptic into twelve equal signs of 30 degrees, beginning at the vernal equinox. A sidereal zodiac also uses twelve divisions, but anchors its reference to the stars; different traditions can use different offsets. Astronomical constellations are regions of the sky with officially defined, unequal boundaries. They are not twelve equal slices.
+There are two Virgos.
 
-Earth's *precession* is the slow change in the direction of its rotation axis. It shifts the equinox points against the background stars. The tropical zodiac follows the equinox, while the stars and constellation boundaries remain tied to the celestial background. Precession therefore changes the relationship between these reference frames, not the definition of the seasons or the positions of the stars as a group.
+The *Virgo sign* of the tropical zodiac is a slice of the Sun's yearly path, the *ecliptic*. The count starts at the March equinox, where the Sun crosses the celestial equator going north. The path is cut into twelve equal parts of $30^\circ$, and Virgo is the sixth. It is tied to the seasons, and the Sun is in it from about August 23 to September 22.
 
-Move the epoch slider 2,000 years into the past, then return it to the present. Watch the equinox marker move against the fixed star background while the twelve tropical sign divisions move with it. Switch your attention to the Earth panel to see the rotation axis trace its slow cone.
+The *Virgo constellation* is a region of the sky full of stars. Its official borders are uneven. The Sun spends about six weeks inside it, from about September 16 to October 30.
+
+The two shared a name, but nothing holds them together. Earth's rotation axis slowly swings around, like the axis of a tilted spinning top. This is *precession*. It drags the March equinox westward against the stars, and all twelve signs go with it. The stars do not follow.
+
+In the visualization, find the shaded Virgo sign and the Virgo star figure. At the present, they barely overlap. Move to 2,000 years in the past and watch the sign settle inside the constellation. Then press Play. The sign travels all the way around the sky, twice.
 
 <Interactive />
 
@@ -39,37 +45,42 @@ Move the epoch slider 2,000 years into the past, then return it to the present. 
 
 ## Full argument
 
-Earth is not a perfect sphere. Its rotation makes it slightly wider around the equator than from pole to pole, creating an equatorial bulge. The Moon and Sun exert gravitational pulls on this bulge. Because Earth is rotating, the resulting torque does not simply tip the equator into the ecliptic plane. Instead, it gradually changes the direction of the rotation axis. The axis traces a cone around the pole of the ecliptic, completing a circuit in roughly 26,000 years. This slow motion is precession.
+**Why the axis moves.** Earth is slightly wider at the equator than from pole to pole. The Moon and Sun pull on this bulge and try to tip the equator toward their own paths. Because Earth is spinning, the axis does not simply tip over. It turns slowly around the pole of the ecliptic, keeping a tilt of about $23.4^\circ$.
 
-The changing axis also changes the orientation of the celestial equator. The vernal equinox is one of the two points where the celestial equator and the ecliptic cross. As the equatorial frame turns, that intersection moves along the ecliptic relative to the stars. The textbook gives an average rate of about 50 arcseconds per year. The same change affects the equatorial coordinates of celestial objects, which is why a star catalogue must specify the epoch of its coordinates.
+The celestial equator turns with the axis. The equinox is where that equator crosses the ecliptic, so the crossing point slides along the ecliptic.
 
-We can estimate the scale of the effect without a detailed coordinate transformation. Over 2,000 years, the accumulated angular shift is approximately
-
-$$
-\Delta\lambda \approx 50\,\text{arcsec yr}^{-1} \times 2{,}000\,\text{yr}
-= 100{,}000\,\text{arcsec}.
-$$
-
-Since one degree contains 3,600 arcseconds,
+**How fast.** The average rate is about $50$ arcseconds per year. A full circle contains $360 \times 3600 = 1{,}296{,}000$ arcseconds, so one lap takes
 
 $$
-\Delta\lambda \approx \frac{100{,}000}{3{,}600} = 27.78^\circ.
+T \approx \frac{1{,}296{,}000}{50} = 25{,}920\ \text{years}.
 $$
 
-This is an average-rate estimate, not a precision ephemeris. It tells us why the equinox can occupy a noticeably different position against the stellar background after two millennia. In the reverse direction, the equinox point from two thousand years ago was about 27.8 degrees east of its present position along the ecliptic.
+The visualization covers $51{,}840$ years, which is two such laps.
 
-The constellation boundaries make the distinction especially clear. The International Astronomical Union established official boundaries in 1928. They were drawn using right ascension and declination for the 1875 reference frame, but the regions remain fixed with respect to the stars. Precession has since turned the equatorial coordinate frame relative to those regions. A star does not change its constellation merely because the coordinate grid used to describe it has changed; its own proper motion can eventually carry it across a boundary.
+**How far in 2,000 years.**
 
-So what does "Virgo" mean? In a tropical zodiac, Virgo is one of twelve equal divisions measured from the seasonal reference point. In a sidereal zodiac, the divisions are tied to a stellar reference, with the chosen offset depending on the tradition. In astronomy, Virgo is an unequal region of the sky defined by the IAU. These systems use different reference frames and boundaries. Asking which one is the "actual" Virgo has no single answer until we specify which system we are using. Astronomy can, however, determine which IAU constellation lies behind the Sun on a given date.
+$$
+\Delta\lambda \approx \frac{50 \times 2{,}000}{3600} = 27.8^\circ.
+$$
 
-**A smaller motion sits on top of precession.** The Moon's orbital plane also changes its orientation. Its approximately 18.6-year cycle produces *nutation*, a smaller periodic disturbance of Earth's precessional motion. The textbook describes these effects as fractions of an arcminute, far smaller than the accumulated shift over millennia. The visualization therefore isolates the smooth, average precession rather than trying to reproduce every short-period variation.
+That is almost one whole sign.
 
-**In OSN-style questions.** Precession matters whenever a problem compares celestial coordinates from different epochs or asks what a coordinate reference frame is attached to. The key habit is to check the epoch before treating right ascension and declination as permanent properties of a star. For a short interval, the correction may be negligible; over centuries, the accumulated change is not.
+**Comparing the two Virgos.** Measure longitude eastward from today's March equinox. The tropical Virgo sign runs from $150^\circ$ to $180^\circ$. Along the ecliptic, the Virgo constellation runs from about $174^\circ$ to $218^\circ$. Today they share only about $6^\circ$. That is why a birthday on September 10 gives a Virgo sign but a Sun in Leo. The same is true for most Virgo birthdays.
 
-**Where the model breaks down.** The calculation above assumes a constant average rate of 50 arcseconds per year. The actual motion is more complicated, and stars also have their own proper motions. The model fixes the background stars and uses a constant average precession rate. It does not compute a personal birth chart or simulate nutation and stellar proper motion.
+Two thousand years ago, the sign sat $27.8^\circ$ farther east, from about $178^\circ$ to $208^\circ$. All of it was inside the constellation. The names matched far better then.
+
+**Looking ahead.** After half a lap, about $13{,}000$ years from now, the Virgo sign will be on the opposite side of the sky, near the stars of Aquarius and Pisces. After a full lap, it returns to where it is today. The calendar dates of the sign do not need to change, because both the sign and our calendar follow the seasons.
+
+**So which one are you?** It depends on the definition. In the tropical zodiac, September 10 is Virgo. In astronomical terms, the Sun was in Leo. A *sidereal* zodiac ties its twelve equal signs to the stars instead, and its answer depends on the starting point that tradition chooses. Precession explains why these systems disagree. It does not show that any zodiac sign says something about a person.
+
+**Why the borders stay with the stars.** The International Astronomical Union fixed the constellation boundaries in 1928, using coordinates for the year 1875. The coordinate grid has turned since then, but the regions stay attached to the sky. This is also why star catalogs state the *epoch* of their coordinates.
+
+**Where the model breaks down.** Over $50{,}000$ years, several simplifications matter. The precession rate is not exactly constant, and the tilt of the axis slowly changes. The stars also move. Some stars of Virgo would shift by several degrees in that time, so the figure would change shape. The model freezes the stars and holds the rate and tilt fixed. It also leaves out *nutation*, a small wobble with a period of about $18.6$ years. Read the two laps as a picture of the geometry, not as a forecast.
+
+**In OSN-style questions.** Watch for coordinates given at different epochs. Right ascension and declination are measured from a moving reference, so they are not permanent properties of a star. Over a few years the change is often negligible. Over centuries it is not.
 
 </Solution>
 
 ## Further reading
 
-Karttunen et al., *Fundamental Astronomy*, 6th edition, Chapter 2, Sections 2.9 and 2.11, especially pp. 22–24 and 31–32.
+Karttunen et al., *Fundamental Astronomy*, 6th edition, Chapter 2, Sections 2.9 and 2.11.

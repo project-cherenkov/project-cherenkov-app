@@ -9,7 +9,7 @@ describe("earth-precession-sandbox config", () => {
   it("accepts both presentations, and the ends of their ranges", () => {
     expect(guard(editorial)).toBe(true);
     expect(guard(material)).toBe(true);
-    for (const epochOffsetYears of [-2000, 12000]) expect(guard({ ...editorial, epochOffsetYears })).toBe(true);
+    for (const epochOffsetYears of [-2000, 49840]) expect(guard({ ...editorial, epochOffsetYears })).toBe(true);
     expect(guard({ ...material, elapsedYears: 25920 })).toBe(true);
     // Keystatic writes an unticked checkbox even for a material.
     expect(guard({ ...material, showTropicalSigns: false })).toBe(true);
@@ -25,7 +25,7 @@ describe("earth-precession-sandbox config", () => {
     { mode: "editorial", epochOffsetYears: 0 },
     { ...editorial, epochOffsetYears: Number.NaN },
     { ...editorial, epochOffsetYears: -2010 },
-    { ...editorial, epochOffsetYears: 12010 },
+    { ...editorial, epochOffsetYears: 49850 },
     { ...editorial, elapsedYears: 0 },
     { ...editorial, showTropicalSigns: "yes" },
     { ...material, elapsedYears: Infinity },

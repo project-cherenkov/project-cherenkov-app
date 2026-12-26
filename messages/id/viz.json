@@ -209,12 +209,17 @@
     "precessionCycleValue": "{years} tahun (sekitar {rounded})",
     "precessionYearsValue": "{years} tahun",
     "precessionEpochValue": "{years} tahun dari 2026",
+    "precessionVirgo": "Virgo",
+    "precessionVirgoConstellation": "Rasi Virgo",
+    "precessionNoteVirgo": "Bintang-bintang Virgo berada pada posisi sebenarnya; bintang latar lainnya hanya ilustrasi. Garisnya bukan batas resmi.",
+    "precessionPlayDisabled": "Tombol putar dinonaktifkan karena sistem Anda meminta pengurangan gerak. Gunakan penggeser.",
+    "precessionVirgoSign": "Tanda Virgo (tropis)",
     "precessionNoteStars": "Latar bintang dianggap tetap dalam model ini.",
     "precessionNoteBulgeTorque": "Tonjolan Bumi dan panah torsi hanya skematis.",
     "precessionNoteBulge": "Tonjolan Bumi hanya skematis.",
     "precessionNoteRate": "Laju presesi adalah nilai rata-rata hampiran.",
     "precessionAltMaterial": "Setelah {years} tahun dari orientasi acuan, sumbu rotasi utara Bumi telah mencapai fase presesi {phase}. Jaraknya dari kutub ekliptika tetap {tilt}. Panel bola langit menunjukkan posisi kutub langit utara yang bersesuaian terhadap bintang tetap.",
-    "precessionAltEditorial": "Pada {years} tahun dari 2026, titik Aries bergeser sebesar {drift} terhadap latar bintang tetap. Sumbu rotasi Bumi tetap berjarak {tilt} dari kutub ekliptika. Pembagian tanda tropis {signs}.",
+    "precessionAltEditorial": "Pada {years} tahun dari 2026, titik Aries bergeser sebesar {drift} terhadap latar bintang tetap. Sumbu rotasi Bumi tetap berjarak {tilt} dari kutub ekliptika. Pembagian tanda tropis {signs}. Rasi Virgo digambar di antara bintang tetap.",
     "precessionAltSignsShown": "mengikuti ekuinoks",
     "precessionAltSignsHidden": "disembunyikan"
   }

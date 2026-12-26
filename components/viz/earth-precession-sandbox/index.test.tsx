@@ -59,6 +59,7 @@ describe("EarthPrecessionSandbox", () => {
     render({ mode: "editorial", epochOffsetYears: -2000, showTropicalSigns: true });
     expect(container.textContent).toContain("+27.78°");
     expect(container.textContent).toContain("precessionTropicalSigns");
+    expect(container.textContent).toContain("precessionVirgoSign");
     expect(container.textContent).not.toContain("precessionTorque");
   });
 
@@ -72,6 +73,21 @@ describe("EarthPrecessionSandbox", () => {
     act(() => button().click());
     expect(report).toHaveBeenLastCalledWith({ epochOffsetYears: 0, showTropicalSigns: true });
     expect(box.checked).toBe(true);
+  });
+
+  it("plays forward without reporting, and the slider stops playback", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+    const report = render({ mode: "editorial", epochOffsetYears: 0, showTropicalSigns: true });
+    const find = (text: string) => [...container.querySelectorAll("button")].find((b) => b.textContent === text);
+    act(() => find("play")!.click());
+    act(() => frames.shift()!(0));
+    act(() => frames.shift()!(1000));
+    expect(container.textContent).toContain("-27.78°");
+    expect(report).not.toHaveBeenCalled();
+    press("ArrowRight");
+    expect(find("play")).toBeDefined();
   });
 
   it("falls back to the material presentation for a config the guard refuses", () => {
