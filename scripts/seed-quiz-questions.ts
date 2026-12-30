@@ -24,8 +24,10 @@ import {
   deleteKeylessQuestions,
   syncQuizBank,
 } from "../lib/seed/seed-db";
+import { confirmDatabaseTarget } from "./db-target";
 
 async function main() {
+  await confirmDatabaseTarget("sync quiz questions");
   const { bank, problems: loadProblems } = await loadQuizBank();
   const problems = [...loadProblems, ...validateQuizBank(bank)];
   if (problems.length > 0) {

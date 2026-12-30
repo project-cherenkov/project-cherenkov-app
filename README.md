@@ -274,7 +274,7 @@ Use any other port value you prefer. If the port is still busy, the app will con
 | `pnpm test:watch` | Runs Vitest in watch mode. |
 | `pnpm db:generate` | Generates Drizzle migrations from `lib/db/schema.ts`; does not require a database connection. |
 | `pnpm db:migrate` | Applies Drizzle migrations; requires `DATABASE_URL`. |
-| `pnpm db:seed` | Generates Velite output, then seeds one topic per syllabus topic (`scripts/seed-topics.ts`) and the quiz bank (`scripts/seed-quiz-questions.ts`, add `--prune-legacy` to delete pre-bank questions that have no key); safe to re-run; requires `DATABASE_URL`. |
+| `pnpm db:seed` | Generates Velite output, then seeds one topic per syllabus topic (`scripts/seed-topics.ts`) and the quiz bank (`scripts/seed-quiz-questions.ts`, add `--prune-legacy` to delete pre-bank questions that have no key); safe to re-run; requires `DATABASE_URL`. Shows the database target and asks for `yes` before writes; use `--yes` only for intentional automation. |
 | `pnpm start` | Serves an already-built app (`next start`). |
 
 If the planner says that topics are missing from the database, run the full seed after applying migrations:

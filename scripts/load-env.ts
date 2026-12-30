@@ -15,15 +15,19 @@ import { existsSync } from "node:fs";
 import { ENV_FILES } from "../lib/db/local";
 
 const fromShell = Boolean(process.env.DATABASE_URL);
-const loaded: string[] = [];
+let databaseUrlSource = fromShell ? "shell" : "not set";
 for (const file of ENV_FILES) {
   if (existsSync(file)) {
+    const hadDatabaseUrl = process.env.DATABASE_URL !== undefined;
     process.loadEnvFile(file);
-    loaded.push(file);
+    if (!hadDatabaseUrl && process.env.DATABASE_URL !== undefined) {
+      databaseUrlSource = `env file: ${file}`;
+    }
   }
 }
 
 const url = process.env.DATABASE_URL;
+process.env.DATABASE_URL_SOURCE = databaseUrlSource;
 if (url) {
   let host = "(unparseable URL)";
   try {
@@ -32,6 +36,6 @@ if (url) {
     // Keep the placeholder; the driver will report the real problem.
   }
   console.info(
-    `[db] DATABASE_URL (${fromShell ? "from the shell" : `from ${loaded.join(", ")}`}) -> ${host}`,
+    `[db] DATABASE_URL (from ${databaseUrlSource}) -> ${host}`,
   );
 }

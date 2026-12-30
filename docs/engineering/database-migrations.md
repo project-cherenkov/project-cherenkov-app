@@ -22,6 +22,8 @@ Drizzle keeps two records, and they do different jobs:
 5. Commit the `.sql`, the new `meta/NNNN_snapshot.json` and the updated `meta/_journal.json` **together**, in one commit with the schema change.
 6. Apply with `DATABASE_URL=... pnpm db:migrate` before deploying code that needs the change. Back up (or use a Neon branch) first if the migration touches existing rows.
 
+Database-changing CLI commands show the URL source, database name, role, host and a connection string with credentials redacted before they write. For Neon, the prompt also extracts the endpoint ID, region and pooled/direct endpoint type from the host. Neon project and branch names/IDs are not included in the connection string, so they cannot be identified from `DATABASE_URL` alone. Re-run without `--yes` and type `yes` at the prompt to proceed; scripts refuse database changes in non-interactive shells unless `--yes` is supplied deliberately.
+
 If `generate` asks an interactive question such as "is this column renamed or new?", **stop and ask a human** rather than guessing: a wrong answer can turn a rename into a drop-and-create and delete data. For a column that is really renamed, answer "rename", and check that the SQL has `RENAME` and no `DROP`.
 
 If you need a migration that changes no schema (a data fix), use `pnpm db:generate --custom --name=...`. Note that this copies the previous snapshot, which is correct because the schema did not change.
