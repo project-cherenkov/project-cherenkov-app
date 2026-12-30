@@ -22,8 +22,10 @@ import { db } from "../lib/db";
 import { deriveSyllabusTopics } from "../lib/seed/derive-syllabus-topics";
 import { seedSyllabusTopics } from "../lib/seed/seed-db";
 import { getQuizSyllabi } from "../lib/syllabus";
+import { confirmDatabaseTarget } from "./db-target";
 
 async function main() {
+  await confirmDatabaseTarget("seed syllabus topics");
   const derived = deriveSyllabusTopics(getQuizSyllabi(), getAllEditorials());
   const report = await seedSyllabusTopics(db, derived);
 
