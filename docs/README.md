@@ -48,6 +48,7 @@ Status: `current` (kept up to date), `review` (dated findings; not edited afterw
 | `product/phase-3-planner.md` | The OSN study planner as built. | current |
 | `product/planner-context-transfer.md` | Research and reasoning behind the planner's design. | current |
 | `engineering/cherenkov-env-vars-guide.md` | Every environment variable, what it unlocks and how to obtain it. | current |
+| `engineering/local-keystatic-testing.md` | Testing Keystatic and signed-in pages on a local copy with no GitHub login or real credentials, with common errors. | current |
 | `engineering/scene-builder-github-auth.md` | Walkthrough for the scene builder's GitHub authorisation step. | current |
 | `engineering/email-and-domain.md` | Sending identity, the email checklist, rollout order for editor verification, preview deployments, database notes. | current |
 | `engineering/account-email-flows.md` | How verification, password reset, change password, account deletion, linking and rate limits work; rotating the Resend key. | current |

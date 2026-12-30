@@ -11,6 +11,7 @@ These documents describe responsibilities and workflows. They do not replace the
 | Create a new editorial | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
 | Create a new material | [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
 | Revise an existing editorial or material | [Revision Agent Instructions](CHERENKOV-REVISION-AGENT-INSTRUCTIONS-v1.2-2026-12-23.md), together with the [Writer Agent Instructions](CHERENKOV-WRITER-AGENT-INSTRUCTIONS-v2.2-2026-12-23.md) |
+| Test Keystatic or signed-in pages | [Local Keystatic testing](../engineering/local-keystatic-testing.md) |
 | Author, review or validate a quiz question | [Quiz authoring](../engineering/quiz-authoring.md), together with the current [OSN stage calibration](../engineering/osn-stage-calibration.md) |
 | Change the database schema or add a migration | [Database migrations](../engineering/database-migrations.md) |
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as Blockly from "blockly/core";
+import * as en from "blockly/msg/en";
 
 import { COLOR_OPTIONS, ELEMENT_TEMPLATES } from "@/components/viz/composed-scene/element-templates";
 import type { ProgramNode } from "@/components/viz/programmable-scene/types";
@@ -555,6 +556,9 @@ export function BlockEditor({
     const container = containerRef.current;
     if (!container) return;
 
+    // blockly/core ships no message strings; without them inject() throws
+    // while building ARIA labels.
+    Blockly.setLocale(en as unknown as { [key: string]: string });
     const workspace = Blockly.inject(container, { toolbox: buildToolbox() });
     workspaceRef.current = workspace;
 
