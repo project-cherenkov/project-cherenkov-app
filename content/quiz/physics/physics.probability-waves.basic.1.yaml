@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.basic.1
+topic: probability-waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle has de Broglie wavelength $\lambda$. Its momentum magnitude is then increased to three times its original value. What is its new de Broglie wavelength?
+choices:
+- text: $\lambda/3$
+  correct: true
+- text: $3\lambda$
+  correct: false
+- text: $\lambda/9$
+  correct: false
+- text: $\lambda/\sqrt{3}$
+  correct: false
+explanation: $\lambda = h/p$, so the wavelength is inversely proportional to momentum. Tripling $p$ gives $\lambda/3$. The answer $3\lambda$ treats them as directly proportional, and $\lambda/9$ confuses momentum with the dependence of kinetic energy on $p^2$.
+author: Renee
+source: HRW 10th ed., §38-5, p. 1167

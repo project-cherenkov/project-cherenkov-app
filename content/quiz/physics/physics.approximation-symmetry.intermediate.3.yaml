@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.intermediate.3
+topic: approximation-symmetry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement about static, fixed charge distributions of total charge $Q>0$ and radius $R$.
+statements:
+- text: Inside a ball of uniform charge density, the field magnitude at distance $R/2$ from the centre is half the magnitude at the surface.
+  isTrue: true
+- text: A ball whose upper half has a uniform charge density twice that of its lower half produces, just outside its surface, the same field as a point charge $Q$ at the centre.
+  isTrue: false
+- text: Inside a thin spherical shell with uniform surface charge, the field is zero at the centre but nonzero at distance $R/2$ from the centre.
+  isTrue: false
+- text: A ball whose charge density depends only on distance from its centre produces, outside itself, the same field as a point charge $Q$ at the centre.
+  isTrue: true
+explanation: '(1) True: inside a uniform ball only the enclosed charge counts, $q''\propto r^3$, so $E\propto q''/r^2\propto r$. (2) False: more of the charge lies in the upper half, so the field just above the top of the ball is stronger than the field just below the bottom; a central point charge would give equal magnitudes. (3) False: a uniform shell produces zero field everywhere inside it, not only at the centre. (4) True: a spherically symmetric ball is a nest of uniform shells, each acting outside itself like a point charge at the centre.'
+author: Renee
+source: HRW 10th ed., §23-6, p. 675; §23-6, p. 676

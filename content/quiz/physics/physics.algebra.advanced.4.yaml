@@ -1,0 +1,14 @@
+questionId: physics.algebra.advanced.4
+topic: algebra
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A ball is launched from the origin at $20.0$ m/s and must pass through the point $20.0$ m away horizontally and $10.0$ m above the launch point. Neglect air resistance and take $g=9.80\ \mathrm{m/s^2}$. Two launch angles work. Find the one that gives the flatter (lower) path. Enter the angle in degrees above the horizontal, to one decimal place.
+numericAnswer:
+  value: 44.4
+  tolerance: 0.15
+  unit: degrees
+explanation: 'The path is $y=x\tan\theta-\dfrac{gx^2}{2v_0^2\cos^2\theta}$. Using $1/\cos^2\theta=1+\tan^2\theta$ and $u=\tan\theta$: $10=20u-4.90(1+u^2)$, or $4.90u^2-20u+14.9=0$. The roots are $u=0.981$ and $u=3.10$, giving $\theta=44.4^\circ$ and $72.1^\circ$. Both reach the point; the smaller angle is the flatter path.'
+author: Renee
+source: HRW 10th ed., §4-4, p. 73; Appendix E, p. A-9

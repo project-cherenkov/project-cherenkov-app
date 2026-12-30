@@ -1,0 +1,19 @@
+questionId: physics.statics.basic.3
+topic: statics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An ideal spring with spring constant 200 N/m is stretched 0.050 m from its relaxed length. What force does the spring exert on the object holding its stretched end?
+choices:
+- text: 10 N, directed back toward the relaxed position
+  correct: true
+- text: 10 N, directed in the direction of the stretch
+  correct: false
+- text: 0.25 N, directed back toward the relaxed position
+  correct: false
+- text: 4000 N, directed back toward the relaxed position
+  correct: false
+explanation: 'Hooke''s law gives $F=-kd$: the magnitude is $(200)(0.050)=10$ N and the minus sign says the force opposes the displacement of the end. 0.25 comes from $\frac12kd^2$, which is an energy in joules, and 4000 from $k/d$.'
+author: Renee
+source: HRW 10th ed., §7-4, p. 159

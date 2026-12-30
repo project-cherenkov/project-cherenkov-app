@@ -1,0 +1,19 @@
+questionId: physics.oscillations.intermediate.5
+topic: oscillations
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A damped oscillator with natural angular frequency $\omega$ is driven by a sinusoidal external force of angular frequency $\omega_d$, long enough to reach steady oscillation. The damping is light. Judge each statement.
+statements:
+- text: Reducing the damping makes the resonance peak taller and narrower.
+  isTrue: true
+- text: Driving the system changes its natural angular frequency to $\omega_d$.
+  isTrue: false
+- text: The velocity amplitude is greatest when $\omega_d=\omega$.
+  isTrue: true
+- text: The displacement oscillates with angular frequency $\omega_d$.
+  isTrue: true
+explanation: '(1) True: less damping gives a taller and narrower resonance peak. (2) False: the natural frequency is a property of the system and the drive does not change it. (3) True: resonance in velocity amplitude occurs at $\omega_d=\omega$. (4) True: a forced oscillator oscillates at the driving frequency.'
+author: Renee
+source: HRW 10th ed., §15-6, p. 432; §15-6, p. 433

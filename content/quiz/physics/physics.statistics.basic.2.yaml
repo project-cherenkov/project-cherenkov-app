@@ -1,0 +1,19 @@
+questionId: physics.statistics.basic.2
+topic: statistics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Four readings of a signed quantity, all in volts, are $+1$, $-7$, $+5$ and $-3$. What is their root-mean-square (rms) value?
+choices:
+- text: $\sqrt{21}\ \mathrm{V}$
+  correct: true
+- text: $4\ \mathrm{V}$
+  correct: false
+- text: $-1\ \mathrm{V}$
+  correct: false
+- text: $21\ \mathrm{V}$
+  correct: false
+explanation: 'Square each reading, average the squares and then take the square root: $\sqrt{(1+49+25+9)/4}=\sqrt{21}\approx4.58\ \mathrm{V}$. The value 4 V is the mean of the magnitudes, $-1$ V is the ordinary mean, and 21 omits the square root (and would have units of V$^2$).'
+author: Renee
+source: HRW 10th ed., §19-3, p. 556

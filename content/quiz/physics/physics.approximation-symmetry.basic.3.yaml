@@ -1,0 +1,21 @@
+questionId: physics.approximation-symmetry.basic.3
+topic: approximation-symmetry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An infinite, thin, non-conducting sheet occupies the plane $z=0$ and carries a uniform positive surface charge density. Nothing else is present. Let $d>0$. Which statements about the electric field are true? Select all that apply.
+choices:
+- text: The fields at $(0,0,d)$ and $(0,0,-d)$ point in the same direction
+  correct: false
+- text: The field magnitude at $(0,0,2d)$ is one quarter of that at $(0,0,d)$
+  correct: false
+- text: The field magnitude at $(0,0,d)$ equals that at $(5d,\,-2d,\,d)$
+  correct: true
+- text: At any point off the sheet, the field has no component parallel to the sheet
+  correct: true
+- text: The fields at $(0,0,d)$ and $(0,0,-d)$ have equal magnitudes
+  correct: true
+explanation: 'Shifting the infinite sheet parallel to itself, or rotating it about any normal, leaves the charge unchanged. So no direction parallel to the sheet is preferred, and all points at the same height have the same field magnitude. Reflection in the sheet shows that the fields at $\pm d$ are equal in size and opposite in direction (both point away from the positive sheet). The inverse-square option wrongly treats the sheet as a point charge: Gauss'' law gives $E=\sigma/(2\varepsilon_0)$, independent of distance.'
+author: Renee
+source: HRW 10th ed., §23-5, p. 673

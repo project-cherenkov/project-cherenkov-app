@@ -1,0 +1,21 @@
+questionId: physics.dynamics.intermediate.3
+topic: dynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Masses of 3.0 kg and 2.0 kg hang on opposite sides of a frictionless, massless pulley, joined by a light inextensible cord. They are released from rest. Take $g=9.8$ m/s$^2$. Select every correct statement about the motion while both masses hang freely.
+choices:
+- text: Each mass has an acceleration of magnitude about 1.96 m/s$^2$.
+  correct: true
+- text: The net force on the 3.0 kg mass is about 5.9 N downward.
+  correct: true
+- text: The cord tension on the 3.0 kg side equals that mass's weight, 29.4 N.
+  correct: false
+- text: The cord tension is about 23.5 N.
+  correct: true
+- text: The 3.0 kg mass falls with acceleration 9.8 m/s$^2$.
+  correct: false
+explanation: For the two masses, $3g-T=3a$ and $T-2g=2a$, giving $a=g/5=1.96$ m/s$^2$ and $T=23.5$ N. The tension is the same on both sides and differs from either weight because both masses accelerate. The net force on the heavier one is $3a=5.9$ N.
+author: Renee
+source: HRW 10th ed., §5-2, p. 105; §5-3, p. 109

@@ -1,0 +1,14 @@
+questionId: physics.relativity.intermediate.5
+topic: relativity
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Unstable particles with a mean lifetime of $26.0\,\text{ns}$ at rest form a beam moving at a constant $0.980c$ through a laboratory. What percentage of the particles are expected to survive after travelling $50.0\,\text{m}$ in the laboratory? Assume exponential decay and take $c=3.00\times10^8\,\text{m/s}$. Enter the percentage to one decimal place.
+numericAnswer:
+  value: 27.2
+  tolerance: 0.2
+  unit: '%'
+explanation: $\gamma=5.025$, so the laboratory mean lifetime is $\gamma(26.0\,\text{ns})=130.7\,\text{ns}$. The flight time is $50.0/(0.980c)=170.1\,\text{ns}$. The surviving fraction is $e^{-170.1/130.7}=0.272$, or $27.2\%$. Omitting time dilation gives about $0.1\%$.
+author: Renee
+source: HRW 10th ed., §37-1, p. 1122; §37-1, p. 1123; §42-3, p. 1287; §42-3, p. 1288

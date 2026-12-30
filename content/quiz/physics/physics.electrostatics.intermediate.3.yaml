@@ -1,0 +1,21 @@
+questionId: physics.electrostatics.intermediate.3
+topic: electrostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A parallel-plate capacitor with vacuum between its plates stays connected to an ideal battery. A slab of linear dielectric with dielectric constant $\kappa > 1$ is inserted so that it completely fills the space between the plates. Ignore edge effects. Compared with the values before insertion, which statements are correct after equilibrium is reached? Select all that apply.
+choices:
+- text: The energy stored in the capacitor is smaller by a factor $\kappa$.
+  correct: false
+- text: The electric field between the plates is smaller by a factor $\kappa$.
+  correct: false
+- text: The potential difference between the plates is unchanged.
+  correct: true
+- text: The energy stored in the capacitor is larger by a factor $\kappa$.
+  correct: true
+- text: The free charge on each plate is larger in magnitude by a factor $\kappa$.
+  correct: true
+explanation: 'The battery fixes $V$. Filling the gap changes the capacitance from $C$ to $\kappa C$, so $q = \kappa C V$ and $U = \tfrac12\kappa C V^2$ both grow by the factor $\kappa$. The field has magnitude $V/d$ with both $V$ and the plate separation $d$ unchanged, so it does not change: the extra free charge compensates for the induced charge on the dielectric faces. A field and stored energy that decrease by $\kappa$ belong to the other case, a disconnected capacitor whose free charge is fixed.'
+author: Renee
+source: HRW 10th ed., §25-5, p. 732; §25-4, p. 729; §25-6, p. 735

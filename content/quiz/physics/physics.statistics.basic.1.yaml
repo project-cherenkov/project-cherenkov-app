@@ -1,0 +1,19 @@
+questionId: physics.statistics.basic.1
+topic: statistics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Four identical gas molecules move in an insulated box divided by an imaginary plane into equal left and right halves. There are 16 microstates, all equally probable, and 6 of them have two molecules in each half. The box is examined at a very large number of random instants. In about what number of every 800 observations would you expect to find two molecules in each half?
+choices:
+- text: $160$
+  correct: false
+- text: $300$
+  correct: true
+- text: $400$
+  correct: false
+- text: $600$
+  correct: false
+explanation: 'With equally probable microstates, the long-run fraction of observations in a configuration is its number of microstates divided by the total: $6/16=0.375$. The expected number is $0.375\times800=300$. The value 160 treats the five possible left-hand counts (0 to 4) as equally likely, 400 assumes a half, and 600 doubles the correct value.'
+author: Renee
+source: HRW 10th ed., §20-4, p. 599; §20-4, p. 600

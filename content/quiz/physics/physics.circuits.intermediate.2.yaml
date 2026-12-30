@@ -1,0 +1,19 @@
+questionId: physics.circuits.intermediate.2
+topic: circuits
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Battery 1 (emf $12.0\ \mathrm{V}$, internal resistance $2.0\ \Omega$), battery 2 (emf $4.0\ \mathrm{V}$, internal resistance $1.0\ \Omega$) and a $2.0\ \Omega$ resistor are all connected in parallel between the same two nodes. Both batteries have their positive terminals at the same node. What is the current through battery 2?
+choices:
+- text: $1.0\ \mathrm{A}$, delivered by battery 2 (it is discharging)
+  correct: false
+- text: $1.0\ \mathrm{A}$, entering its positive terminal (it is being charged)
+  correct: true
+- text: Zero
+  correct: false
+- text: $2.0\ \mathrm{A}$, delivered by battery 2 (it is discharging)
+  correct: false
+explanation: 'Let $V$ be the potential of the positive node relative to the other. The junction rule gives $(12.0 - V)/2.0 + (4.0 - V)/1.0 = V/2.0$, so $V = 5.0$ V. Battery 1 delivers 3.5 A and the resistor takes 2.5 A. The current delivered by battery 2 is $(4.0 - 5.0)/1.0 = -1.0$ A: 1.0 A flows into its positive terminal, so it is being charged. Because $V$ exceeds its emf, battery 2 cannot be delivering current.'
+author: Renee
+source: HRW 10th ed., §27-1, p. 777; §27-2, p. 781

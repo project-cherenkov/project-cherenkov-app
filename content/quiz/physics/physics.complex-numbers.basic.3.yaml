@@ -1,0 +1,21 @@
+questionId: physics.complex-numbers.basic.3
+topic: complex-numbers
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Let $\psi=a+ib$, where $a$ and $b$ are real numbers that are not both zero and $i^2=-1$. Which statements are correct?
+choices:
+- text: The product $\psi\psi$ is always equal to $|\psi|^2$.
+  correct: false
+- text: The complex conjugate of $\psi$ is $a-ib$.
+  correct: true
+- text: The quantity $|\psi|^2$ equals $a^2+b^2$.
+  correct: true
+- text: The quantity $|\psi|^2$ equals $a^2-b^2$.
+  correct: false
+- text: The product $\psi\psi^*$ is a positive real number.
+  correct: true
+explanation: Conjugation changes $i$ to $-i$. Then $\psi\psi^*=(a+ib)(a-ib)=a^2+b^2=|\psi|^2$, which is real and positive. In contrast $\psi\psi=a^2-b^2+2iab$, which is not in general equal to $|\psi|^2$; and $a^2-b^2$ results from forgetting that $i^2=-1$ changes the sign in $-(ib)^2$.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171

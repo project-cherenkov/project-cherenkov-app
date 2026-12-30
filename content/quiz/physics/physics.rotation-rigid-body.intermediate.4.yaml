@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.intermediate.4
+topic: rotation-rigid-body
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A thin hoop and a uniform solid disk have the same mass and radius. Each is free to rotate about its fixed central axis (perpendicular to its plane), starts from rest and receives the same constant net torque for the same time interval. Judge each statement about the end of the interval.
+statements:
+- text: The hoop and the disk have equal angular momenta.
+  isTrue: true
+- text: The torque has done more work on the disk than on the hoop.
+  isTrue: true
+- text: The disk's angular speed is twice that of the hoop.
+  isTrue: true
+- text: The hoop and the disk have equal rotational kinetic energies.
+  isTrue: false
+explanation: '$I_{\rm hoop}=MR^2$ and $I_{\rm disk}=\tfrac12 MR^2$. (1) True: $L=\tau t$ is the same. (2) True: the disk turns through twice the angle, so the same torque does twice the work. (3) True: $\omega=L/I$, so halving $I$ doubles $\omega$. (4) False: $K=L^2/2I$, so the disk has twice the hoop''s kinetic energy.'
+author: Renee
+source: HRW 10th ed., §10-7, p. 279; §10-8, p. 283; §11-6, p. 307; §11-7, p. 311; §10-5, p. 274

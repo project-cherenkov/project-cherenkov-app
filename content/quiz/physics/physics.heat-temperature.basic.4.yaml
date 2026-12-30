@@ -1,0 +1,21 @@
+questionId: physics.heat-temperature.basic.4
+topic: heat-temperature
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A pure solid at its melting point is slowly heated at constant pressure until all of it has melted. Which statements are correct?
+choices:
+- text: The temperature stays constant while solid and liquid are both present.
+  correct: true
+- text: To freeze the same mass again, heat of the same magnitude must be removed from it.
+  correct: true
+- text: To freeze the liquid again, heat must be added to it.
+  correct: false
+- text: Melting a mass $m$ completely requires heat $Q = L_F m$, where $L_F$ is the heat of fusion.
+  correct: true
+- text: No heat is transferred during melting, because the temperature does not change.
+  correct: false
+explanation: While solid and liquid are both present the temperature stays at the melting point, although energy is still being absorbed as heat. Complete melting of mass $m$ takes $Q = L_F m$, where $L_F$ is the heat of fusion, and freezing the same mass releases the same amount. An unchanged temperature therefore does not imply zero heat transfer.
+author: Renee
+source: HRW 10th ed., §18-4, p. 525; §18-4, p. 526; §18-4, p. 527

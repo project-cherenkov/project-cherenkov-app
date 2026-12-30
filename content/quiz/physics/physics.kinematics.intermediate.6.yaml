@@ -1,0 +1,14 @@
+questionId: physics.kinematics.intermediate.6
+topic: kinematics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A stone is thrown from a point 15 m above level ground with speed 20 m/s at $30^\circ$ above the horizontal. Ignore air resistance and take $g=9.8$ m/s$^2$. What horizontal distance does it travel before hitting the ground? Enter the value in metres, rounded to one decimal place.
+numericAnswer:
+  value: 52.8
+  tolerance: 0.1
+  unit: m
+explanation: The velocity components are $v_x=20\cos30^\circ=17.32$ m/s and $v_{0y}=10$ m/s. With $+y$ upward, $-15=10t-4.9t^2$, whose positive root is $t=3.046$ s. The distance is $v_xt=52.8$ m. The level-ground range formula does not apply because the launch and landing heights differ.
+author: Renee
+source: HRW 10th ed., §4-4, p. 72

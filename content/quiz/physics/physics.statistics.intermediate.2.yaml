@@ -1,0 +1,23 @@
+questionId: physics.statistics.intermediate.2
+topic: statistics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Five identical molecules are in an insulated box with two equal halves. Each of the $2^5=32$ microstates (a choice of left or right for each molecule) is equally probable. Which statements are correct?
+choices:
+- text: The probability of a 3-to-2 division, with either half holding three, is $5/8$.
+  correct: true
+- text: The probability of finding all five in the left half is $1/32$.
+  correct: true
+- text: Ten microstates have exactly three molecules in the left half.
+  correct: true
+- text: The six possible numbers of molecules in the left half, 0 to 5, are equally probable.
+  correct: false
+- text: Finding exactly two in the left half is as probable as finding exactly three there.
+  correct: true
+- text: In any 3200 observations, all five must be in the left half exactly 100 times.
+  correct: false
+explanation: The number of microstates with $n$ molecules on the left is $5!/[n!(5-n)!]$, giving 1, 5, 10, 10, 5, 1. So three on the left has 10, as does two; all left has probability $1/32$; a 3-to-2 division has $20/32=5/8$. The configurations are not equally probable because they contain different numbers of microstates. 100 in 3200 is the expected long-run frequency, not a guaranteed count.
+author: Renee
+source: HRW 10th ed., §20-4, p. 599; §20-4, p. 600

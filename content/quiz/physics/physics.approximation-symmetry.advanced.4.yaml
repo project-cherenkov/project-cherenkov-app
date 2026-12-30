@@ -1,0 +1,14 @@
+questionId: physics.approximation-symmetry.advanced.4
+topic: approximation-symmetry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A simple pendulum of length $0.9940$ m is adjusted to keep correct time at the Earth's surface. It is moved to the top of a tall tower, $4.00$ km higher. By how much must its length be shortened to restore the original period? Model the Earth as a spherically symmetric body of radius $6.37\times10^{6}$ m, ignore its rotation and the tower's own gravity, and assume small swings. Enter the shortening in millimetres, rounded to two decimal places.
+numericAnswer:
+  value: 1.25
+  tolerance: 0.01
+  unit: mm
+explanation: Spherical symmetry lets the Earth act as a point mass, so $g=GM/r^2$ and, for $h\ll R_E$, $\Delta g/g\approx-2h/R_E$. The period $2\pi\sqrt{L/g}$ is unchanged if $L\propto g$, so $\Delta L=L\,\Delta g/g=-2hL/R_E=-1.25\times10^{-3}$ m. The shortening is $1.25$ mm. Taking $g\propto1/r$ gives half this, $0.62$ mm.
+author: Renee
+source: HRW 10th ed., §13-3, p. 360; §15-4, p. 426

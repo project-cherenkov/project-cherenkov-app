@@ -1,0 +1,14 @@
+questionId: physics.approximate-numerical-methods.intermediate.5
+topic: approximate-numerical-methods
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A particle moving along a line has velocity $v(t)=\dfrac{20}{1+t}$, with $v$ in m/s and $t$ in seconds. Its displacement from $t=0$ to $t=3.0\ \mathrm{s}$ is estimated with three strips of equal width, using the velocity at each midpoint. By what percentage of the exact displacement does the estimate fall below the exact value? Keep at least four significant figures in intermediate values. Give your answer in percent to two decimal places.
+numericAnswer:
+  value: 2.45
+  tolerance: 0.01
+  unit: '%'
+explanation: The estimate is $20/1.5+20/2.5+20/3.5=27.048$ m. The exact value is $\int_0^3 20\,dt/(1+t)=20\ln4=27.726$ m. The shortfall is $(27.726-27.048)/27.726=2.45\%$.
+author: Renee
+source: HRW 10th ed., §2-6, p. 29; §7-5, p. 163; Appendix E, p. A-11

@@ -1,0 +1,21 @@
+questionId: physics.waves.intermediate.3
+topic: waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A string of length $1.20\ \mathrm{m}$ is fixed at both ends, and waves travel along it at $240\ \mathrm{m/s}$. Which statements are correct? Select all that apply.
+choices:
+- text: The fundamental frequency is $100\ \mathrm{Hz}$.
+  correct: true
+- text: The fundamental wavelength is $0.60\ \mathrm{m}$.
+  correct: false
+- text: The string has a standing-wave resonance at $150\ \mathrm{Hz}$.
+  correct: false
+- text: In the third harmonic there are four nodes, counting the two ends.
+  correct: true
+- text: In the second harmonic the wavelength is $1.20\ \mathrm{m}$.
+  correct: true
+explanation: $f_n=nv/2L=(100\ \mathrm{Hz})\,n$ and $\lambda_n=2L/n$. The fundamental is $100\ \mathrm{Hz}$; $300\ \mathrm{Hz}$ is the third harmonic; $\lambda_2=1.20\ \mathrm{m}$. The third harmonic has three loops and so four nodes, counting both ends. $150\ \mathrm{Hz}$ is not a multiple of $100\ \mathrm{Hz}$.
+author: Renee
+source: HRW 10th ed., §16-7, p. 465

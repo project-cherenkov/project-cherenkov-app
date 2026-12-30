@@ -1,0 +1,19 @@
+questionId: physics.statistical-physics.basic.1
+topic: statistical-physics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: On what does the spectrum of radiation emitted by an ideal blackbody radiator depend?
+choices:
+- text: Only on its temperature
+  correct: true
+- text: On its temperature and the material it is made of
+  correct: false
+- text: On its temperature and the nature of its surface
+  correct: false
+- text: Only on the material it is made of
+  correct: false
+explanation: An ideal blackbody radiator is defined by emitting radiation that depends only on temperature, not on material or surface. A small hole in a cavity with walls at uniform temperature is a practical realisation.
+author: Renee
+source: HRW 10th ed., §38-4, p. 1165

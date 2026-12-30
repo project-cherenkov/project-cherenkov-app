@@ -1,0 +1,19 @@
+questionId: physics.statistical-physics.advanced.1
+topic: statistical-physics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A small black sphere in space is lit by a distant star; the intensity of the starlight at the sphere is $1400\ \mathrm{W/m^2}$. The sphere rotates and conducts well enough to have a uniform temperature, and no other radiation reaches it. What is its equilibrium temperature? Use $\sigma = 5.6704\times10^{-8}\ \mathrm{W/(m^2K^4)}$.
+choices:
+- text: 396 K
+  correct: false
+- text: 333 K
+  correct: false
+- text: 227 K
+  correct: false
+- text: 280 K
+  correct: true
+explanation: 'The sphere intercepts the light over its cross-section $\pi r^2$ but emits from its whole surface $4\pi r^2$: $I\pi r^2 = \sigma\,4\pi r^2 T^4$, so $T = (I/4\sigma)^{1/4} = 280$ K, independent of $r$. 396 K uses the same area for absorption and emission, and 333 K uses a factor of 2.'
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §18-6, p. 537; §33-5, p. 984

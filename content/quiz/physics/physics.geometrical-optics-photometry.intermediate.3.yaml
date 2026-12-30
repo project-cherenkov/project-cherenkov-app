@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.intermediate.3
+topic: geometrical-optics-photometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Spherical mirrors of focal length magnitude $20$ cm are used with a small upright object on the axis. Judge each statement.
+statements:
+- text: For a concave mirror, there is only one object distance at which the image is twice the size of the object.
+  isTrue: false
+- text: A convex mirror with the object $20$ cm away forms an image $10$ cm behind the mirror.
+  isTrue: true
+- text: A concave mirror with the object $30$ cm away forms a real image three times the size of the object.
+  isTrue: false
+- text: A concave mirror with the object $10$ cm away forms an upright virtual image twice the size of the object.
+  isTrue: true
+explanation: '(1) False: $|m|=2$ occurs at $10$ cm (virtual, upright) and at $30$ cm (real, inverted). (2) True: $1/i=-1/20-1/20$ gives $i=-10$ cm. (3) False: $i=60$ cm, so $m=-2$. (4) True: $1/i=1/20-1/10$ gives $i=-20$ cm and $m=+2$.'
+author: Renee
+source: HRW 10th ed., §34-2, p. 1016; §34-2, p. 1017

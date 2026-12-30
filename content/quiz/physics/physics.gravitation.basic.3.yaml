@@ -1,0 +1,19 @@
+questionId: physics.gravitation.basic.3
+topic: gravitation
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two satellites move in circular orbits about the same planet, whose mass is much larger than either satellite's. The radius of the outer orbit is $4$ times that of the inner orbit. The outer satellite's period is how many times the inner satellite's period?
+choices:
+- text: $2$
+  correct: false
+- text: $4$
+  correct: false
+- text: $16$
+  correct: false
+- text: $8$
+  correct: true
+explanation: $T^2\propto r^3$, so $T_{\rm out}/T_{\rm in}=4^{3/2}=8$. A factor of $4$ assumes $T\propto r$, $2$ assumes $T\propto\sqrt r$, and $16$ assumes $T\propto r^2$.
+author: Renee
+source: HRW 10th ed., §13-6, p. 368

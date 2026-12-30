@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.intermediate.3
+topic: structure-of-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Consider nuclear masses and binding energies. Mark each statement true or false.
+statements:
+- text: A nucleus made of two or more nucleons has less mass than its separated protons and neutrons combined.
+  isTrue: true
+- text: Splitting a nucleus with $A \approx 240$ into two with $A \approx 120$ releases energy.
+  isTrue: true
+- text: Fusing two iron-56 nuclei into one nucleus releases energy.
+  isTrue: false
+- text: The nucleus with the greater total binding energy is always the one more tightly bound per nucleon.
+  isTrue: false
+explanation: '(1) True: the mass difference, times $c^2$, is the binding energy. (2) True: nuclei with $A\approx120$ have a larger binding energy per nucleon (about $8.5\,\text{MeV}$) than those with $A\approx240$ (about $7.6\,\text{MeV}$), so total mass energy falls. (3) False: fusing two iron-56 nuclei moves away from the peak of the curve and requires energy. (4) False: total binding energy grows with the number of nucleons; tightness of binding is compared per nucleon.'
+author: Renee
+source: HRW 10th ed., §42-2, p. 1283; §42-2, p. 1284; §43-1, p. 1312

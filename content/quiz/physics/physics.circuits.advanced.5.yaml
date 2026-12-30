@@ -1,0 +1,14 @@
+questionId: physics.circuits.advanced.5
+topic: circuits
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A real coil behaves as an ideal inductor in series with a resistance. When connected to a $50.0\ \mathrm{Hz}$ sinusoidal supply of $120\ \mathrm{V}$ rms, it draws $2.00\ \mathrm{A}$ rms and absorbs an average power of $144\ \mathrm{W}$. A capacitor is then added in series with the coil so that the rms current from the same supply is as large as possible. What capacitance is needed? Enter the value in μF to one decimal place.
+numericAnswer:
+  value: 66.3
+  tolerance: 0.2
+  unit: μF
+explanation: 'Only the resistance dissipates power, so $R = P/I^2 = 36.0\ \Omega$. The impedance is $Z = 120/2.00 = 60.0\ \Omega$, so $X_L = \sqrt{60.0^2 - 36.0^2} = 48.0\ \Omega$. The current is largest when the capacitor cancels this reactance, $X_C = X_L$: $C = 1/(2\pi f X_L) = 1/(2\pi\cdot50.0\cdot48.0) = 6.63\times10^{-5}$ F $= 66.3\ \mu$F. Using $Z$ in place of $X_L$ gives 53.1 μF.'
+author: Renee
+source: HRW 10th ed., §31-3, p. 920; §31-4, p. 923; §31-4, p. 925; §31-5, p. 927

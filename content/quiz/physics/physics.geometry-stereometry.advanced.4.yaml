@@ -1,0 +1,14 @@
+questionId: physics.geometry-stereometry.advanced.4
+topic: geometry-stereometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Thin tape of thickness $50.0\ \mu$m is wound tightly, with no gaps, on a core. The full roll has outer radius $3.00$ cm. The tape is pulled off at a constant $5.00$ cm/s. How long after starting with the full roll does the outer radius reach $2.00$ cm? Treat the roll's cross-section as circular. Enter the value in seconds to three significant figures.
+numericAnswer:
+  value: 628
+  tolerance: 2
+  unit: s
+explanation: Seen end on, tape of length $L$ and thickness $h$ covers area $Lh$. The area removed is $\pi(3.00^2-2.00^2)\ \mathrm{cm^2}=15.7\ \mathrm{cm^2}$, so $L=15.7/0.00500=3.14\times10^3$ cm. At $5.00$ cm/s this takes $628$ s. The angular speed changes as the roll shrinks, but the tape speed does not, so no average radius is needed.
+author: Renee
+source: HRW 10th ed., §1-1, p. 4; §1-1, p. 5; Appendix E, p. A-9

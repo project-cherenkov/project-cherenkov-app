@@ -1,0 +1,14 @@
+questionId: physics.rotation-rigid-body.advanced.5
+topic: rotation-rigid-body
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A uniform solid cylinder of radius $0.10$ m is set down on a level rough floor. Its centre initially moves forward at $3.0$ m/s, and it has a backspin of $90$ rad/s, opposite in sense to forward rolling. It slides at first and later rolls without slipping. Ignore air resistance and rolling resistance. What is the velocity of its centre once it rolls, taking the initial forward direction as positive? Enter the value in m/s to two decimal places.
+numericAnswer:
+  value: -1.0
+  tolerance: 0.02
+  unit: m/s
+explanation: 'While the cylinder slides, kinetic friction $\mu mg$ acts backwards, so its centre has velocity $v=3.0-\mu gt$. About the centre, $\mu mgR=\tfrac12mR^2\alpha$, so $\alpha=2\mu g/R$. Taking the forward-rolling sense as positive, $\omega=-90+2\mu gt/R$. Sliding ends when $v=\omega R$, that is $3.0-\mu gt=-9.0+2\mu gt$. Then $\mu gt=4.0$ m/s and $v=-1.00$ m/s: the cylinder rolls back, whatever the value of $\mu>0$.'
+author: Renee
+source: HRW 10th ed., §6-1, p. 127; §10-7, p. 279; §11-2, p. 298

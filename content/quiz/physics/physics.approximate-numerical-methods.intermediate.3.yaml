@@ -1,0 +1,21 @@
+questionId: physics.approximate-numerical-methods.intermediate.3
+topic: approximate-numerical-methods
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: The integral $I=\int_0^2x^2\,dx$ is estimated with two strips of width 1. $L$, $R$ and $M$ are the rectangle sums that take each height at the left end, right end and midpoint of its strip. Mark each statement true or false.
+statements:
+- text: The average of $L$ and $R$ equals the exact value of $I$.
+  isTrue: false
+- text: $R=5$.
+  isTrue: true
+- text: $M=2.5$.
+  isTrue: true
+- text: $L=1$.
+  isTrue: true
+- text: $M$ is greater than the exact value of $I$.
+  isTrue: false
+explanation: $L=0+1=1$, $R=1+4=5$ and $M=0.25+2.25=2.5$. The exact value is $8/3\approx2.67$, so $M$ is slightly low, and $(L+R)/2=3$ is not exact. The false statements assume that averaging or midpoint sampling removes all error for a curved function.
+author: Renee
+source: HRW 10th ed., §7-5, p. 163; Appendix E, p. A-11

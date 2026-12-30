@@ -1,0 +1,19 @@
+questionId: physics.energy-momentum.basic.3
+topic: energy-momentum
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A 0.20 kg ball moving horizontally at 10 m/s strikes a wall head-on and rebounds straight back at 8.0 m/s. What is the magnitude of the change in the ball's momentum?
+choices:
+- text: $0.40$ kg·m/s
+  correct: false
+- text: $2.0$ kg·m/s
+  correct: false
+- text: $3.6$ kg·m/s
+  correct: true
+- text: $1.6$ kg·m/s
+  correct: false
+explanation: Take the initial direction as positive. $\Delta p=m(v_f-v_i)=(0.20)(-8.0-10)=-3.6$ kg·m/s. Momentum is a vector, so reversing direction makes the speeds add. 0.40 subtracts the speeds, while 2.0 and 1.6 are the separate initial and final momentum magnitudes.
+author: Renee
+source: HRW 10th ed., §9-3, p. 224; §9-4, p. 227

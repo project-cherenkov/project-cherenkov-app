@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.intermediate.4
+topic: approximation-symmetry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A thin ring of radius $R$ carries total positive charge. The $z$ axis passes through its centre, perpendicular to its plane, with $z=0$ at the centre. Unless a statement says otherwise, the charge is uniform. Judge each statement.
+statements:
+- text: If one half of the ring carries twice the charge density of the other half, the perpendicular field components on the axis still cancel.
+  isTrue: false
+- text: At the centre of the ring the electric field is zero.
+  isTrue: true
+- text: If the same total charge is redistributed unevenly around the ring, the component of the field along the axis at a given point on the axis is unchanged.
+  isTrue: true
+- text: At points on the axis, the field contributions perpendicular to the axis cancel in pairs from opposite sides of the ring.
+  isTrue: true
+explanation: '(1) False: partners no longer carry equal charge, so their perpendicular components do not cancel. (2) True: opposite elements give equal and opposite fields at the centre. (3) True: every element is at the same distance from the point and makes the same angle with the axis, so the axial component depends only on the total charge. (4) True: each element has a partner across the ring at the same distance and angle.'
+author: Renee
+source: HRW 10th ed., §22-4, p. 640

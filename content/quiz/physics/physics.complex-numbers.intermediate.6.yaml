@@ -1,0 +1,19 @@
+questionId: physics.complex-numbers.intermediate.6
+topic: complex-numbers
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle in an infinite well on $0\le x\le L$ has $\psi(x)=C(1+i\sqrt3)\sin(\pi x/L)$. Which value of $|C|$ normalises it?
+choices:
+- text: $\sqrt{\dfrac{2}{L}}$
+  correct: false
+- text: $\dfrac{1}{\sqrt{2L}}$
+  correct: true
+- text: $\dfrac{1}{\sqrt{L}}$
+  correct: false
+- text: $\dfrac{1}{2\sqrt{L}}$
+  correct: false
+explanation: $|1+i\sqrt3|^2=4$, and $\int_0^L\sin^2(\pi x/L)\,dx=L/2$. So $\int|\psi|^2dx=4|C|^2L/2=2L|C|^2=1$. $\sqrt{2/L}$ ignores the modulus of the complex factor.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §39-2, p. 1193

@@ -1,0 +1,14 @@
+questionId: physics.statistics.advanced.4
+topic: statistics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: In a model gas the speed distribution is constant for $0\le v<v_0$, has a different constant value for $v_0\le v\le 2v_0$, and is zero elsewhere. Here $v_0=500\ \mathrm{m/s}$ and the average speed of all molecules is $400\ \mathrm{m/s}$. Find the rms speed. Give your answer in m/s to the nearest whole number.
+numericAnswer:
+  value: 483
+  tolerance: 1
+  unit: m/s
+explanation: 'Let $f$ be the fraction in the upper range. Each range is uniform, with average speeds $v_0/2$ and $3v_0/2$, so $v_{avg}=v_0(0.5+f)$ and $f=0.30$. For a uniform distribution from $a$ to $b$, the mean square is $(b^3-a^3)/[3(b-a)]$: $v_0^2/3$ and $7v_0^2/3$. Hence $(v^2)_{avg}=v_0^2(0.7+0.3\times7)/3=(14/15)v_0^2$ and $v_{rms}=483\ \mathrm{m/s}$. Using only the midpoints of the ranges gives 461 m/s.'
+author: Renee
+source: HRW 10th ed., §19-6, p. 561; §19-6, p. 562

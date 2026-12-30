@@ -1,0 +1,19 @@
+questionId: physics.algebra.basic.2
+topic: algebra
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: In a one-dimensional collision the change in a cart's kinetic energy involves $m_1\left(v_i^2-v_f^2\right)$. Which expression is identical to this for all values of $m_1$, $v_i$ and $v_f$?
+choices:
+- text: $m_1(v_i-v_f)(v_i+v_f)$
+  correct: true
+- text: $m_1(v_i-v_f)^2$
+  correct: false
+- text: $m_1(v_i+v_f)^2$
+  correct: false
+- text: $m_1(v_i-v_f)(v_f-v_i)$
+  correct: false
+explanation: A difference of squares factorises as $a^2-b^2=(a-b)(a+b)$. Expanding the other choices gives $(v_i-v_f)^2=v_i^2-2v_iv_f+v_f^2$, $(v_i+v_f)^2=v_i^2+2v_iv_f+v_f^2$, and $(v_i-v_f)(v_f-v_i)=-(v_i-v_f)^2$, none of which equals $v_i^2-v_f^2$ in general.
+author: Renee
+source: HRW 10th ed., §9-7, p. 238

@@ -1,0 +1,21 @@
+questionId: physics.kinematics.basic.4
+topic: kinematics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A ball is launched over level ground at $45^\circ$ above the horizontal. Ignore air resistance. Select every correct statement about its flight.
+choices:
+- text: The horizontal component of its velocity stays constant.
+  correct: true
+- text: Its acceleration points upward while it rises and downward while it falls.
+  correct: false
+- text: The vertical component of its velocity is zero at the highest point.
+  correct: true
+- text: At the highest point its acceleration is the free-fall acceleration, directed downward.
+  correct: true
+- text: At the highest point its speed is zero.
+  correct: false
+explanation: There is no horizontal acceleration, so $v_x$ is constant. The acceleration is $g$ downward throughout, including at the top and on the way up. At the top only $v_y$ vanishes; the ball still moves horizontally, so its speed is not zero.
+author: Renee
+source: HRW 10th ed., §4-4, p. 70; §4-4, p. 72

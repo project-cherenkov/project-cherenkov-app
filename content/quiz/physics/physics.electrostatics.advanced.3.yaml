@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.advanced.3
+topic: electrostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A solid conducting sphere of radius $a$ is surrounded by a concentric, very thin conducting spherical shell of radius $b > a$, with vacuum between them. The shell is insulated and carries net charge $+Q$. The inner sphere, initially neutral, is then connected to the ground by a very thin wire that passes through a tiny hole in the shell without touching it. Model the grounded sphere as being at the same potential as infinity ($V = 0$), and ignore the effects of the wire and hole. What is now the potential of the outer shell? Take $k = 1/(4\pi\varepsilon_0)$.
+choices:
+- text: $\dfrac{kQ}{b}$
+  correct: false
+- text: $\dfrac{kQ(b-a)}{b^2}$
+  correct: true
+- text: $\dfrac{kQ(b+a)}{b^2}$
+  correct: false
+- text: $0$
+  correct: false
+explanation: 'Grounding fixes the inner sphere’s potential. Its own charge $q$ and the shell give $kq/a + kQ/b = 0$ at its surface, so $q = -Qa/b$. At and outside the shell the potential is that of the total enclosed charge at the centre: $V = k(Q+q)/b = kQ(b-a)/b^2$. $kQ/b$ ignores the charge drawn onto the sphere, $kQ(b+a)/b^2$ gets its sign wrong, and $0$ assumes that grounding the sphere also grounds the shell.'
+author: Renee
+source: HRW 10th ed., §21-1, p. 612; §23-6, p. 676; §24-3, p. 695; §24-8, p. 706; §27-1, p. 779

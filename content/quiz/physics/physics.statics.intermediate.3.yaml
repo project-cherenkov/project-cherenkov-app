@@ -1,0 +1,21 @@
+questionId: physics.statics.intermediate.3
+topic: statics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A uniform horizontal rod of mass 6.0 kg has one end attached to a vertical wall by a hinge. A light cable runs from the other end up to the wall, making $30^\circ$ with the rod, and holds the rod at rest. Take $g=9.8$ m/s$^2$. Select every correct statement.
+choices:
+- text: The tension in the cable is 29.4 N.
+  correct: false
+- text: The horizontal component of the hinge force on the rod is about 51 N, directed away from the wall.
+  correct: true
+- text: The hinge force on the rod has no horizontal component.
+  correct: false
+- text: The tension in the cable is 58.8 N.
+  correct: true
+- text: The vertical component of the hinge force on the rod is 29.4 N upward.
+  correct: true
+explanation: 'Torques about the hinge: $T\sin30^\circ\,L=mg\,L/2$, so $T=mg=58.8$ N. Vertically, the hinge supplies $mg-T\sin30^\circ=29.4$ N upward. Horizontally, the cable pulls the rod toward the wall with $T\cos30^\circ=51$ N, so the hinge must push it away from the wall with the same magnitude. 29.4 N as the tension forgets the factor $\sin30^\circ$.'
+author: Renee
+source: HRW 10th ed., §12-1, p. 330; §12-2, p. 332

@@ -1,0 +1,21 @@
+questionId: physics.dynamics.basic.4
+topic: dynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Select every correct statement about reference frames in Newtonian mechanics.
+choices:
+- text: In an inertial frame, a body with zero net force on it keeps a constant velocity.
+  correct: true
+- text: Newton's laws, using only forces exerted by other bodies, hold unchanged in every reference frame.
+  correct: false
+- text: For many everyday problems, the ground may be treated as an inertial frame if Earth's rotation can be neglected.
+  correct: true
+- text: A reference frame fixed to a car that is rapidly speeding up is noninertial.
+  correct: true
+- text: In a speeding-up car, the passenger is pushed into the seat by an extra backward force exerted by some other body.
+  correct: false
+explanation: 'Inertial frames are those in which Newton''s laws hold; a frame accelerating relative to them is noninertial. The ground is often a good approximation. The backward ''push'' felt in an accelerating car has no body exerting it: seen from the ground, the seat pushes the passenger forward.'
+author: Renee
+source: HRW 10th ed., §5-1, p. 96; §5-1, p. 97

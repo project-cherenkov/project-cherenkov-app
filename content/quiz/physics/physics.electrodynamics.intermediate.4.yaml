@@ -1,0 +1,21 @@
+questionId: physics.electrodynamics.intermediate.4
+topic: electrodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A uniform magnetic field fills a long cylindrical region of radius $R$, parallel to its axis, and is zero outside. Its magnitude increases at a constant rate $dB/dt$. Mark each statement about the induced electric field true or false.
+statements:
+- text: The induced field at distance $3R$ from the axis has one third of the magnitude it has at distance $R$.
+  isTrue: true
+- text: The induced field has its greatest magnitude on the axis.
+  isTrue: false
+- text: The induced emf around a circle of radius $2R$ centred on the axis is 16 times that around a circle of radius $R/2$ centred on the axis.
+  isTrue: false
+- text: Around a square of side $R/2$ that lies wholly inside the region and does not contain the axis, the induced emf has magnitude $(R^2/4)\,dB/dt$.
+  isTrue: true
+- text: The induced electric field can be derived from a single-valued electric potential.
+  isTrue: false
+explanation: 'Inside, $E = (r/2)\,dB/dt$; outside, $E = (R^2/2r)\,dB/dt$. (1) True: outside, $E\propto1/r$. (2) False: $E$ is zero on the axis and greatest at $r=R$. (3) False: the emfs are $\pi R^2\,dB/dt$ and $\pi(R/2)^2\,dB/dt$, a ratio of 4, because there is no changing flux outside $R$. (4) True: the emf equals the rate of change of the flux through the path, $(R/2)^2\,dB/dt$, wherever the square sits inside the region. (5) False: the integral of $\vec E$ around a closed path is not zero, so no single-valued potential exists.'
+author: Renee
+source: HRW 10th ed., §30-3, p. 875; §30-3, p. 877; §30-3, p. 878; §30-3, p. 879

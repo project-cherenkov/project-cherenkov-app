@@ -1,0 +1,14 @@
+questionId: physics.functions.advanced.3
+topic: functions
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Two balls are launched from level ground with the same speed but at different angles, and both land at the same point. Their times of flight are $2.00$ s and $4.50$ s. Neglect air resistance and take $g=9.80\ \mathrm{m/s^2}$. How far from the launch point do they land? Enter the distance in metres to three significant figures.
+numericAnswer:
+  value: 44.1
+  tolerance: 0.2
+  unit: m
+explanation: Equal ranges at equal speed mean $\sin2\theta_1=\sin2\theta_2$, so the two angles are complementary. With $T=2v_0\sin\theta/g$, the flight times are $T_1=2v_0\sin\theta/g$ and $T_2=2v_0\cos\theta/g$. Then $R=2v_0^2\sin\theta\cos\theta/g=gT_1T_2/2=44.1$ m.
+author: Renee
+source: HRW 10th ed., §4-4, p. 73; Appendix E, p. A-9

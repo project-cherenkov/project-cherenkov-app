@@ -1,0 +1,14 @@
+questionId: physics.electrodynamics.intermediate.6
+topic: electrodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A single circular loop of wire of radius $10.0\ \mathrm{cm}$ lies with its plane perpendicular to a uniform $0.400\ \mathrm{T}$ magnetic field. The total resistance of the closed circuit is $0.500\ \Omega$ and stays constant. Without changing its length, twisting it or moving it out of its plane, the loop is reshaped into a square. Find the magnitude of the net charge that passes a point in the circuit during the reshaping. Neglect self-inductance. Enter the value in mC to one decimal place.
+numericAnswer:
+  value: 5.4
+  tolerance: 0.1
+  unit: mC
+explanation: 'The perimeter is $2\pi(0.100)=0.6283$ m, so the square has side $0.1571$ m and area $0.02467\ \mathrm{m^2}$; the circle had area $0.03142\ \mathrm{m^2}$. The signed current is $i=-(1/R)\,d\Phi_B/dt$, so integrating over the reshaping gives a net charge of magnitude $q=|\Delta\Phi_B|/R$. It depends only on the initial and final shapes, not on the speed or the intermediate shapes: $q=(0.400)(0.006742)/0.500=5.39\times10^{-3}$ C $=5.4$ mC.'
+author: Renee
+source: HRW 10th ed., §26-1, p. 746; §30-1, p. 866; §30-1, p. 867; §30-2, p. 873

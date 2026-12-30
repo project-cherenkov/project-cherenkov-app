@@ -1,0 +1,23 @@
+questionId: physics.calculus.intermediate.2
+topic: calculus
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: In a region the electric potential is $V(x,y)=3x^2y-2y$, with $V$ in volts and $x$, $y$ in metres; $V$ does not depend on $z$. The electric field components are the negatives of the partial derivatives of $V$ (the field is minus the gradient of $V$). Which statements about the field at the point $(1\ \mathrm{m},2\ \mathrm{m})$ are correct?
+choices:
+- text: $E_y=-1\ \mathrm{V/m}$.
+  correct: true
+- text: For a very small displacement in the $+x$ direction from this point, $V$ increases.
+  correct: true
+- text: $E_x=+12\ \mathrm{V/m}$.
+  correct: false
+- text: $E_x=-12\ \mathrm{V/m}$.
+  correct: true
+- text: $E_z=0$.
+  correct: true
+- text: $E_y=-3\ \mathrm{V/m}$.
+  correct: false
+explanation: $E_x=-\partial V/\partial x=-6xy=-12$, $E_y=-\partial V/\partial y=-(3x^2-2)=-1$, and $E_z=-\partial V/\partial z=0$. Since $\partial V/\partial x=+12\ \mathrm{V/m}$, $V$ rises in the $+x$ direction. $+12$ omits the minus sign, and $-3$ drops the derivative of $-2y$.
+author: Renee
+source: HRW 10th ed., §24-6, p. 701; §24-6, p. 702

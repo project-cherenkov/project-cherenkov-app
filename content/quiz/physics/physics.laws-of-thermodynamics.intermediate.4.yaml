@@ -1,0 +1,21 @@
+questionId: physics.laws-of-thermodynamics.intermediate.4
+topic: laws-of-thermodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement in the light of the second law of thermodynamics.
+statements:
+- text: No series of processes can have as its sole result the absorption of heat from one reservoir and its complete conversion into work.
+  isTrue: true
+- text: A household refrigerator violates the second law because it moves heat from a colder to a hotter place.
+  isTrue: false
+- text: An ideal gas can turn all the heat it absorbs into work during a single isothermal expansion without violating the second law.
+  isTrue: true
+- text: A Carnot engine's efficiency approaches 100% only as the ratio $T_L/T_H$ approaches zero.
+  isTrue: true
+- text: Two Carnot engines working between the same two temperatures have different efficiencies if they use different gases.
+  isTrue: false
+explanation: '1 is true: this is one statement of the second law. 2 is false: the law forbids such transfer as the sole result, but a refrigerator uses work. 3 is true: the gas has expanded, so complete conversion of heat to work is not the sole result. 4 is true: the efficiency is 1 − T_L/T_H. 5 is false: a Carnot engine''s efficiency depends only on the two temperatures.'
+author: Renee
+source: HRW 10th ed., §20-2, p. 593; §20-3, p. 596

@@ -1,0 +1,14 @@
+questionId: physics.heat-temperature.advanced.4
+topic: heat-temperature
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A box of ice and water at $0\,^{\circ}\mathrm{C}$ is in surroundings that keep its outer faces at $30.0\,^{\circ}\mathrm{C}$. Its walls have total area $1.20\ \mathrm{m^2}$ and consist of a wooden board, 1.50 cm thick with thermal conductivity 0.110 W/(m·K), plus a layer of foam with thermal conductivity 0.0240 W/(m·K). What is the minimum foam thickness for which no more than 1.50 kg of ice melts in 12.0 h? Take the heat of fusion as 333 kJ/kg, the inner faces as $0\,^{\circ}\mathrm{C}$, and conduction as steady and one-dimensional with the same area for both layers. Enter the thickness in centimetres, rounded to two decimal places.
+numericAnswer:
+  value: 7.15
+  tolerance: 0.02
+  unit: cm
+explanation: The allowed rate is $P = mL_F/t = 1.50 \times 333000/43200 = 11.56$ W. For layers in series $P = A\Delta T/\sum (L/k)$, so $\sum (L/k) = 1.20 \times 30.0/11.56 = 3.114\ \mathrm{m^2 K/W}$. The board supplies $0.0150/0.110 = 0.136$, leaving 2.977 for the foam, whose thickness is $2.977 \times 0.0240 = 0.0715$ m $= 7.15$ cm. Omitting the board gives 7.47 cm.
+author: Renee
+source: HRW 10th ed., §18-4, p. 526; §18-6, p. 535

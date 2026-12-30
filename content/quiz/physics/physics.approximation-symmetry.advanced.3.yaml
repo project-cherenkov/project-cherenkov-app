@@ -1,0 +1,14 @@
+questionId: physics.approximation-symmetry.advanced.3
+topic: approximation-symmetry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: On the axis of a uniformly charged thin ring (charge $q$, radius $R$), at distance $z$ from its centre, the exact field is $E=\dfrac{qz}{4\pi\varepsilon_0(z^2+R^2)^{3/2}}$. Replacing the ring by a point charge $q$ at its centre overestimates $E$. Define the fractional overestimate as $(E_{point}-E)/E$. Find the smallest value of $z/R$ at which this is no greater than $2.0\%$. Enter your answer as the value of $z$ in units of $R$ (that is, $z/R$), rounded to one decimal place.
+numericAnswer:
+  value: 8.7
+  tolerance: 0.05
+  unit: R
+explanation: $E_{point}/E=(1+R^2/z^2)^{3/2}$. Setting this equal to $1.020$ gives $R^2/z^2=1.020^{2/3}-1=0.01329$, so $z/R=8.67$, which rounds to $8.7$. The binomial estimate $\tfrac{3}{2}R^2/z^2=0.020$ gives $8.66$, the same to one decimal. Dividing the difference by $E_{point}$ instead of $E$ gives $8.6$, which does not follow the stated definition.
+author: Renee
+source: HRW 10th ed., §22-4, p. 640

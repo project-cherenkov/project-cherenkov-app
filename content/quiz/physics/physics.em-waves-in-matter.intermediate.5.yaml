@@ -1,0 +1,14 @@
+questionId: physics.em-waves-in-matter.intermediate.5
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Unpolarized light passes through two ideal polarizing sheets in turn. Their polarizing directions differ by $35.0^\circ$. What percentage of the original intensity emerges from the second sheet? Enter the value in percent, rounded to one decimal place.
+numericAnswer:
+  value: 33.6
+  tolerance: 0.1
+  unit: '%'
+explanation: 'The first sheet transmits half: $I_1 = I_0/2$. The second applies the cosine-squared rule: $I_2 = I_1\cos^2 35.0^\circ = 0.5(0.6710)I_0 = 0.3355\,I_0$, which is $33.6\%$. Omitting the first factor of one half gives $67.1\%$.'
+author: Renee
+source: HRW 10th ed., §33-4, pp. 987-988

@@ -1,0 +1,19 @@
+questionId: physics.entropy.intermediate.4
+topic: entropy
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Five molecules move in a box divided into two equal halves. All microstates are equally probable; a configuration is specified by the numbers of molecules in the left and right halves. Judge each statement.
+statements:
+- text: The configuration with three molecules on the left and two on the right has multiplicity 10.
+  isTrue: true
+- text: The 3-left, 2-right and 2-left, 3-right configurations have the same entropy.
+  isTrue: true
+- text: The probability of finding four molecules on the left and one on the right is 5/32.
+  isTrue: true
+- text: All of the possible configurations are equally probable.
+  isTrue: false
+explanation: '1 is true: $5!/(3!\,2!) = 10$. 2 is true: both have $W = 10$, so $S = k\ln 10$. 3 is true: $W = 5!/(4!\,1!) = 5$ out of $2^5 = 32$ microstates. 4 is false: microstates are equally probable, but configurations contain different numbers of them.'
+author: Renee
+source: HRW 10th ed., §20-4, p. 599; §20-4, p. 600; §20-4, p. 601

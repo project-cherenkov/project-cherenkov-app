@@ -1,0 +1,21 @@
+questionId: physics.calculus.intermediate.4
+topic: calculus
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A force along an $x$ axis is $F(x)=6-2x$ ($F$ in newtons, $x$ in metres), and $W(a\to b)$ is the work it does on a particle moving from $x=a$ to $x=b$. Mark each statement true or false.
+statements:
+- text: $W(0\to3)=+9\ \mathrm{J}$.
+  isTrue: true
+- text: $W(1\to5)=0$.
+  isTrue: true
+- text: $W(5\to0)=+5\ \mathrm{J}$.
+  isTrue: false
+- text: $W(3\to5)=+4\ \mathrm{J}$.
+  isTrue: false
+- text: $W(0\to5)=+5\ \mathrm{J}$.
+  isTrue: true
+explanation: $W(a\to b)=\int_a^b(6-2x)\,dx=[6x-x^2]_a^b$. The antiderivative equals 0, 9, 5 and 5 at $x=0,3,5,1$. So $W(0\to3)=9$, $W(3\to5)=-4$ (the force is negative there), $W(0\to5)=5$, $W(5\to0)=-5$ (reversing limits reverses the sign) and $W(1\to5)=0$.
+author: Renee
+source: HRW 10th ed., §7-5, p. 163

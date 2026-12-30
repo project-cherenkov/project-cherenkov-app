@@ -1,0 +1,19 @@
+questionId: physics.circuits.basic.2
+topic: circuits
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A rechargeable battery has emf $9.0\ \mathrm{V}$. While an external source drives a current of $3.0\ \mathrm{A}$ into its positive terminal, the potential difference across the battery’s terminals is $10.2\ \mathrm{V}$. What is the internal resistance of the battery?
+choices:
+- text: $3.4\ \Omega$
+  correct: false
+- text: $0.40\ \Omega$
+  correct: true
+- text: $3.0\ \Omega$
+  correct: false
+- text: $6.4\ \Omega$
+  correct: false
+explanation: 'During charging the current crosses the internal resistance from the positive terminal toward the negative one, so the terminal potential difference exceeds the emf: $V=\mathcal{E}+ir$. Hence $r=(10.2-9.0)/3.0=0.40\ \Omega$. $3.4\ \Omega$ is $V/i$, $3.0\ \Omega$ is $\mathcal{E}/i$, and $6.4\ \Omega$ adds the emf to the terminal potential difference instead of subtracting it.'
+author: Renee
+source: HRW 10th ed., §27-1, p. 775; §27-1, p. 776; §27-1, p. 777; §27-1, p. 779

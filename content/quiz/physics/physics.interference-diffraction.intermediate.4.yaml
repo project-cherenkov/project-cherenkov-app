@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.intermediate.4
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A soap film of refractive index $1.33$ has air (index $1.00$) on both sides and is viewed in reflected light at normal incidence. Unless stated otherwise, the light has wavelength $532\ \mathrm{nm}$ in air. Decide whether each statement is true or false.
+statements:
+- text: A film about 200 nm thick gives maximum reflection.
+  isTrue: false
+- text: The wave reflected from the back surface of the film, inside the film, is shifted in phase by half a wavelength by that reflection.
+  isTrue: false
+- text: The smallest thickness that gives maximum reflection is about 100 nm.
+  isTrue: true
+- text: A region of the film that is much thinner than the wavelength looks dark.
+  isTrue: true
+explanation: 'Only the reflection at the front surface (off the higher index) has a half-wavelength phase shift. (1) False: $L = \lambda/2n = 200$ nm gives $2L = \lambda/n$, a whole internal wavelength, so the reflected waves remain out of phase and the film is dark. (2) False: at the back surface the light reflects off a lower index, which causes no phase shift. (3) True: a bright film needs $2L = (m+1/2)\lambda/n$, so the smallest thickness is $L = \lambda/4n = 100$ nm. (4) True: for a film much thinner than the wavelength the path difference is negligible, so the two reflections cancel.'
+author: Renee
+source: HRW 10th ed., §35-4, pp. 1064-1067

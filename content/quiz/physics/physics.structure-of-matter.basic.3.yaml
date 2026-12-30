@@ -1,0 +1,21 @@
+questionId: physics.structure-of-matter.basic.3
+topic: structure-of-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Monochromatic light falls on a clean metal surface in a photoelectric experiment. Consider ordinary light intensities, at which each electron absorbs at most one photon. Which statements are correct? Select all that apply.
+choices:
+- text: The stopping potential is the same for all frequencies above cutoff.
+  correct: false
+- text: For a given frequency above cutoff, the maximum kinetic energy of the electrons does not depend on the intensity.
+  correct: true
+- text: Below cutoff, a sufficiently intense beam will eject electrons.
+  correct: false
+- text: Above cutoff, raising the frequency raises the maximum kinetic energy of the ejected electrons.
+  correct: true
+- text: Below a certain frequency, no electrons are ejected from this metal.
+  correct: true
+explanation: One photon gives its energy $hf$ to one electron, so $K_{max} = hf - \Phi$. There is therefore a cutoff frequency $\Phi/h$, and above it $K_{max}$ increases with frequency but does not depend on intensity. Below the cutoff, raising the intensity supplies more photons but none with enough energy. The stopping potential equals $K_{max}/e$, so it depends on frequency.
+author: Renee
+source: HRW 10th ed., §38-2, p. 1156; §38-2, p. 1157

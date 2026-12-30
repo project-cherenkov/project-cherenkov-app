@@ -1,0 +1,19 @@
+questionId: physics.energy-momentum.intermediate.5
+topic: energy-momentum
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: An object at rest and free of external forces explodes into exactly two fragments, of masses $m$ and $3m$. Mark each statement as true or false.
+statements:
+- text: The two fragments have equal kinetic energies.
+  isTrue: false
+- text: The two fragments have momenta of equal magnitude in opposite directions.
+  isTrue: true
+- text: The fragment of mass $m$ moves at three times the speed of the other.
+  isTrue: true
+- text: The centre of mass of the two fragments remains at rest.
+  isTrue: true
+explanation: 'Total momentum stays zero, so $mv_1=3mv_2$ in opposite directions: 2 and 3 are true. Since $K=p^2/(2M)$, the light fragment has three times the kinetic energy (1 false). Internal forces cannot move the centre of mass of a system initially at rest (4 true).'
+author: Renee
+source: HRW 10th ed., §9-2, p. 221; §9-5, p. 230

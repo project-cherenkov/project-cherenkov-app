@@ -1,0 +1,19 @@
+questionId: physics.functions.intermediate.3
+topic: functions
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Two waves $y_1=y_m\sin(kx-\omega t)$ and $y_2=y_m\sin(kx-\omega t+\phi)$, with $y_m>0$, overlap on a string. Judge each statement about the resultant $y_1+y_2$.
+statements:
+- text: For $\phi=\pi/2$ its phase constant, relative to $y_1$, is $\pi/2$.
+  isTrue: false
+- text: For $\phi=\pi$ it is zero for all $x$ and $t$.
+  isTrue: true
+- text: For $\phi=\pi/2$ its amplitude is $\sqrt{2}\,y_m$.
+  isTrue: true
+- text: For $\phi=2\pi/3$ its amplitude is $y_m$.
+  isTrue: true
+explanation: 'The identity $\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2}$ gives $y_1+y_2=2y_m\cos(\phi/2)\sin(kx-\omega t+\phi/2)$. (1) False: the phase constant is $\phi/2=\pi/4$. (2) True: $\cos(\pi/2)=0$. (3) True: $2\cos(\pi/4)=\sqrt2$. (4) True: $2\cos(\pi/3)=1$.'
+author: Renee
+source: HRW 10th ed., §16-5, p. 459; Appendix E, p. A-9

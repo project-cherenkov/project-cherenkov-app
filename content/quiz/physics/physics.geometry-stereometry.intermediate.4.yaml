@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.intermediate.4
+topic: geometry-stereometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A projectile launched from the origin over level ground, with no air resistance, follows $y=ax-bx^2$, where $a,b>0$. Judge each statement.
+statements:
+- text: The path is a parabola.
+  isTrue: true
+- text: The highest point is at $x=a/(2b)$.
+  isTrue: true
+- text: The projectile returns to $y=0$ at $x=a/b$.
+  isTrue: true
+- text: At $x=a/(4b)$ its height is half the maximum height.
+  isTrue: false
+explanation: '(1) True: $y$ is a quadratic function of $x$. (3) True: $x(a-bx)=0$ gives $x=0$ or $a/b$. (2) True: by symmetry the top is midway between these roots. (4) False: the maximum is $a^2/(4b)$, while at $x=a/(4b)$ the height is $3a^2/(16b)$, three quarters of the maximum.'
+author: Renee
+source: HRW 10th ed., §4-4, p. 73

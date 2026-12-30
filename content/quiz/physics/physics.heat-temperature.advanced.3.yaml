@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.advanced.3
+topic: heat-temperature
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An insulated container at constant pressure holds 0.500 kg of supercooled liquid water at $-10.0\,^{\circ}\mathrm{C}$. A 0.100 kg piece of ice at $-30.0\,^{\circ}\mathrm{C}$ is dropped in, freezing starts, and the contents settle to equilibrium. Take the specific heat of liquid water as 4.19 kJ/(kg·K), assumed valid down to $-10\,^{\circ}\mathrm{C}$, the specific heat of ice as 2.22 kJ/(kg·K), assumed constant, and the heat of fusion as 333 kJ/kg. Neglect the heat capacity of the container. What mass of ice is present at equilibrium?
+choices:
+- text: 83 g
+  correct: false
+- text: 163 g
+  correct: false
+- text: 183 g
+  correct: true
+- text: 600 g
+  correct: false
+explanation: Warming all the water to 0 °C takes $0.500\times4.19\times10 = 20.95$ kJ and warming the ice to 0 °C takes $0.100\times2.22\times30 = 6.66$ kJ. This energy comes from freezing a mass $27.61/333 = 0.083$ kg, less than the water available, so the final state is an ice–water mixture at 0 °C. The total ice is $100 + 83 = 183$ g. 163 g omits warming the added ice.
+author: Renee
+source: HRW 10th ed., §18-4, p. 524; §18-4, p. 525; §18-4, p. 526

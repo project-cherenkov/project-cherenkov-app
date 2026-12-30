@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.intermediate.7
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Monochromatic light falls normally on two identical parallel slits. Each slit is narrower than half the distance between the slit centres. On a distant screen, the first two-slit interference maximum that is missing on each side of the centre is the fourth order. What is the ratio of the intensity of the second-order maximum to that of the central maximum? Evaluate the diffraction envelope at the position of the interference maximum.
+choices:
+- text: $8/\pi^2\approx0.81$
+  correct: false
+- text: $1/2$
+  correct: false
+- text: $4/\pi^2\approx0.41$
+  correct: true
+- text: $1$
+  correct: false
+explanation: With slit width $a$ and centre spacing $d$, order $m$ is missing when it falls on a diffraction minimum, $m=kd/a$ with $k$ a positive integer. A first missing order of $4$ allows $d/a=4$ or $d/a=4/3$; since $a<d/2$, $d=4a$. At the second-order maximum $\alpha=\pi a\sin\theta/\lambda=2\pi a/d=\pi/2$. The interference factor is $1$, so the ratio is $(\sin\alpha/\alpha)^2=4/\pi^2$. A ratio of $1$ ignores the finite slit width.
+author: Renee
+source: HRW 10th ed., §36-4, p. 1094; §36-4, p. 1095; §36-4, p. 1096

@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.basic.2
+topic: probability-waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An electron is described by a matter wave with spatial wave function $\psi$. A small detector, of fixed size, is placed at various points. What is the probability of detecting the electron at a given point proportional to?
+choices:
+- text: The real part of $\psi$ at that point
+  correct: false
+- text: The value of $\psi$ itself at that point
+  correct: false
+- text: $|\psi|^2$ at that point
+  correct: true
+- text: The fraction of the electron's charge that is permanently located at that point
+  correct: false
+explanation: 'Matter waves are probability waves: the probability of detection in a small volume is proportional to the probability density $|\psi|^2$ there. $\psi$ itself can be complex or negative and so cannot be a probability. The electron''s charge is not spread out and detected in fractions.'
+author: Renee
+source: HRW 10th ed., §38-6, p. 1170

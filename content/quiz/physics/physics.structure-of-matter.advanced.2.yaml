@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.advanced.2
+topic: structure-of-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Sample X and sample Y each initially contain the same number of radioactive nuclei. X has half-life $2.0\,\text{h}$ and Y has half-life $6.0\,\text{h}$. Both decay to stable nuclides and the samples are separate. After how long are their activities equal?
+choices:
+- text: $3.0\,\text{h}$
+  correct: false
+- text: $4.8\,\text{h}$
+  correct: true
+- text: $6.0\,\text{h}$
+  correct: false
+- text: Only at $t = 0$
+  correct: false
+explanation: $R = \lambda N$ with $\lambda = \ln2/T_{1/2}$, so initially X has three times the activity of Y. Then $R_X/R_Y = 3\cdot 2^{-t/2+t/6} = 3\cdot2^{-t/3}$. Setting this to $1$ gives $t = 3\log_2 3 = 4.8\,\text{h}$. $6.0\,\text{h}$ corresponds to the ratio of activities being $3/4$, and $3.0\,\text{h}$ to a ratio of $3/2$. The numbers of undecayed nuclei are equal only at $t=0$.
+author: Renee
+source: HRW 10th ed., §42-3, p. 1287; §42-3, p. 1288

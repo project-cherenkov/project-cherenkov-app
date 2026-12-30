@@ -1,0 +1,19 @@
+questionId: physics.energy-momentum.advanced.3
+topic: energy-momentum
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A 2.0 kg block on a level floor is released from rest at $x=0$. A horizontal force $F(x)=18-4x$ (newtons, $x$ in metres, positive along $+x$) acts on it. Kinetic friction on the block has constant magnitude 4.0 N, and static friction can be at most 4.0 N. Where does the block finally remain at rest?
+choices:
+- text: $x=7.0$ m
+  correct: false
+- text: $x=3.5$ m
+  correct: false
+- text: $x=4.0$ m
+  correct: true
+- text: $x=4.5$ m
+  correct: false
+explanation: 'Moving forward, $K=\int_0^x(14-4s)\,ds=14x-2x^2$, so the block first stops at $x=7.0$ m. There $F=-10$ N, more than static friction can balance, so it returns with friction along $+x$: $K=\int_7^x(22-4s)\,ds=2(x-4)(7-x)$, which is zero again at $x=4.0$ m. There $F=2.0$ N, which static friction balances. At 3.5 m the forward net force is zero, and at 4.5 m $F=0$.'
+author: Renee
+source: HRW 10th ed., §6-1, p. 127; §7-5, p. 163; §7-5, p. 164; §8-4, p. 193

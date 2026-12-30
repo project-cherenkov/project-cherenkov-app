@@ -1,0 +1,19 @@
+questionId: physics.dynamics.intermediate.2
+topic: dynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A small lamp hangs on a light cord from the ceiling of a railway carriage that has a constant acceleration of 2.0 m/s$^2$ on a straight level track. The lamp is at rest relative to the carriage. Take $g=9.8$ m/s$^2$. What angle does the cord make with the vertical, and which way is the lamp displaced?
+choices:
+- text: $11.5^\circ$, forward (the direction of the acceleration)
+  correct: false
+- text: $11.8^\circ$, backward (opposite to the acceleration)
+  correct: false
+- text: $11.5^\circ$, backward (opposite to the acceleration)
+  correct: true
+- text: $11.8^\circ$, forward (the direction of the acceleration)
+  correct: false
+explanation: In the ground frame the lamp accelerates forward with the carriage. Vertically $T\cos\theta=mg$; horizontally $T\sin\theta=ma$. So $\tan\theta=a/g$ and $\theta=11.5^\circ$. The horizontal component of tension must point forward, so the lamp hangs behind the support. $11.8^\circ$ uses $\sin\theta=a/g$.
+author: Renee
+source: HRW 10th ed., §5-2, p. 105; §5-3, p. 109; §5-1, p. 97

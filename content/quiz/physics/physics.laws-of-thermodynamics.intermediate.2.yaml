@@ -1,0 +1,19 @@
+questionId: physics.laws-of-thermodynamics.intermediate.2
+topic: laws-of-thermodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A monatomic ideal gas expands slowly from $(p_0, V_0)$ to volume $2V_0$ in such a way that its pressure stays proportional to its volume. How much heat does it absorb?
+choices:
+- text: $6.0\,p_0V_0$
+  correct: true
+- text: $4.5\,p_0V_0$
+  correct: false
+- text: $1.5\,p_0V_0$
+  correct: false
+- text: $5.25\,p_0V_0$
+  correct: false
+explanation: The final pressure is $2p_0$. The work is the area under the straight line, $\tfrac12(p_0 + 2p_0)V_0 = 1.5p_0V_0$. The internal energy rises by $\tfrac32(4p_0V_0 - p_0V_0) = 4.5p_0V_0$. So $Q = 6.0p_0V_0$.
+author: Renee
+source: HRW 10th ed., §18-5, p. 529; §18-5, p. 531; §19-7, p. 565

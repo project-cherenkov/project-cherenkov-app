@@ -1,0 +1,14 @@
+questionId: physics.kinematics.advanced.5
+topic: kinematics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A shuttle on a straight track starts from rest and must stop exactly 540 m away in the shortest possible time. Its acceleration may not exceed $2.0$ m/s$^2$ while speeding up, its deceleration may not exceed $3.0$ m/s$^2$ while braking, and its speed may never exceed 24 m/s. Find the shortest travel time. Enter the value in seconds, rounded to one decimal place.
+numericAnswer:
+  value: 32.5
+  tolerance: 0.1
+  unit: s
+explanation: 'Without a speed limit, the peak speed would satisfy $v^2/4+v^2/6=540$, giving 36 m/s, which is not allowed. So the shuttle accelerates to 24 m/s (12 s, 144 m), cruises, then brakes (8 s, 96 m). The cruise covers $540-144-96=300$ m in 12.5 s. Total: 32.5 s. Ignoring the speed limit gives 30.0 s.'
+author: Renee
+source: HRW 10th ed., §2-4, p. 23; §2-4, p. 24

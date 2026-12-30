@@ -1,0 +1,19 @@
+questionId: physics.entropy.basic.2
+topic: entropy
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A gas absorbs 1200 J of heat reversibly from a reservoir while its temperature stays at 400 K. What is the entropy change of the gas?
+choices:
+- text: −3.00 J/K
+  correct: false
+- text: +3.00 J/K
+  correct: true
+- text: $+4.80\times10^{5}$ J/K
+  correct: false
+- text: Zero, because the temperature is constant
+  correct: false
+explanation: For a reversible isothermal process $\Delta S = Q/T = +1200/400 = +3.00$ J/K. Heat absorbed is positive, so the sign is positive. A constant temperature does not make $\Delta S$ zero, and $Q$ is divided by $T$, not multiplied by it.
+author: Renee
+source: HRW 10th ed., §20-1, p. 585; §20-1, p. 586

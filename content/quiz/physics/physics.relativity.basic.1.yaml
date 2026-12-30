@@ -1,0 +1,19 @@
+questionId: physics.relativity.basic.1
+topic: relativity
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A spacecraft moving at constant velocity passes beacon P and later passes beacon Q. The two beacons are at rest relative to each other in an inertial frame. In which inertial frame is the time between these two passings a proper time interval?
+choices:
+- text: The rest frame of the beacons
+  correct: false
+- text: The rest frame of the spacecraft
+  correct: true
+- text: Both frames, because each moves at constant velocity relative to the other
+  correct: false
+- text: Neither frame, because the two passings involve different beacons
+  correct: false
+explanation: A proper time interval is measured in the frame where both events occur at the same place. In the spacecraft frame both passings happen at the spacecraft, so one clock on board records both. In the beacon frame they happen at P and at Q, so two synchronized clocks are needed and the measured interval is longer.
+author: Renee
+source: HRW 10th ed., §37-1, p. 1122

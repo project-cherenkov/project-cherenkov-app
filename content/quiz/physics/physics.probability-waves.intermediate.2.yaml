@@ -1,0 +1,21 @@
+questionId: physics.probability-waves.intermediate.2
+topic: probability-waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Model the energy levels of atomic hydrogen as $E_n = -13.6\,\text{eV}/n^2$. Which statements are correct? Select all that apply.
+choices:
+- text: The photon from $n=2$ to $n=1$ has a longer wavelength than the photon from $n=3$ to $n=2$.
+  correct: false
+- text: A transition from $n=3$ to $n=2$ emits a photon of about $1.89\,\text{eV}$.
+  correct: true
+- text: The spacing between adjacent levels grows as $n$ increases.
+  correct: false
+- text: For emission ending on $n=1$, the photon energy approaches $13.6\,\text{eV}$ as the initial $n$ becomes very large.
+  correct: true
+- text: At least $3.40\,\text{eV}$ is needed to ionize an atom that is in the $n=2$ level.
+  correct: true
+explanation: $E_1=-13.6$, $E_2=-3.40$ and $E_3=-1.51\,\text{eV}$. The $3\to2$ photon carries $1.89\,\text{eV}$. Removing an electron from $n=2$ needs $3.40\,\text{eV}$. The largest photon energy for transitions ending on $n=1$ is $13.6\,\text{eV}$ (from $n\to\infty$). Level spacing decreases as $n$ increases. The $2\to1$ photon ($10.2\,\text{eV}$) has more energy than the $3\to2$ photon, so its wavelength is shorter.
+author: Renee
+source: HRW 10th ed., §39-5, p. 1205; §39-5, p. 1206; §39-5, p. 1207

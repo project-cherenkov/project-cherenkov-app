@@ -1,0 +1,21 @@
+questionId: physics.heat-temperature.intermediate.3
+topic: heat-temperature
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A rigid container holds 2.0 mol of gas A and 3.0 mol of gas B at 300 K, at a total pressure of 100 kPa. The gases are ideal and do not react. Which statements are correct?
+choices:
+- text: After 5.0 mol of gas A is added to the original mixture, cooling to 150 K returns the total pressure to 100 kPa.
+  correct: true
+- text: Removing all of gas A at constant temperature lowers the pressure to 60 kPa.
+  correct: true
+- text: Replacing gas B with 3.0 mol of a gas of twice the molar mass, at 300 K, raises the total pressure.
+  correct: false
+- text: Heating the original mixture to 450 K raises the total pressure to 150 kPa.
+  correct: true
+- text: Adding 1.0 mol of gas A and then heating the container to 360 K raises the total pressure to 120 kPa.
+  correct: false
+explanation: 'For a mixture, $pV = nRT$ with $n$ the total number of moles, so $p \propto nT$ at fixed volume. Adding 1.0 mol and heating to 360 K gives $100\times(6/5)(360/300) = 144$ kPa. Removing A leaves 3.0 of 5.0 mol: 60 kPa. Heating to 450 K gives 150 kPa. Molar mass does not enter. Ten moles at 150 K give $100\times2\times\tfrac12 = 100$ kPa.'
+author: Renee
+source: HRW 10th ed., §19-2, p. 551

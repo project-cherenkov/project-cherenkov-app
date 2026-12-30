@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.basic.2
+topic: heat-temperature
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A liquid is warmed from $15.0\,^{\circ}\mathrm{C}$ to $40.0\,^{\circ}\mathrm{C}$. The scales are related by $T_C = T - 273.15$ (with $T$ in kelvins) and $T_F = \tfrac{9}{5}T_C + 32$. What is the temperature change in kelvins and in Fahrenheit degrees?
+choices:
+- text: 298.15 K and 45.0 F°
+  correct: false
+- text: 25.0 K and 45.0 F°
+  correct: true
+- text: 25.0 K and 77.0 F°
+  correct: false
+- text: 298.15 K and 77.0 F°
+  correct: false
+explanation: A temperature difference ignores the offsets between scales. A Celsius degree has the size of a kelvin, so $\Delta T = 25.0$ K; a change of $5\,\mathrm{C^\circ}$ is $9\,\mathrm{F^\circ}$, so $\Delta T_F = 25.0 \times 9/5 = 45.0\,\mathrm{F^\circ}$. The distractors add 273.15 or 32 to a difference.
+author: Renee
+source: HRW 10th ed., §18-2, p. 518; §18-2, p. 519

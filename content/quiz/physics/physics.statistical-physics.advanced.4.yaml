@@ -1,0 +1,14 @@
+questionId: physics.statistical-physics.advanced.4
+topic: statistical-physics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A spherical star radiates as an ideal blackbody, with its spectral radiancy peaking at 500 nm. At a distance $d = 1.50\times10^{11}$ m from its centre, the intensity of its radiation is $1360\ \mathrm{W/m^2}$. The radiation spreads uniformly over a sphere of radius $d$, with no absorption. What is the radius of the star? Use $\lambda_{\max}T = 2898\ \mu\mathrm{m\cdot K}$ and $\sigma = 5.6704\times10^{-8}\ \mathrm{W/(m^2K^4)}$. Enter the answer in units of $10^8$ m, rounded to two decimal places.
+numericAnswer:
+  value: 6.92
+  tolerance: 0.02
+  unit: ×10⁸ m
+explanation: $T = 2898/0.500 = 5796$ K. Equating the star's output with the power crossing the large sphere, $4\pi R^2\sigma T^4 = 4\pi d^2 I$, so $R = d\sqrt{I/(\sigma T^4)} = 1.50\times10^{11}\sqrt{1360/6.40\times10^7} = 6.92\times10^8$ m.
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §38-4, p. 1166

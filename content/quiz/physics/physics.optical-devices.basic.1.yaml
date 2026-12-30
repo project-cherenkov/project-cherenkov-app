@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.basic.1
+topic: optical-devices
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin converging lens of focal length $5.0\ \mathrm{cm}$ is used as a simple magnifier. The object is at its focal point. Take the near point of the viewer's eye to be $25\ \mathrm{cm}$. What is the angular magnification?
+choices:
+- text: '0.20'
+  correct: false
+- text: '5.0'
+  correct: true
+- text: '20'
+  correct: false
+- text: '30'
+  correct: false
+explanation: For a simple magnifier with the object at the focal point, $m_\theta = (25\ \mathrm{cm})/f = 25/5.0 = 5.0$. The value 0.20 is the inverse ratio.
+author: Renee
+source: HRW 10th ed., §34-5, pp. 1031-1032

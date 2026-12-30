@@ -1,0 +1,14 @@
+questionId: physics.heat-temperature.advanced.5
+topic: heat-temperature
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A horizontal cylinder, 80.0 cm long inside, is divided by a thin, frictionless, thermally insulating piston. Each side holds the same amount of a monatomic ideal gas at 300 K, with the piston at the midpoint. The walls around the right side are thermally insulated. The left side is slowly heated until the piston has moved 8.0 cm to the right. What is the temperature of the gas on the left then? Enter it in kelvins, rounded to the nearest kelvin.
+numericAnswer:
+  value: 522
+  tolerance: 1
+  unit: K
+explanation: The right column shrinks from 40.0 cm to 32.0 cm slowly and adiabatically, so its pressure rises by the factor $(40/32)^{5/3} = 1.450$. The left gas has the same final pressure and a column of 48.0 cm, so $T = 300\times1.450\times48/40 = 522$ K. Treating the right side as isothermal would give 450 K.
+author: Renee
+source: HRW 10th ed., §19-2, p. 551; §19-7, p. 567; §19-9, p. 572

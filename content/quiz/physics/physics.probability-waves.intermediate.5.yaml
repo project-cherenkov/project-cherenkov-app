@@ -1,0 +1,14 @@
+questionId: physics.probability-waves.intermediate.5
+topic: probability-waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An electron is confined along the $x$ axis with position uncertainty $\Delta x=0.100\,\text{nm}$, and its mean $p_x$ is zero. For an order-of-magnitude estimate, use the textbook form of the uncertainty relation as an equality, $\Delta x\,\Delta p_x=\hbar$, and take $\Delta p_x$ to be the root-mean-square value of $p_x$. Estimate the mean kinetic energy of the motion along $x$, treating it nonrelativistically. Take $\hbar=1.055\times10^{-34}\,\text{J s}$, $m_e=9.11\times10^{-31}\,\text{kg}$ and $1\,\text{eV}=1.602\times10^{-19}\,\text{J}$. Enter the value in eV to two decimal places.
+numericAnswer:
+  value: 3.81
+  tolerance: 0.02
+  unit: eV
+explanation: 'With the stated relation, $\Delta p_x=\hbar/\Delta x=1.055\times10^{-24}\,\text{kg m/s}$. Because the mean momentum is zero, the mean of $p_x^2$ is $(\Delta p_x)^2$, so $K=(\Delta p_x)^2/2m_e=6.11\times10^{-19}\,\text{J}=3.81\,\text{eV}$. This is an estimate: for standard deviations the strict lower bound is $\hbar/2$, so the value shows the energy scale of confinement rather than an exact minimum.'
+author: Renee
+source: HRW 10th ed., §38-7, p. 1173

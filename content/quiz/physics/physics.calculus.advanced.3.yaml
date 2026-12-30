@@ -1,0 +1,14 @@
+questionId: physics.calculus.advanced.3
+topic: calculus
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A particle on an $x$ axis has acceleration $a(t)=6t-12$ and at $t=0$ has velocity $+9$ (SI units, $t$ in seconds). Find the total distance it travels from $t=0$ to $t=4.0\ \mathrm{s}$. Give your answer in metres to the nearest whole number.
+numericAnswer:
+  value: 12
+  tolerance: 0.2
+  unit: m
+explanation: Integrating with $v(0)=9$ gives $v=3t^2-12t+9=3(t-1)(t-3)$, which changes sign at 1 s and 3 s. Taking $x(0)=0$, $x=t^3-6t^2+9t$, so $x=0,4,0,4$ m at $t=0,1,3,4$ s. The distance is $4+4+4=12$ m. The displacement, 4 m, ignores the reversals.
+author: Renee
+source: HRW 10th ed., §2-2, p. 18; §2-4, p. 26; §2-6, p. 29

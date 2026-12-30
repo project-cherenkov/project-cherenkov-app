@@ -1,0 +1,19 @@
+questionId: physics.electrodynamics.advanced.2
+topic: electrodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two horizontal, parallel rails of negligible resistance are a distance $L$ apart and joined at one end by an initially uncharged capacitor of capacitance $C$. A rod of mass $m$ and negligible resistance can slide on the rails without friction, in a uniform vertical magnetic field $B$. Starting from rest, the rod is pulled away from the capacitor by a constant horizontal force $F$. Neglect all resistance, self-inductance and radiation. What is the rod’s acceleration?
+choices:
+- text: $F/m$, because no steady current can flow through a capacitor
+  correct: false
+- text: It starts at $F/m$ and decays exponentially to zero
+  correct: false
+- text: $\dfrac{F}{m - CB^2L^2}$
+  correct: false
+- text: $\dfrac{F}{m + CB^2L^2}$
+  correct: true
+explanation: 'With no resistance, the capacitor voltage equals the motional emf: $q = CBLv$. The current is therefore $i = dq/dt = CBLa$. A current flows as long as the rod accelerates. It produces a force $iLB = CB^2L^2a$ that opposes the motion. Newton’s second law gives $F - CB^2L^2a = ma$, so $a = F/(m + CB^2L^2)$, a constant. Exponential approach to a terminal speed happens with a resistor in place of the capacitor, not here.'
+author: Renee
+source: HRW 10th ed., §30-2, p. 873; §25-1, p. 718; §28-6, p. 821

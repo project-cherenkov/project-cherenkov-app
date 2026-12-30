@@ -1,0 +1,14 @@
+questionId: physics.statistics.advanced.3
+topic: statistics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Molecules in a model beam have speed distribution $P(v)=Cv^2$ for $0\le v\le v_0$ and zero otherwise, where $v_0=560\ \mathrm{m/s}$ and $C$ is a constant. An ideal speed selector removes every molecule with $v<v_0/2$ and transmits all others unchanged. Find the average speed of the transmitted molecules. Give your answer in m/s to the nearest whole number.
+numericAnswer:
+  value: 450
+  tolerance: 1
+  unit: m/s
+explanation: 'The average over the transmitted molecules must be divided by the fraction transmitted: $v_{avg}=\int_{v_0/2}^{v_0}vP\,dv\big/\int_{v_0/2}^{v_0}P\,dv=\dfrac{(15/64)v_0^4}{(7/24)v_0^3}=\dfrac{45}{56}v_0=450\ \mathrm{m/s}$. The constant $C$ cancels. Failing to renormalise (with $C=3/v_0^3$) gives 394 m/s, and the midpoint of the transmitted range gives 420 m/s.'
+author: Renee
+source: HRW 10th ed., §19-6, p. 561; §19-6, p. 562

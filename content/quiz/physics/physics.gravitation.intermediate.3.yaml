@@ -1,0 +1,21 @@
+questionId: physics.gravitation.intermediate.3
+topic: gravitation
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A planet moves in an elliptical (non-circular) orbit around a star of much larger mass, with no other forces. Compare the point of closest approach with the farthest point. Which statements are correct? Select all that apply.
+choices:
+- text: The angular momentum about the star is the same at both points.
+  correct: true
+- text: The kinetic energy is greater at closest approach.
+  correct: true
+- text: The gravitational potential energy (zero at infinity) is greater at closest approach.
+  correct: false
+- text: The speed is greater at closest approach.
+  correct: true
+- text: The total mechanical energy is greater at closest approach.
+  correct: false
+explanation: The central force gives no torque about the star, so angular momentum is constant; at the two extreme points $rv$ is therefore the same, making the speed and kinetic energy larger at closest approach. Total mechanical energy is constant. $U=-GMm/r$ is more negative, hence smaller, at closest approach.
+author: Renee
+source: HRW 10th ed., §13-6, p. 369; §13-7, p. 371; §13-7, p. 372

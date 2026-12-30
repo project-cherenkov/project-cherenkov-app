@@ -1,0 +1,19 @@
+questionId: physics.gravitation.intermediate.5
+topic: gravitation
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Consider the gravitational force on a small test particle due to the stated bodies only. Judge each statement.
+statements:
+- text: Inside a uniform solid sphere of radius $R$, the force at a distance $R/2$ from the centre has the same magnitude as the force at a distance $\sqrt{2}\,R$ from the centre.
+  isTrue: true
+- text: A particle is off-centre inside a uniform spherical shell, and a point mass is outside the shell. The net force on the particle is zero.
+  isTrue: false
+- text: A point mass $M$ is at the centre of a uniform spherical shell of mass $M$ and radius $R$. At a distance $2R$ from the centre, the force on the particle is twice that due to the central mass alone.
+  isTrue: true
+- text: A point mass $M$ is at the centre of a uniform spherical shell of mass $M$ and radius $R$. At a distance $R/2$ from the centre, the force on the particle is twice that due to the central mass alone.
+  isTrue: false
+explanation: '(1) True: inside, $F\propto r$, giving half the surface value at $R/2$; outside, $F\propto 1/r^2$, giving half the surface value at $\sqrt{2}R$. (2) False: the shell exerts no net force inside it, but the outside point mass still does. (3) True: outside, the shell acts as a second mass $M$ at the centre. (4) False: inside, the shell contributes nothing, so only the central mass acts.'
+author: Renee
+source: HRW 10th ed., §13-1, p. 354; §13-2, p. 357; §13-4, p. 362

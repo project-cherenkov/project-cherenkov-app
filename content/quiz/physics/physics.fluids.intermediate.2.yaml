@@ -1,0 +1,19 @@
+questionId: physics.fluids.intermediate.2
+topic: fluids
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A hydraulic lever filled with an incompressible liquid has an input piston of diameter $2.0\ \mathrm{cm}$ and an output piston of diameter $10\ \mathrm{cm}$, at the same height. A $100\ \mathrm{N}$ force pushes the input piston down $0.50\ \mathrm{m}$. Ignoring friction and the pistons' weights, what are the output force and the output piston's displacement?
+choices:
+- text: $500\ \mathrm{N}$ and $0.10\ \mathrm{m}$
+  correct: false
+- text: $2500\ \mathrm{N}$ and $0.50\ \mathrm{m}$
+  correct: false
+- text: $500\ \mathrm{N}$ and $0.020\ \mathrm{m}$
+  correct: false
+- text: $2500\ \mathrm{N}$ and $0.020\ \mathrm{m}$
+  correct: true
+explanation: The area ratio is $(10/2.0)^2=25$. Pascal's principle gives $F_o=25F_i=2500\ \mathrm{N}$, and constant liquid volume gives $d_o=d_i/25=0.020\ \mathrm{m}$. The work, $50\ \mathrm{J}$, is the same on both sides.
+author: Renee
+source: HRW 10th ed., §14-4, p. 394

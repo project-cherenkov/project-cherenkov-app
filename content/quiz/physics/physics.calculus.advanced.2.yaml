@@ -1,0 +1,19 @@
+questionId: physics.calculus.advanced.2
+topic: calculus
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle moves in the $+x$ direction with velocity $v=bx^2$ for $x>0$, where $b$ is a positive constant. Which pair gives its acceleration at position $x$ and the time it takes to go from $x=d$ to $x=2d$, with $d>0$?
+choices:
+- text: $a=2bx,\quad \Delta t=\dfrac{1}{2bd}$
+  correct: false
+- text: $a=2b^2x^3,\quad \Delta t=\dfrac{1}{2bd}$
+  correct: true
+- text: $a=2b^2x^3,\quad \Delta t=\dfrac{1}{4bd}$
+  correct: false
+- text: $a=2bx,\quad \Delta t=\dfrac{1}{4bd}$
+  correct: false
+explanation: Acceleration is a time derivative, so $a=v\,dv/dx=(bx^2)(2bx)=2b^2x^3$. Also $dt=dx/v$, so $\Delta t=\int_d^{2d}dx/(bx^2)=(1/b)(1/d-1/2d)=1/(2bd)$. $2bx$ is $dv/dx$, not acceleration. $1/(4bd)$ divides the distance $d$ by the final speed, although the speed varies.
+author: Renee
+source: HRW 10th ed., §7-5, p. 164; Appendix E, p. A-11

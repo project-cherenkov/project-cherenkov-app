@@ -1,0 +1,19 @@
+questionId: physics.gravitation.advanced.3
+topic: gravitation
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A planet of negligible mass moves in a circular orbit of radius $r$ about a spherical star. The star suddenly and symmetrically ejects one quarter of its mass. Assume the ejected shell passes outside the planet's orbit in negligible time without touching the planet. What is the greatest distance from the star that the planet subsequently reaches?
+choices:
+- text: $4r/3$
+  correct: false
+- text: $3r/2$
+  correct: false
+- text: $2r$
+  correct: true
+- text: $r$
+  correct: false
+explanation: 'The planet''s speed cannot change instantaneously: $v^2=GM/r$. The shell, once outside the orbit, exerts no force on the planet, so the central mass is $M''=3M/4$. Energy per unit planet mass is $\tfrac12 GM/r-GM''/r=-GM/(4r)$. Setting this equal to $-GM''/(2a)$ gives $a=3r/2$. The starting point has velocity perpendicular to the radius and a speed above the new circular speed, so it is the closest point; the farthest distance is $2a-r=2r$. $3r/2$ is the semimajor axis.'
+author: Renee
+source: HRW 10th ed., §13-7, p. 372; §13-4, p. 362; §13-1, p. 354

@@ -1,0 +1,14 @@
+questionId: physics.entropy.advanced.4
+topic: entropy
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A solid block of constant heat capacity 500 J/K, initially at 500 K, is cooled to 300 K in two stages. It first reaches equilibrium with a very large reservoir at temperature $T_m$, where $300\ \mathrm{K} < T_m < 500\ \mathrm{K}$, and then with a very large reservoir at 300 K. For what value of $T_m$ is the total entropy change of the block and both reservoirs smallest? Enter $T_m$ in kelvins, rounded to the nearest kelvin.
+numericAnswer:
+  value: 387
+  tolerance: 1
+  unit: K
+explanation: The block's total entropy change, $C\ln(300/500)$, does not depend on $T_m$. The first reservoir gains $C(500 - T_m)/T_m$ and the second gains $C(T_m - 300)/300$. Setting the derivative of the sum with respect to $T_m$ to zero gives $-500/T_m^2 + 1/300 = 0$, so $T_m = \sqrt{500\times300} = 387$ K. The arithmetic mean, 400 K, is not the optimum.
+author: Renee
+source: HRW 10th ed., §20-1, p. 586; §20-1, p. 587; §20-1, p. 588; §20-1, p. 589

@@ -1,0 +1,19 @@
+questionId: physics.complex-numbers.intermediate.7
+topic: complex-numbers
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Let $A$ be a positive real constant, $\psi_1=Ae^{i\pi/3}$ and $\psi_2=Ae^{-i\pi/3}$. Judge each statement.
+statements:
+- text: The product $\psi_1\psi_2$ is real and positive.
+  isTrue: true
+- text: $|\psi_1-\psi_2|^2=3A^2$.
+  isTrue: true
+- text: $|\psi_1+\psi_2|^2=4A^2$.
+  isTrue: false
+- text: The complex conjugate of $\psi_1$ equals $\psi_2$.
+  isTrue: true
+explanation: '(1) True: the phases cancel, giving $A^2$. (2) True: $\psi_1-\psi_2=2iA\sin(\pi/3)=i\sqrt3A$. (3) False: $\psi_1+\psi_2=2A\cos(\pi/3)=A$, so the value is $A^2$; $4A^2$ adds the moduli and ignores the phase difference. (4) True: conjugation changes $i$ to $-i$.'
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172

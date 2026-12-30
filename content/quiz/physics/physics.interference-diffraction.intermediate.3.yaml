@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.intermediate.3
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Sinusoidal waves obey the principle of superposition. In each statement the two waves have the same wavelength, frequency and amplitude $y_m$. Decide whether each statement is true or false.
+statements:
+- text: Two such waves travelling in opposite directions add to give a travelling wave of amplitude $2y_m$.
+  isTrue: false
+- text: For waves travelling in the same direction, a phase difference of 1.75 wavelengths produces the same resultant amplitude as a phase difference of 0.25 wavelength.
+  isTrue: true
+- text: For waves travelling in the same direction with a phase difference of $90^\circ$, the resultant wave has amplitude $\sqrt{2}\,y_m$.
+  isTrue: true
+- text: Waves from two sources that emit in phase cancel at a distant point if the path lengths to that point differ by $3.5\lambda$.
+  isTrue: true
+explanation: '(1) False: oppositely travelling identical waves form a standing wave, with fixed nodes, not a travelling wave. (2) True: whole wavelengths can be discarded, so 1.75 wavelengths is equivalent to 0.75, and $|\cos(0.75\pi)| = |\cos(0.25\pi)|$. (3) True: the resultant amplitude is $|2y_m\cos(\phi/2)| = 2y_m\cos 45^\circ = \sqrt{2}\,y_m$. (4) True: a half-integer number of wavelengths of path difference gives fully destructive interference.'
+author: Renee
+source: HRW 10th ed., §16-5, pp. 459-460; §16-7, p. 466; §17-3, pp. 486-487

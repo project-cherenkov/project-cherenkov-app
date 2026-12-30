@@ -1,0 +1,19 @@
+questionId: physics.statics.basic.2
+topic: statics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A 2.0 kg particle is at $x=1.0$ m and a 6.0 kg particle is at $x=5.0$ m on the $x$ axis. Where is the centre of mass of the pair?
+choices:
+- text: $x=3.0$ m
+  correct: false
+- text: $x=2.0$ m
+  correct: false
+- text: $x=4.0$ m
+  correct: true
+- text: $x=5.0$ m
+  correct: false
+explanation: $x_{com}=(m_1x_1+m_2x_2)/(m_1+m_2)=(2+30)/8=4.0$ m. The midpoint 3.0 m ignores the masses, and 2.0 m swaps which mass is where. The centre of mass lies nearer the heavier particle but not on it.
+author: Renee
+source: HRW 10th ed., §9-1, p. 215

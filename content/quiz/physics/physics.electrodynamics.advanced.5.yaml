@@ -1,0 +1,14 @@
+questionId: physics.electrodynamics.advanced.5
+topic: electrodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A long coaxial line consists of a thin conducting cylinder of radius $1.00\ \mathrm{mm}$ inside a thin coaxial conducting tube of radius $5.00\ \mathrm{mm}$, with vacuum between them. The two carry equal and opposite steady currents $I$ on their facing surfaces, and a potential difference $V$ is maintained between them. For what value of the ratio $V/I$ is the electric field energy per unit length equal to the magnetic field energy per unit length? Ignore end effects. Use $\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\,m/A}$ and $\varepsilon_0 = 8.85\times10^{-12}\ \mathrm{F/m}$. Enter the value in ohms to one decimal place.
+numericAnswer:
+  value: 96.5
+  tolerance: 0.3
+  unit: Ω
+explanation: Both fields exist only between the conductors. Ampère’s law gives $B = \mu_0 I/(2\pi r)$. Integrating $u_B = B^2/2\mu_0$ over shells of volume $2\pi r\,dr$ per unit length gives $(\mu_0 I^2/4\pi)\ln(b/a)$. The capacitance per unit length is $2\pi\varepsilon_0/\ln(b/a)$, so the electric energy per unit length is $\pi\varepsilon_0V^2/\ln(b/a)$. Equating them gives $V/I = (\ln(b/a)/2\pi)\sqrt{\mu_0/\varepsilon_0}$. With $b/a = 5$ this is 96.5 Ω.
+author: Renee
+source: HRW 10th ed., §25-2, p. 721; §25-2, p. 722; §25-4, p. 730; §30-8, p. 889; §29-3, p. 845

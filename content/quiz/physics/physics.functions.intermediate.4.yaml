@@ -1,0 +1,21 @@
+questionId: physics.functions.intermediate.4
+topic: functions
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A sample contains $N=N_0e^{-\lambda t}$ undecayed nuclei, with $\lambda>0$. Judge each statement, treating $N$ as large enough for this law to apply.
+statements:
+- text: The time for $N$ to fall to $N_0/8$ is three half-lives.
+  isTrue: true
+- text: The time for $N$ to fall to $N_0/10$ is ten half-lives.
+  isTrue: false
+- text: $N$ falls to $N_0/e$ at $t=1/\lambda$.
+  isTrue: true
+- text: After two half-lives no undecayed nuclei remain.
+  isTrue: false
+- text: A graph of $\ln(N/N_0)$ against $t$ is a straight line of slope $-\lambda$.
+  isTrue: true
+explanation: '(1) True: $(1/2)^3=1/8$. (2) False: $t=\ln10/\lambda=(\ln10/\ln2)T_{1/2}\approx3.32$ half-lives; decay is not linear. (3) True: $e^{-\lambda(1/\lambda)}=e^{-1}$. (4) False: each half-life halves what is left, so one quarter remains. (5) True: $\ln(N/N_0)=-\lambda t$.'
+author: Renee
+source: HRW 10th ed., §42-3, p. 1286; §42-3, p. 1287

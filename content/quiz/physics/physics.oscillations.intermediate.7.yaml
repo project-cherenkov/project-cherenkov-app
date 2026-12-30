@@ -1,0 +1,19 @@
+questionId: physics.oscillations.intermediate.7
+topic: oscillations
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A block is hung on a light vertical spring held at its natural length and is released from rest. When the block later hangs at rest, the spring is stretched by $4.9$ cm. What maximum speed does the block reach during the undamped oscillation after release? Take $g=9.8$ m/s$^2$.
+choices:
+- text: $0.98$ m/s
+  correct: false
+- text: $0.69$ m/s
+  correct: true
+- text: $1.39$ m/s
+  correct: false
+- text: $0.49$ m/s
+  correct: false
+explanation: The oscillation is centred on the equilibrium position and starts from rest $d=4.9$ cm above it, so the amplitude is $d$. Since $kd=mg$, $\omega=\sqrt{g/d}$ and $v_{max}=\omega d=\sqrt{gd}=0.69$ m/s. $0.98$ m/s is the free-fall speed through $d$, ignoring the spring.
+author: Renee
+source: HRW 10th ed., §15-1, p. 418; §15-1, p. 419

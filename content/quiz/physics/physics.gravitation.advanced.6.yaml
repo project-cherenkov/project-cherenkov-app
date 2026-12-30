@@ -1,0 +1,14 @@
+questionId: physics.gravitation.advanced.6
+topic: gravitation
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Two uniform spherical moons, each of radius $R=1.7\times10^6$ m, are held at rest with their centres $10R$ apart. One has mass $M=7.0\times10^{22}$ kg and the other $9M$. There is no atmosphere. A projectile is fired from the surface of the lighter moon straight towards the other. What is the minimum launch speed for it to reach the heavier moon? Take $G=6.67\times10^{-11}$ N m$^2$/kg$^2$. Enter the value in km/s to three significant figures.
+numericAnswer:
+  value: 1.48
+  tolerance: 0.01
+  unit: km/s
+explanation: 'The projectile needs only to pass the point where the two forces cancel: $M/x^2=9M/(10R-x)^2$, so $x=2.5R$. The potential per unit mass is $-GM/x-9GM/(10R-x)$. It equals $-2GM/R$ at the start ($x=R$) and $-1.6GM/R$ at the neutral point. With zero speed there, $v^2/2=0.4GM/R$, so $v=\sqrt{0.8GM/R}=1.48$ km/s.'
+author: Renee
+source: HRW 10th ed., §13-1, p. 355; §13-5, p. 364; §13-5, p. 367

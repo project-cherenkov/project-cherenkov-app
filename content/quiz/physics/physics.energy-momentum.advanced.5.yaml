@@ -1,0 +1,14 @@
+questionId: physics.energy-momentum.advanced.5
+topic: energy-momentum
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Blocks of mass 1.0 kg and 3.0 kg are at rest on a level floor with a light spring of spring constant 1200 N/m compressed 0.20 m between them. The spring is not attached to either block. On release it pushes the blocks apart over a frictionless stretch of floor; after losing contact with the spring, each block reaches rough floor with coefficient of kinetic friction 0.25 and slides to rest on it. Take $g=9.8$ m/s$^2$. Find the sum of the distances the two blocks slide on the rough floor. Enter the value in metres, rounded to two decimal places.
+numericAnswer:
+  value: 8.16
+  tolerance: 0.01
+  unit: m
+explanation: 'The spring stores $\tfrac12(1200)(0.20)^2=24$ J. The blocks leave with momenta of equal magnitude, so $K=p^2/2m$ divides in inverse proportion to mass: 18 J for the 1.0 kg block and 6 J for the other. Each stops when $\mu_kmgd=K$, giving $d=7.35$ m and 0.82 m, a sum of 8.16 m. Sharing the energy equally would give 6.53 m.'
+author: Renee
+source: HRW 10th ed., §9-5, p. 230; §8-1, p. 182; §8-4, p. 193

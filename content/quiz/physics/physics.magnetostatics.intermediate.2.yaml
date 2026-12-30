@@ -1,0 +1,19 @@
+questionId: physics.magnetostatics.intermediate.2
+topic: magnetostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two very long straight wires are perpendicular to the $xy$-plane. Wire A passes through $x = 0$ and carries current $I$ in the $+z$ direction. Wire B passes through $x = d$ on the $x$-axis and carries current $4I$ in the $-z$ direction. At which finite point on the $x$-axis is the net magnetic field of the two wires zero?
+choices:
+- text: $x = d/5$
+  correct: false
+- text: $x = 4d/5$
+  correct: false
+- text: $x = 4d/3$
+  correct: false
+- text: $x = -d/3$
+  correct: true
+explanation: 'Each wire produces a field of magnitude $\mu_0 i/(2\pi r)$ that circles the wire. For opposite currents the two fields add between the wires, so cancellation must occur outside the segment, on the side of the smaller current. Equating magnitudes at distance $s$ to the left of A: $I/s = 4I/(d+s)$, so $s = d/3$ and $x = -d/3$. $x = d/5$ equalises magnitudes between the wires, where the fields point the same way. To the right of B the stronger current is also the nearer one, so it always dominates.'
+author: Renee
+source: HRW 10th ed., §29-1, p. 836; §29-1, p. 838

@@ -1,0 +1,21 @@
+questionId: physics.laws-of-thermodynamics.intermediate.3
+topic: laws-of-thermodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A monatomic ideal gas goes from state $(p_0, V_0)$ to state $(2p_0, 2V_0)$. Path 1 raises the pressure at constant volume and then expands at constant pressure. Path 2 expands at constant pressure and then raises the pressure at constant volume. All steps are quasi-static. Which statements are correct?
+choices:
+- text: The gas absorbs $p_0V_0$ more heat along path 1 than along path 2.
+  correct: true
+- text: Along path 2 the gas releases heat to its surroundings.
+  correct: false
+- text: The gas does twice as much work along path 1 as along path 2.
+  correct: true
+- text: The change in internal energy is $\tfrac{9}{2}p_0V_0$.
+  correct: true
+- text: The change in internal energy is the same along both paths.
+  correct: true
+explanation: 'Work by the gas is the area under the path: $W_1 = 2p_0V_0$ and $W_2 = p_0V_0$. Internal energy depends only on the end states: $\Delta E_{\mathrm{int}} = \tfrac32 (4p_0V_0 - p_0V_0) = \tfrac92 p_0V_0$. Hence $Q = \Delta E_{\mathrm{int}} + W$ is larger on path 1 by $p_0V_0$. On path 2 the net heat is $+5.5p_0V_0$ and heat is absorbed in both steps, so the gas does not release heat.'
+author: Renee
+source: HRW 10th ed., §18-5, p. 529; §18-5, p. 530; §18-5, p. 531; §19-7, p. 565

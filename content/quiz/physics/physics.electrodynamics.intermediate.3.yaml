@@ -1,0 +1,21 @@
+questionId: physics.electrodynamics.intermediate.3
+topic: electrodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Consider Maxwell’s equations in integral form, with no dielectric or magnetic materials present. Which statements are correct? Select all that apply.
+choices:
+- text: The net electric flux through a closed surface is set by the rate of change of the magnetic flux through it.
+  correct: false
+- text: The displacement current in a charging vacuum capacitor is a flow of charge across the gap.
+  correct: false
+- text: A magnetic field can be induced by a changing electric flux in a region where there is no conduction current.
+  correct: true
+- text: The net magnetic flux through any closed surface is zero.
+  correct: true
+- text: A changing magnetic flux through a loop gives a nonzero $\oint\vec E\cdot d\vec s$ around it even if no conducting wire lies along the loop.
+  correct: true
+explanation: Gauss’ law for magnetism states that the net magnetic flux through a closed surface is zero. Faraday’s law holds for any closed path, real or imagined. The Ampère–Maxwell law has a term $\mu_0\varepsilon_0\,d\Phi_E/dt$, so a changing electric flux induces a magnetic field. The net electric flux through a closed surface is $q_{\rm enc}/\varepsilon_0$ (Gauss’ law). The displacement current is $\varepsilon_0\,d\Phi_E/dt$; no charge crosses the vacuum gap.
+author: Renee
+source: HRW 10th ed., §30-3, p. 875; §32-3, p. 947; §32-3, p. 949

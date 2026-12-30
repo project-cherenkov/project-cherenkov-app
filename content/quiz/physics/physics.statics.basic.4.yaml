@@ -1,0 +1,21 @@
+questionId: physics.statics.basic.4
+topic: statics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A uniform horizontal plank hangs at rest from two vertical ropes, one at each end. A toolbox rests on the plank, closer to the left end. Select every correct statement.
+choices:
+- text: If torques are taken about the toolbox, their sum is not zero.
+  correct: false
+- text: About the left end, the torque of the right rope has the same magnitude as the total torque of the two weights.
+  correct: true
+- text: The two rope tensions add up to the combined weight of the plank and toolbox.
+  correct: true
+- text: The tension in the left rope is greater than that in the right rope.
+  correct: true
+- text: The two rope tensions are equal, because the plank is at rest.
+  correct: false
+explanation: In static equilibrium the net force and the net torque about any point are zero. So the tensions add to the total weight, and about the left end the right rope balances the two weights. The toolbox shifts the combined centre of mass to the left, so the left rope carries more. Torques about the toolbox also sum to zero.
+author: Renee
+source: HRW 10th ed., §12-1, p. 329; §12-1, p. 330

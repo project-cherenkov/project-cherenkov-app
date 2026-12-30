@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.intermediate.1
+topic: structure-of-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An X-ray of wavelength $20.00\,\text{pm}$ is Compton scattered by a free electron at rest through $120^\circ$. The scattered X-ray then scatters through $60.0^\circ$ from a second free electron at rest. Take $h/m_ec=2.426\,\text{pm}$. What is the wavelength after the second scattering?
+choices:
+- text: $23.64\,\text{pm}$
+  correct: false
+- text: $24.85\,\text{pm}$
+  correct: true
+- text: $22.43\,\text{pm}$
+  correct: false
+- text: $21.21\,\text{pm}$
+  correct: false
+explanation: 'Each scattering adds its own shift: $\Delta\lambda_1=2.426(1-\cos120^\circ)=3.639\,\text{pm}$ and $\Delta\lambda_2=2.426(1-\cos60^\circ)=1.213\,\text{pm}$, giving $24.85\,\text{pm}$. $23.64\,\text{pm}$ stops after one scattering, $22.43\,\text{pm}$ subtracts the second shift, and $21.21\,\text{pm}$ omits the first.'
+author: Renee
+source: HRW 10th ed., §38-3, p. 1161

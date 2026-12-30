@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.advanced.1
+topic: approximation-symmetry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: On the central axis of a uniformly charged disk (radius $R$, surface charge density $\sigma>0$), at distance $z>0$ from the centre, $E=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+R^2}}\right)$. For $z\gg R$, which expression includes both the leading term and the first correction to it?
+choices:
+- text: $\dfrac{\sigma R^2}{4\varepsilon_0 z^2}\left(1-\dfrac{R^2}{4z^2}\right)$
+  correct: false
+- text: $\dfrac{\sigma R^2}{4\varepsilon_0 z^2}\left(1-\dfrac{3R^2}{4z^2}\right)$
+  correct: true
+- text: $\dfrac{\sigma R^2}{4\varepsilon_0 z^2}\left(1+\dfrac{3R^2}{4z^2}\right)$
+  correct: false
+- text: $\dfrac{\sigma R^2}{4\varepsilon_0 z^2}\left(1-\dfrac{3R^2}{2z^2}\right)$
+  correct: false
+explanation: With $x=R^2/z^2$, the binomial theorem gives $(1+x)^{-1/2}=1-\tfrac12x+\tfrac38x^2-\dots$, so $E\approx\dfrac{\sigma}{2\varepsilon_0}\left(\tfrac12x-\tfrac38x^2\right)=\dfrac{\sigma R^2}{4\varepsilon_0z^2}\left(1-\dfrac{3R^2}{4z^2}\right)$. The leading term is the point-charge field of $Q=\sigma\pi R^2$. The correction is negative because much of the charge is farther than $z$ from the point and its field is tilted away from the axis. The other options use a wrong second binomial coefficient, a wrong sign or a lost factor of $1/2$.
+author: Renee
+source: HRW 10th ed., §22-5, p. 644; Appendix E, p. A-9

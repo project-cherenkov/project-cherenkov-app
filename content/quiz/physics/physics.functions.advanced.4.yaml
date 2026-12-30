@@ -1,0 +1,14 @@
+questionId: physics.functions.advanced.4
+topic: functions
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Two separate RC circuits are switched at $t=0$. In the first, an uncharged capacitor charges from a $12.0$ V battery with time constant $\tau=3.00$ s, so $V_1=(12.0\ \mathrm{V})(1-e^{-t/\tau})$. In the second, a capacitor initially at $12.0$ V discharges with time constant $2\tau$, so $V_2=(12.0\ \mathrm{V})e^{-t/(2\tau)}$. At what time are the two voltages equal? Enter the value in seconds to three significant figures.
+numericAnswer:
+  value: 2.89
+  tolerance: 0.02
+  unit: s
+explanation: Let $y=e^{-t/(2\tau)}$, so $e^{-t/\tau}=y^2$. Then $1-y^2=y$, or $y^2+y-1=0$. Only the positive root $y=(\sqrt5-1)/2=0.618$ is possible for an exponential. Hence $t=-2\tau\ln y=(6.00\ \mathrm{s})(0.4812)=2.89$ s.
+author: Renee
+source: HRW 10th ed., §27-4, p. 790; Appendix E, p. A-9

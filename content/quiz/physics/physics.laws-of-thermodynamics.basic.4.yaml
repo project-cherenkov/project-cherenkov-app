@@ -1,0 +1,21 @@
+questionId: physics.laws-of-thermodynamics.basic.4
+topic: laws-of-thermodynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which of these statements about processes of a gas are correct?
+choices:
+- text: In an isothermal expansion of an ideal gas no heat is transferred.
+  correct: false
+- text: In a free expansion an ideal gas cools.
+  correct: false
+- text: In an adiabatic process no heat is transferred to or from the gas.
+  correct: true
+- text: Over one complete cycle the change in internal energy of the gas is zero.
+  correct: true
+- text: In a constant-volume process the gas does no work.
+  correct: true
+explanation: Adiabatic means no heat transfer. At constant volume the gas does no work. Over a complete cycle the gas returns to its initial state, so $\Delta E_{\mathrm{int}} = 0$. In an isothermal expansion heat must enter to make up for the work done, and in a free expansion of an ideal gas the temperature does not change.
+author: Renee
+source: HRW 10th ed., §18-5, p. 532; §18-5, p. 533; §19-7, p. 565; §19-9, p. 573

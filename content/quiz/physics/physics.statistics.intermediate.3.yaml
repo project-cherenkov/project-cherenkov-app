@@ -1,0 +1,21 @@
+questionId: physics.statistics.intermediate.3
+topic: statistics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A sample contains a very large number of identical radioactive nuclei with half-life $T$. Nuclei decay randomly and independently, and each undecayed nucleus has the same chance of decaying in a given short interval, whatever its past. Mark each statement true or false.
+statements:
+- text: The probability that a given nucleus survives to $2T$ and then decays before $3T$ is $1/8$.
+  isTrue: true
+- text: A nucleus that has survived to $2T$ has probability $1/4$ of surviving a further time $T$.
+  isTrue: false
+- text: For two given nuclei, the probability that both survive a time $T$ is $1/2$.
+  isTrue: false
+- text: For two given nuclei, the probability that at least one decays within a time $T$ is $3/4$.
+  isTrue: true
+- text: After a time $3T$, the expected fraction of the original nuclei that have decayed is $7/8$.
+  isTrue: true
+explanation: 'Survival for a time $nT$ has probability $(1/2)^n$. (1) True: $1/4-1/8=1/8$. (2) False: age does not matter, so a survivor lasts another $T$ with probability $1/2$; $1/4$ is the chance, judged at the start, of lasting $2T$. (3) False: the independent probabilities multiply to $1/4$; $1/2$ is the value for one nucleus. (4) True: $1-1/4=3/4$. (5) True: $1-1/8=7/8$.'
+author: Renee
+source: HRW 10th ed., §42-3, p. 1286; §42-3, p. 1287

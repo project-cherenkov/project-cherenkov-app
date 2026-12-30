@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.intermediate.4
+topic: heat-temperature
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement about an ideal gas.
+statements:
+- text: A fixed amount of gas goes from pressure $p$, volume $V$ and 300 K to pressure $2p$ and volume $3V$. Its final temperature is 1800 K.
+  isTrue: true
+- text: A fixed amount of gas heated at constant pressure from 20 °C to 40 °C doubles its volume.
+  isTrue: false
+- text: Two containers of equal volume hold gas at the same pressure, one at 300 K and one at 600 K. The cooler one holds twice as many molecules.
+  isTrue: true
+- text: Gas is added to a rigid container at constant temperature until its gauge pressure has doubled from a positive initial value. The number of molecules has then doubled.
+  isTrue: false
+explanation: '1 is true: $pV/T$ is constant and $pV$ has increased six times. 2 is false: volume is proportional to kelvin temperature, and $313/293 = 1.07$. 3 is true: $N = pV/kT$, so $N \propto 1/T$. 4 is false: $N$ is proportional to absolute pressure, which is gauge pressure plus atmospheric pressure, so it less than doubles.'
+author: Renee
+source: HRW 10th ed., §14-2, p. 390; §19-2, p. 551

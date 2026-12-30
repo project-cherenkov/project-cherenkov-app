@@ -1,0 +1,14 @@
+questionId: physics.geometry-stereometry.intermediate.5
+topic: geometry-stereometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A comet moves about a star in an ellipse of eccentricity $0.250$, with the star at a focus. The line from star to comet sweeps out area at a constant rate. Find the ratio of the comet's speed at closest approach to its speed at farthest distance. Enter the ratio to three significant figures.
+numericAnswer:
+  value: 1.67
+  tolerance: 0.01
+  unit: (ratio)
+explanation: At both ends of the major axis the velocity is perpendicular to the line from the star, so the area rate is $\tfrac12rv$. Equal rates give $v_{near}/v_{far}=r_{far}/r_{near}=\dfrac{a(1+e)}{a(1-e)}=\dfrac{1.250}{0.750}=1.67$.
+author: Renee
+source: HRW 10th ed., §13-6, p. 369; §13-6, p. 370

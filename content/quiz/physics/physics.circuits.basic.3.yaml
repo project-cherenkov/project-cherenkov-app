@@ -1,0 +1,19 @@
+questionId: physics.circuits.basic.3
+topic: circuits
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: You want to measure the current through a resistor and, at the same time, the potential difference across it, while disturbing the circuit as little as possible. Which arrangement is correct?
+choices:
+- text: A very low-resistance ammeter in series with the resistor, and a very high-resistance voltmeter connected across the resistor.
+  correct: true
+- text: A very high-resistance ammeter in series with the resistor, and a very low-resistance voltmeter connected across the resistor.
+  correct: false
+- text: A very low-resistance ammeter connected across the resistor, and a very high-resistance voltmeter in series with it.
+  correct: false
+- text: A very high-resistance ammeter connected across the resistor, and a very low-resistance voltmeter in series with it.
+  correct: false
+explanation: An ammeter must carry the current being measured, so it goes in series, and its resistance should be much smaller than the others in the circuit so that it barely changes that current. A voltmeter compares the potentials at two points, so it goes across the resistor, and its resistance should be much larger than the resistor’s so that it draws very little current.
+author: Renee
+source: HRW 10th ed., §27-3, p. 788

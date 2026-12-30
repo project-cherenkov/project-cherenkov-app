@@ -1,0 +1,14 @@
+questionId: physics.oscillations.intermediate.6
+topic: oscillations
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A $0.50\ \mathrm{kg}$ block on a frictionless surface is attached to an ideal spring of constant $200\ \mathrm{N/m}$. It is pulled $10\ \mathrm{cm}$ from equilibrium and released from rest at $t=0$. At what time does it first reach the point $5.0\ \mathrm{cm}$ beyond equilibrium on the opposite side? Give your answer in seconds to three decimal places.
+numericAnswer:
+  value: 0.105
+  tolerance: 0.001
+  unit: s
+explanation: $\omega=\sqrt{k/m}=20\ \mathrm{rad/s}$ and $x=(10\ \mathrm{cm})\cos\omega t$. Setting $\cos\omega t=-1/2$ gives $\omega t=2\pi/3$, so $t=0.105\ \mathrm{s}$. Assuming constant speed over half a period gives $0.118\ \mathrm{s}$.
+author: Renee
+source: HRW 10th ed., §15-1, p. 415; §15-1, p. 416; §15-1, p. 417; §15-1, p. 418; §15-1, p. 419

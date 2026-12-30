@@ -1,0 +1,14 @@
+questionId: physics.statics.advanced.4
+topic: statics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A 10 kg block rests on a plane inclined at $35^\circ$ to the horizontal. The coefficient of static friction is 0.30. A horizontal force, directed into the incline in the vertical plane containing the line of steepest slope, pushes on the block. Find the smallest magnitude of this force that stops the block from sliding down. Take $g=9.8$ m/s$^2$. Enter the value in newtons, rounded to one decimal place.
+numericAnswer:
+  value: 32.4
+  tolerance: 0.2
+  unit: N
+explanation: 'At the minimum force the block is about to slide down, so friction is $\mu_sN$ up the slope. Perpendicular to the plane: $N=mg\cos\theta+F\sin\theta$. Along the plane: $F\cos\theta+\mu_sN=mg\sin\theta$. Hence $F=mg(\sin\theta-\mu_s\cos\theta)/(\cos\theta+\mu_s\sin\theta)=32.4$ N. Leaving $F\sin\theta$ out of $N$ gives about 39 N.'
+author: Renee
+source: HRW 10th ed., §6-1, p. 127; §5-3, p. 111

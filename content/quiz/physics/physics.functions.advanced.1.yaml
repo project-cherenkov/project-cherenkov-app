@@ -1,0 +1,19 @@
+questionId: physics.functions.advanced.1
+topic: functions
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two particles oscillate along parallel lines as $x_1=x_m\cos\omega t$ and $x_2=x_m\cos(2\omega t+\pi/3)$, with $\omega>0$. What is the first time $t>0$ at which they have the same displacement while moving in the same direction?
+choices:
+- text: $\dfrac{5\pi}{9\omega}$
+  correct: false
+- text: $\dfrac{11\pi}{9\omega}$
+  correct: false
+- text: $\dfrac{5\pi}{3\omega}$
+  correct: true
+- text: $\dfrac{17\pi}{9\omega}$
+  correct: false
+explanation: Equal cosines require $2\omega t+\pi/3=\pm\omega t+2\pi n$. The plus sign gives $\omega t=-\pi/3+2\pi n$. The minus sign gives $\omega t=-\pi/9+2\pi n/3$, that is $5\pi/9, 11\pi/9, 17\pi/9,\dots$ The velocities are $-\omega x_m\sin\omega t$ and $-2\omega x_m\sin(2\omega t+\pi/3)$. For the second family $\sin(2\omega t+\pi/3)=-\sin\omega t$, so the particles move in opposite directions. The first family has equal sines, so they move in the same direction, first at $\omega t=5\pi/3$.
+author: Renee
+source: HRW 10th ed., §15-1, p. 416; §15-1, p. 417; Appendix E, p. A-9

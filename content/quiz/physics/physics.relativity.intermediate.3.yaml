@@ -1,0 +1,19 @@
+questionId: physics.relativity.intermediate.3
+topic: relativity
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: In frame $S$, events 1 and 2 are simultaneous and event 2 is $600\,\text{m}$ from event 1 in the $+x$ direction. Frame $S'$ moves at $+0.600c$ along $x$ relative to $S$. Take $c = 3.00\times10^8\,\text{m/s}$, and define $\Delta t' = t'_2 - t'_1$ and $\Delta x' = x'_2 - x'_1$. Mark each statement true or false.
+statements:
+- text: The two events are not simultaneous in $S'$.
+  isTrue: true
+- text: The magnitude of $\Delta t'$ is $1.20\,\mu\text{s}$.
+  isTrue: false
+- text: In $S'$, event 2 occurs before event 1.
+  isTrue: true
+- text: The spatial separation $\Delta x'$ is $480\,\text{m}$.
+  isTrue: false
+explanation: 'Here $\gamma = 1.25$, $\Delta t = 0$ and $\Delta x = 600\,\text{m}$. Then $\Delta t'' = \gamma(\Delta t - v\Delta x/c^2) = -1.50\,\mu\text{s}$ and $\Delta x'' = \gamma(\Delta x - v\Delta t) = 750\,\text{m}$. (1) True: $\Delta t'' \ne 0$. (2) False: $1.20\,\mu\text{s}$ omits the factor $\gamma$. (3) True: $\Delta t'' < 0$, so event 2 is earlier. (4) False: $480\,\text{m}$ divides $600\,\text{m}$ by $\gamma$, but these events are not simultaneous in $S''$, so this is not a length-contraction measurement.'
+author: Renee
+source: HRW 10th ed., §37-3, p. 1130; §37-3, p. 1131

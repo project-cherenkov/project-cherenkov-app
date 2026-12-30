@@ -1,0 +1,21 @@
+questionId: physics.heat-temperature.intermediate.5
+topic: heat-temperature
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A flat wall has two layers in series with the same face area. Layer 1 has thickness $L$ and thermal conductivity $k$; layer 2 has thickness $L$ and thermal conductivity $3k$. The outer face of layer 1 is held at $100\,^{\circ}\mathrm{C}$ and the outer face of layer 2 at $20\,^{\circ}\mathrm{C}$. Conduction is steady and one-dimensional. Judge each statement.
+statements:
+- text: The rate of energy conduction is the same through both layers.
+  isTrue: true
+- text: The temperature drop across layer 1 is three times that across layer 2.
+  isTrue: true
+- text: The interface temperature is $60\,^{\circ}\mathrm{C}$.
+  isTrue: false
+- text: Exchanging the positions of the two layers, with the same outer face temperatures, changes the conduction rate.
+  isTrue: false
+- text: Doubling the thickness of both layers, with the same outer face temperatures, leaves the interface temperature unchanged.
+  isTrue: true
+explanation: '1 is true: otherwise energy would accumulate at the interface and temperatures would change. 2 is true: with equal rate and area, $\Delta T \propto L/k$, so the drops are in the ratio 3:1, that is 60 K and 20 K. 3 is false: the interface is at $100 - 60 = 40\,^{\circ}\mathrm{C}$. 4 is false: the total $L/k$ is a sum and does not depend on order. 5 is true: both values of $L/k$ double, so their ratio and the interface temperature are unchanged, although the rate halves.'
+author: Renee
+source: HRW 10th ed., §18-6, p. 535

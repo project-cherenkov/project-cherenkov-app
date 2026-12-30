@@ -1,0 +1,23 @@
+questionId: physics.interference-diffraction.intermediate.2
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A string of length $1.20\ \mathrm{m}$ is fixed at both ends. Waves travel on it at $240\ \mathrm{m/s}$, and it is driven into a steady standing wave at $300\ \mathrm{Hz}$. Select all correct statements.
+choices:
+- text: The string is vibrating in its third harmonic
+  correct: true
+- text: A drive frequency of 250 Hz would also be a resonant frequency of this string
+  correct: false
+- text: Adjacent nodes are 0.40 m apart
+  correct: true
+- text: The point 0.20 m from one end is a node
+  correct: false
+- text: Counting both ends, the pattern has four nodes
+  correct: true
+- text: The wavelength is 0.40 m
+  correct: false
+explanation: 'The wavelength is $\lambda = v/f = 0.80$ m. The resonant frequencies are $f_n = nv/2L = n(100\ \mathrm{Hz})$, so 300 Hz is the third harmonic and 250 Hz is not resonant. Nodes are $\lambda/2 = 0.40$ m apart, at 0, 0.40, 0.80 and 1.20 m: four nodes including the ends. The point 0.20 m from an end is midway between two nodes, so it is an antinode.'
+author: Renee
+source: HRW 10th ed., §16-7, pp. 465-468

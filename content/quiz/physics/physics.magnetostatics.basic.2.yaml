@@ -1,0 +1,19 @@
+questionId: physics.magnetostatics.basic.2
+topic: magnetostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An electron moves with velocity in the $+x$ direction through a uniform magnetic field that points in the $+y$ direction. The axes are right-handed. What is the direction of the magnetic force on the electron at this instant?
+choices:
+- text: $+z$
+  correct: false
+- text: $-z$
+  correct: true
+- text: $-y$
+  correct: false
+- text: $+y$
+  correct: false
+explanation: The force is $\vec F = q\,\vec v\times\vec B$. Here $\hat x\times\hat y = \hat z$, and the electron has $q<0$, so the force is along $-z$. $+z$ is the answer for a positive charge. A magnetic force is always perpendicular to both $\vec v$ and $\vec B$, so it cannot point along $\pm y$.
+author: Renee
+source: HRW 10th ed., §28-1, p. 805; §28-1, p. 806

@@ -1,0 +1,14 @@
+questionId: physics.electrostatics.intermediate.6
+topic: electrostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 'Two point charges are fixed in vacuum in the $xy$-plane: $q_1 = +4.00\ \mathrm{nC}$ at $(x,y) = (-0.200\ \mathrm{m},\ 0)$ and $q_2 = -3.00\ \mathrm{nC}$ at $(0,\ 0.300\ \mathrm{m})$. Find the magnitude of the net electric field at the origin. Use $k = 8.99\times10^9\ \mathrm{N\,m^2/C^2}$. Enter the value in N/C, rounded to the nearest whole number.'
+numericAnswer:
+  value: 948
+  tolerance: 2
+  unit: N/C
+explanation: 'At the origin, $q_1$ (positive) produces a field pointing away from it, in $+x$: $E_1 = k(4.00\times10^{-9})/(0.200)^2 = 899$ N/C. $q_2$ (negative) produces a field pointing toward it, in $+y$: $E_2 = k(3.00\times10^{-9})/(0.300)^2 = 300$ N/C. The fields are perpendicular, so $E = \sqrt{E_1^2 + E_2^2} = 948$ N/C. Adding the magnitudes (1199) or subtracting them (599) ignores their directions.'
+author: Renee
+source: HRW 10th ed., §22-2, p. 633

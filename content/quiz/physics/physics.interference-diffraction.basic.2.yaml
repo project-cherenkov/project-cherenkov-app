@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.basic.2
+topic: interference-diffraction
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A plane wavefront of light travels in vacuum. According to Huygens' principle, how is its position a time $\Delta t$ later constructed? Let $c$ be the speed of light in vacuum.
+choices:
+- text: Draw spherical wavelets of radius $c\,\Delta t$ from only the two edge points of the wavefront and join their centres
+  correct: false
+- text: Draw spherical wavelets of radius $c\,\Delta t/2$ from every point of the wavefront and take the surface through their centres
+  correct: false
+- text: Draw spherical wavelets of radius $2c\,\Delta t$ from every point of the wavefront and take the surface tangent to them
+  correct: false
+- text: Draw spherical wavelets of radius $c\,\Delta t$ from every point of the wavefront and take the surface tangent to them
+  correct: true
+explanation: Huygens' principle treats every point of a wavefront as a source of spherical secondary wavelets. After $\Delta t$ each wavelet has radius $c\,\Delta t$, and the new wavefront is the surface tangent to the wavelets. For a plane wave this is a parallel plane a distance $c\,\Delta t$ ahead. Using only the edge points, the wrong radius, or the surface through the wavelet centres (which is just the old wavefront) does not follow the principle.
+author: Renee
+source: HRW 10th ed., §35-1, p. 1048

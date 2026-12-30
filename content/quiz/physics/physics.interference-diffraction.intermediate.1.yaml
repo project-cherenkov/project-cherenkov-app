@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.intermediate.1
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Monochromatic light of wavelength $\lambda$ passes through a single slit of width $a$ and falls on a distant screen. All diffraction angles are small, so $\sin\theta\approx\tan\theta\approx\theta$. The light is then replaced by light of wavelength $1.5\lambda$ and the slit width is changed to $2a$, with the screen left in place. By what factor is the width of the central bright fringe (the distance between the first dark fringes on either side) multiplied?
+choices:
+- text: '0.75'
+  correct: true
+- text: '1.33'
+  correct: false
+- text: '1.5'
+  correct: false
+- text: '3.0'
+  correct: false
+explanation: The first minima are at $a\sin\theta = \lambda$. For small angles and screen distance $D$, the central width is $w \approx 2D\lambda/a$, so $w$ is proportional to $\lambda/a$. The factor is $1.5/2 = 0.75$. The value 3 multiplies the two changes, 4/3 inverts the ratio, and 1.5 ignores the change in slit width.
+author: Renee
+source: HRW 10th ed., §36-1, pp. 1083-1084

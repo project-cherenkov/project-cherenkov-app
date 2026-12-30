@@ -1,0 +1,14 @@
+questionId: physics.geometrical-optics-photometry.intermediate.5
+topic: geometrical-optics-photometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin converging lens forms a real image of an object on a screen. The object is $24.0\ \mathrm{cm}$ from the lens and the image is three times as tall as the object. Treat the lens as thin and the rays as paraxial. What is the focal length of the lens? Enter it in centimetres, to one decimal place.
+numericAnswer:
+  value: 18.0
+  tolerance: 0.1
+  unit: cm
+explanation: A real image of a real object is inverted, so $m = -3 = -i/p$ and $i = 3p = 72.0$ cm. Then $1/f = 1/24.0 + 1/72.0 = 4/72.0$, giving $f = 18.0$ cm. Taking $m = +3$ would give $36.0$ cm and a virtual image, which a screen cannot show.
+author: Renee
+source: HRW 10th ed., §34-4, pp. 1024-1026

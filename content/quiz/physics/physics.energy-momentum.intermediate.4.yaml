@@ -1,0 +1,21 @@
+questionId: physics.energy-momentum.intermediate.4
+topic: energy-momentum
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Carts A and B have masses $m$ and $2m$. Each starts from rest on a level frictionless track and is pushed by the same constant horizontal force. Mark each statement as true or false.
+statements:
+- text: If both are pushed for the same time, they end with equal momenta.
+  isTrue: true
+- text: If both are pushed for the same time, A ends with twice the kinetic energy of B.
+  isTrue: true
+- text: If both are pushed for the same time, the force does equal work on each.
+  isTrue: false
+- text: If both are pushed through the same distance, they end with equal kinetic energies.
+  isTrue: true
+- text: If both are pushed through the same distance, they end with equal momenta.
+  isTrue: false
+explanation: 'Equal force and time give equal impulse, hence equal $p$ (1). Then $K=p^2/2m$ is twice as large for the lighter cart (2), so the work differs (3 false): A travels farther. Equal force and distance give equal work, hence equal $K$ (4). Then $p=\sqrt{2mK}$ is larger for B (5 false).'
+author: Renee
+source: HRW 10th ed., §7-2, p. 152; §9-4, p. 227

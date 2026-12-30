@@ -1,0 +1,21 @@
+questionId: physics.structure-of-matter.intermediate.2
+topic: structure-of-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Judge each proposed process only by conservation of electric charge, baryon number and each lepton family number, assuming enough energy is available and ignoring neutrino oscillations. Which processes are allowed by these laws? Select all that apply.
+choices:
+- text: $\mu^- \to e^- + \bar\nu_e + \nu_\mu$
+  correct: true
+- text: $\mu^- \to e^- + \gamma$
+  correct: false
+- text: $p \to e^+ + \gamma$
+  correct: false
+- text: $n \to p + e^- + \bar\nu_e$
+  correct: true
+- text: $e^- + p \to n + \nu_e$
+  correct: true
+explanation: Neutron decay conserves charge ($0 = +1-1+0$), baryon number ($1$) and electron number ($1-1=0$). $p \to e^+ + \gamma$ changes the baryon number from $1$ to $0$. $\mu^- \to e^- + \bar\nu_e + \nu_\mu$ keeps muon number $1$ and electron number $1-1=0$. $\mu^- \to e^- + \gamma$ changes both muon and electron numbers. $e^- + p \to n + \nu_e$ keeps charge $0$, baryon number $1$ and electron number $1$.
+author: Renee
+source: HRW 10th ed., §44-2, p. 1344; §44-2, p. 1345

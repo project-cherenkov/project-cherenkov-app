@@ -1,0 +1,14 @@
+questionId: physics.magnetostatics.intermediate.6
+topic: magnetostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A long ideal solenoid in vacuum has $1500$ turns per metre and carries a current of $2.00\ \mathrm{A}$. Inside it, an electron moves at $5.00\times10^6\ \mathrm{m/s}$ in a plane perpendicular to the solenoid axis and follows a circle that does not hit the windings. Find the radius of the circle. Use $\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\,m/A}$, $e = 1.60\times10^{-19}\ \mathrm{C}$ and $m_e = 9.11\times10^{-31}\ \mathrm{kg}$. Enter the value in mm to two decimal places.
+numericAnswer:
+  value: 7.55
+  tolerance: 0.03
+  unit: mm
+explanation: 'The solenoid field is uniform and axial: $B = \mu_0 n i = 4\pi\times10^{-7}(1500)(2.00) = 3.77\times10^{-3}$ T. The magnetic force supplies the centripetal force, $evB = mv^2/r$, so $r = mv/(eB) = 7.55\times10^{-3}$ m $= 7.55$ mm.'
+author: Renee
+source: HRW 10th ed., §29-4, p. 850; §28-4, p. 815

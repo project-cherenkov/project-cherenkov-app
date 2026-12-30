@@ -1,0 +1,21 @@
+questionId: physics.vectors.intermediate.3
+topic: vectors
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle has position $\vec{r}(t)=(3t^2-2)\hat{i}+(4t)\hat{j}+5\hat{k}$, with $\vec{r}$ in metres and $t$ in seconds; $\hat{i},\hat{j},\hat{k}$ are fixed unit vectors. Select every correct statement.
+choices:
+- text: At every instant the $z$ component of the velocity is 5 m/s
+  correct: false
+- text: At $t=1$ s the velocity is $(6\hat{i}+4\hat{j})$ m/s
+  correct: true
+- text: The acceleration is constant and points along $+x$
+  correct: true
+- text: At every instant the velocity is perpendicular to the $z$ axis
+  correct: true
+- text: At $t=1$ s the speed is 10 m/s
+  correct: false
+explanation: 'Differentiate each component: $\vec{v}=6t\,\hat{i}+4\hat{j}$ and $\vec{a}=6\hat{i}$ m/s$^2$. The constant $z$ coordinate has zero derivative, so $v_z=0$ and $\vec{v}$ is always perpendicular to $z$. At 1 s the speed is $\sqrt{6^2+4^2}=\sqrt{52}$ m/s; adding the components to get 10 m/s is wrong.'
+author: Renee
+source: HRW 10th ed., §4-2, p. 65; §4-2, p. 66; §4-3, p. 68

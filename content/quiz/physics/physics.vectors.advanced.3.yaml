@@ -1,0 +1,19 @@
+questionId: physics.vectors.advanced.3
+topic: vectors
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Let $\hat{i},\hat{j},\hat{k}$ be the unit vectors of a right-handed $xyz$ system. An unknown vector $\vec{v}$ satisfies both $\vec{a}\times\vec{v}=10\hat{i}+2\hat{j}-7\hat{k}$ and $\vec{a}\cdot\vec{v}=9$, where $\vec{a}=\hat{i}+2\hat{j}+2\hat{k}$. Which is $\vec{v}$?
+choices:
+- text: $-\hat{i}+5\hat{j}$
+  correct: false
+- text: $4\hat{i}+\hat{j}+6\hat{k}$
+  correct: false
+- text: $3\hat{i}-\hat{j}+4\hat{k}$
+  correct: true
+- text: $2\hat{i}-3\hat{j}+2\hat{k}$
+  correct: false
+explanation: 'Write $\vec{v}=(x,y,z)$. The cross product gives $2z-2y=10$, $2x-z=2$, $y-2x=-7$, so $y=2x-7$ and $z=2x-2$. These leave one free number because adding a multiple of $\vec{a}$ does not change $\vec{a}\times\vec{v}$. The dot product fixes it: $x+2(2x-7)+2(2x-2)=9$ gives $x=3$, so $\vec{v}=(3,-1,4)$. The first option has the right dot product but the reversed cross product; the second and fourth have the right cross product but dot products 18 and 0.'
+author: Renee
+source: HRW 10th ed., §3-3, p. 51; §3-3, p. 53

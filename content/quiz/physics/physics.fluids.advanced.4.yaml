@@ -1,0 +1,14 @@
+questionId: physics.fluids.advanced.4
+topic: fluids
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An open cylindrical tank of cross-sectional area $0.50$ m$^2$ has a small hole of area $2.0$ cm$^2$ in its bottom. It initially holds water to a depth of $0.80$ m. Treat the flow as ideal and nearly steady at each instant, and ignore any narrowing of the jet. How long does the depth take to fall to $0.20$ m? Take $g=9.8$ m/s$^2$ and enter the time in seconds to three significant figures.
+numericAnswer:
+  value: 505
+  tolerance: 2
+  unit: s
+explanation: 'Because the hole is small, Bernoulli''s equation gives an exit speed $\sqrt{2gh}$. Continuity gives $-A\,dh/dt=a\sqrt{2gh}$. Integrating from $H$ to $H/4$: $t=(A/a)\sqrt{2/g}\,(\sqrt H-\sqrt{H/4})=505$ s. Using the initial speed throughout gives about $380$ s.'
+author: Renee
+source: HRW 10th ed., §14-6, p. 399; §14-6, p. 400; §14-7, p. 401; §14-7, p. 402

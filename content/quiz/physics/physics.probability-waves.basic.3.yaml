@@ -1,0 +1,21 @@
+questionId: physics.probability-waves.basic.3
+topic: probability-waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An electron in a hydrogen atom is in a state with principal quantum number $n = 3$. Which statements are correct? Ignore spin. Select all that apply.
+choices:
+- text: The orbital quantum number $\ell$ may be $3$.
+  correct: false
+- text: For $\ell = 2$, a measurement of $L_z$ can give $3\hbar$.
+  correct: false
+- text: For $\ell = 0$, the orbital angular momentum is zero.
+  correct: true
+- text: For $\ell = 2$, the magnitude of the orbital angular momentum is $\sqrt{6}\,\hbar$.
+  correct: true
+- text: The orbital quantum number $\ell$ may be $0$, $1$ or $2$.
+  correct: true
+explanation: For $n=3$, $\ell$ can be $0, 1, 2$. The orbital angular momentum magnitude is $L = \sqrt{\ell(\ell+1)}\,\hbar$, giving $\sqrt{6}\,\hbar$ for $\ell = 2$. The component is $L_z = m_\ell\hbar$ with $m_\ell$ from $-\ell$ to $+\ell$, so for $\ell=2$ it cannot be $3\hbar$. $\ell = 3$ is not allowed because $\ell \le n-1$.
+author: Renee
+source: HRW 10th ed., §39-5, p. 1208; §40-1, p. 1223

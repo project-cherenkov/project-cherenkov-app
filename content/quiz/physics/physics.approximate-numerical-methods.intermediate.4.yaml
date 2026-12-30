@@ -1,0 +1,21 @@
+questionId: physics.approximate-numerical-methods.intermediate.4
+topic: approximate-numerical-methods
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A simple pendulum makes angle $\theta$ (radians) with the vertical and, without damping, obeys $d^2\theta/dt^2=-(g/L)\sin\theta$, where $g$ is the gravitational acceleration and $L$ the length. It is linearised by replacing $\sin\theta$ with $\theta$. Mark each statement true or false.
+statements:
+- text: For $0<\theta<\pi/2$, the linearised equation gives a restoring acceleration of larger magnitude than the original equation.
+  isTrue: true
+- text: The linearised equation describes simple harmonic motion with angular frequency $\sqrt{g/L}$.
+  isTrue: true
+- text: At $\theta=\pi/6$, replacing $\sin\theta$ by $\theta$ overestimates $\sin\theta$ by less than 1%.
+  isTrue: false
+- text: The replacement becomes more accurate as the amplitude increases.
+  isTrue: false
+- text: In the linearised model the period does not depend on the amplitude.
+  isTrue: true
+explanation: $d^2\theta/dt^2=-(g/L)\theta$ is the SHM form with $\omega=\sqrt{g/L}$, whose period $2\pi/\omega$ does not involve amplitude. Since $\theta>\sin\theta$ for positive $\theta$, the linear restoring term is larger. The neglected terms grow with angle. At $\pi/6$, $\theta=0.5236$ and $\sin\theta=0.5$, an overestimate of 4.7%.
+author: Renee
+source: HRW 10th ed., §15-4, p. 425; Appendix E, p. A-10

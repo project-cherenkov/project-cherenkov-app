@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.advanced.3
+topic: rotation-rigid-body
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin uniform rod of mass $6m$ and length $L$ lies at rest on a frictionless horizontal table, pivoted at its centre about a fixed vertical axle. A small lump of clay of mass $m$, sliding on the table with speed $v$ perpendicular to the rod, hits one end and sticks. What fraction of the initial kinetic energy is lost in the collision?
+choices:
+- text: $1/3$
+  correct: false
+- text: $6/7$
+  correct: false
+- text: $1/2$
+  correct: false
+- text: $2/3$
+  correct: true
+explanation: The axle's force acts at the pivot, so angular momentum about the axle is conserved (linear momentum is not). $L_i=mvL/2$ and $I=\tfrac1{12}(6m)L^2+m(L/2)^2=\tfrac34 mL^2$, so $\omega=L_i/I=2v/(3L)$. Then $K_f=\tfrac12 I\omega^2=mv^2/6$, which is one third of $K_i=mv^2/2$; two thirds is lost. $1/3$ is the fraction retained, and $6/7$ comes from wrongly conserving linear momentum.
+author: Renee
+source: HRW 10th ed., §10-4, p. 272; §11-7, p. 311; §11-8, p. 312; §11-8, p. 313; §10-5, p. 274

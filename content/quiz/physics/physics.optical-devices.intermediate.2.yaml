@@ -1,0 +1,21 @@
+questionId: physics.optical-devices.intermediate.2
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Gratings A and B have the same line spacing. Grating A has $5000$ illuminated lines and grating B has $10000$. They are used with the same light. Unless a statement says otherwise, compare them in first order. Select all correct statements.
+choices:
+- text: B has twice the resolving power of A
+  correct: true
+- text: B's first-order line appears at twice the angle of A's
+  correct: false
+- text: A and B have the same dispersion
+  correct: true
+- text: A used in second order has the same resolving power as B used in first order
+  correct: true
+- text: B produces narrower lines than A
+  correct: true
+explanation: Resolving power is $R = Nm$, so B has twice the resolving power of A in the same order, and A in second order also has $R = 10000$. Dispersion $D = m/(d\cos\theta)$ does not depend on $N$, and neither do the line angles. The half-width $\lambda/(Nd\cos\theta)$ is inversely proportional to $N$, so B's lines are narrower.
+author: Renee
+source: HRW 10th ed., §36-5, pp. 1099-1100; §36-6, pp. 1101-1103

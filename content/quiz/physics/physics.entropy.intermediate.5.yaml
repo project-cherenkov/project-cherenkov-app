@@ -1,0 +1,19 @@
+questionId: physics.entropy.intermediate.5
+topic: entropy
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A heat engine takes its working substance through a complete cycle between a hot and a cold reservoir. Judge each statement.
+statements:
+- text: For an irreversible engine, the combined entropy change of the two reservoirs over one cycle is zero.
+  isTrue: false
+- text: The entropy change of the working substance over one complete cycle is zero, whether or not the engine is reversible.
+  isTrue: true
+- text: During the reversible adiabatic stages of a Carnot cycle the entropy of the working substance is constant.
+  isTrue: true
+- text: For a Carnot engine, the combined entropy change of the two reservoirs over one cycle is zero.
+  isTrue: true
+explanation: '1 is false: the working substance has no net entropy change over a cycle, and an irreversible process must increase the total entropy, so the reservoirs'' combined entropy increases. 2 is true: entropy is a state function, so the working substance returns to its initial value in any complete cycle. 3 is true: a reversible process with no heat transfer has $\Delta S = 0$. 4 is true: in a Carnot cycle $|Q_H|/T_H = |Q_L|/T_L$, so the two reservoir changes cancel.'
+author: Renee
+source: HRW 10th ed., §20-1, p. 589; §20-2, p. 592; §20-3, p. 596

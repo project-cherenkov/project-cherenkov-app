@@ -1,0 +1,21 @@
+questionId: physics.rotation-rigid-body.intermediate.3
+topic: rotation-rigid-body
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle of mass $m$ moves with constant velocity of magnitude $v$ along a straight line. Point $O$ lies a perpendicular distance $b>0$ from the line, and point $P$ lies on the line. No net force acts on the particle. Which statements are correct? Select all that apply.
+choices:
+- text: Its angular momentum about $O$ stays constant as it moves.
+  correct: true
+- text: The magnitude of its angular momentum about $O$ is $mvb$.
+  correct: true
+- text: The magnitude of its angular momentum about $O$ increases as the particle moves farther from $O$.
+  correct: false
+- text: Its angular momentum about $P$ is zero.
+  correct: true
+- text: A particle moving in a straight line has zero angular momentum about every point.
+  correct: false
+explanation: '$\ell = r_\perp mv$. About $O$ the perpendicular distance stays $b$, so $\ell=mvb$ and is constant, consistent with zero net torque. About $P$ the position vector is parallel to the velocity, so $\ell=0$. The value therefore depends on the reference point. It does not grow with distance: although $r$ grows, $\sin\phi$ falls so that $r\sin\phi=b$.'
+author: Renee
+source: HRW 10th ed., §11-5, p. 305; §11-6, p. 307

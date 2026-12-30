@@ -1,0 +1,14 @@
+questionId: physics.gravitation.intermediate.6
+topic: gravitation
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An asteroid orbits the Sun. Its closest distance to the Sun is $0.60\ \mathrm{au}$ and its farthest distance is $4.40\ \mathrm{au}$. Take the Earth's orbit to have semimajor axis $1.00\ \mathrm{au}$ and period $1.00\ \mathrm{yr}$, and neglect the masses of the Earth and asteroid compared with the Sun's. Find the asteroid's orbital period in years, to two decimal places.
+numericAnswer:
+  value: 3.95
+  tolerance: 0.01
+  unit: yr
+explanation: 'The semimajor axis is half the sum of the extreme distances: $a=(0.60+4.40)/2=2.50\ \mathrm{au}$. Then $T/(1\ \mathrm{yr})=(a/1\ \mathrm{au})^{3/2}=2.50^{1.5}=3.95$. Using the farthest distance as $a$ gives $9.23$; using the sum gives $11.18$.'
+author: Renee
+source: HRW 10th ed., §13-6, p. 368; §13-6, p. 369; §13-6, p. 371

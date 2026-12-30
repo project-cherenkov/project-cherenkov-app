@@ -1,0 +1,21 @@
+questionId: physics.gravitation.basic.4
+topic: gravitation
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Two particles of masses $M$ and $m$ are separated by a distance $r$. The gravitational potential energy $U$ of the pair is chosen to be zero at infinite separation. Which statements are correct? Select all that apply.
+choices:
+- text: $U$ is a property of the two-particle system rather than of one particle alone.
+  correct: true
+- text: $U$ is negative at every finite separation.
+  correct: true
+- text: $U$ is zero when the two particles are very close together.
+  correct: false
+- text: $U$ is inversely proportional to $r^2$.
+  correct: false
+- text: $U$ increases as the separation increases.
+  correct: true
+explanation: $U=-GMm/r$. It tends to zero as $r\to\infty$, is negative for every finite $r$, and rises (becomes less negative) as the particles separate. It varies as $1/r$; the force, not the potential energy, varies as $1/r^2$. It belongs to the pair.
+author: Renee
+source: HRW 10th ed., §13-5, p. 364; §13-5, p. 365

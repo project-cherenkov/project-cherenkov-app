@@ -1,0 +1,21 @@
+questionId: physics.electrodynamics.basic.4
+topic: electrodynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A flat solid copper plate slides on a frictionless, non-conducting horizontal table. It moves into, across and out of a region of uniform vertical magnetic field. The region is much longer than the plate in the direction of motion, and the plate is moving fast enough to pass right through. Neglect fringing of the field. Which statements are correct? Select all that apply.
+choices:
+- text: As the plate enters the field region, the magnetic force speeds it up.
+  correct: false
+- text: The kinetic energy that the plate loses appears as thermal energy.
+  correct: true
+- text: While the whole plate is inside the uniform field and moving, the magnetic force slows it.
+  correct: false
+- text: As the plate leaves the field region, the magnetic force opposes its motion.
+  correct: true
+- text: Currents circulate in the plate while it is crossing either edge of the field region.
+  correct: true
+explanation: Eddy currents need a changing flux through parts of the plate, which happens while it crosses an edge. By Lenz’s law the resulting force opposes the motion both on entry and on exit, and the plate’s resistance turns the lost kinetic energy into thermal energy. While the whole plate is in the uniform field, the flux through any loop in it is constant, so no current circulates and there is no braking force.
+author: Renee
+source: HRW 10th ed., §30-1, p. 866; §30-1, p. 868; §30-2, p. 872; §30-2, p. 873; §30-2, p. 874

@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.intermediate.4
+topic: electrostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: In a region of space the electric potential is $V(x,y) = 3x^2 - 4y$, with $V$ in volts and $x$, $y$ in metres. There is no dependence on $z$. Mark each statement true or false.
+statements:
+- text: When a charge of $+1\ \mathrm{C}$ is moved from $(0,0)$ to $(1,0)$, the electric field does $+3\ \mathrm{J}$ of work on it.
+  isTrue: false
+- text: At the point $(1, 0)$ the electric field has components $E_x = -6\ \mathrm{V/m}$ and $E_y = +4\ \mathrm{V/m}$.
+  isTrue: true
+- text: The electric field is zero at the origin.
+  isTrue: false
+- text: The net work done by the electric field on a point charge moved from $(0,0)$ to $(2,3)$ is zero, whatever path is taken.
+  isTrue: true
+explanation: 'The field components are $E_x = -\partial V/\partial x = -6x$ and $E_y = -\partial V/\partial y = +4$ (V/m). (1) False: $\Delta V = +3$ V, so the work done by the field is $-q\,\Delta V = -3$ J. $+3$ J is the work an external agent would do with no change in kinetic energy. (2) True: at $x = 1$ this gives $(-6, +4)$ V/m. (3) False: at the origin $V = 0$ but $E_y = 4$ V/m; the field depends on how $V$ changes, not on its value. (4) True: $V(2,3) = 12 - 12 = 0 = V(0,0)$, so $W = -q\,\Delta V = 0$ for any path.'
+author: Renee
+source: HRW 10th ed., §24-6, p. 701; §24-1, p. 688; §24-2, p. 690

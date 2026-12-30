@@ -1,0 +1,19 @@
+questionId: physics.calculus.basic.4
+topic: calculus
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle moves along an $x$ axis with velocity $v(t)=3t^2-4t$, where $v$ is in m/s and $t$ in seconds. What is its displacement from $t=1.0$ s to $t=3.0$ s?
+choices:
+- text: $14$ m
+  correct: false
+- text: $8.0$ m
+  correct: false
+- text: $10$ m
+  correct: true
+- text: $16$ m
+  correct: false
+explanation: Displacement is $\int_1^3(3t^2-4t)\,dt=[t^3-2t^2]_1^3=9-(-1)=10$ m. $14$ m multiplies the average of the two end velocities by the time, which is not valid when the acceleration varies, and $16$ m is the change in velocity.
+author: Renee
+source: HRW 10th ed., §2-6, p. 29; §2-6, p. 30

@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.advanced.2
+topic: probability-waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An electron's de Broglie wavelength is estimated with the nonrelativistic relation $p=\sqrt{2mK}$. At what kinetic energy $K$ is this estimate $5.00\%$ larger than the wavelength obtained with relativistic momentum? Take the electron rest energy as $mc^2=511\,\text{keV}$.
+choices:
+- text: $25.6\,\text{keV}$
+  correct: false
+- text: $52.4\,\text{keV}$
+  correct: false
+- text: $210\,\text{keV}$
+  correct: false
+- text: $105\,\text{keV}$
+  correct: true
+explanation: $\lambda_{nr}=h/\sqrt{2mK}$ and $\lambda_{rel}=hc/\sqrt{K^2+2Kmc^2}$, so $\lambda_{nr}/\lambda_{rel}=\sqrt{1+K/2mc^2}$. Setting this equal to $1.05$ gives $K=2mc^2(1.05^2-1)=105\,\text{keV}$. $52.4\,\text{keV}$ replaces $2mc^2$ by $mc^2$, $210\,\text{keV}$ uses $4mc^2$, and $25.6\,\text{keV}$ is $0.05\,mc^2$.
+author: Renee
+source: HRW 10th ed., §37-6, p. 1141; §38-5, p. 1167

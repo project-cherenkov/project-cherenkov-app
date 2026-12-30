@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.basic.2
+topic: structure-of-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A radioactive sample containing a single radionuclide, with a stable daughter, has an activity of $640\,\text{Bq}$. The half-life is $6.0\,\text{h}$. What is its activity $18\,\text{h}$ later?
+choices:
+- text: $80\,\text{Bq}$
+  correct: true
+- text: $213\,\text{Bq}$
+  correct: false
+- text: $107\,\text{Bq}$
+  correct: false
+- text: $0\,\text{Bq}$
+  correct: false
+explanation: $18\,\text{h}$ is three half-lives, so the activity is $640/2^3 = 80\,\text{Bq}$. Dividing by $3$ treats the decay as inversely proportional to time, and subtracting a fixed amount per half-life would give zero after two half-lives.
+author: Renee
+source: HRW 10th ed., §42-3, p. 1287

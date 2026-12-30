@@ -1,0 +1,14 @@
+questionId: physics.vectors.intermediate.6
+topic: vectors
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Let $\hat{i},\hat{j},\hat{k}$ be the unit vectors of a right-handed $xyz$ system. Find the angle between $\vec{a}=3\hat{i}-\hat{j}+2\hat{k}$ and $\vec{b}=\hat{i}+4\hat{j}+2\hat{k}$. Enter the angle in degrees, rounded to one decimal place.
+numericAnswer:
+  value: 79.9
+  tolerance: 0.1
+  unit: degrees
+explanation: $\vec{a}\cdot\vec{b}=3-4+4=3$, $a=\sqrt{14}$ and $b=\sqrt{21}$. Hence $\cos\phi=3/\sqrt{294}=0.1750$ and $\phi=79.9^\circ$.
+author: Renee
+source: HRW 10th ed., §3-3, p. 51

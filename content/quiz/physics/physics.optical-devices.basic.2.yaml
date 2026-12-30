@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.basic.2
+topic: optical-devices
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two stars are too close in angle to be seen as separate through a telescope that is limited only by diffraction. Which single change makes them easier to separate?
+choices:
+- text: Cover the outer part of the objective to reduce its diameter
+  correct: false
+- text: Observe through a filter that passes a longer wavelength
+  correct: false
+- text: Use an eyepiece of shorter focal length, keeping the same objective and filter
+  correct: false
+- text: Use an objective with a larger diameter
+  correct: true
+explanation: Rayleigh's criterion gives the smallest resolvable angle as $\theta_R = 1.22\,\lambda/d$, where $d$ is the objective diameter. A larger diameter or a shorter wavelength makes $\theta_R$ smaller. A smaller diameter or longer wavelength does the opposite, and a different eyepiece magnifies the images without changing the angle that the objective can resolve.
+author: Renee
+source: HRW 10th ed., §36-3, pp. 1091-1093

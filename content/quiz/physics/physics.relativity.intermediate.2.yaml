@@ -1,0 +1,21 @@
+questionId: physics.relativity.intermediate.2
+topic: relativity
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A source emits light of proper wavelength $\lambda_0 = 500\,\text{nm}$ and moves at speed $0.600c$ relative to a detector. Which statements are correct? Select all that apply.
+choices:
+- text: For direct recession, the formula $v = |\Delta\lambda|c/\lambda_0$ correctly recovers $v = 0.600c$ from the detected wavelength.
+  correct: false
+- text: For light emitted when the source velocity is perpendicular to the line of sight, there is no Doppler shift.
+  correct: false
+- text: If the source moves directly toward the detector, the detected wavelength is $250\,\text{nm}$.
+  correct: true
+- text: If the source moves directly away from the detector, the detected wavelength is $1000\,\text{nm}$.
+  correct: true
+- text: For light emitted when the source velocity is perpendicular to the line of sight, the detected wavelength is $625\,\text{nm}$.
+  correct: true
+explanation: 'For direct separation, $\lambda = \lambda_0\sqrt{(1+\beta)/(1-\beta)} = 500\times 2 = 1000\,\text{nm}$. For direct approach the signs reverse, giving $250\,\text{nm}$. When the velocity at emission is perpendicular to the line of sight, $f = f_0\sqrt{1-\beta^2} = 0.800 f_0$, so $\lambda = \lambda_0/0.800 = 625\,\text{nm}$. There is therefore a transverse shift. The relation $v = |\Delta\lambda| c/\lambda_0$ holds only for $v \ll c$: with $\Delta\lambda = 500\,\text{nm}$ it would give $v = c$, not $0.600c$.'
+author: Renee
+source: HRW 10th ed., §37-5, p. 1135; §37-5, p. 1136; §37-5, p. 1137

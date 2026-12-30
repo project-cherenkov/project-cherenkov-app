@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.intermediate.3
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Consider the images of two distant, equally bright point sources formed by a lens of diameter $d$ at wavelength $\lambda$, limited only by diffraction. Decide whether each statement is true or false.
+statements:
+- text: A lens of diameter $d$ used at wavelength $\lambda$ and a lens of diameter $2d$ used at wavelength $2\lambda$ have the same smallest resolvable angle.
+  isTrue: true
+- text: Two such sources whose angular separation is $1.10\,\lambda/d$ radians can be resolved, by Rayleigh's criterion.
+  isTrue: false
+- text: At the same wavelength, the first diffraction minimum of a long slit of width $d$ lies at a larger angle than that of a circular aperture of diameter $d$.
+  isTrue: false
+- text: The sources are just resolvable when the central maximum of one pattern falls on the first minimum of the other.
+  isTrue: true
+explanation: '(1) True: $\theta_R = 1.22\,\lambda/d$ depends only on the ratio $\lambda/d$. (2) False: the smallest resolvable separation is $1.22\,\lambda/d$, which is larger than $1.10\,\lambda/d$. (3) False: the slit minimum is at $\sin\theta = \lambda/d$ and the circular-aperture minimum at $\sin\theta = 1.22\,\lambda/d$, so the slit''s is at the smaller angle. (4) True: this is Rayleigh''s criterion.'
+author: Renee
+source: HRW 10th ed., §36-3, pp. 1091-1092

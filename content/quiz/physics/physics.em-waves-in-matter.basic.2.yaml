@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.basic.2
+topic: em-waves-in-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A narrow beam containing red and blue light passes from air into glass at a non-zero angle of incidence. In this glass the refractive index is larger for blue light than for red light. Which statement is correct inside the glass?
+choices:
+- text: Blue makes a larger angle with the normal than red and travels faster
+  correct: false
+- text: Blue makes a smaller angle with the normal than red and travels more slowly
+  correct: true
+- text: Blue makes a smaller angle with the normal than red and travels faster
+  correct: false
+- text: Blue and red make the same angle with the normal but travel at different speeds
+  correct: false
+explanation: 'A larger refractive index gives a smaller angle of refraction from Snell''s law, so blue is bent more: it lies closer to the normal than red. It also travels more slowly, since $v = c/n$. The separation of colours by refraction is chromatic dispersion.'
+author: Renee
+source: HRW 10th ed., §33-5, pp. 992-993; §35-1, p. 1050

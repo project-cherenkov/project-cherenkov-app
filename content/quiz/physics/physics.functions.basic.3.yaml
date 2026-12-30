@@ -1,0 +1,21 @@
+questionId: physics.functions.basic.3
+topic: functions
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Sound level is defined by $\beta=(10\ \mathrm{dB})\log_{10}(I/I_0)$, where $I$ is intensity and $I_0$ a fixed reference intensity. Which statements are correct? Select all that apply.
+choices:
+- text: Doubling $I$ doubles $\beta$
+  correct: false
+- text: When $I=I_0$, the sound level is $0$ dB
+  correct: true
+- text: Multiplying $I$ by $100$ adds $20$ dB to $\beta$
+  correct: true
+- text: Multiplying $I$ by $10$ adds $10$ dB to $\beta$
+  correct: true
+- text: Doubling $\beta$ from $30$ dB to $60$ dB doubles $I$
+  correct: false
+explanation: '$\log_{10}1=0$, so $I=I_0$ gives $0$ dB. Because $\log(kI)=\log k+\log I$, multiplying $I$ by $k$ adds $10\log_{10}k$ dB: $10$ dB for $k=10$ and $20$ dB for $k=100$. Going from $30$ to $60$ dB multiplies $I$ by $10^3$, not $2$. Doubling $I$ adds about $3$ dB; it does not double the level.'
+author: Renee
+source: HRW 10th ed., §17-4, p. 490

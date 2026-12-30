@@ -1,0 +1,21 @@
+questionId: physics.approximate-numerical-methods.intermediate.6
+topic: approximate-numerical-methods
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle's position in metres is $x=t^3$, with $t$ in seconds. Its velocity at $t=2.0$ s is estimated from $x$ at $t=1.9$, $2.0$ and $2.1$ s. The forward estimate uses $2.0$ and $2.1$ s, the backward estimate $1.9$ and $2.0$ s, and the central estimate $1.9$ and $2.1$ s, each as change in $x$ divided by change in $t$. Select all correct statements.
+choices:
+- text: Halving the time step roughly halves the error of the forward estimate.
+  correct: true
+- text: The forward estimate is $12.61$ m/s.
+  correct: true
+- text: Halving the time step roughly halves the error of the central estimate.
+  correct: false
+- text: The central estimate is closer to the true velocity than either one-sided estimate.
+  correct: true
+- text: The backward estimate is larger than the true velocity.
+  correct: false
+explanation: 'The true velocity is $12$ m/s. The estimates are: forward $12.61$, backward $11.41$, central $12.01$ m/s. So the backward value is too small. The one-sided errors are proportional to the step to leading order, while the central error is the step squared ($0.01$ here), so halving the step quarters it.'
+author: Renee
+source: HRW 10th ed., §2-2, p. 18; §2-2, p. 19

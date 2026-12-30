@@ -1,0 +1,14 @@
+questionId: physics.relativity.advanced.3
+topic: relativity
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Spaceships A and B each have proper length $100\,\text{m}$. Relative to a station they move directly toward each other, parallel to their lengths, each at $0.600c$. A detector is fixed at the front tip of A. How long, on the detector's clock, does it take for the whole length of B to pass the detector? Take $c = 3.00\times10^8\,\text{m/s}$ and ignore any sideways separation. Enter the time in nanoseconds, to the nearest whole number.
+numericAnswer:
+  value: 178
+  tolerance: 1
+  unit: ns
+explanation: In A's frame, B's speed is $u = (0.600c+0.600c)/(1+0.360) = 0.8824c$. The corresponding $\gamma$ is $2.125$, so B's length in A's frame is $100/2.125 = 47.06\,\text{m}$. The time at the fixed detector is $47.06/(0.8824 \times 3.00\times10^8) = 1.78\times10^{-7}\,\text{s} = 178\,\text{ns}$. Using the station-frame speed $0.600c$ for B, or adding speeds to get $1.2c$, is wrong.
+author: Renee
+source: HRW 10th ed., §37-2, p. 1126; §37-4, p. 1134

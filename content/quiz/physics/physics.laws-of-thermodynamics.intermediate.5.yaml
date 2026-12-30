@@ -1,0 +1,19 @@
+questionId: physics.laws-of-thermodynamics.intermediate.5
+topic: laws-of-thermodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: One sample of ideal gas starts from a given state and expands to a given larger volume, by different processes. Judge each statement.
+statements:
+- text: In a slow adiabatic expansion the temperature of the gas falls.
+  isTrue: true
+- text: The relation $pV^{\gamma} = \text{constant}$ holds throughout a free expansion.
+  isTrue: false
+- text: In a reversible isothermal expansion the heat absorbed equals the work done by the gas.
+  isTrue: true
+- text: The final pressure after a slow adiabatic expansion is lower than after an isothermal expansion to the same volume.
+  isTrue: true
+explanation: '1 is true: the gas does work with no heat input, so its internal energy falls. 2 is false: a free expansion passes through non-equilibrium states, and $pV^{\gamma}$ = constant applies only to the slow adiabatic change. 3 is true: $\Delta E_{\mathrm{int}} = 0$, so $Q = W$. 4 is true: starting from the same state, the adiabatic expansion also cools the gas, giving a lower final pressure.'
+author: Renee
+source: HRW 10th ed., §19-9, p. 572; §19-9, p. 573; §19-2, p. 552

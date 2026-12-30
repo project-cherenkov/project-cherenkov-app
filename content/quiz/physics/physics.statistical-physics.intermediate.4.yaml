@@ -1,0 +1,19 @@
+questionId: physics.statistical-physics.intermediate.4
+topic: statistical-physics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement about ideal blackbody radiation. Use $\lambda_{\max}T = 2898\ \mu\mathrm{m\cdot K}$.
+statements:
+- text: Doubling the absolute temperature of a blackbody doubles the area under its curve of spectral radiancy against wavelength.
+  isTrue: false
+- text: If the spectral radiancy is about $4.0\times10^{11}\ \mathrm{W/m^3}$ throughout a band 2.0 nm wide, a surface of area $3.0\ \mathrm{cm^2}$ emits about 0.24 W in that band.
+  isTrue: true
+- text: A photon at the peak wavelength of a 6000 K blackbody has the same energy as a photon at the peak wavelength of a 3000 K blackbody.
+  isTrue: false
+- text: If equal power is emitted in a narrow band at 400 nm and in a narrow band at 800 nm, half as many photons per second are emitted at 400 nm.
+  isTrue: true
+explanation: '1 is false: the area is proportional to the power per unit area, $\sigma T^4$, so it grows 16 times. 2 is true: $S\,A\,\Delta\lambda = 4.0\times10^{11}\times3.0\times10^{-4}\times2.0\times10^{-9} = 0.24$ W. 3 is false: the peak wavelength halves, so $hc/\lambda$ doubles. 4 is true: each photon at 400 nm has twice the energy.'
+author: Renee
+source: HRW 10th ed., §38-4, p. 1165; §38-4, p. 1166

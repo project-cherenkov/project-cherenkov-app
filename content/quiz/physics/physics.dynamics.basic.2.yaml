@@ -1,0 +1,19 @@
+questionId: physics.dynamics.basic.2
+topic: dynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A magnet stays at rest on a vertical refrigerator door. Which force forms a Newton's third-law pair with the frictional force that the door exerts on the magnet?
+choices:
+- text: The gravitational force that Earth exerts on the magnet
+  correct: false
+- text: The normal force that the door exerts on the magnet
+  correct: false
+- text: The frictional force that the magnet exerts on the door
+  correct: true
+- text: The magnetic force that the door exerts on the magnet
+  correct: false
+explanation: A third-law pair is the two forces of one interaction between two bodies. The door's friction on the magnet pairs with the magnet's friction on the door. Gravity balances that friction here, but it acts on the same body and comes from a different interaction.
+author: Renee
+source: HRW 10th ed., §5-3, p. 106; §5-3, p. 107

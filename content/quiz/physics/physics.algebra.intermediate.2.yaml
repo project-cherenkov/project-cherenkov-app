@@ -1,0 +1,21 @@
+questionId: physics.algebra.intermediate.2
+topic: algebra
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A stone is launched straight up from ground level at $t=0$. Its height in metres is $y=20t-5t^2$ ($t$ in seconds, air resistance neglected) until it lands. Which statements are correct? Select all that apply.
+choices:
+- text: It never reaches $y=25$ m
+  correct: true
+- text: The only time satisfying $y=0$ is $t=4$ s
+  correct: false
+- text: Of the two times at which $y=15$ m, $t=3$ s must be rejected as unphysical
+  correct: false
+- text: It is at $y=20$ m at exactly one instant
+  correct: true
+- text: It is at $y=15$ m at both $t=1$ s and $t=3$ s
+  correct: true
+explanation: '$y=15$ gives $(t-1)(t-3)=0$: both times lie within the flight, one on the way up and one on the way down, so neither is rejected. $y=25$ gives $t^2-4t+5=0$, whose discriminant $16-20$ is negative, so there is no real time. $y=20$ gives $(t-2)^2=0$, one repeated root at the top. $y=0$ has two solutions, $t=0$ (launch) and $t=4$ s (landing).'
+author: Renee
+source: HRW 10th ed., §2-5, p. 28

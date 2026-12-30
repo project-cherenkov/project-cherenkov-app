@@ -1,0 +1,14 @@
+questionId: physics.interference-diffraction.intermediate.5
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Light of wavelength $600$ nm falls normally on a diffraction grating with $500$ lines per millimetre. How many principal maxima, including the central one, appear on a distant curved screen covering all angles between $-90^\circ$ and $+90^\circ$? Assume no order is suppressed by the slit width.
+numericAnswer:
+  value: 7
+  tolerance: 0
+  unit: maxima
+explanation: The slit spacing is $d=2000$ nm. Maxima satisfy $d\sin\theta=m\lambda$ with $|\sin\theta|<1$, so $|m|<3.33$. The orders $m=-3$ to $+3$ give $7$ maxima.
+author: Renee
+source: HRW 10th ed., §36-5, p. 1098; §36-5, p. 1099

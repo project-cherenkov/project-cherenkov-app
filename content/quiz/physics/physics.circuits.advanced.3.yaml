@@ -1,0 +1,19 @@
+questionId: physics.circuits.advanced.3
+topic: circuits
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A series RLC circuit is driven by a sinusoidal source whose emf amplitude is kept fixed while its angular frequency is varied. The steady-state current amplitude is found to be the same at $400\ \mathrm{rad/s}$ and at $900\ \mathrm{rad/s}$. The component values do not change. What is the resonant angular frequency of the circuit?
+choices:
+- text: $650\ \mathrm{rad/s}$
+  correct: false
+- text: $600\ \mathrm{rad/s}$
+  correct: true
+- text: $554\ \mathrm{rad/s}$
+  correct: false
+- text: $696\ \mathrm{rad/s}$
+  correct: false
+explanation: 'Equal current amplitudes mean equal impedances, so $(X_L - X_C)^2$ is the same at both frequencies. The frequencies differ, so the net reactance changes sign: $\omega_1L - 1/(\omega_1C) = -[\omega_2L - 1/(\omega_2C)]$. Rearranging gives $\omega_1\omega_2 = 1/(LC)$, so $\omega_0 = \sqrt{\omega_1\omega_2} = 600$ rad/s. The resonance curve is not symmetric on a linear frequency scale, so the arithmetic mean, 650 rad/s, is wrong.'
+author: Renee
+source: HRW 10th ed., §31-4, p. 922; §31-4, p. 923; §31-4, p. 925

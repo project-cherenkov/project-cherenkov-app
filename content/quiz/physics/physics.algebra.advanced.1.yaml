@@ -1,0 +1,19 @@
+questionId: physics.algebra.advanced.1
+topic: algebra
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A runner moves at a constant $6.0$ m/s toward the rear door of a bus. At $t=0$ the runner is $20$ m behind the door and the bus starts from rest, moving directly away from the runner. The bus accelerates at $1.0\ \mathrm{m/s^2}$ until its speed is $4.0$ m/s, and then keeps that speed. When does the runner first draw level with the door?
+choices:
+- text: $3.3$ s
+  correct: false
+- text: $6.0$ s
+  correct: true
+- text: $10$ s
+  correct: false
+- text: The runner never draws level with the door
+  correct: false
+explanation: While the bus accelerates ($0\le t\le4.0$ s) the separation is $20-6.0t+0.50t^2$, which is still $4.0$ m at $t=4.0$ s, so there is no meeting yet. Afterwards the separation falls at $6.0-4.0=2.0$ m/s and reaches zero at $t=6.0$ s. Applying constant acceleration for all times gives $0.50t^2-6.0t+20=0$, which has no real root and wrongly suggests the runner never arrives. $10$ s is $20/(6.0-4.0)$, which ignores the acceleration stage, and $3.3$ s is $20/6.0$, which ignores the motion of the bus.
+author: Renee
+source: HRW 10th ed., §2-4, p. 23; §2-4, p. 25; §2-4, p. 26

@@ -1,0 +1,19 @@
+questionId: physics.calculus.advanced.1
+topic: calculus
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A boat moving in the $+x$ direction has its engine off and experiences only the acceleration $a=-kv^2$, where $v>0$ is its speed and $k$ is a positive constant. At $x=0$ its speed is $v_0$. Which expression gives $v$ as a function of $x$?
+choices:
+- text: $v=v_0\,e^{-kx}$
+  correct: true
+- text: $v=v_0/(1+kv_0x)$
+  correct: false
+- text: $v=v_0-kx$
+  correct: false
+- text: $v=\sqrt{v_0^2-2kx}$
+  correct: false
+explanation: By the chain rule, $a=dv/dt=(dv/dx)(dx/dt)=v\,dv/dx$. Then $v\,dv/dx=-kv^2$ gives $dv/v=-k\,dx$. Integrating from $(0,v_0)$ gives $\ln(v/v_0)=-kx$. The second option has the form of the time dependence with $t$ replaced by $x$; the third uses $dv/dx=a$; the last assumes constant acceleration.
+author: Renee
+source: HRW 10th ed., §7-5, p. 164; Appendix E, p. A-11

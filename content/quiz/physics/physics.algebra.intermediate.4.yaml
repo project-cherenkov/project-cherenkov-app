@@ -1,0 +1,19 @@
+questionId: physics.algebra.intermediate.4
+topic: algebra
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Let $z>d>0$. Judge each algebraic statement.
+statements:
+- text: $(z+d/2)^2-(z-d/2)^2=d^2/2$
+  isTrue: false
+- text: $\dfrac{1}{(z-d/2)^2}-\dfrac{1}{(z+d/2)^2}=\dfrac{2zd}{(z^2-d^2/4)^2}$
+  isTrue: true
+- text: $(z-d/2)(z+d/2)=z^2-d^2/4$
+  isTrue: true
+- text: When $z\gg d$, the difference $\dfrac{1}{(z-d/2)^2}-\dfrac{1}{(z+d/2)^2}$ is approximately $\dfrac{2d}{z^3}$.
+  isTrue: true
+explanation: '(1) False: the squared terms cancel and the cross terms add, giving $2zd$. (2) True: over the common denominator $(z-d/2)^2(z+d/2)^2=(z^2-d^2/4)^2$ the numerator is the $2zd$ just found. (3) True: difference of squares. (4) True: neglecting $d^2/4$ compared with $z^2$ leaves $2zd/z^4=2d/z^3$. This is the algebra behind the distant field of a dipole.'
+author: Renee
+source: HRW 10th ed., §22-3, p. 636

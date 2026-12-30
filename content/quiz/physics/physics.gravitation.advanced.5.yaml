@@ -1,0 +1,14 @@
+questionId: physics.gravitation.advanced.5
+topic: gravitation
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A satellite moves in a circular orbit whose radius is twice the radius of an airless spherical planet. A brief retro-rocket burn reduces its speed without changing its direction, so that its new orbit just grazes the planet's surface on the opposite side. By what percentage was the speed reduced? Enter the value to one decimal place.
+numericAnswer:
+  value: 18.4
+  tolerance: 0.1
+  unit: '%'
+explanation: 'The burn point is the far end of the new ellipse, at $2R$, and the near end is at $R$. Angular momentum gives $2Rv_a=Rv_p$. Energy conservation, $v_a^2/2-GM/(2R)=v_p^2/2-GM/R$, then gives $v_a^2=GM/(3R)$. The circular speed is $\sqrt{GM/(2R)}$, so $v_a/v_c=\sqrt{2/3}=0.816$: a reduction of $18.4\%$.'
+author: Renee
+source: HRW 10th ed., §11-8, p. 312; §13-5, p. 364; §13-6, p. 369; §13-7, p. 371

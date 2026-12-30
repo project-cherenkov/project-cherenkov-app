@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.intermediate.1
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A refracting telescope made of two thin converging lenses is to have an angular magnification of magnitude $20$. Adjusted for a distant object and a final image at infinity, it is $105$ cm long. What are the focal lengths of the objective and eyepiece?
+choices:
+- text: $105$ cm and $5.25$ cm
+  correct: false
+- text: $100$ cm and $5.0$ cm
+  correct: true
+- text: $5.0$ cm and $100$ cm
+  correct: false
+- text: $95$ cm and $10$ cm
+  correct: false
+explanation: The lens separation is $f_{ob}+f_{ey}$ and the magnification magnitude is $f_{ob}/f_{ey}$. So $21f_{ey}=105$ cm, giving $f_{ey}=5.0$ cm and $f_{ob}=100$ cm.
+author: Renee
+source: HRW 10th ed., §34-5, p. 1032; §34-5, p. 1033

@@ -1,0 +1,19 @@
+questionId: physics.statics.intermediate.5
+topic: statics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A particle moves along the $x$ axis under a single conservative force with potential energy $U(x)=x^3-3x$, where $U$ is in joules and $x$ in metres. Mark each statement as true or false.
+statements:
+- text: The equilibrium at $x=-1$ m is stable.
+  isTrue: false
+- text: The equilibrium at $x=+1$ m is stable.
+  isTrue: true
+- text: The particle is in equilibrium at both $x=+1$ m and $x=-1$ m.
+  isTrue: true
+- text: The force on the particle at $x=0$ is zero because $U(0)=0$.
+  isTrue: false
+explanation: '$F=-dU/dx=3-3x^2$, zero at $x=\pm1$ m. $U$ has a minimum at $+1$ m (a small displacement gives a restoring force: stable) and a maximum at $-1$ m (the force pushes farther away: unstable). At $x=0$, $F=+3$ N: force depends on the slope of $U$, not on its value.'
+author: Renee
+source: HRW 10th ed., §8-3, p. 188; §8-3, p. 190

@@ -1,0 +1,14 @@
+questionId: physics.kinematics.advanced.4
+topic: kinematics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: In a horizontal $xy$ plane, at $t=0$ robot A is at $(0,0)$ and robot B is at $(100,80)$, with coordinates in metres. A has constant velocity $(4.0,\,2.0)$ m/s and B has constant velocity $(-2.0,\,-6.0)$ m/s. Treating them as points, find the smallest distance between them for $t\ge0$. Enter the value in metres, rounded to one decimal place.
+numericAnswer:
+  value: 32.0
+  tolerance: 0.1
+  unit: m
+explanation: 'In the frame of A, B starts at $(100,80)$ m with velocity $(-6,-8)$ m/s. The separation is smallest when the relative position is perpendicular to the relative velocity: $-6(100-6t)-8(80-8t)=0$, so $t=12.4$ s. Then the relative position is $(25.6,-19.2)$ m, of length 32.0 m.'
+author: Renee
+source: HRW 10th ed., §4-7, p. 80

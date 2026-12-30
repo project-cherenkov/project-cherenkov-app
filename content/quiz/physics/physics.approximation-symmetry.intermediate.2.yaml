@@ -1,0 +1,21 @@
+questionId: physics.approximation-symmetry.intermediate.2
+topic: approximation-symmetry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A thin straight rod of length $2.00$ m carries a uniform linear charge density $\lambda$. At which of these points is the infinite-line result $E=\lambda/(2\pi\varepsilon_0 r)$, with $r$ the perpendicular distance from the rod's axis, a good approximation? Select all that apply.
+choices:
+- text: $1.0$ cm from the axis, level with the middle of the rod
+  correct: true
+- text: $2.0$ cm from the axis, level with a point $40$ cm from one end
+  correct: true
+- text: On the rod's axis, $1.0$ cm beyond one end
+  correct: false
+- text: $40$ m from the middle of the rod, on its perpendicular bisector
+  correct: false
+- text: $1.0$ cm from the axis, level with one end of the rod
+  correct: false
+explanation: The infinite-line model needs the point to be beside the rod and much closer to it than to either end. This holds at $1.0$ cm from the middle (ends $100$ cm away) and at $2.0$ cm from a point $40$ cm from one end. Level with an end, there is charge on only one side, so the field is far from the infinite-line value. At $40$ m the whole rod looks nearly like a point charge. Beyond the end on the axis there is no cylindrical geometry at all, and $r=0$.
+author: Renee
+source: HRW 10th ed., §23-4, p. 672

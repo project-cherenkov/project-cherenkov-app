@@ -1,0 +1,14 @@
+questionId: physics.statistical-physics.intermediate.5
+topic: statistical-physics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: The spectral radiancy of an ideal blackbody peaks at $1.45\ \mu$m. What total power does each square metre of its surface radiate? Use $\lambda_{\max}T = 2898\ \mu\mathrm{m\cdot K}$ and $\sigma = 5.6704\times10^{-8}\ \mathrm{W/(m^2K^4)}$. Enter the answer in kW/m², rounded to the nearest whole number.
+numericAnswer:
+  value: 905
+  tolerance: 1
+  unit: kW/m²
+explanation: $T = 2898/1.45 = 1999$ K. Then $P/A = \sigma T^4 = 5.6704\times10^{-8}\times 1999^4 = 9.05\times10^5$ W/m² $= 905$ kW/m².
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §38-4, p. 1166

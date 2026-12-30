@@ -1,0 +1,19 @@
+questionId: physics.kinematics.intermediate.5
+topic: kinematics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Ignore air resistance. A train moves on a straight horizontal track at constant velocity. Inside it, ball A is released from rest relative to the train, while ball B is simultaneously thrown horizontally, relative to the train, from the same height, in the direction of the train's motion. Both fall to the same floor. Mark each statement as true or false.
+statements:
+- text: Observers in the train and on the ground measure the same velocity for ball A at any instant.
+  isTrue: false
+- text: Observers in the train and on the ground measure the same acceleration for ball A.
+  isTrue: true
+- text: A and B reach the floor at the same time.
+  isTrue: true
+- text: An observer in the train finds that A and B hit the floor with equal speeds.
+  isTrue: false
+explanation: '(1) False: the ground observer adds the train''s velocity to the velocity seen in the train. (2) True: frames moving at constant relative velocity measure the same acceleration. (3) True: horizontal motion does not affect the vertical motion, and both start with zero vertical velocity. (4) False: both gain the same vertical speed, but B also has a horizontal speed relative to the train.'
+author: Renee
+source: HRW 10th ed., §4-4, p. 72; §4-7, p. 80

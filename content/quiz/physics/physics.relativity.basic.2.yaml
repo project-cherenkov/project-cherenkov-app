@@ -1,0 +1,19 @@
+questionId: physics.relativity.basic.2
+topic: relativity
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A square plate has proper side length $5.00\,\text{m}$. It moves at $0.600c$ relative to a laboratory, parallel to one pair of its sides. The laboratory observer marks the corners at a single laboratory time. What dimensions does the observer obtain, written as (side parallel to the motion) $\times$ (side perpendicular to it)?
+choices:
+- text: $4.00\,\text{m}\times4.00\,\text{m}$
+  correct: false
+- text: $5.00\,\text{m}\times5.00\,\text{m}$
+  correct: false
+- text: $4.00\,\text{m}\times5.00\,\text{m}$
+  correct: true
+- text: $6.25\,\text{m}\times5.00\,\text{m}$
+  correct: false
+explanation: $\gamma=1.25$. Only the dimension along the relative motion contracts, to $5.00/1.25=4.00\,\text{m}$; the perpendicular side stays $5.00\,\text{m}$.
+author: Renee
+source: HRW 10th ed., §37-2, p. 1126

@@ -1,0 +1,21 @@
+questionId: physics.calculus.basic.3
+topic: calculus
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle moves on an $x$ axis with a smooth position function $x(t)$, velocity $v(t)$ and acceleration $a(t)$. Which statements are correct?
+choices:
+- text: Knowing $v(t)$ alone fixes the value of $x$ at every time.
+  correct: false
+- text: If $v=0$ at one instant, then $a$ must be zero at that instant.
+  correct: false
+- text: $a(t)$ is the second derivative of $x(t)$ with respect to $t$.
+  correct: true
+- text: The area under the $a(t)$ graph between two times, counted with sign, equals the change in velocity.
+  correct: true
+- text: $v(t)$ equals the slope of the tangent to the graph of $x(t)$ at time $t$.
+  correct: true
+explanation: Velocity is $dx/dt$, the slope of $x(t)$, and $a=dv/dt=d^2x/dt^2$. Integrating $a$ gives the change in $v$. Integrating $v$ gives only changes in $x$; one position value is also needed. A particle can be momentarily at rest while its velocity is changing, for example at the top of a vertical throw.
+author: Renee
+source: HRW 10th ed., §2-2, p. 18; §2-3, p. 20; §2-6, p. 29

@@ -1,0 +1,19 @@
+questionId: physics.statics.intermediate.4
+topic: statics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A 5.0 kg block is initially at rest on a horizontal floor. The coefficients of static and kinetic friction are 0.60 and 0.40, and $g=9.8$ m/s$^2$. Any applied force is horizontal. Use the usual dry-friction model and mark each statement as true or false.
+statements:
+- text: A steady applied force of 35 N makes the block slide, and the friction force during sliding is 19.6 N.
+  isTrue: true
+- text: While the block slides, doubling its speed doubles the kinetic friction force.
+  isTrue: false
+- text: With an applied force of 20 N the friction force on the block is 29.4 N.
+  isTrue: false
+- text: With an applied force of 10 N the friction force on the block is 10 N.
+  isTrue: true
+explanation: 'The normal force is $mg=49$ N, so the maximum static friction is 29.4 N and kinetic friction is 19.6 N. (1) True: 35 N exceeds 29.4 N. (2) False: in this model kinetic friction does not depend on speed. (3) False: 29.4 N is only the maximum; a 20 N push is balanced by 20 N of static friction. (4) True: static friction balances the 10 N push.'
+author: Renee
+source: HRW 10th ed., §6-1, p. 125; §6-1, p. 127

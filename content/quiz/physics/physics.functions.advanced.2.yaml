@@ -1,0 +1,19 @@
+questionId: physics.functions.advanced.2
+topic: functions
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'A sample contains two independent radioactive nuclides: A, with half-life $2.0$ h, and B, with half-life $6.0$ h. Their decay products are stable. The total activity is $900$ Bq at $t=0$ and $150$ Bq at $t=6.0$ h. At what time are the activities of A and B equal?'
+choices:
+- text: $3.0$ h
+  correct: false
+- text: $6.0$ h
+  correct: false
+- text: $9.0$ h
+  correct: true
+- text: $12$ h
+  correct: false
+explanation: 'Let the initial activities be $a$ and $b$. Then $a+b=900$ and, since $6.0$ h is three half-lives of A and one of B, $a/8+b/2=150$. So $a=800$ Bq and $b=100$ Bq. Equality requires $800\cdot2^{-t/2}=100\cdot2^{-t/6}$ ($t$ in hours), so $2^{t/3}=8$ and $t=9.0$ h. The other times do not satisfy this condition: at $6.0$ h, for example, the activities are $100$ Bq and $50$ Bq.'
+author: Renee
+source: HRW 10th ed., §42-3, p. 1286; §42-3, p. 1287

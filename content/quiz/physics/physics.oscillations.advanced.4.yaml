@@ -1,0 +1,14 @@
+questionId: physics.oscillations.advanced.4
+topic: oscillations
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A $2.0\ \mathrm{kg}$ block moves on a frictionless horizontal line. When it is at $x<0$ it presses against an ideal spring of constant $50\ \mathrm{N/m}$; when it is at $x>0$ it presses against a different ideal spring of constant $200\ \mathrm{N/m}$. Each spring is relaxed when the block is at $x=0$, and the block is not attached to either, so only one spring acts at a time. Find the period of the repeating motion in seconds to three decimal places.
+numericAnswer:
+  value: 0.942
+  tolerance: 0.002
+  unit: s
+explanation: Each side is half of a simple harmonic cycle. The period is $\pi\sqrt{m/k_1}+\pi\sqrt{m/k_2}=\pi(0.200+0.100)=0.942\ \mathrm{s}$. Using the average spring constant in $2\pi\sqrt{m/k}$ gives $0.795\ \mathrm{s}$.
+author: Renee
+source: HRW 10th ed., §15-1, p. 419

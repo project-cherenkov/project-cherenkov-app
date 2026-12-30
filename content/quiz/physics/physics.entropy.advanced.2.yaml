@@ -1,0 +1,19 @@
+questionId: physics.entropy.advanced.2
+topic: entropy
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: $n$ moles of a monatomic ideal gas start at temperature $T$ and volume $V$. The gas first expands reversibly and adiabatically to volume $2V$. It is then held at $2V$ and placed in contact with a very large reservoir at temperature $T$ until it reaches equilibrium. What is the total entropy change of the gas plus the reservoir for the whole process?
+choices:
+- text: $0$
+  correct: false
+- text: $0.693\,nR$
+  correct: false
+- text: $0.555\,nR$
+  correct: false
+- text: $0.138\,nR$
+  correct: true
+explanation: The gas ends at temperature $T$ and volume $2V$, so its entropy change is $nR\ln 2 = 0.693\,nR$. After the adiabatic stage its temperature is $T_2 = T\,2^{-2/3} = 0.630\,T$. The reservoir then supplies $Q = \tfrac32 nR(T - T_2) = 0.555\,nRT$ at temperature $T$, so its entropy change is $-0.555\,nR$. The total is $0.138\,nR$, positive because the heating takes place across a finite temperature difference.
+author: Renee
+source: HRW 10th ed., §19-7, p. 567; §19-9, p. 572; §20-1, p. 586; §20-1, p. 587; §20-1, p. 589

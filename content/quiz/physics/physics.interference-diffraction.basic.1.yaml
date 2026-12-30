@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.basic.1
+topic: interference-diffraction
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two sound waves of equal amplitude, with frequencies $498\ \mathrm{Hz}$ and $504\ \mathrm{Hz}$, reach a listener at the same time. What does the listener hear?
+choices:
+- text: A tone of 501 Hz whose loudness rises and falls 3 times per second
+  correct: false
+- text: A tone of 1002 Hz whose loudness rises and falls 6 times per second
+  correct: false
+- text: A tone of 501 Hz whose loudness rises and falls 6 times per second
+  correct: true
+- text: A tone of 6 Hz whose loudness rises and falls 501 times per second
+  correct: false
+explanation: The sum of the two waves is a tone at the average frequency, $(498+504)/2 = 501$ Hz, whose amplitude varies slowly. Loudness reaches a maximum twice in each cycle of that slowly varying cosine factor, so the beat frequency is the full difference $504-498 = 6$ Hz. Choosing 3 Hz takes the frequency of the cosine factor instead of the rate of loudness maxima; 1002 Hz is the sum, not the average.
+author: Renee
+source: HRW 10th ed., §17-6, p. 497

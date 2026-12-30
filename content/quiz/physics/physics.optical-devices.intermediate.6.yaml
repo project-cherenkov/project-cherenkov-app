@@ -1,0 +1,14 @@
+questionId: physics.optical-devices.intermediate.6
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A compound microscope is to give an overall angular magnification of magnitude $250$ with the final image at infinity, for a near point of $25.0$ cm. The eyepiece has focal length $2.50$ cm, and the thin lenses are $20.0$ cm apart. What focal length must the objective have? Enter the value in mm to three significant figures.
+numericAnswer:
+  value: 6.73
+  tolerance: 0.02
+  unit: mm
+explanation: The eyepiece gives $25.0/2.50=10$, so the objective must have lateral magnification of magnitude $25$. Its image lies at the eyepiece's focal point, $i=20.0-2.50=17.5$ cm from the objective. Then $p=i/25=0.700$ cm and $1/f=1/p+1/i$ gives $f=0.673$ cm $=6.73$ mm.
+author: Renee
+source: HRW 10th ed., §34-4, p. 1024; §34-5, p. 1031; §34-5, p. 1032

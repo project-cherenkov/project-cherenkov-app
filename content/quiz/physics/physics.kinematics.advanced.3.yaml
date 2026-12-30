@@ -1,0 +1,19 @@
+questionId: physics.kinematics.advanced.3
+topic: kinematics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A ball is launched from the foot of a long uniform slope that rises at $30^\circ$ to the horizontal. It is launched uphill with speed $v_0$, in the vertical plane of steepest slope, and the launch angle can be chosen freely. Ignore air resistance. What is the greatest distance from the launch point, measured along the slope, at which the ball can first land?
+choices:
+- text: $v_0^2/g$
+  correct: false
+- text: $2v_0^2/(3g)$
+  correct: true
+- text: $v_0^2/(\sqrt{3}g)$
+  correct: false
+- text: $2v_0^2/g$
+  correct: false
+explanation: For a launch angle $\beta$ above the horizontal, setting $y=x\tan30^\circ$ gives $t=2v_0\sin(\beta-30^\circ)/(g\cos30^\circ)$. The distance along the slope is $L=v_0t\cos\beta/\cos30^\circ=2v_0^2\cos\beta\sin(\beta-30^\circ)/(g\cos^2 30^\circ)$. Since $\cos\beta\sin(\beta-30^\circ)=[\sin(2\beta-30^\circ)-\sin30^\circ]/2$, $L$ is greatest at $\beta=60^\circ$, where $L=2v_0^2/(3g)$. $v_0^2/g$ is the greatest range on level ground, $v_0^2/(\sqrt{3}g)$ is only the horizontal distance, and $2v_0^2/g$ is the greatest distance down this slope.
+author: Renee
+source: HRW 10th ed., §4-4, p. 70; §4-4, p. 72

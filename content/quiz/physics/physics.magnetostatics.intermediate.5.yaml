@@ -1,0 +1,21 @@
+questionId: physics.magnetostatics.intermediate.5
+topic: magnetostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A charged particle moves in vacuum in static uniform fields. Ignore gravity and radiation, and take all speeds to be much less than the speed of light. Mark each statement true or false.
+statements:
+- text: If only a magnetic field is present and the velocity is perpendicular to it, doubling the speed leaves the period of the circular motion unchanged.
+  isTrue: true
+- text: In perpendicular electric and magnetic fields arranged so that their forces on the moving particle are opposite, a particle faster than $E/B$, moving perpendicular to both fields, initially deflects in the direction of the electric force.
+  isTrue: false
+- text: If only a magnetic field is present, the particle’s kinetic energy stays constant.
+  isTrue: true
+- text: In those same crossed fields, the speed for undeflected motion is the same for protons and alpha particles.
+  isTrue: true
+- text: If only a magnetic field is present and the velocity is at $45^\circ$ to it, the path is a circle in a plane perpendicular to the field.
+  isTrue: false
+explanation: '(1) True: $T = 2\pi m/(|q|B)$ does not depend on speed. (2) False: for $v > E/B$ the magnetic force $|q|vB$ exceeds the electric force $|q|E$, so the particle deflects in the magnetic force direction. (3) True: the magnetic force is perpendicular to the velocity and does no work. (4) True: balance requires $|q|E = |q|vB$, so $v = E/B$, independent of charge and mass. (5) False: the velocity component along $\vec B$ is unaffected while the perpendicular component circles, giving a helix.'
+author: Renee
+source: HRW 10th ed., §28-1, p. 806; §28-2, p. 809; §28-2, p. 810; §28-4, p. 815; §28-4, p. 816

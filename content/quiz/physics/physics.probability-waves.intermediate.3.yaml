@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.intermediate.3
+topic: probability-waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Use the uncertainty principle in the form $\Delta x\,\Delta p_x \ge \hbar$. Mark each statement true or false.
+statements:
+- text: The principle requires $\Delta x\,\Delta p_y \ge \hbar$ as well.
+  isTrue: false
+- text: With sufficiently perfect instruments, $\Delta x$ and $\Delta p_x$ could both be made zero at the same time.
+  isTrue: false
+- text: A free particle moving along $x$ with a precisely defined $p_x$ is equally likely to be detected at any value of $x$.
+  isTrue: true
+- text: Halving $\Delta x$ doubles the minimum allowed $\Delta p_x$.
+  isTrue: true
+explanation: '(1) False: the relation pairs components along the same axis, $x$ with $p_x$; it places no such limit on $\Delta x$ with $\Delta p_y$. (2) False: the limit is intrinsic to the matter-wave nature of particles, not a defect of particular instruments. (3) True: a free particle with a definite $p_x$ has a matter wave whose probability density is the same at every $x$. (4) True: the minimum $\Delta p_x = \hbar/\Delta x$ doubles when $\Delta x$ is halved.'
+author: Renee
+source: HRW 10th ed., §38-7, p. 1172; §38-7, p. 1173

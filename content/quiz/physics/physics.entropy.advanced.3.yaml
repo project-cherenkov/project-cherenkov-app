@@ -1,0 +1,19 @@
+questionId: physics.entropy.advanced.3
+topic: entropy
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two bodies, each of constant heat capacity 1000 J/K, start at 400 K and 100 K. A reversible engine runs in many small cycles, taking heat from the hotter body and rejecting heat to the colder one, until both reach the same temperature. Nothing else exchanges energy as heat. What are the final temperature and the total work delivered?
+choices:
+- text: 250 K and zero
+  correct: false
+- text: 200 K and 300 kJ
+  correct: false
+- text: 150 K and 200 kJ
+  correct: false
+- text: 200 K and 100 kJ
+  correct: true
+explanation: 'The process is reversible and the engine returns to its state each cycle, so the bodies'' total entropy change is zero: $C\ln(T_f/400) + C\ln(T_f/100) = 0$, giving $T_f = 200$ K. Energy conservation then gives $W = C(400 + 100 - 2\times200) = 100$ kJ. 250 K is the result of direct thermal contact, with no work.'
+author: Renee
+source: HRW 10th ed., §20-1, p. 586; §20-1, p. 587; §20-1, p. 589; §20-2, p. 592

@@ -1,0 +1,14 @@
+questionId: physics.statics.advanced.5
+topic: statics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A uniform beam is raised slowly from a rough horizontal floor to vertical by a light rope tied to its upper end. The lower end stays on the floor, and the rope is always kept perpendicular to the beam, in the vertical plane containing it, pulling with an upward component. What is the smallest coefficient of static friction that keeps the lower end from slipping at every stage? Enter the value rounded to three decimal places.
+numericAnswer:
+  value: 0.354
+  tolerance: 0.001
+  unit: dimensionless
+explanation: At angle $\theta$, torques about the foot give $T=(mg/2)\cos\theta$. Then $f=T\sin\theta$ and $N=mg-T\cos\theta$, so the required coefficient is $\sin\theta\cos\theta/(2-\cos^2\theta)=u/(1+2u^2)$ with $u=\tan\theta$. This is largest at $u=1/\sqrt2$ $(\theta=35.3^\circ)$, giving $1/(2\sqrt2)=0.354$.
+author: Renee
+source: HRW 10th ed., §12-1, p. 330; §12-2, p. 332; §6-1, p. 127

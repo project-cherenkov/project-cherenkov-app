@@ -1,0 +1,23 @@
+questionId: physics.geometrical-optics-photometry.basic.3
+topic: geometrical-optics-photometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Consider images of real objects formed by thin lenses in air. Select all correct statements.
+choices:
+- text: A ray parallel to the axis of a converging lens passes through the focal point on the far side after the lens
+  correct: true
+- text: A diverging lens forms a virtual, upright image of a real object
+  correct: true
+- text: A virtual image cannot be seen by an eye
+  correct: false
+- text: A ray directed toward the centre of a thin lens continues essentially without changing direction
+  correct: true
+- text: A real image can be formed on a screen
+  correct: true
+- text: A converging lens forms a real image wherever the object is placed
+  correct: false
+explanation: A real image is where light rays actually meet, so it can be caught on a screen. A virtual image can still be seen by an eye, which receives rays that appear to come from it. A diverging lens gives only virtual, upright images of real objects. A converging lens gives a virtual image when the object is inside the focal point. The two special rays quoted are the standard construction rays.
+author: Renee
+source: HRW 10th ed., §34-1, pp. 1010-1011; §34-4, pp. 1025-1026

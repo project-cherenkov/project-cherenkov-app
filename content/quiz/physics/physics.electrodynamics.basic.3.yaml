@@ -1,0 +1,19 @@
+questionId: physics.electrodynamics.basic.3
+topic: electrodynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The current in an ideal $40\ \mathrm{mH}$ inductor decreases uniformly from $3.0\ \mathrm{A}$ to $1.0\ \mathrm{A}$ in $5.0\ \mathrm{ms}$, without changing direction. What are the magnitude and sense of the self-induced emf during this interval?
+choices:
+- text: $16\ \mathrm{V}$, opposite to the direction of the current
+  correct: false
+- text: $24\ \mathrm{V}$, in the direction of the current
+  correct: false
+- text: $16\ \mathrm{V}$, in the direction of the current
+  correct: true
+- text: $8.0\ \mathrm{V}$, opposite to the direction of the current
+  correct: false
+explanation: The magnitude is $L|di/dt| = (0.040)(2.0/0.0050) = 16$ V. The self-induced emf opposes the change in current. The current is falling, so the emf acts in the direction of the current, tending to keep it going. It would oppose the current only if the current were rising. 24 V comes from using the initial current instead of the change.
+author: Renee
+source: HRW 10th ed., §30-5, p. 881; §30-5, p. 882

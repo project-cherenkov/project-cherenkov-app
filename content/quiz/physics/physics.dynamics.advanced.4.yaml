@@ -1,0 +1,14 @@
+questionId: physics.dynamics.advanced.4
+topic: dynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A lift (elevator) cab has a constant acceleration of 3.0 m/s$^2$ directed downward. Inside it, a ramp fixed to the floor makes $30^\circ$ with the horizontal. A small block is released from rest relative to the ramp and slides down it; the coefficient of kinetic friction is 0.20. Take $g=9.8$ m/s$^2$. How long does the block take to move 1.5 m along the ramp? Enter the value in seconds, rounded to two decimal places.
+numericAnswer:
+  value: 1.16
+  tolerance: 0.01
+  unit: s
+explanation: 'Work in the ground frame. Let $a_r$ be the block''s acceleration down the ramp relative to the cab and $A=3.0$ m/s$^2$. The block''s acceleration is the cab''s plus $a_r$ along the ramp. Perpendicular to the ramp: $mg\cos\theta-F_N=mA\cos\theta$, so $F_N=m(g-A)\cos\theta$. Along the ramp: $mg\sin\theta-\mu_kF_N=m(A\sin\theta+a_r)$. Hence $a_r=(g-A)(\sin\theta-\mu_k\cos\theta)=2.22$ m/s$^2$ and $t=\sqrt{2(1.5)/a_r}=1.16$ s. Ignoring the cab''s acceleration gives 0.97 s.'
+author: Renee
+source: HRW 10th ed., §5-3, p. 111; §5-3, p. 112; §6-1, p. 127

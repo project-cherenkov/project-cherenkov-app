@@ -1,0 +1,14 @@
+questionId: physics.approximate-numerical-methods.advanced.5
+topic: approximate-numerical-methods
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: The gravitational acceleration at height $h$ above a spherical planet of radius $R=6370$ km is often approximated by $g_0(1-2h/R)$, where $g_0$ is the surface value. Ignore rotation. At what height is this approximation $1.00\%$ smaller than the exact inverse-square value, as a percentage of the exact value? Solve without truncating the series, and enter the height in km to three significant figures.
+numericAnswer:
+  value: 361
+  tolerance: 1
+  unit: km
+explanation: With $u=h/R$ the exact value is $g_0/(1+u)^2$, so approximate divided by exact is $(1-2u)(1+u)^2=1-3u^2-2u^3$. Setting $3u^2+2u^3=0.0100$ and solving by iteration, $u=\sqrt{0.0100/(3+2u)}$, gives $u=0.0567$ and $h=361$ km. Dropping the cubic term gives $368$ km.
+author: Renee
+source: HRW 10th ed., §13-3, p. 360

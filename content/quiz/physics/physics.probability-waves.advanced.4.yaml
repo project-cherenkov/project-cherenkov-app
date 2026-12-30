@@ -1,0 +1,14 @@
+questionId: physics.probability-waves.advanced.4
+topic: probability-waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Electrons start from rest, are accelerated through a potential difference $V$, and pass through two narrow slits separated by $2.00\,\mu\text{m}$. On a screen $1.50\,\text{m}$ beyond the slits, adjacent bright fringes near the centre are $30.0\,\mu\text{m}$ apart. Treat the electrons as nonrelativistic and use the small-angle approximation. Take $h = 6.626\times10^{-34}\,\text{J s}$, $m_e = 9.109\times10^{-31}\,\text{kg}$ and $e = 1.602\times10^{-19}\,\text{C}$. Find $V$. Enter it in volts to the nearest whole number.
+numericAnswer:
+  value: 940
+  tolerance: 3
+  unit: V
+explanation: For a double slit with small angles the fringe spacing is $\Delta y = \lambda D/d$, so $\lambda = (30.0\times10^{-6})(2.00\times10^{-6})/1.50 = 4.00\times10^{-11}\,\text{m}$. From $eV = p^2/2m_e$ and $p = h/\lambda$, $V = h^2/(2m_e e\lambda^2) = 940\,\text{V}$.
+author: Renee
+source: HRW 10th ed., §35-2, p. 1056; §35-2, p. 1057; §38-5, p. 1167; §38-5, p. 1168

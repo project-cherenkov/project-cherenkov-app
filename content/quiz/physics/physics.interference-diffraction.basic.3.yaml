@@ -1,0 +1,21 @@
+questionId: physics.interference-diffraction.basic.3
+topic: interference-diffraction
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: In a double-slit experiment, monochromatic light first passes through one narrow slit and then illuminates two narrow slits that are equidistant from it. Fringes are seen on a distant screen. Select all correct statements.
+choices:
+- text: The intensity at the centre of a bright fringe is twice the intensity that one slit alone would give there
+  correct: false
+- text: At a given screen point, the phase difference between the waves from the two slits does not change with time
+  correct: true
+- text: If the two slits are replaced by two independent incandescent filaments behind identical colour filters, the screen becomes completely dark
+  correct: false
+- text: A screen point whose path lengths from the two slits differ by $1.5\lambda$ lies on a dark fringe
+  correct: true
+- text: Where the two waves overlap, each one permanently changes the other's direction of travel
+  correct: false
+explanation: 'Light from the two slits comes from the same wave, so at any screen point the phase difference stays constant in time: the sources are coherent. A path length difference of an odd number of half wavelengths, such as $1.5\lambda$, gives a dark fringe. Two independent sources have a phase difference that changes rapidly and randomly, so the fringes wash out; the screen is then uniformly lit, not dark. Superposition adds displacements where waves overlap but does not alter the travel of either wave. At a bright fringe two equal fields add in phase, so the amplitude doubles and the intensity is four times, not twice, that of one slit.'
+author: Renee
+source: HRW 10th ed., §16-5, p. 458; §35-2, p. 1056; §35-3, pp. 1059-1061

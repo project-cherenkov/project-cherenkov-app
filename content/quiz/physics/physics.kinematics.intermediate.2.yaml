@@ -1,0 +1,19 @@
+questionId: physics.kinematics.intermediate.2
+topic: kinematics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A river 70 m wide flows uniformly at 3.0 m/s relative to the banks. A boat moves at 5.0 m/s relative to the water. Its pilot chooses the heading so that the boat travels straight across, perpendicular to the banks. How long does the crossing take?
+choices:
+- text: $14$ s
+  correct: false
+- text: $23$ s
+  correct: false
+- text: $17.5$ s
+  correct: true
+- text: $8.8$ s
+  correct: false
+explanation: The boat velocity relative to the ground is its velocity relative to the water plus the water velocity. To cancel the current, 3.0 m/s of the boat's 5.0 m/s must point upstream, leaving $\sqrt{5^2-3^2}=4.0$ m/s across. The time is $70/4.0=17.5$ s. Using 5.0, 3.0 or 8.0 m/s as the crossing speed gives the other values.
+author: Renee
+source: HRW 10th ed., §4-7, p. 80

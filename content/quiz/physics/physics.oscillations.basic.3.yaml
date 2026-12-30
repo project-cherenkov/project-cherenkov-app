@@ -1,0 +1,19 @@
+questionId: physics.oscillations.basic.3
+topic: oscillations
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle moves in simple harmonic motion with non-zero amplitude. At the instant it passes through its equilibrium position, which description is correct?
+choices:
+- text: Its speed is maximum and its acceleration is zero.
+  correct: true
+- text: Its speed is zero and its acceleration has maximum magnitude.
+  correct: false
+- text: Its speed and the magnitude of its acceleration are both maximum.
+  correct: false
+- text: Its speed and acceleration are both zero.
+  correct: false
+explanation: In simple harmonic motion $a=-\omega^2x$, so the acceleration is zero at equilibrium, while the speed is greatest there. The speed is zero and the acceleration magnitude greatest at the turning points.
+author: Renee
+source: HRW 10th ed., §15-1, p. 415; §15-1, p. 419

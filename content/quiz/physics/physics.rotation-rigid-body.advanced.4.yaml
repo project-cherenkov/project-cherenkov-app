@@ -1,0 +1,14 @@
+questionId: physics.rotation-rigid-body.advanced.4
+topic: rotation-rigid-body
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A uniform hollow cylinder with outer radius $R$ and inner radius $R/2$ is released on an incline at $30^\circ$ to the horizontal. About its central axis its rotational inertia is $\frac12 M\left(R^2+(R/2)^2\right)$. What is the minimum coefficient of static friction for which it rolls without slipping? Assume the static friction force cannot exceed the coefficient times the normal force, and ignore air resistance and rolling resistance. Give your answer (dimensionless) to three decimal places.
+numericAnswer:
+  value: 0.222
+  tolerance: 0.002
+  unit: (dimensionless)
+explanation: 'Here $I=\tfrac58 MR^2$; let $\beta=I/(MR^2)=5/8$. Translation: $Mg\sin\theta-f=Ma$. Rotation: $fR=I\alpha$ with $a=\alpha R$, so $f=\beta Ma$. Hence $f=Mg\sin\theta\,\beta/(1+\beta)=\tfrac5{13}Mg\sin\theta$. With $N=Mg\cos\theta$, $\mu_{\min}=\tfrac5{13}\tan30^\circ=0.222$. A solid cylinder would give $0.192$ and a thin hoop $0.289$.'
+author: Renee
+source: HRW 10th ed., §11-2, p. 300; §10-5, p. 274

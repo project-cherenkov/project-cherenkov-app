@@ -1,0 +1,21 @@
+questionId: physics.approximate-numerical-methods.basic.3
+topic: approximate-numerical-methods
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: The area under a smooth, positive, curved graph $F(x)$ between two fixed limits is approximated by a sum of rectangles of equal width $\Delta x$, with each height equal to the value of $F$ at the midpoint of its strip. Which statements are correct?
+choices:
+- text: The definite integral is the limit of the sum as $\Delta x$ approaches zero.
+  correct: true
+- text: The sum of the rectangle heights alone, without the widths, gives the area.
+  correct: false
+- text: Using narrower strips generally improves the approximation.
+  correct: true
+- text: As $\Delta x$ approaches zero each rectangle's area approaches zero, so the sum of the areas also approaches zero.
+  correct: false
+- text: The area of the $j$th strip is approximately $F_{j}\,\Delta x$, where $F_j$ is the height of its rectangle.
+  correct: true
+explanation: A strip's area is approximately height times width. Narrower strips follow the curve more closely, and in the limit the sum equals the integral. The number of strips grows as each area shrinks, so the sum need not approach zero. Adding heights without widths does not give an area.
+author: Renee
+source: HRW 10th ed., §7-5, p. 163

@@ -1,0 +1,14 @@
+questionId: physics.structure-of-matter.advanced.4
+topic: structure-of-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A $200\,\text{keV}$ X-ray photon scatters from a free electron initially at rest, and the scattered photon travels at $90.0^\circ$ to the incident direction. Take $m_ec^2 = 511\,\text{keV}$. At what angle to the incident photon direction does the electron recoil? Enter the magnitude of the angle in degrees to one decimal place.
+numericAnswer:
+  value: 35.7
+  tolerance: 0.2
+  unit: degrees
+explanation: 'The Compton shift in terms of photon energy gives $1/E'' = 1/E + (1-\cos90^\circ)/m_ec^2$, so $E'' = 143.7\,\text{keV}$. Momentum conservation: the electron''s momentum along the incident direction is $E/c$, and perpendicular to it has magnitude $E''/c$. Hence $\tan\theta = E''/E = 0.7187$ and $\theta = 35.7^\circ$. Assuming the electron recoils at $45^\circ$ would require the scattered photon to keep all its momentum.'
+author: Renee
+source: HRW 10th ed., §38-3, p. 1159; §38-3, p. 1161

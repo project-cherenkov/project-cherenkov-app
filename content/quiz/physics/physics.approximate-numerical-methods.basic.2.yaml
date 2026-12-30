@@ -1,0 +1,19 @@
+questionId: physics.approximate-numerical-methods.basic.2
+topic: approximate-numerical-methods
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A force along an $x$ axis is measured at the midpoints of four equal intervals covering $x=0$ to $x=2.0\ \mathrm{m}$. In order of increasing $x$ the readings are $3.0$, $5.0$, $8.0$ and $12.0\ \mathrm{N}$. What is the rectangle (midpoint-strip) estimate of the work done by the force over the $2.0\ \mathrm{m}$?
+choices:
+- text: $14\ \mathrm{J}$
+  correct: true
+- text: $28\ \mathrm{J}$
+  correct: false
+- text: $56\ \mathrm{J}$
+  correct: false
+- text: $7.0\ \mathrm{J}$
+  correct: false
+explanation: Each strip is $0.50$ m wide. The sum of force times width is $(3+5+8+12)\times0.50=14\ \mathrm{J}$. 28 J omits the width, 56 J uses the full 2.0 m for each reading, and 7.0 J is the average force in newtons presented as work.
+author: Renee
+source: HRW 10th ed., §7-5, p. 163

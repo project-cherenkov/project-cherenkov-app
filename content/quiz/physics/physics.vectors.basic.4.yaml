@@ -1,0 +1,21 @@
+questionId: physics.vectors.basic.4
+topic: vectors
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: $\vec{a}$ and $\vec{b}$ are two nonzero vectors that are neither parallel, antiparallel nor perpendicular. Select every statement that is true.
+choices:
+- text: $\vec{a}\times\vec{b}$ is perpendicular to both $\vec{a}$ and $\vec{b}$
+  correct: true
+- text: $\vec{b}\times\vec{a}=-(\vec{a}\times\vec{b})$
+  correct: true
+- text: $\vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a}$
+  correct: true
+- text: $\vec{a}\times\vec{b}=\vec{b}\times\vec{a}$
+  correct: false
+- text: $\vec{a}\cdot\vec{b}$ is a vector lying in the plane of $\vec{a}$ and $\vec{b}$
+  correct: false
+explanation: The scalar product is commutative and has no direction, so it is not a vector. The vector product is perpendicular to the plane of its two factors and reverses sign when the order is swapped, so it is not commutative here (it is nonzero because the vectors are not parallel).
+author: Renee
+source: HRW 10th ed., §3-3, p. 51; §3-3, p. 52

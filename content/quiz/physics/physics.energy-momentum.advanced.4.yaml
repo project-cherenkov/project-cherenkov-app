@@ -1,0 +1,14 @@
+questionId: physics.energy-momentum.advanced.4
+topic: energy-momentum
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: On frictionless level ice a 0.50 kg puck strikes a 0.30 kg puck that is at rest. The collision is elastic; ignore rotation. What is the largest possible angle between the final and initial directions of motion of the 0.50 kg puck? Enter the value in degrees, rounded to one decimal place.
+numericAnswer:
+  value: 36.9
+  tolerance: 0.1
+  unit: degrees
+explanation: Let $p$ be the initial momentum, $xp$ the final momentum magnitude of the 0.50 kg puck and $\theta$ its deflection. Momentum conservation gives the other puck $p_2^2=p^2(1+x^2-2x\cos\theta)$. With $r=0.30/0.50=0.60$, energy conservation gives $r(1-x^2)=1+x^2-2x\cos\theta$, or $(1+r)x^2-2x\cos\theta+(1-r)=0$. A real $x$ requires $\cos^2\theta\ge1-r^2$, and a positive $x$ requires $\cos\theta>0$ because the other two terms are positive. So $\theta$ is acute with $\sin\theta\le r$, and $\theta_{max}=36.9^\circ$.
+author: Renee
+source: HRW 10th ed., §9-8, p. 240; §9-8, p. 241

@@ -1,0 +1,19 @@
+questionId: physics.approximate-numerical-methods.intermediate.1
+topic: approximate-numerical-methods
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: For $z>0$ and $0<d\ll z$, define $\Delta=\dfrac{C}{(z-d)^2}-\dfrac{C}{z^2}$, where $C$ is a positive constant. Which expression is the leading nonzero approximation to $\Delta$?
+choices:
+- text: $Cd^2/z^4$
+  correct: false
+- text: $Cd/z^3$
+  correct: false
+- text: $2Cd/z^3$
+  correct: true
+- text: $0$
+  correct: false
+explanation: Write $(z-d)^{-2}=z^{-2}(1-d/z)^{-2}\approx z^{-2}(1+2d/z)$ by the binomial theorem. Subtracting $z^{-2}$ gives $\Delta\approx2Cd/z^3$. Setting $d=0$ before subtracting loses the whole effect; $Cd/z^3$ misses the exponent 2; $Cd^2/z^4$ is what results from squaring the difference of reciprocals.
+author: Renee
+source: HRW 10th ed., §22-3, p. 636; Appendix E, p. A-9

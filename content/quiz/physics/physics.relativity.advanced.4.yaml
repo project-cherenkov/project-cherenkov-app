@@ -1,0 +1,14 @@
+questionId: physics.relativity.advanced.4
+topic: relativity
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An unstable particle moving along the $x$ axis decays into two photons only. One photon, of energy $450\,\text{MeV}$, travels in the $+x$ direction; the other, of energy $50.0\,\text{MeV}$, travels in the $-x$ direction. A photon of energy $E_\gamma$ has momentum magnitude $E_\gamma/c$. Particles of this kind have a mean lifetime of $2.00\,\text{ns}$ at rest. For such particles moving with the same velocity as this one did, what is the mean distance travelled in the laboratory before decay? Take $c=3.00\times10^8\,\text{m/s}$. Enter it in metres to three decimal places.
+numericAnswer:
+  value: 0.8
+  tolerance: 0.005
+  unit: m
+explanation: The particle had $E=450+50.0=500\,\text{MeV}$ and $pc=450-50.0=400\,\text{MeV}$, so $mc^2=\sqrt{E^2-(pc)^2}=300\,\text{MeV}$. Hence $\gamma=E/mc^2=5/3$ and $v=pc^2/E=0.800c$. The mean laboratory lifetime is $\gamma(2.00\,\text{ns})$, so the mean distance is $v\gamma(2.00\,\text{ns})=0.800\,\text{m}$. Omitting time dilation gives $0.480\,\text{m}$; using $c$ with time dilation gives $1.000\,\text{m}$.
+author: Renee
+source: HRW 10th ed., §37-1, p. 1122; §37-1, p. 1123; §37-6, p. 1138; §37-6, p. 1139; §37-6, p. 1141; §38-3, p. 1159; §42-3, p. 1288

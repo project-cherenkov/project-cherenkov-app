@@ -1,0 +1,14 @@
+questionId: physics.oscillations.advanced.5
+topic: oscillations
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A $2.0$ kg block on a frictionless horizontal surface oscillates on a spring with amplitude $10.0$ cm. When the block is $6.0$ cm from equilibrium and moving, a $1.0$ kg lump of putty that is falling vertically lands on it and sticks. What is the new amplitude? Enter the value in cm to three significant figures.
+numericAnswer:
+  value: 8.87
+  tolerance: 0.02
+  unit: cm
+explanation: Just before impact $v^2=(k/M)(A^2-x^2)$. The vertical fall adds no horizontal momentum, so $v'=Mv/(M+m)$; the equilibrium position is unchanged. Then $A'^2=x^2+(M+m)v'^2/k=x^2+\frac{M}{M+m}(A^2-x^2)=36+\frac23(64)=78.7$ cm$^2$, so $A'=8.87$ cm.
+author: Renee
+source: HRW 10th ed., §15-2, p. 421; §15-2, p. 422; §9-7, p. 235

@@ -1,0 +1,19 @@
+questionId: physics.kinematics.basic.3
+topic: kinematics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A car goes around a circular track of radius 36 m at a constant speed of 12 m/s. What is its acceleration?
+choices:
+- text: Zero, because the speed is constant
+  correct: false
+- text: $4.0$ m/s$^2$ toward the centre of the circle
+  correct: true
+- text: $4.0$ m/s$^2$ away from the centre of the circle
+  correct: false
+- text: $0.33$ m/s$^2$ along the direction of motion
+  correct: false
+explanation: The direction of the velocity changes, so the car accelerates. In uniform circular motion $a=v^2/r=144/36=4.0$ m/s$^2$, directed toward the centre. Constant speed rules out a component along the motion.
+author: Renee
+source: HRW 10th ed., §4-5, p. 76

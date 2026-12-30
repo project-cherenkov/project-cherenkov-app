@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.basic.5
+topic: rotation-rigid-body
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A wheel starts from rest and turns through $40$ rad in $4.0$ s with constant angular acceleration. What is its angular speed at the end of this time?
+choices:
+- text: $10$ rad/s
+  correct: false
+- text: $5.0$ rad/s
+  correct: false
+- text: $40$ rad/s
+  correct: false
+- text: $20$ rad/s
+  correct: true
+explanation: 'For constant angular acceleration the angle turned equals the average angular speed times the time: $40=\tfrac12(0+\omega)(4.0)$, so $\omega=20$ rad/s. $10$ rad/s is the average angular speed, and $5.0$ rad/s$^2$ is the acceleration.'
+author: Renee
+source: HRW 10th ed., §10-2, p. 266; §10-2, p. 267

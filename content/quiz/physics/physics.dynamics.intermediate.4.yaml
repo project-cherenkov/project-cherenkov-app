@@ -1,0 +1,19 @@
+questionId: physics.dynamics.intermediate.4
+topic: dynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Mark each statement about circular motion as true or false.
+statements:
+- text: A car moving at constant speed over the top of a circular hill, while staying on the road, experiences a normal force smaller than its weight.
+  isTrue: true
+- text: For a puck whirled on a string on a frictionless table, a centripetal force acts on it in addition to the string tension.
+  isTrue: false
+- text: A particle in uniform circular motion has a nonzero net force on it although its speed is constant.
+  isTrue: true
+- text: If the string of a puck circling on a frictionless table breaks, the puck moves off radially outward.
+  isTrue: false
+explanation: '(1) True: the acceleration points down toward the centre, so $mg-F_N=mv^2/R>0$. (2) False: ''centripetal'' describes the direction of the net force; here the tension supplies it. (3) True: the velocity changes direction. (4) False: with no horizontal force it continues with the velocity it had, along the tangent.'
+author: Renee
+source: HRW 10th ed., §6-3, p. 133; §6-3, p. 134

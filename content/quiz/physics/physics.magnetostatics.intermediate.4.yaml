@@ -1,0 +1,21 @@
+questionId: physics.magnetostatics.intermediate.4
+topic: magnetostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Consider steady currents in vacuum. Where a wire of radius $R$ is mentioned, it is long, straight, solid and carries a current spread uniformly over its circular cross-section. Mark each statement true or false.
+statements:
+- text: A straight current element contributes no magnetic field at points lying on the straight line along which the element points.
+  isTrue: true
+- text: If the net current encircled by an Amperian loop is zero, the magnetic field must be zero at every point on the loop.
+  isTrue: false
+- text: A current outside an Amperian loop can change the field at points on the loop without changing $\oint\vec B\cdot d\vec s$ around it.
+  isTrue: true
+- text: The field magnitude at distance $R/2$ from the wire’s axis equals the field magnitude at distance $2R$ from the axis.
+  isTrue: true
+- text: The field magnitude is greatest on the axis of the wire.
+  isTrue: false
+explanation: 'Inside the wire $B = \mu_0 i r/(2\pi R^2)$ and outside $B = \mu_0 i/(2\pi r)$. (1) True: the Biot–Savart law contains $d\vec s\times\hat r$, which vanishes when the two are parallel or antiparallel. (2) False: a zero encircled current makes only the line integral zero; contributions can cancel around the loop without $\vec B$ vanishing. (3) True: an outside current adds to $\vec B$ locally, but its net contribution to the closed-loop integral is zero. (4) True: both give $\mu_0 i/(4\pi R)$. (5) False: $B$ is zero on the axis and greatest at $r = R$.'
+author: Renee
+source: HRW 10th ed., §29-1, p. 836; §29-3, p. 845; §29-3, p. 846

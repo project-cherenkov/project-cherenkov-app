@@ -1,0 +1,14 @@
+questionId: physics.magnetostatics.advanced.4
+topic: magnetostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A long ideal solenoid has $2000$ turns per metre and carries a constant $3.00\ \mathrm{A}$. Inside it, a small coil of $150$ turns, each of area $4.00\ \mathrm{cm^2}$, carries a constant $0.500\ \mathrm{A}$ and is free to rotate about a diameter perpendicular to the solenoid axis. Its moment of inertia about that diameter is $2.00\times10^{-7}\ \mathrm{kg\,m^2}$. It is released from rest with its magnetic dipole moment at $120^\circ$ to the solenoid’s field. Find its angular speed when the dipole moment first points along the field. Ignore friction and the coil’s own effect on the currents, and use $\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\,m/A}$. Enter the value in rad/s to one decimal place.
+numericAnswer:
+  value: 58.2
+  tolerance: 0.2
+  unit: rad/s
+explanation: The field is $B = \mu_0 n i_s = 7.54\times10^{-3}$ T, and the coil’s moment is $\mu = NiA = 150(0.500)(4.00\times10^{-4}) = 0.0300\ \mathrm{A\,m^2}$. With $U = -\mu B\cos\theta$, the drop in energy from $120^\circ$ to $0^\circ$ is $\mu B(1 - \cos120^\circ) = 1.5\,\mu B = 3.39\times10^{-4}$ J. This becomes $\tfrac12 J\omega^2$, so $\omega = 58.2$ rad/s. Using $\mu B$ for the drop (as for a release at $90^\circ$) gives 47.6 rad/s.
+author: Renee
+source: HRW 10th ed., §29-4, p. 850; §28-8, p. 825

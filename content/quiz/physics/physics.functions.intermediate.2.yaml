@@ -1,0 +1,21 @@
+questionId: physics.functions.intermediate.2
+topic: functions
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle moves as $x=x_m\cos\omega t$ with period $T=2\pi/\omega$. Consider the interval $0\le t<T$. Which statements are correct? Select all that apply.
+choices:
+- text: $x=x_m/2$ at $t=T/3$
+  correct: false
+- text: $x=x_m/2$ at $t=5T/6$
+  correct: true
+- text: The speed is the same at both instants in the interval at which $x=x_m/2$
+  correct: true
+- text: $x=x_m/2$ at $t=T/6$
+  correct: true
+- text: $x=x_m/2$ at $t=T/12$
+  correct: false
+explanation: $\cos\omega t=1/2$ gives $\omega t=\pi/3$ or $5\pi/3$, that is $t=T/6$ or $5T/6$. At $T/3$ the position is $-x_m/2$, and at $T/12$ it is $(\sqrt3/2)x_m$. The velocity $-\omega x_m\sin\omega t$ has opposite signs at the two solutions but the same magnitude, so the speeds are equal.
+author: Renee
+source: HRW 10th ed., §15-1, p. 417

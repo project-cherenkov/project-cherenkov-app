@@ -1,0 +1,19 @@
+questionId: physics.complex-numbers.advanced.5
+topic: complex-numbers
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle beam is described along $x<0$ by $\psi=Ae^{ikx}+Be^{-ikx}$, where $A$ and $B$ are non-zero complex constants and $|B|<|A|$. The largest value of $|\psi|^2$ is nine times its smallest value. What is $|B|^2/|A|^2$, the fraction of the incident beam that is reflected?
+choices:
+- text: $1/2$
+  correct: false
+- text: $1/9$
+  correct: false
+- text: $1/4$
+  correct: true
+- text: $4/5$
+  correct: false
+explanation: $|\psi|^2=|A|^2+|B|^2+2|A||B|\cos(2kx+\delta)$, where $\delta$ is the phase of $A$ relative to $B$. So the extreme values are $(|A|\pm|B|)^2$. $(|A|+|B|)/(|A|-|B|)=3$ gives $|B|/|A|=1/2$, and the reflected fraction is $1/4$.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172; §38-8, p. 1176

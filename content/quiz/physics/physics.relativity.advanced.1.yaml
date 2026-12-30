@@ -1,0 +1,19 @@
+questionId: physics.relativity.advanced.1
+topic: relativity
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle of mass $m$ with kinetic energy $2mc^2$ strikes an identical particle at rest. They stick together to form a single body, and nothing else is emitted. The system is isolated. What is the mass $M$ of the body that is formed?
+choices:
+- text: $M = 2.00m$
+  correct: false
+- text: $M \approx 2.83m$
+  correct: true
+- text: $M \approx 3.46m$
+  correct: false
+- text: $M = 4.00m$
+  correct: false
+explanation: The moving particle has $E_1 = 3mc^2$ and $(p c)^2 = E_1^2 - (mc^2)^2 = 8m^2c^4$. Total energy conservation gives $E = 3mc^2 + mc^2 = 4mc^2$, and momentum conservation gives the body the same momentum $p$. Then $(Mc^2)^2 = E^2 - (pc)^2 = 16m^2c^4 - 8m^2c^4$, so $M = \sqrt{8}\,m \approx 2.83m$. $4m$ forgets that the body is moving, $2m$ assumes mass is conserved, and $\sqrt{12}\,m \approx 3.46m$ uses $pc = K = 2mc^2$.
+author: Renee
+source: HRW 10th ed., §37-6, p. 1138; §37-6, p. 1140; §37-6, p. 1141

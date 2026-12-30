@@ -1,0 +1,19 @@
+questionId: physics.statistics.advanced.5
+topic: statistics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The speeds of a large set of particles have the probability density $P(v)=Cv^n(v_0-v)$ for $0\le v\le v_0$ and zero otherwise, where $C$, $v_0$ and $n$ are positive constants. The mean speed is $0.600\,v_0$. What fraction of the particles move faster than the mean speed?
+choices:
+- text: $0.500$
+  correct: false
+- text: $0.475$
+  correct: false
+- text: $0.400$
+  correct: false
+- text: $0.525$
+  correct: true
+explanation: 'Normalising gives $C=(n+1)(n+2)/v_0^{n+2}$, and the mean is then $(n+1)v_0/(n+3)$. Setting this to $0.600\,v_0$ gives $n=2$. With $u=v/v_0$, the fraction below $u$ is $4u^3-3u^4$, which is $0.4752$ at $u=0.6$. So $0.525$ move faster than the mean: the mean is not the median.'
+author: Renee
+source: HRW 10th ed., §19-6, p. 561; §19-6, p. 562

@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.basic.2
+topic: electrostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two small charged beads, treated as point charges at rest in vacuum, repel each other with a force of magnitude $F$. The charge on one bead is then made three times as large, the charge on the other is left unchanged, and the distance between the beads is doubled. What is the new magnitude of the force on each bead?
+choices:
+- text: $\dfrac{3F}{2}$
+  correct: false
+- text: $\dfrac{3F}{4}$
+  correct: true
+- text: $\dfrac{9F}{4}$
+  correct: false
+- text: $\dfrac{F}{4}$ on the unchanged bead and $\dfrac{3F}{4}$ on the other
+  correct: false
+explanation: Coulomb's law gives $F = k|q_1||q_2|/r^2$. Tripling one charge multiplies the force by 3, and doubling $r$ divides it by $2^2 = 4$, so the new force is $3F/4$. $3F/2$ treats the law as inverse first power. $9F/4$ would need both charges to be tripled. The two beads always feel forces of equal magnitude (a third-law pair), even when their charges differ.
+author: Renee
+source: HRW 10th ed., §21-1, p. 614

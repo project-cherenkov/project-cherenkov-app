@@ -1,0 +1,14 @@
+questionId: physics.magnetostatics.advanced.5
+topic: magnetostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 'Singly charged positive ions pass through a velocity selector with perpendicular fields $E = 1.20\times10^5\ \mathrm{V/m}$ and $B_1 = 0.400\ \mathrm{T}$. The selector is imperfect: the ions leaving it have all speeds from $2.00\%$ below to $2.00\%$ above the speed for zero deflection. All leave through the same point, moving perpendicular to the entrance boundary of a region with a uniform field $B_2 = 0.500\ \mathrm{T}$ (no electric field) perpendicular to their velocity. They travel through semicircles and strike a flat detector along that boundary. The beam contains ions of masses $20.0\ \mathrm{u}$ and $22.0\ \mathrm{u}$, so each species marks a strip on the detector. How wide is the unmarked gap between the two strips? Use $1\ \mathrm{u} = 1.66\times10^{-27}\ \mathrm{kg}$ and $e = 1.60\times10^{-19}\ \mathrm{C}$. Enter the value in mm to one decimal place.'
+numericAnswer:
+  value: 14.4
+  tolerance: 0.1
+  unit: mm
+explanation: 'The central speed is $v_0 = E/B_1 = 3.00\times10^5$ m/s. An ion lands a distance $2mv/(eB_2)$ from the entry point. The gap runs from the farthest hit of the light ions, $(20.0\,\mathrm{u})(1.02v_0)$, to the nearest hit of the heavy ions, $(22.0\,\mathrm{u})(0.98v_0)$: $\Delta = 2v_0(21.56-20.40)\,\mathrm{u}/(eB_2) = 14.4$ mm. Ignoring the spread of speeds gives 24.9 mm.'
+author: Renee
+source: HRW 10th ed., §28-2, p. 809; §28-2, p. 810; §28-4, p. 815

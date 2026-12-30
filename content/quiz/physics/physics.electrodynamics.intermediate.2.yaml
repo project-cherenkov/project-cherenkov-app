@@ -1,0 +1,19 @@
+questionId: physics.electrodynamics.intermediate.2
+topic: electrodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two long parallel conducting rails of negligible resistance are $0.40\ \mathrm{m}$ apart and joined at one end by a $2.0\ \Omega$ resistor. A conducting rod of negligible resistance slides on them at a constant $3.0\ \mathrm{m/s}$, moving away from the resistor. A uniform $0.50\ \mathrm{T}$ field is perpendicular to the plane of the rails. Neglect friction and self-inductance. What external force on the rod is needed to keep its velocity constant?
+choices:
+- text: $0.060\ \mathrm{N}$, opposite to the rod’s velocity
+  correct: false
+- text: $0.060\ \mathrm{N}$, along the rod’s velocity
+  correct: true
+- text: $0.30\ \mathrm{N}$, along the rod’s velocity
+  correct: false
+- text: Zero, because the velocity is constant
+  correct: false
+explanation: The motional emf is $BLv = 0.60$ V, so the current is $0.30$ A. The field exerts a force $ILB = 0.060$ N on the rod, opposing its motion (Lenz’s law). To keep the velocity constant the net force must be zero, so the external force is 0.060 N along the velocity. The external power, $Fv = 0.18$ W, equals $I^2R$. The value 0.30 is the current in amperes, not the force.
+author: Renee
+source: HRW 10th ed., §30-2, p. 872; §30-2, p. 873

@@ -1,0 +1,14 @@
+questionId: physics.laws-of-thermodynamics.advanced.4
+topic: laws-of-thermodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 'One monatomic ideal gas is taken round a reversible cycle that starts at temperature $T$ and volume $V_0$: (1) expansion at constant pressure to volume $2V_0$; (2) adiabatic expansion until the temperature is again $T$; (3) isothermal compression back to volume $V_0$. What is the thermal efficiency of the cycle (net work divided by total heat absorbed)? Enter it in percent, rounded to one decimal place.'
+numericAnswer:
+  value: 30.7
+  tolerance: 0.1
+  unit: '%'
+explanation: Step 1 ends at $2T$ and absorbs $Q = \tfrac52 nRT$, the only heat absorbed. In step 2, $TV^{2/3}$ is constant, so the final volume is $2V_0\times2^{3/2} = 2^{5/2}V_0$. Step 3 releases $nRT\ln 2^{5/2} = \tfrac52 nRT\ln 2$. The efficiency is $1 - \ln 2 = 0.307$, or 30.7%.
+author: Renee
+source: HRW 10th ed., §19-2, p. 552; §19-7, p. 566; §19-7, p. 567; §19-9, p. 572; §20-2, p. 593

@@ -1,0 +1,19 @@
+questionId: physics.interference-diffraction.intermediate.6
+topic: interference-diffraction
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: In a double-slit experiment in air with very narrow, identical slits, light of wavelength $540\ \mathrm{nm}$ produces fringes on a distant screen with maximum intensity $I_{\max}$. A thin transparent sheet of refractive index $1.60$ and thickness $1.20\ \mu\mathrm{m}$ is then placed over one slit. The light crosses the sheet essentially perpendicularly; ignore reflection and absorption. Which statement gives the new intensity at the point midway on the screen (equidistant from the slits) and the direction in which the zero-path-difference fringe moves?
+choices:
+- text: $I_{\max}/4$; the fringe moves away from the covered slit's side
+  correct: false
+- text: $3I_{\max}/4$; the fringe moves toward the covered slit's side
+  correct: false
+- text: $3I_{\max}/4$; the fringe moves away from the covered slit's side
+  correct: false
+- text: $I_{\max}/4$; the fringe moves toward the covered slit's side
+  correct: true
+explanation: 'The sheet adds an optical path of $(n-1)L = 0.60(1200\ \mathrm{nm}) = 720$ nm relative to air, which is $4/3$ wavelengths, so $\phi = 2\pi(4/3)$. With $I = I_{\max}\cos^2(\phi/2) = I_{\max}\cos^2(4\pi/3) = I_{\max}/4$. The zero-order fringe is where the total phase difference is zero. The wave through the sheet is delayed, so the geometric path from the other slit must be longer to compensate: the fringe moves toward the covered slit''s side. The value $3/4$ results from using $\sin^2$ instead of $\cos^2$.'
+author: Renee
+source: HRW 10th ed., §35-1, pp. 1050-1051; §35-2, p. 1056; §35-2, p. 1058; §35-3, p. 1060

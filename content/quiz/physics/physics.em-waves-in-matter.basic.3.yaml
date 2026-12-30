@@ -1,0 +1,21 @@
+questionId: physics.em-waves-in-matter.basic.3
+topic: em-waves-in-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Ideal polarizing sheets are used with light at normal incidence. Select all correct statements.
+choices:
+- text: Two sheets with perpendicular polarizing directions transmit half of the unpolarized light that strikes them
+  correct: false
+- text: Unpolarized light leaves a single sheet with half its original intensity
+  correct: true
+- text: The electric field component perpendicular to a sheet's polarizing direction is absorbed
+  correct: true
+- text: Light from an ordinary incandescent bulb is linearly polarized before it reaches any sheet
+  correct: false
+- text: Light leaving a sheet is linearly polarized along the sheet's polarizing direction
+  correct: true
+explanation: A polarizing sheet transmits the electric field component along its polarizing direction and absorbs the perpendicular component, so the emerging light is linearly polarized along that direction. Unpolarized light loses half its intensity. Light from common sources such as a bulb is unpolarized, and two sheets with perpendicular polarizing directions transmit nothing.
+author: Renee
+source: HRW 10th ed., §33-4, pp. 985-988

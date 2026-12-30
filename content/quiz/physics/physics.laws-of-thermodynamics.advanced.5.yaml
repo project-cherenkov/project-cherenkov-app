@@ -1,0 +1,14 @@
+questionId: physics.laws-of-thermodynamics.advanced.5
+topic: laws-of-thermodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A monatomic ideal gas at 300 K and 300 kPa is held in an insulated cylinder by a light, frictionless, insulating piston that is locked. Outside the piston the pressure is a constant 100 kPa. The lock is released, the gas expands suddenly, and it eventually reaches equilibrium at 100 kPa. Assume that the work done by the gas equals the external pressure times its volume change, and that no heat is exchanged. What is the final temperature? Enter it in kelvins, rounded to the nearest kelvin.
+numericAnswer:
+  value: 220
+  tolerance: 1
+  unit: K
+explanation: 'With $Q = 0$, $nC_V\Delta T = -p_e(V_f - V_i)$. Since $p_eV_f = nRT_f$ and $p_eV_i = nRT_i/3$: $\tfrac32(T_f - 300) = -(T_f - 100)$, so $T_f = 220$ K. The relation $pV^{\gamma}$ = constant, which would give 193 K, applies only to a slow, reversible adiabatic expansion.'
+author: Renee
+source: HRW 10th ed., §18-5, p. 529; §18-5, p. 532; §19-7, p. 566; §19-9, p. 573

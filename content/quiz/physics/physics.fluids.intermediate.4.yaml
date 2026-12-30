@@ -1,0 +1,19 @@
+questionId: physics.fluids.intermediate.4
+topic: fluids
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement about fluids at rest.
+statements:
+- text: Gauge pressure is negative where the absolute pressure is below atmospheric pressure.
+  isTrue: true
+- text: In a liquid open to the atmosphere, doubling the depth below the surface doubles the absolute pressure.
+  isTrue: false
+- text: In a connected body of a single static liquid, two points at the same height have the same pressure even if the vessel's parts have different shapes.
+  isTrue: true
+- text: A change in the pressure applied to an enclosed incompressible liquid is transmitted undiminished to every part of it.
+  isTrue: true
+explanation: '(1) True: gauge pressure is $p-p_0$, negative when $p<p_0$. (2) False: $p=p_0+\rho gh$, so only the $\rho gh$ part doubles. (3) True: hydrostatic pressure depends on depth, not on the container''s shape or width. (4) True: this is Pascal''s principle.'
+author: Renee
+source: HRW 10th ed., §14-2, p. 390; §14-3, p. 393; §14-4, p. 393

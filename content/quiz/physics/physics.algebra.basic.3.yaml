@@ -1,0 +1,21 @@
+questionId: physics.algebra.basic.3
+topic: algebra
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Cart A (mass $m_1>0$) is pushed by a horizontal force $F>0$ and in turn pushes cart B (mass $m_2>0$) in front of it on a frictionless track. With $P$ the contact force and $a$ the common acceleration, Newton's second law gives $F-P=m_1a$ and $P=m_2a$. Which results follow? Select all that apply.
+choices:
+- text: $P=F$ for any pair of masses
+  correct: false
+- text: $a=F/m_1$
+  correct: false
+- text: $P=m_2F/(m_1+m_2)$
+  correct: true
+- text: If $m_1=m_2$, then $P=F/2$
+  correct: true
+- text: $a=F/(m_1+m_2)$
+  correct: true
+explanation: 'Adding the equations eliminates $P$: $F=(m_1+m_2)a$. Substituting back gives $P=m_2F/(m_1+m_2)$, which is $F/2$ for equal masses. $a=F/m_1$ ignores the force that cart B exerts back on A. $P=F$ would require $m_1a=0$, which is impossible here because $m_1>0$ and $a>0$.'
+author: Renee
+source: HRW 10th ed., §5-3, p. 109

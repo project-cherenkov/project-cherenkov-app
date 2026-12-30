@@ -1,0 +1,19 @@
+questionId: physics.algebra.advanced.2
+topic: algebra
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A ladder network extends without end from two input terminals. It is built from identical units joined one after another. In each unit a resistor $R$ lies in series in the upper wire, and after it a resistor $R_0$ bridges the upper and lower wires; the next unit starts from the two ends of that $R_0$. All connecting wires are ideal and all resistances are positive. What is the resistance $X$ measured between the input terminals?
+choices:
+- text: $\dfrac{R-\sqrt{R^2+4RR_0}}{2}$
+  correct: false
+- text: $R+\dfrac{R_0}{2}$
+  correct: false
+- text: $\dfrac{R+\sqrt{R^2+4RR_0}}{2}$
+  correct: true
+- text: $\sqrt{RR_0}$
+  correct: false
+explanation: 'Removing the first unit leaves a network identical to the original, so it also has resistance $X$. Hence $X$ equals $R$ in series with the parallel pair $R_0$ and $X$: $X=R+\dfrac{XR_0}{X+R_0}$. This gives $X^2-RX-RR_0=0$ and $X=(R\pm\sqrt{R^2+4RR_0})/2$. The square root exceeds $R$, so the minus sign gives a negative resistance and is rejected. $R+R_0/2$ assumes $X=R_0$, and $\sqrt{RR_0}$ drops the linear term $-RX$.'
+author: Renee
+source: HRW 10th ed., §27-1, p. 777; §27-2, p. 783; Appendix E, p. A-9

@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.advanced.2
+topic: geometrical-optics-photometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A small object stands on the axis $30$ cm in front of a thin converging lens of focal length $20$ cm. A concave mirror of focal length $10$ cm faces the lens on the same axis, at distance $d$ behind it. For which values of $d$ does light that goes through the lens, reflects from the mirror and returns through the lens form its final image in the plane of the object?
+choices:
+- text: $d=60$ cm only
+  correct: false
+- text: $d=80$ cm only
+  correct: false
+- text: $d=40$ cm or $d=60$ cm
+  correct: false
+- text: $d=60$ cm or $d=80$ cm
+  correct: true
+explanation: 'The lens alone would image the object $60$ cm behind it. The light returns to the object''s plane if the mirror sends it back through that same image plane, either unchanged or inverted. At the vertex this happens when the image falls on the mirror: $d=60$ cm. It also happens when the image is at the centre of curvature, $20$ cm in front of the mirror: $d=80$ cm. At $d=40$ cm the image would be behind the mirror, where no centre of curvature of this mirror can be.'
+author: Renee
+source: HRW 10th ed., §34-2, p. 1014; §34-2, p. 1016; §34-4, p. 1024

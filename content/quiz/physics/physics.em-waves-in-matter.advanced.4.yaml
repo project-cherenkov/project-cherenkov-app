@@ -1,0 +1,14 @@
+questionId: physics.em-waves-in-matter.advanced.4
+topic: em-waves-in-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A narrow beam of red and blue light in air (refractive index $1.000$) strikes a flat slab of glass of thickness $8.00\ \mathrm{cm}$ at $55.0^\circ$ from the normal. The slab's faces are parallel. Its refractive index is $1.612$ for the red light and $1.631$ for the blue light. The two colours leave the far face as parallel beams. What is the perpendicular distance between these two emerging beams? Enter it in millimetres, to two decimal places.
+numericAnswer:
+  value: 0.42
+  tolerance: 0.01
+  unit: mm
+explanation: 'Snell''s law gives the angles inside: $\sin\theta = \sin 55.0^\circ/n$, so $\theta_r = 30.54^\circ$ and $\theta_b = 30.15^\circ$. On the far face the exit points are separated by $t(\tan\theta_r - \tan\theta_b) = 80.0\ \mathrm{mm}\times(0.5900 - 0.5808) = 0.737$ mm. Both colours emerge at $55.0^\circ$ again (parallel faces), so the perpendicular separation is that distance times $\cos 55.0^\circ$: $0.42$ mm. Stopping at 0.74 mm gives the separation measured along the face.'
+author: Renee
+source: HRW 10th ed., §33-5, pp. 992-993

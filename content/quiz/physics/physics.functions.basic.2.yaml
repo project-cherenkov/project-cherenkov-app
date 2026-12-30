@@ -1,0 +1,19 @@
+questionId: physics.functions.basic.2
+topic: functions
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A charged capacitor discharges through a resistor, with $q=q_0e^{-t/\tau}$ and $\tau=RC$. What fraction of the initial charge remains at $t=3\tau$?
+choices:
+- text: About $0.95$
+  correct: false
+- text: About $0.33$
+  correct: false
+- text: About $0.125$
+  correct: false
+- text: About $0.050$
+  correct: true
+explanation: $q/q_0=e^{-3}\approx0.050$. $0.95$ is the fraction that has left, $1-e^{-3}$. $0.33$ treats the decay as inversely proportional to the number of time constants. $0.125=(1/2)^3$ confuses a time constant with a half-life.
+author: Renee
+source: HRW 10th ed., §27-4, p. 790

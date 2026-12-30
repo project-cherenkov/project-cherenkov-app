@@ -1,0 +1,19 @@
+questionId: physics.magnetostatics.advanced.2
+topic: magnetostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'A long coaxial cable has a solid inner conductor of radius $a$ carrying a uniformly distributed current $I$, and a concentric outer conducting tube with inner radius $b > a$ and outer radius $c$ carrying a total current $2I$ in the opposite direction. In the tube the current density is not uniform: it is proportional to the distance $r$ from the axis. The cable is non-magnetic. At what distance $r$, with $b<r<c$, is the magnetic field zero?'
+choices:
+- text: $r = \sqrt{bc}$
+  correct: false
+- text: $r = \sqrt{\dfrac{b^2+c^2}{2}}$
+  correct: false
+- text: $r = \left(\dfrac{b^3+c^3}{2}\right)^{1/3}$
+  correct: true
+- text: $r = \dfrac{b+c}{2}$
+  correct: false
+explanation: $B=0$ where the net encircled current is zero. With $J = kr$, the tube current inside radius $r$ is $\int_b^r kr(2\pi r)\,dr \propto r^3-b^3$. Since the whole tube carries $2I$, the encircled net current is $I - 2I(r^3-b^3)/(c^3-b^3)$, which vanishes when $r^3 = (b^3+c^3)/2$. $\sqrt{(b^2+c^2)/2}$ assumes a uniform current density.
+author: Renee
+source: HRW 10th ed., §26-2, p. 749; §29-3, p. 845; §29-3, p. 846

@@ -1,0 +1,19 @@
+questionId: physics.waves.basic.2
+topic: waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A wave on a string is described by $y(x,t)=(0.010\ \mathrm{m})\sin\left[(4.0\ \mathrm{rad/m})\,x-(20\ \mathrm{rad/s})\,t\right]$. What are the wave's speed and direction of travel?
+choices:
+- text: $0.20\ \mathrm{m/s}$ towards $+x$
+  correct: false
+- text: $5.0\ \mathrm{m/s}$ towards $-x$
+  correct: false
+- text: $5.0\ \mathrm{m/s}$ towards $+x$
+  correct: true
+- text: $80\ \mathrm{m/s}$ towards $+x$
+  correct: false
+explanation: The speed is $v=\omega/k=20/4.0=5.0\ \mathrm{m/s}$. Keeping the phase $kx-\omega t$ constant requires $x$ to increase with $t$, so the wave travels towards $+x$. $80\ \mathrm{m/s}$ multiplies $\omega$ by $k$.
+author: Renee
+source: HRW 10th ed., §16-1, p. 447; §16-1, p. 449

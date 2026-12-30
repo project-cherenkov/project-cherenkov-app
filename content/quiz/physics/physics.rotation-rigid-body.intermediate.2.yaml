@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.intermediate.2
+topic: rotation-rigid-body
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A uniform solid sphere rolls without slipping on a level floor. Its rotational inertia about an axis through its centre is $\frac{2}{5}MR^2$. What fraction of its total kinetic energy is rotational kinetic energy about the centre of mass?
+choices:
+- text: $2/7$
+  correct: true
+- text: $2/5$
+  correct: false
+- text: $1/2$
+  correct: false
+- text: $5/7$
+  correct: false
+explanation: Rolling without slipping gives $v=\omega R$. Then $K_{\rm rot}=\tfrac12\cdot\tfrac25 MR^2\omega^2=\tfrac15 Mv^2$ and $K_{\rm trans}=\tfrac12 Mv^2$, so the fraction is $(1/5)/(7/10)=2/7$. $2/5$ is the ratio $K_{\rm rot}/K_{\rm trans}$, and $5/7$ is the translational fraction.
+author: Renee
+source: HRW 10th ed., §11-2, p. 298; §10-5, p. 274

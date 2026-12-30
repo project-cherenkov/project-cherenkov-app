@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.advanced.2
+topic: approximation-symmetry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin ring of radius $R$ carries a uniform positive linear charge density $\lambda$, except for a small gap of arc length $s\ll R$. What is the electric field at the centre of the ring, to leading order in $s/R$?
+choices:
+- text: Magnitude $\dfrac{\lambda s}{4\pi\varepsilon_0 R^2}$, directed from the centre toward the gap
+  correct: true
+- text: Magnitude $\dfrac{\lambda s}{4\pi\varepsilon_0 R^2}$, directed from the centre away from the gap
+  correct: false
+- text: Magnitude $\dfrac{\lambda(2\pi R-s)}{4\pi\varepsilon_0 R^2}$, directed from the centre away from the gap
+  correct: false
+- text: Zero, because a gap much smaller than $R$ leaves the ring symmetric
+  correct: false
+explanation: Treat the gapped ring as a complete ring (charge density $+\lambda$) plus a short arc of density $-\lambda$ filling the gap. The complete ring gives zero field at its centre by symmetry. The short arc acts as a point charge $-\lambda s$ at distance $R$, so the field has magnitude $\lambda s/(4\pi\varepsilon_0R^2)$ and points toward it, that is, toward the gap. Adding the magnitudes from all the remaining charge ignores vector cancellation. A small gap gives a small field, but the leading term is not zero.
+author: Renee
+source: HRW 10th ed., §22-2, p. 633; §22-4, p. 640

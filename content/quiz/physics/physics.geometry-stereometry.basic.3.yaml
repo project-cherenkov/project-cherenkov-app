@@ -1,0 +1,21 @@
+questionId: physics.geometry-stereometry.basic.3
+topic: geometry-stereometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A planet moves in an elliptical orbit about a star that is far more massive than the planet. The orbit has semimajor axis $a$ and eccentricity $e$, with $0<e<1$. Which statements are correct? Select all that apply.
+choices:
+- text: The star is at the centre of the ellipse
+  correct: false
+- text: The least and greatest distances add to $a$
+  correct: false
+- text: The star is at one focus of the ellipse
+  correct: true
+- text: The greatest star–planet distance is $a(1+e)$
+  correct: true
+- text: The least star–planet distance is $a(1-e)$
+  correct: true
+explanation: The star sits at a focus, a distance $ea$ from the centre. Moving along the major axis, the nearest distance is $a-ea$ and the farthest is $a+ea$. Their sum is $2a$, the full major axis, not $a$. The star would be at the centre only when $e=0$, which makes the orbit a circle.
+author: Renee
+source: HRW 10th ed., §13-6, p. 369

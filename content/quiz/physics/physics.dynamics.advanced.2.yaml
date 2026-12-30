@@ -1,0 +1,19 @@
+questionId: physics.dynamics.advanced.2
+topic: dynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A 2.0 kg block sits on a 3.0 kg slab, which rests on a horizontal floor. The coefficient of static friction between block and slab is 0.40; the coefficient of kinetic friction between slab and floor is 0.10. A horizontal force pulls the slab, which slides on the floor. Take $g=9.8$ m/s$^2$. What is the largest force for which the block does not slip on the slab?
+choices:
+- text: $19.6$ N
+  correct: false
+- text: $24.5$ N
+  correct: true
+- text: $14.7$ N
+  correct: false
+- text: $7.8$ N
+  correct: false
+explanation: Only friction accelerates the block, so its largest acceleration is $\mu_sg=3.92$ m/s$^2$. For block plus slab, the floor friction is $0.10(5.0)(9.8)=4.9$ N and $F-4.9=(5.0)(3.92)$, so $F=24.5$ N. 19.6 N omits floor friction, 14.7 N gives it the wrong sign, and 7.8 N is just the maximum friction on the block.
+author: Renee
+source: HRW 10th ed., §6-1, p. 127; §5-3, p. 113

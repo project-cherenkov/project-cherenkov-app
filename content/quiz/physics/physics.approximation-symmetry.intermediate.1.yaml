@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.intermediate.1
+topic: approximation-symmetry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'Two point charges lie on the $z$ axis: $+3q$ at $z=+d/2$ and $-q$ at $z=-d/2$, with $q>0$. Which expression is the leading approximation to the electric field magnitude on the axis at a distance $z\gg d$ from the origin?'
+choices:
+- text: $\dfrac{1}{2\pi\varepsilon_0}\dfrac{qd}{z^3}$
+  correct: false
+- text: $\dfrac{4q}{4\pi\varepsilon_0 z^2}$
+  correct: false
+- text: $\dfrac{3q}{4\pi\varepsilon_0 z^2}$
+  correct: false
+- text: $\dfrac{2q}{4\pi\varepsilon_0 z^2}$
+  correct: true
+explanation: Far away, $z-d/2$ and $z+d/2$ are both close to $z$, so the two inverse-square terms combine to $(3q-q)/(4\pi\varepsilon_0 z^2)$. The net charge $+2q$ does not vanish, so it dominates. The $1/z^3$ dipole expression applies to equal and opposite charges, where the $1/z^2$ terms cancel. Using $4q$ adds magnitudes and ignores the opposite signs; using $3q$ drops a charge that is just as close to the observation point as the other.
+author: Renee
+source: HRW 10th ed., §22-3, p. 636

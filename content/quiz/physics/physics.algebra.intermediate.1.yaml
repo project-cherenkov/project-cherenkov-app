@@ -1,0 +1,19 @@
+questionId: physics.algebra.intermediate.1
+topic: algebra
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: For a two-loop circuit, currents $i_1$, $i_2$ and $i_3$ (in amperes) are assigned assumed directions. The junction and loop rules then give $i_3=i_1+i_2$, $10-3i_1-4i_3=0$ and $2-2i_2-4i_3=0$. What is true of $i_2$?
+choices:
+- text: It is $1.0$ A in the assumed direction
+  correct: false
+- text: It is $2.0$ A in the assumed direction
+  correct: false
+- text: It is $2.0$ A opposite to the assumed direction
+  correct: false
+- text: It is $1.0$ A opposite to the assumed direction
+  correct: true
+explanation: From the loop equations, $i_1=(10-4i_3)/3$ and $i_2=1-2i_3$. Substituting into $i_3=i_1+i_2$ gives $i_3=1.0$ A, so $i_1=2.0$ A and $i_2=-1.0$ A. The negative sign means the actual current is opposite to the assumed direction, with magnitude $1.0$ A. Dropping the sign gives the first option; $2.0$ A is the value of $i_1$.
+author: Renee
+source: HRW 10th ed., §27-2, p. 781; §27-2, p. 782

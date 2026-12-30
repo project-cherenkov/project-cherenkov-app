@@ -1,0 +1,21 @@
+questionId: physics.statistics.basic.3
+topic: statistics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: 'For a gas, $P(v)$ is the probability distribution function of molecular speed $v\ge0$: $P(v)\,dv$ is the fraction of molecules with speeds in the small interval $dv$ at $v$. Which statements are correct?'
+choices:
+- text: The average speed is always equal to the most probable speed.
+  correct: false
+- text: The value of $P(v)$ at one speed is itself the fraction of molecules having exactly that speed.
+  correct: false
+- text: The most probable speed is the speed at which $P(v)$ is greatest.
+  correct: true
+- text: The total area under the graph of $P(v)$ against $v$ equals 1.
+  correct: true
+- text: The fraction of molecules with speeds between $v_1$ and $v_2$ is the area under the graph between those speeds.
+  correct: true
+explanation: Fractions are areas, $\int P(v)\,dv$, and all molecules together give total area 1. $P(v)$ alone has units of inverse speed, so it is not a fraction. The most probable speed is at the maximum. The average is the weighted value $\int vP(v)\,dv$, which need not coincide with the peak, for example when the distribution is asymmetric.
+author: Renee
+source: HRW 10th ed., §19-6, p. 561; §19-6, p. 562

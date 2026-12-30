@@ -1,0 +1,19 @@
+questionId: physics.vectors.advanced.2
+topic: vectors
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Let $\hat{i},\hat{j},\hat{k}$ be the unit vectors of a right-handed $xyz$ system. For which value of $s$ can the three vectors $\vec{a}=\hat{i}+2\hat{j}-\hat{k}$, $\vec{b}=2\hat{i}-\hat{j}+3\hat{k}$ and $\vec{c}=4\hat{i}+7\hat{j}+s\hat{k}$, drawn from a common point, all lie in one plane?
+choices:
+- text: $s=3$
+  correct: false
+- text: $s=21$
+  correct: false
+- text: $s=-21$
+  correct: false
+- text: $s=-3$
+  correct: true
+explanation: $\vec{b}\times\vec{c}$ is perpendicular to the plane of $\vec{b}$ and $\vec{c}$. So $\vec{a}$ lies in that plane exactly when $\vec{a}\cdot(\vec{b}\times\vec{c})=0$. Here $\vec{b}\times\vec{c}=(-s-21)\hat{i}+(12-2s)\hat{j}+18\hat{k}$, and $\vec{a}\cdot(\vec{b}\times\vec{c})=-5s-15$. Therefore $s=-3$.
+author: Renee
+source: HRW 10th ed., §3-3, p. 51; §3-3, p. 52; §3-3, p. 53

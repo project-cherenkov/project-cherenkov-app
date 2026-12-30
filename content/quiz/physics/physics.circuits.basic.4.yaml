@@ -1,0 +1,21 @@
+questionId: physics.circuits.basic.4
+topic: circuits
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about resistance and Ohm’s law are correct? Select all that apply.
+choices:
+- text: For a uniform wire of given material and length, doubling the cross-sectional area halves the resistance.
+  correct: true
+- text: A semiconducting pn junction diode is an example of a device that does not obey Ohm’s law.
+  correct: true
+- text: Two wires made of the same metal at the same temperature must have the same resistance, whatever their length and thickness.
+  correct: false
+- text: For a device that obeys Ohm’s law, reversing the polarity and doubling the size of the applied potential difference gives a current twice as large in the opposite direction.
+  correct: true
+- text: Every conducting device obeys Ohm’s law, because a value of $V/i$ can be calculated for it.
+  correct: false
+explanation: '$R = V/i$ defines the resistance at a particular operating point, even for a device whose $R$ changes with $V$. Ohm’s law is the stronger claim that $R$ is independent of the applied potential difference and its polarity. A pn junction diode fails this test. Resistivity belongs to a material, while resistance belongs to an object: $R = \rho L/A$, so it depends on length and area, and doubling $A$ halves it.'
+author: Renee
+source: HRW 10th ed., §26-3, p. 755; §26-4, p. 757

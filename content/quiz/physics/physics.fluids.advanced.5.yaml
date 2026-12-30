@@ -1,0 +1,14 @@
+questionId: physics.fluids.advanced.5
+topic: fluids
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A tank standing on a level floor has a small hole of area $3.0$ cm$^2$ in one vertical side, $0.80$ m below the water surface. At the moment the hole is opened, the tank and water together have a mass of $40$ kg. Treat the flow as ideal and the jet as leaving horizontally without narrowing. What is the smallest coefficient of static friction that keeps the tank from sliding? Take $g=9.8$ m/s$^2$ and $\rho=1000$ kg/m$^3$. Enter a value to three decimal places.
+numericAnswer:
+  value: 0.012
+  tolerance: 0.0005
+  unit: dimensionless
+explanation: The exit speed is $v=\sqrt{2gh}$. In time $\Delta t$ a mass $\rho a v\,\Delta t$ leaves with speed $v$, so the force on the tank is $\rho a v^2=2\rho g h a=4.70$ N. Static friction must supply this, with normal force $Mg=392$ N, so $\mu=0.012$. It is twice the hydrostatic force $\rho gha$ on a closed plug of the same area.
+author: Renee
+source: HRW 10th ed., §14-7, p. 401; §9-4, p. 228; §6-1, p. 127

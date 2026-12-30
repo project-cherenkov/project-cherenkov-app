@@ -1,0 +1,14 @@
+questionId: physics.complex-numbers.intermediate.5
+topic: complex-numbers
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Two complex amplitudes are $z_1 = 3$ and $z_2 = 2e^{i\pi/3}$ (angle in radians, $i^2=-1$). Calculate $|z_1+z_2|^2$. Enter the value as a pure (dimensionless) number, to the nearest whole number.
+numericAnswer:
+  value: 19
+  tolerance: 0.2
+  unit: dimensionless
+explanation: Euler's formula gives $z_2=2(\cos\pi/3+i\sin\pi/3)=1+\sqrt{3}\,i$. The sum is $4+\sqrt{3}\,i$, and multiplying by its conjugate gives $16+3=19$. Adding the moduli first would give $25$, and adding the two squared moduli would give $13$; both ignore the relative angle.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172

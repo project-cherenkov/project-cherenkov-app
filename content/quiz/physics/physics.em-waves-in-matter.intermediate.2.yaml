@@ -1,0 +1,21 @@
+questionId: physics.em-waves-in-matter.intermediate.2
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Unpolarized light in air (refractive index $1.00$) strikes a flat glass surface of refractive index $1.60$ at Brewster's angle. Select all correct statements.
+choices:
+- text: The reflected and refracted rays are perpendicular to each other
+  correct: true
+- text: The angle of refraction is about $32^\circ$
+  correct: true
+- text: Replacing the glass with water (refractive index 1.33) would increase Brewster's angle
+  correct: false
+- text: If the incident light were linearly polarized with its electric field in the plane of incidence, there would be no reflected beam
+  correct: true
+- text: The refracted light is completely linearly polarized
+  correct: false
+explanation: $\theta_B = \tan^{-1}1.60 = 58.0^\circ$. At this angle the reflected and refracted rays are perpendicular, so the angle of refraction is $90^\circ - 58.0^\circ = 32.0^\circ$. The reflected light contains only the component perpendicular to the plane of incidence. The refracted light has all of the parallel component and part of the perpendicular one, so it is only partially polarized. Because nothing of the parallel component is reflected, light polarized in the plane of incidence gives no reflected beam. For a smaller index such as that of water, $\tan^{-1} n$ is smaller.
+author: Renee
+source: HRW 10th ed., §33-7, pp. 997-998

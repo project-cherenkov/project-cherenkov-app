@@ -1,0 +1,21 @@
+questionId: physics.circuits.intermediate.5
+topic: circuits
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Components are ideal unless a resistance is stated. Mark each statement true or false.
+statements:
+- text: Just after a battery is connected to a series resistor and initially current-free inductor, the current is zero.
+  isTrue: true
+- text: Long after that connection, the potential difference across the ideal inductor is zero.
+  isTrue: true
+- text: Doubling the resistance in a series RL circuit, with the same inductance, doubles the inductive time constant.
+  isTrue: false
+- text: In a resistanceless LC circuit, the current is zero at the instants when the capacitor charge has its greatest magnitude.
+  isTrue: true
+- text: The angular frequency of a resistanceless LC circuit is $\sqrt{LC}$.
+  isTrue: false
+explanation: An inductor opposes changes in current, so the current starts from zero (1 true). Once the current is steady, $L\,di/dt = 0$ (2 true). The time constant is $L/R$, so doubling $R$ halves it (3 false). In an LC circuit the current is $dq/dt$, which vanishes when $q$ is at an extreme; all the energy is then electric (4 true). The angular frequency is $1/\sqrt{LC}$ (5 false).
+author: Renee
+source: HRW 10th ed., §30-6, p. 882; §30-6, p. 884; §31-1, p. 904; §31-1, p. 908; §31-1, p. 909

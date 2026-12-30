@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.intermediate.4
+topic: probability-waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: An electron in a hydrogen atom has orbital angular momentum of magnitude $\sqrt{20}\,\hbar$. The semiclassical angle $\theta$ between $\vec L$ and the $z$ axis is defined by $\cos\theta=L_z/L$. Mark each statement true or false.
+statements:
+- text: The largest possible value of $L_z$ equals $\sqrt{20}\,\hbar$.
+  isTrue: false
+- text: The principal quantum number $n$ of this electron is at least $5$.
+  isTrue: true
+- text: The smallest possible $\theta$ for this electron is smaller than the smallest possible $\theta$ for an electron with $\ell=2$.
+  isTrue: true
+- text: In a state with $L_z=2\hbar$, $L^2-L_z^2=16\hbar^2$, so $L_x$ and $L_y$ each have the definite value $\sqrt8\,\hbar$.
+  isTrue: false
+explanation: '$\ell(\ell+1)=20$ gives $\ell=4$. (1) False: $m_\ell\le4$, so $L_z\le4\hbar<\sqrt{20}\,\hbar$. (2) True: $\ell\le n-1$. (3) True: $\cos\theta_{min}=\sqrt{\ell/(\ell+1)}$, giving about $26.6^\circ$ for $\ell=4$ and $35.3^\circ$ for $\ell=2$. (4) False: $L^2-L_z^2$ is indeed $16\hbar^2$, but with $L_z$ definite, $L_x$ and $L_y$ have no definite values.'
+author: Renee
+source: HRW 10th ed., §39-5, p. 1208; §40-1, p. 1223

@@ -1,0 +1,19 @@
+questionId: physics.statistical-physics.intermediate.1
+topic: statistical-physics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A spherical blackbody has its radius halved and its absolute temperature doubled. By what factor does the total power it radiates change?
+choices:
+- text: $\times 1$
+  correct: false
+- text: $\times 4$
+  correct: true
+- text: $\times 8$
+  correct: false
+- text: $\times 16$
+  correct: false
+explanation: $P = \sigma A T^4$ and $A \propto r^2$. Halving the radius gives a factor 1/4; doubling $T$ gives 16. The product is 4. A factor of 8 scales the area with $r$ instead of $r^2$, and 16 ignores the area.
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §38-4, p. 1166

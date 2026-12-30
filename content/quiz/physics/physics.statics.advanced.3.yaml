@@ -1,0 +1,19 @@
+questionId: physics.statics.advanced.3
+topic: statics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A light rigid bar of length $d$ hangs horizontally from two vertical wires, one at each end. The wires have equal original length and equal cross-sectional area; one is steel ($E=200$ GPa) and the other aluminium ($E=70$ GPa). A load is hung from the bar so that the bar stays horizontal. Both wires remain elastic and their weights are negligible. How far from the steel wire is the load?
+choices:
+- text: $0.74d$
+  correct: false
+- text: $0.26d$
+  correct: true
+- text: $0.35d$
+  correct: false
+- text: $0.50d$
+  correct: false
+explanation: 'A horizontal bar means equal extensions. With equal $L$ and $A$, $F=EA\,\Delta L/L$, so the tensions are in the ratio 200 : 70. Torques about the load: $F_s x=F_a(d-x)$, so $x=70d/270=0.26d$. $0.74d$ swaps the wires, $0.50d$ assumes equal tensions, and $0.35d$ takes $x/d=70/200$.'
+author: Renee
+source: HRW 10th ed., §12-3, p. 341; §12-3, p. 342; §12-1, p. 330

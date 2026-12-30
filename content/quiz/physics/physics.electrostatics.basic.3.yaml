@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.basic.3
+topic: electrostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two point charges, each $+q$ (with $q>0$), are fixed in vacuum a distance $2a$ apart. Take the electric potential to be zero infinitely far away, and let $k = 1/(4\pi\varepsilon_0)$. What are the electric field magnitude $E$ and the electric potential $V$ at the midpoint of the line joining the charges?
+choices:
+- text: $E = 2kq/a^2$ and $V = 2kq/a$
+  correct: false
+- text: $E = 0$ and $V = 0$
+  correct: false
+- text: $E = 2kq/a^2$ and $V = 0$
+  correct: false
+- text: $E = 0$ and $V = 2kq/a$
+  correct: true
+explanation: 'The field is a vector: the two contributions at the midpoint have equal magnitude $kq/a^2$ and opposite directions, so they cancel. The potential is a scalar: each charge contributes $+kq/a$, so $V = 2kq/a$. A zero field at a point therefore does not mean a zero potential there.'
+author: Renee
+source: HRW 10th ed., §22-2, p. 633; §24-3, p. 695

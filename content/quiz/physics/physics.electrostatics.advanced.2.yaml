@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.advanced.2
+topic: electrostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two large, parallel, flat metal plates, each of face area $A$, face each other with a small gap in vacuum. Plate 1 (on the left) carries net charge $+5Q$ and plate 2 (on the right) carries net charge $-Q$, with $Q>0$. Ignore edge effects. In electrostatic equilibrium, what are the charge on the outer (left) face of plate 1 and the magnitude of the electric field in the gap?
+choices:
+- text: 'Outer face: $0$; field: $\dfrac{5Q}{\varepsilon_0 A}$'
+  correct: false
+- text: 'Outer face: $+\dfrac{5Q}{2}$; field: $\dfrac{5Q}{2\varepsilon_0 A}$'
+  correct: false
+- text: 'Outer face: $+2Q$; field: $\dfrac{3Q}{\varepsilon_0 A}$'
+  correct: true
+- text: 'Outer face: $+2Q$; field: $\dfrac{2Q}{\varepsilon_0 A}$'
+  correct: false
+explanation: 'Let the four face charges from left to right be $a, b, c, d$. Each face acts as a charged sheet with field $\sigma/(2\varepsilon_0)$. The field must vanish inside both metals. Inside plate 1: $a - b - c - d = 0$. Inside plate 2: $a + b + c - d = 0$. These give $a = d$ and $b = -c$. With $a + b = 5Q$ and $c + d = -Q$: $a = d = 2Q$, $b = 3Q$, $c = -3Q$. The outer-face fields cancel in the gap, leaving $E = b/(\varepsilon_0 A) = 3Q/(\varepsilon_0 A)$. Splitting plate 1’s charge equally between its faces holds only for an isolated plate. A zero outer charge holds only when the two plates carry equal and opposite charges.'
+author: Renee
+source: HRW 10th ed., §23-3, p. 669; §23-5, p. 673; §23-5, p. 674

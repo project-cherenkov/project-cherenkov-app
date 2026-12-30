@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.advanced.6
+topic: geometry-stereometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A planet moves in an elliptical orbit of period $T$, eccentricity $e$, semimajor axis $a$ and semiminor axis $b$, with the star at a focus. The area of the whole ellipse is $\pi ab$. Starting at its closest point to the star, how long does the planet take to first reach an end of the minor axis?
+choices:
+- text: $\dfrac{T}{4}$
+  correct: false
+- text: $T\left(\dfrac14+\dfrac{e}{2\pi}\right)$
+  correct: false
+- text: $\dfrac{T}{4}(1-e)$
+  correct: false
+- text: $T\left(\dfrac14-\dfrac{e}{2\pi}\right)$
+  correct: true
+explanation: The area swept from the focus is the quarter ellipse measured from the centre, $\pi ab/4$, minus the triangle with base $ea$ (centre to focus) and height $b$, namely $eab/2$. Equal areas are swept in equal times, so $t/T=(\pi ab/4-eab/2)/(\pi ab)=1/4-e/(2\pi)$.
+author: Renee
+source: HRW 10th ed., §13-6, p. 368; §13-6, p. 369

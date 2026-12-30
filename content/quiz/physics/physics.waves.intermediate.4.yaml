@@ -1,0 +1,19 @@
+questionId: physics.waves.intermediate.4
+topic: waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A sinusoidal wave travels along an ideal stretched string. In each statement, only the quantities named are changed, apart from consequences that necessarily follow. Judge each statement about the average power transmitted and the wave speed.
+statements:
+- text: Doubling only the amplitude multiplies the average power by four.
+  isTrue: true
+- text: Doubling only the frequency multiplies the average power by four.
+  isTrue: true
+- text: Doubling only the frequency doubles the wave speed.
+  isTrue: false
+- text: Quadrupling only the tension, with frequency, amplitude and linear density fixed, doubles the average power.
+  isTrue: true
+explanation: '$P_{\rm avg}=\tfrac12\mu v\omega^2y_m^2$ with $v=\sqrt{\tau/\mu}$. (1) True: $P\propto y_m^2$. (2) True: $P\propto\omega^2$. (3) False: $v$ depends on the string''s tension and linear density, not on the driving frequency. (4) True: quadrupling $\tau$ doubles $v$, and hence $P$.'
+author: Renee
+source: HRW 10th ed., §16-2, p. 452; §16-3, p. 455

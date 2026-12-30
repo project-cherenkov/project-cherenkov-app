@@ -1,0 +1,14 @@
+questionId: physics.dynamics.intermediate.6
+topic: dynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A block is released from rest on a ramp inclined at $30^\circ$ to the horizontal. The coefficient of kinetic friction is 0.25, and the block does slide. Take $g=9.8$ m/s$^2$. How long does it take to travel 2.0 m down the ramp? Enter the value in seconds, rounded to two decimal places.
+numericAnswer:
+  value: 1.2
+  tolerance: 0.01
+  unit: s
+explanation: Perpendicular to the ramp $F_N=mg\cos30^\circ$. Along it $a=g(\sin30^\circ-0.25\cos30^\circ)=2.78$ m/s$^2$. From $2.0=\tfrac12at^2$, $t=1.20$ s. Without friction the time would be 0.90 s.
+author: Renee
+source: HRW 10th ed., §5-3, p. 111; §6-1, p. 127; §2-4, p. 23

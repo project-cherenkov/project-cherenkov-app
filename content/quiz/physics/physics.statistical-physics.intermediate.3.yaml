@@ -1,0 +1,21 @@
+questionId: physics.statistical-physics.intermediate.3
+topic: statistical-physics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Ideal blackbodies X and Y are at 3000 K and 6000 K. Use $\lambda_{\max}T = 2898\ \mu\mathrm{m\cdot K}$, and take visible light to span about 0.40 to 0.70 μm. Judge each statement.
+statements:
+- text: The peak wavelength of Y is half that of X.
+  isTrue: true
+- text: Per unit surface area, Y radiates 16 times as much power as X.
+  isTrue: true
+- text: The spectral radiancy of X peaks in the infrared.
+  isTrue: true
+- text: The spectral radiancy of Y exceeds that of X only at wavelengths shorter than the peak wavelength of X.
+  isTrue: false
+- text: Y must radiate more total power than X, whatever their sizes.
+  isTrue: false
+explanation: '1 is true: $\lambda_{\max} \propto 1/T$. 2 is true: power per unit area is $\sigma T^4$, and $2^4 = 16$. 3 is true: $2898/3000 = 0.97\ \mu$m, beyond 0.70 μm. 4 is false: in Planck''s law the spectral radiancy at every wavelength increases with temperature, so Y exceeds X at all wavelengths. 5 is false: the total power also depends on surface area, so a much larger X can emit more than Y.'
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §38-4, p. 1165; §38-4, p. 1166

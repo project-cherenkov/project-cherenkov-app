@@ -1,0 +1,21 @@
+questionId: physics.entropy.basic.4
+topic: entropy
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about entropy are correct?
+choices:
+- text: The entropy change of a system between two equilibrium states does not depend on the process that connects them.
+  correct: true
+- text: The entropy of an isolated system never decreases.
+  correct: true
+- text: The entropy of an object can never decrease, whatever it exchanges with its surroundings.
+  correct: false
+- text: The entropy of one part of an isolated system can decrease.
+  correct: true
+- text: Like energy, the total entropy of an isolated system is always conserved.
+  correct: false
+explanation: Entropy is a state function, so its change depends only on the initial and final states. The entropy of an isolated system never decreases, but one part of it may lose entropy if the rest gains at least as much. Unlike energy, entropy is not conserved.
+author: Renee
+source: HRW 10th ed., §20-1, p. 584; §20-1, p. 586; §20-1, p. 587; §20-1, p. 589

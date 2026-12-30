@@ -1,0 +1,14 @@
+questionId: physics.electrodynamics.advanced.4
+topic: electrodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A long ideal solenoid with $2000$ turns per metre has inductance $30.0\ \mathrm{mH}$. It is connected in series with a total resistance of $6.00\ \Omega$ and an ideal $12.0\ \mathrm{V}$ battery through a switch, which is closed at $t=0$. A small coil of $100$ turns, each of area $3.00\ \mathrm{cm^2}$, sits at the middle of the solenoid with its axis parallel to the solenoid axis. The small coil is open-circuited. Find the magnitude of the emf induced in it at $t = 5.00\ \mathrm{ms}$. Use $\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\,m/A}$. Enter the value in mV to one decimal place.
+numericAnswer:
+  value: 11.1
+  tolerance: 0.1
+  unit: mV
+explanation: The solenoid circuit has $\tau = L/R = 5.00$ ms, so at $t=\tau$, $di/dt = (\mathcal E/L)e^{-1} = 400(0.3679) = 147$ A/s. The flux linkage of the small coil is $N_c(\mu_0 n i)A$, so $M = \mu_0 nN_cA = 7.54\times10^{-5}$ H. The emf is $M\,di/dt = 1.11\times10^{-2}$ V $= 11.1$ mV. Using the initial rate 400 A/s gives 30.2 mV.
+author: Renee
+source: HRW 10th ed., §30-6, p. 884; §30-9, p. 891; §29-4, p. 850

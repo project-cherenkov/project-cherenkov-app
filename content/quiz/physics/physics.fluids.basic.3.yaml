@@ -1,0 +1,19 @@
+questionId: physics.fluids.basic.3
+topic: fluids
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An incompressible liquid flows steadily through a full circular pipe. Where the diameter is $d$ the speed is $v$. What is the speed where the diameter is $d/2$?
+choices:
+- text: $v/4$
+  correct: false
+- text: $2v$
+  correct: false
+- text: $4v$
+  correct: true
+- text: $v/2$
+  correct: false
+explanation: $A_1v_1=A_2v_2$ and $A\propto d^2$. Halving the diameter quarters the area, so the speed becomes $4v$. $2v$ treats area as proportional to diameter.
+author: Renee
+source: HRW 10th ed., §14-6, p. 400

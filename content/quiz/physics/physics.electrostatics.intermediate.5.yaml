@@ -1,0 +1,21 @@
+questionId: physics.electrostatics.intermediate.5
+topic: electrostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A closed spherical Gaussian surface is imagined in vacuum. A point charge $+q$ is inside it, away from its centre, and a second point charge $+2q$ is fixed outside it. Here $q>0$. Mark each statement true or false.
+statements:
+- text: The net electric flux through the closed surface is $q/\varepsilon_0$.
+  isTrue: true
+- text: The electric field at every point of the surface is produced by the inside charge $+q$ alone.
+  isTrue: false
+- text: Moving the inside charge to a different position, still inside the surface, leaves the net flux unchanged.
+  isTrue: true
+- text: Because the inside charge is not at the centre, the net flux cannot be found from Gauss’ law.
+  isTrue: false
+- text: Removing the outside charge would leave the net flux unchanged.
+  isTrue: true
+explanation: Gauss’ law relates the net flux to the net enclosed charge only, so the net flux is $q/\varepsilon_0$ wherever the inside charge sits and whatever charges lie outside. The field itself at a surface point is the vector sum of the fields of all charges, including the outside one, so statement 2 is false; the outside charge gives inward flux over part of the surface and outward flux over the rest, which sum to zero. Lack of symmetry only prevents using Gauss’ law to find $E$ at each point, not the net flux, so statement 4 is false.
+author: Renee
+source: HRW 10th ed., §23-2, p. 664; §23-2, p. 665

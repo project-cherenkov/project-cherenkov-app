@@ -1,0 +1,19 @@
+questionId: physics.statistical-physics.basic.2
+topic: statistical-physics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The spectral radiancy of ideal blackbody X peaks at 600 nm, and that of ideal blackbody Y peaks at 900 nm. How do their absolute temperatures compare?
+choices:
+- text: Y is hotter, by a factor of 1.5
+  correct: false
+- text: X is hotter, by a factor of about 5.1
+  correct: false
+- text: They are equal
+  correct: false
+- text: X is hotter, by a factor of 1.5
+  correct: true
+explanation: Wien's law says $\lambda_{\max}T$ is constant, so $T_X/T_Y = 900/600 = 1.5$. The factor 5.1 is $1.5^4$, the ratio of radiated power per unit area.
+author: Renee
+source: HRW 10th ed., §38-4, p. 1166

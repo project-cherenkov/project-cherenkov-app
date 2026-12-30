@@ -1,0 +1,21 @@
+questionId: physics.waves.basic.4
+topic: waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about mechanical waves are correct? Select all that apply.
+choices:
+- text: In a transverse wave on a string, string elements oscillate perpendicular to the direction of wave travel.
+  correct: true
+- text: Sound in air is a longitudinal wave.
+  correct: true
+- text: In a sound wave, the same air molecules travel from the source to the listener.
+  correct: false
+- text: A travelling wave moves along the medium without carrying the medium with it from one end to the other.
+  correct: true
+- text: On an ideal stretched string, a larger amplitude gives a larger wave speed.
+  correct: false
+explanation: In a transverse wave the medium's elements oscillate perpendicular to the direction of travel; in a longitudinal wave, such as sound in air, they oscillate parallel to it. The wave form moves through the medium while the elements stay near their equilibrium positions. The speed on a string is set by tension and linear density, not by amplitude.
+author: Renee
+source: HRW 10th ed., §16-1, p. 446; §16-2, p. 452

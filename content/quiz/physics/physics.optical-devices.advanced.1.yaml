@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.advanced.1
+topic: optical-devices
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A refracting telescope has an objective of diameter $10\ \mathrm{cm}$ and focal length $100\ \mathrm{cm}$. The observer's eye pupil has diameter $2.0\ \mathrm{mm}$. Both the objective and the eye are limited only by diffraction, at the same wavelength, by Rayleigh's criterion. The telescope is adjusted for a distant object, with a thin eyepiece; take the resolution of the eye to be set by its full pupil diameter. What is the longest eyepiece focal length that lets the eye separate two stars that are just resolved by the objective?
+choices:
+- text: 0.50 cm
+  correct: false
+- text: 5.0 cm
+  correct: false
+- text: 2.0 cm
+  correct: true
+- text: 20 cm
+  correct: false
+explanation: The stars are separated by $\theta_{ob} = 1.22\,\lambda/D$. The eye needs the magnified angle $|m_\theta|\theta_{ob}$ to be at least $1.22\,\lambda/d_{eye}$, so $|m_\theta| \ge D/d_{eye} = 100\ \mathrm{mm}/2.0\ \mathrm{mm} = 50$. Since $|m_\theta| = f_{ob}/f_{ey}$, the eyepiece focal length must be at most $100/50 = 2.0$ cm. The wavelength cancels.
+author: Renee
+source: HRW 10th ed., §34-5, pp. 1032-1033; §36-3, pp. 1091-1092

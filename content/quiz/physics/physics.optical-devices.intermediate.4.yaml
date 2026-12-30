@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.intermediate.4
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A Michelson interferometer is lit with monochromatic light of wavelength $\lambda$ and shows fringes. Decide whether each statement is true or false.
+statements:
+- text: Moving one mirror by $3\lambda/4$ shifts the pattern by three quarters of a fringe.
+  isTrue: false
+- text: Moving both mirrors farther from the beam splitter by the same distance shifts the pattern by two fringes for every wavelength of movement.
+  isTrue: false
+- text: Inserting a sheet of thickness $2.0\lambda$ and index $1.50$ into one arm, in place of air of index 1, shifts the pattern by two fringes.
+  isTrue: true
+- text: Moving one mirror by $2.5\lambda$ shifts the pattern by 5 fringes.
+  isTrue: true
+explanation: 'Light goes to a mirror and back, so a change in arm length or an inserted material counts twice. (1) False: the path changes by $1.5\lambda$, one and a half fringes. (2) False: equal movements of both mirrors leave $2d_2 - 2d_1$ unchanged. (3) True: the shift is $2(n-1)L/\lambda = 2(0.50)(2.0) = 2$. (4) True: the path changes by $5\lambda$, five fringes.'
+author: Renee
+source: HRW 10th ed., §35-5, pp. 1070-1071

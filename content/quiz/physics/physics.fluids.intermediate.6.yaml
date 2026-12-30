@@ -1,0 +1,14 @@
+questionId: physics.fluids.intermediate.6
+topic: fluids
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A solid ball of mass $0.20\ \mathrm{kg}$ and density $400\ \mathrm{kg/m^3}$ is held completely under water by a light vertical string tied to the floor of a tank. The water has density $1000\ \mathrm{kg/m^3}$ and everything is at rest. Using $g=9.8\ \mathrm{m/s^2}$, find the tension in the string in $\mathrm{N}$ to two decimal places.
+numericAnswer:
+  value: 2.94
+  tolerance: 0.01
+  unit: N
+explanation: The ball's volume is $m/\rho=5.0\times10^{-4}\ \mathrm{m^3}$, so the buoyant force is $\rho_wVg=4.90\ \mathrm{N}$. Its weight is $1.96\ \mathrm{N}$. Equilibrium gives $T=F_b-mg=2.94\ \mathrm{N}$.
+author: Renee
+source: HRW 10th ed., §14-5, p. 395; §14-5, p. 396

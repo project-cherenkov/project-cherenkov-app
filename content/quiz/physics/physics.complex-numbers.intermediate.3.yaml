@@ -1,0 +1,21 @@
+questionId: physics.complex-numbers.intermediate.3
+topic: complex-numbers
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Let $\theta$ be a real angle in radians, let $i^2=-1$, and let $z=5e^{i\theta}$. Mark each statement true or false.
+statements:
+- text: $|z+5|^2 = 50(1+\cos\theta)$ for every real value of $\theta$.
+  isTrue: true
+- text: $|z-5i|^2 = 50(1-\cos\theta)$ for every real value of $\theta$.
+  isTrue: false
+- text: $z-z^* = 10i\sin\theta$ for every real value of $\theta$.
+  isTrue: true
+- text: The real part of $z^2$ equals $25\cos^2\theta$ for every real value of $\theta$.
+  isTrue: false
+- text: $1/z = z^*/25$ for every real value of $\theta$.
+  isTrue: true
+explanation: '(1) True: $|z+5|^2=50+25(e^{i\theta}+e^{-i\theta})=50(1+\cos\theta)$. (2) False: $|z-5i|^2=50(1-\sin\theta)$; a shift along the imaginary axis brings in the sine, not the cosine. (3) True: subtracting the conjugate leaves twice the imaginary part, $10i\sin\theta$. (4) False: $z^2=25e^{2i\theta}$ has real part $25\cos2\theta$; squaring the real part of $z$ is not the same. (5) True: $zz^*=25$, so $1/z=z^*/25$.'
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172

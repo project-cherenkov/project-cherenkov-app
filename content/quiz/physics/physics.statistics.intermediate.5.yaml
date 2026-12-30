@@ -1,0 +1,14 @@
+questionId: physics.statistics.intermediate.5
+topic: statistics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A sample of molecules consists of two groups. Group 1 has 300 molecules with an rms speed of $400\ \mathrm{m/s}$. Group 2 has 100 molecules with an rms speed of $800\ \mathrm{m/s}$. Find the rms speed of all 400 molecules taken together. Give your answer in m/s to the nearest whole number.
+numericAnswer:
+  value: 529
+  tolerance: 1
+  unit: m/s
+explanation: 'Average the squared speeds, weighting by the number of molecules: $(v^2)_{avg}=(300\times400^2+100\times800^2)/400=2.80\times10^5\ \mathrm{m^2/s^2}$. The square root is $529\ \mathrm{m/s}$. Averaging the two rms speeds by number gives 500 m/s, and ignoring group sizes gives 632 m/s.'
+author: Renee
+source: HRW 10th ed., §19-3, p. 556; §19-6, p. 562

@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.intermediate.3
+topic: geometry-stereometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Judge each statement about spheres and right circular cylinders.
+statements:
+- text: Doubling the radius of a closed cylinder, at fixed height, doubles its total surface area.
+  isTrue: false
+- text: The curved surface of a cylinder of radius $r$ and height $h$ has area $2\pi rh$.
+  isTrue: true
+- text: A sphere of radius $r$ has two thirds of the volume of a cylinder of radius $r$ and height $2r$.
+  isTrue: true
+- text: A closed cylinder of radius $r$ and height $2r$ has the same total surface area as a sphere of radius $r$.
+  isTrue: false
+explanation: '(1) False: the total area $2\pi r^2+2\pi rh$ has its end-cap term multiplied by four and its side term by two, so it more than doubles. (2) True: unrolling the side gives a rectangle $2\pi r$ by $h$. (3) True: $\tfrac43\pi r^3$ divided by $2\pi r^3$ is $2/3$. (4) False: the cylinder''s total area is $2\pi r^2+2\pi r(2r)=6\pi r^2$, while the sphere''s is $4\pi r^2$.'
+author: Renee
+source: HRW 10th ed., §23-4, p. 671; §23-6, p. 676; Appendix E, p. A-9

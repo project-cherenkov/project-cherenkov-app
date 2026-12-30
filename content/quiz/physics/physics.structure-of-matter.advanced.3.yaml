@@ -1,0 +1,14 @@
+questionId: physics.structure-of-matter.advanced.3
+topic: structure-of-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 'A polonium-210 nucleus at rest alpha decays to the ground state of lead-206. The atomic masses are: Po-210, $209.98287\,\text{u}$; Pb-206, $205.97447\,\text{u}$; He-4, $4.00260\,\text{u}$. Take $c^2 = 931.494\,\text{MeV/u}$. Treat the motion nonrelativistically, neglect electron binding effects, and use these masses for the recoil mass ratio. What is the kinetic energy of the alpha particle? Enter it in MeV to two decimal places.'
+numericAnswer:
+  value: 5.3
+  tolerance: 0.01
+  unit: MeV
+explanation: $Q = (209.98287 - 205.97447 - 4.00260)(931.494) = 5.40\,\text{MeV}$. The two products have equal and opposite momenta, so their kinetic energies $p^2/2m$ are inversely proportional to their masses. Hence $K_\alpha = Q\,m_{Pb}/(m_{Pb}+m_\alpha) = 5.30\,\text{MeV}$. The alpha particle does not receive all of $Q$, because the lead nucleus recoils.
+author: Renee
+source: HRW 10th ed., §37-6, p. 1140; §42-4, p. 1290

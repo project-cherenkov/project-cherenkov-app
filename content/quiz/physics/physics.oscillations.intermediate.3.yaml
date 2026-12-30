@@ -1,0 +1,21 @@
+questionId: physics.oscillations.intermediate.3
+topic: oscillations
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A particle's position is $x(t)=(0.20\ \mathrm{m})\cos\left[(4\pi\ \mathrm{rad/s})\,t+\pi/2\right]$. Which statements are correct? Select all that apply.
+choices:
+- text: The maximum speed is $0.80\pi\ \mathrm{m/s}$.
+  correct: true
+- text: The frequency is $4\pi\ \mathrm{Hz}$.
+  correct: false
+- text: At $t=0$ the magnitude of the acceleration is maximum.
+  correct: false
+- text: The period is $0.50\ \mathrm{s}$.
+  correct: true
+- text: At $t=0$ the particle is at $x=0$ and moving in the negative direction.
+  correct: true
+explanation: $\omega=4\pi$, so $T=2\pi/\omega=0.50\ \mathrm{s}$ and $f=2.0\ \mathrm{Hz}$. $x(0)=0.20\cos(\pi/2)=0$; $v(0)=-\omega x_m\sin(\pi/2)=-0.80\pi\ \mathrm{m/s}$, of maximum magnitude. The acceleration $-\omega^2x$ is zero at $t=0$.
+author: Renee
+source: HRW 10th ed., §15-1, p. 415; §15-1, p. 416; §15-1, p. 417; §15-1, p. 418; §15-1, p. 419

@@ -1,0 +1,14 @@
+questionId: physics.approximation-symmetry.intermediate.6
+topic: approximation-symmetry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A satellite is in a circular orbit of radius $6.77\times10^6$ m about the Earth, with period $92.4$ min. Its thrusters move it to a circular orbit whose radius is $10.0$ km larger. By how many seconds does the period increase? Treat the Earth as spherical and neglect air drag. Enter the value to the nearest second.
+numericAnswer:
+  value: 12
+  tolerance: 0.5
+  unit: s
+explanation: For circular orbits $T\propto r^{3/2}$. Since $\Delta r\ll r$, $\Delta T/T\approx\tfrac32\,\Delta r/r=\tfrac32(10.0/6770)=2.22\times10^{-3}$. With $T=5544$ s this gives $\Delta T\approx12.3$ s, so $12$ s. Using $\Delta r/r$ (about $8$ s) or $3\,\Delta r/r$ (about $25$ s) applies the wrong power.
+author: Renee
+source: HRW 10th ed., §13-6, p. 370; Appendix E, p. A-9

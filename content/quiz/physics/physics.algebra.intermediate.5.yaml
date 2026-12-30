@@ -1,0 +1,14 @@
+questionId: physics.algebra.intermediate.5
+topic: algebra
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A trolley moves along a straight track with constant acceleration. It is at $x=0$ at $t=0$, at $x=13$ m at $t=2.0$ s, and at $x=70$ m at $t=5.0$ s. Find its acceleration. Enter the value in $\mathrm{m/s^2}$ to two significant figures.
+numericAnswer:
+  value: 5.0
+  tolerance: 0.05
+  unit: m/s^2
+explanation: 'With $x=v_0t+\tfrac12at^2$: $13=2v_0+2a$ and $70=5v_0+12.5a$. From the first, $v_0=6.5-a$. Substituting gives $70=32.5+7.5a$, so $a=5.0\ \mathrm{m/s^2}$ (and $v_0=1.5\ \mathrm{m/s}$). Using $x=\tfrac12at^2$ with a single data point wrongly assumes the trolley started from rest.'
+author: Renee
+source: HRW 10th ed., §2-4, p. 23; Appendix E, p. A-10

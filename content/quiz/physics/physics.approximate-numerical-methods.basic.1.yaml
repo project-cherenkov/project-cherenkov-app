@@ -1,0 +1,19 @@
+questionId: physics.approximate-numerical-methods.basic.1
+topic: approximate-numerical-methods
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Using the small-angle approximation $\sin\theta\approx\theta$, which value is the best estimate of $\sin 4.00^\circ$?
+choices:
+- text: $4.00$
+  correct: false
+- text: $0.0400$
+  correct: false
+- text: $0.0698$
+  correct: true
+- text: $0.998$
+  correct: false
+explanation: 'The approximation holds with $\theta$ in radians: $4.00^\circ=4.00\pi/180=0.0698$ rad. Using the number of degrees gives 4.00, which is impossible for a sine; 0.0400 treats degrees as hundredths of a radian; 0.998 is approximately the cosine.'
+author: Renee
+source: HRW 10th ed., §15-4, p. 425

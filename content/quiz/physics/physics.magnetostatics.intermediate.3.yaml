@@ -1,0 +1,23 @@
+questionId: physics.magnetostatics.intermediate.3
+topic: magnetostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A small rigid current loop with magnetic dipole moment $\vec\mu$ is in a uniform external magnetic field $\vec B$. The current in the loop is held constant. Let $\theta$ be the angle between $\vec\mu$ and $\vec B$. Which statements are correct? Select all that apply.
+choices:
+- text: Turning the loop slowly from $\theta = 0$ to $\theta = 180^\circ$ requires external work $2\mu B$.
+  correct: true
+- text: The magnetic torque is greatest in magnitude when $\theta = 180^\circ$.
+  correct: false
+- text: The net magnetic force on the loop is zero for every orientation.
+  correct: true
+- text: The magnetic torque on the loop is greatest in magnitude when $\theta = 90^\circ$.
+  correct: true
+- text: At $\theta = 0$ the loop is in stable equilibrium.
+  correct: true
+- text: The orientational potential energy is lowest when $\theta = 180^\circ$.
+  correct: false
+explanation: In a uniform field the forces on the parts of a closed loop sum to zero, but they can exert a torque $\vec\tau = \vec\mu\times\vec B$, of magnitude $\mu B\sin\theta$. This is largest at $90^\circ$ and zero at $0^\circ$ and $180^\circ$. The energy $U = -\mu B\cos\theta$ is minimum at $0^\circ$ (stable) and maximum at $180^\circ$ (unstable). The work needed from $0^\circ$ to $180^\circ$ is $U(180^\circ) - U(0^\circ) = 2\mu B$.
+author: Renee
+source: HRW 10th ed., §28-7, p. 823; §28-8, p. 825

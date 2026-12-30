@@ -1,0 +1,19 @@
+questionId: physics.waves.intermediate.5
+topic: waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Sound travels through still air. In each case the motion is along the straight line joining source and detector, at a speed $u>0$ less than the speed of sound. Judge each statement.
+statements:
+- text: If the detector approaches a stationary source, the wavelength in the air between them is shorter than when the detector is at rest.
+  isTrue: false
+- text: Motion of the source does not change the speed of the sound relative to the air.
+  isTrue: true
+- text: A source approaching a resting detector at speed $u$ gives exactly the same detected frequency as a detector approaching a resting source at speed $u$.
+  isTrue: false
+- text: If the source approaches a stationary detector, the wavelength in the air between them is shorter than when the source is at rest.
+  isTrue: true
+explanation: '(1) False: a moving detector does not alter the wavelength in the air; it meets wavefronts at a higher rate. (2) True: the speed of sound is fixed relative to the medium. (3) False: $f/(1-u/v)\ne f(1+u/v)$. (4) True: a source moving towards the detector compresses the wavefronts ahead of it.'
+author: Renee
+source: HRW 10th ed., §17-7, p. 500; §17-7, p. 501

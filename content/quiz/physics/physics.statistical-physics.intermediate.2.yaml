@@ -1,0 +1,21 @@
+questionId: physics.statistical-physics.intermediate.2
+topic: statistical-physics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A small object of surface area $A$, emissivity $\varepsilon$ and temperature $T$ is in an evacuated enclosure whose walls are at temperature $T_{\mathrm{env}}$. Temperatures are in kelvins and $\sigma$ is the Stefan–Boltzmann constant. Which statements are correct?
+choices:
+- text: Doubling the difference $T_{\mathrm{env}} - T$ always doubles the net rate.
+  correct: false
+- text: When $T = T_{\mathrm{env}}$ the object still emits radiation, although the net transfer is zero.
+  correct: true
+- text: Raising the emissivity raises the emission rate but lowers the absorption rate.
+  correct: false
+- text: Energy can be exchanged between the object and the walls even though the space is evacuated.
+  correct: true
+- text: The net rate of energy absorption is $\sigma\varepsilon A(T_{\mathrm{env}}^4 - T^4)$.
+  correct: true
+explanation: The object emits $\sigma\varepsilon AT^4$ and absorbs $\sigma\varepsilon AT_{\mathrm{env}}^4$. Radiation needs no medium. When $T = T_{\mathrm{env}}$ the two rates are equal, but emission does not stop. The net rate depends on the difference of fourth powers, so it is not proportional to $T_{\mathrm{env}} - T$ in general.
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §18-6, p. 537

@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.basic.1
+topic: geometry-stereometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A point on the rim of a wheel of radius $0.30$ m turns through $150^\circ$ about the axle. What distance does it travel along its circular path?
+choices:
+- text: $45$ m
+  correct: false
+- text: $0.25$ m
+  correct: false
+- text: $0.79$ m
+  correct: true
+- text: $1.6$ m
+  correct: false
+explanation: Arc length is $s=r\theta$ with $\theta$ in radians. $150^\circ=5\pi/6=2.62$ rad, so $s=0.30\times2.62=0.79$ m. $45$ multiplies by degrees; $0.25$ uses $150/180$ and forgets $\pi$; $1.6$ uses the diameter in place of the radius.
+author: Renee
+source: HRW 10th ed., §10-1, p. 259; §10-1, p. 260

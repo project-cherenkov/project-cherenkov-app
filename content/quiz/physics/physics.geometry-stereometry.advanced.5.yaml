@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.advanced.5
+topic: geometry-stereometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two points on a sphere of radius $6370$ km are both at latitude $60^\circ$ north, and their longitudes differ by $90^\circ$. The shortest path between them along the surface is the shorter arc of the circle that passes through both points and is centred at the centre of the sphere. What is the length of that path?
+choices:
+- text: $4.60\times10^3$ km
+  correct: true
+- text: $5.00\times10^3$ km
+  correct: false
+- text: $4.50\times10^3$ km
+  correct: false
+- text: $1.00\times10^4$ km
+  correct: false
+explanation: With the polar axis as $z$, the position unit vectors are $(\cos60^\circ,0,\sin60^\circ)$ and $(0,\cos60^\circ,\sin60^\circ)$. Their scalar product is $\sin^260^\circ=0.75$, so the central angle is $41.4^\circ=0.723$ rad and the arc is $R\theta=4.60\times10^3$ km. $5.00\times10^3$ km follows the circle of latitude, which is not centred at the sphere's centre. $4.50\times10^3$ km is the straight chord through the sphere. $1.00\times10^4$ km multiplies the radius by the $90^\circ$ longitude difference, ignoring the latitude.
+author: Renee
+source: HRW 10th ed., §3-3, p. 51; §10-1, p. 259

@@ -1,0 +1,21 @@
+questionId: physics.fluids.intermediate.3
+topic: fluids
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An ideal fluid flows steadily through a horizontal pipe that narrows. Compare the narrow section with the wide section. Which statements are correct? Select all that apply.
+choices:
+- text: The flow speed is greater in the narrow section.
+  correct: true
+- text: The pressure is lower in the narrow section.
+  correct: true
+- text: The volume flow rate is the same in both sections.
+  correct: true
+- text: The quantity $p+\tfrac12\rho v^2$ is the same in both sections.
+  correct: true
+- text: The mass flow rate is greater in the narrow section.
+  correct: false
+explanation: 'Continuity: the volume flow rate is fixed, so the speed is higher where the area is smaller; with constant density the mass flow rate is also the same. Bernoulli at constant height keeps $p+\tfrac12\rho v^2$ fixed, so higher speed means lower pressure.'
+author: Renee
+source: HRW 10th ed., §14-6, p. 400; §14-7, p. 402

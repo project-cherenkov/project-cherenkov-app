@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.advanced.2
+topic: heat-temperature
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A vertical cylinder, closed at the bottom and 40.0 cm long inside, has small stops at its open top end. A frictionless piston of negligible thickness traps an ideal gas in a column 30.0 cm long at 300 K. The outside pressure is 100 kPa, and the piston's weight divided by its area is 20 kPa. The cylinder is slowly turned upside down at 300 K, and the gas is then slowly heated to 450 K. What is the final gas pressure?
+choices:
+- text: 90 kPa
+  correct: false
+- text: 135 kPa
+  correct: true
+- text: 80 kPa
+  correct: false
+- text: 120 kPa
+  correct: false
+explanation: Upright, the gas pressure is $100 + 20 = 120$ kPa. Inverted, a free piston would need $100 - 20 = 80$ kPa and a length of $30.0\times120/80 = 45.0$ cm, which is more than the cylinder allows. The piston therefore rests on the stops with a 40.0 cm column at $120\times30.0/40.0 = 90$ kPa. Heating pushes the piston harder against the stops, so the volume is fixed and $p = 90\times450/300 = 135$ kPa.
+author: Renee
+source: HRW 10th ed., §19-2, p. 551

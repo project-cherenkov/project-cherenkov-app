@@ -1,0 +1,21 @@
+questionId: physics.calculus.intermediate.6
+topic: calculus
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A particle starts at $x=0$ at $t=0$ and moves with velocity $v(t)=12e^{-t/2}$, with $v$ in m/s and $t$ in seconds. Judge each statement.
+statements:
+- text: The particle comes to rest at $t=2.0$ s.
+  isTrue: false
+- text: Its acceleration at $t=0$ is $-6.0$ m/s$^2$.
+  isTrue: true
+- text: Its position approaches $x=24$ m as $t$ grows without limit.
+  isTrue: true
+- text: It travels $12$ m during the first $2.0$ s.
+  isTrue: false
+- text: At every instant its acceleration in m/s$^2$ equals $-v/2$.
+  isTrue: true
+explanation: '(1) False: $v(2)=12/e=4.4$ m/s, and the exponential is never zero; the 2 s time constant is not a stopping time. (2) True: $a=dv/dt=-6e^{-t/2}$. (3) True: $x(t)=\int_0^t v\,dt=24(1-e^{-t/2})$, which tends to $24$. (4) False: $x(2)=24(1-1/e)=15.2$ m; answering 12 m treats 2 s as a half-life, but the half-life is $2\ln2=1.39$ s. (5) True: $a=-v/2$.'
+author: Renee
+source: HRW 10th ed., §2-2, p. 18; §2-3, p. 20; §2-6, p. 29; Appendix E, p. A-11

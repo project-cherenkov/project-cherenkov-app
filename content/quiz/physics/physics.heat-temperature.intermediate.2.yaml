@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.intermediate.2
+topic: heat-temperature
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A constant-volume gas thermometer is used to measure a temperature $T$. With one quantity of gas, the pressure is $p_3 = 40.0$ kPa at the triple point of water and $p = 54.00$ kPa at $T$. With half that quantity of the same gas, $p_3 = 20.0$ kPa and $p = 26.92$ kPa. Assume that the ratio $p/p_3$ varies linearly with $p_3$, and take the triple-point temperature as 273.16 K. What is the ideal-gas temperature $T$?
+choices:
+- text: 368.8 K
+  correct: false
+- text: 367.7 K
+  correct: false
+- text: 368.2 K
+  correct: false
+- text: 366.6 K
+  correct: true
+explanation: The ratios are $54.00/40.0 = 1.3500$ at $p_3 = 40.0$ kPa and $26.92/20.0 = 1.3460$ at $p_3 = 20.0$ kPa. The ideal-gas temperature uses the limit of vanishing gas quantity, $p_3 \to 0$. Linear extrapolation gives $1.3460 - 0.0040 = 1.3420$, so $T = 273.16 \times 1.3420 = 366.6$ K. Using either measured ratio, or their average, skips the limit.
+author: Renee
+source: HRW 10th ed., §18-1, p. 516; §18-1, p. 517

@@ -1,0 +1,19 @@
+questionId: physics.vectors.intermediate.4
+topic: vectors
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: $\vec{a}$ and $\vec{b}$ are nonzero vectors in a plane. Mark each statement as true or false.
+statements:
+- text: If the coordinate axes are rotated while $\vec{a}$ stays fixed, the components of $\vec{a}$ can change but $\sqrt{a_x^2+a_y^2}$ does not.
+  isTrue: true
+- text: $|\vec{a}+\vec{b}|=|\vec{a}|+|\vec{b}|$ for every choice of directions of $\vec{a}$ and $\vec{b}$.
+  isTrue: false
+- text: If $\vec{a}$ and $\vec{b}$ are antiparallel and $|\vec{a}|>|\vec{b}|$, then $|\vec{a}+\vec{b}|=|\vec{a}|-|\vec{b}|$.
+  isTrue: true
+- text: Rotating the coordinate axes changes the value of $\vec{a}\cdot\vec{b}$.
+  isTrue: false
+explanation: '1 is true: components depend on the axes, the magnitude does not. 2 is false: it holds only when the vectors are parallel; it confuses vector addition with adding lengths. 3 is true: head-to-tail addition of opposite vectors leaves the difference of the lengths. 4 is false: $\vec{a}\cdot\vec{b}=ab\cos\phi$ involves only magnitudes and the angle between the vectors, none of which depends on the axes.'
+author: Renee
+source: HRW 10th ed., §3-1, p. 41; §3-2, p. 47; §3-3, p. 51

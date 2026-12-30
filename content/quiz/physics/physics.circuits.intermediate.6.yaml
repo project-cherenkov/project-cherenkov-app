@@ -1,0 +1,14 @@
+questionId: physics.circuits.intermediate.6
+topic: circuits
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A series circuit consists of a $30.0\ \Omega$ resistor, an ideal $80.0\ \mathrm{mH}$ inductor and an ideal $25.0\ \mu\mathrm{F}$ capacitor. It is driven by a sinusoidal source of rms emf $100\ \mathrm{V}$ at angular frequency $1000\ \mathrm{rad/s}$. Find the average power delivered by the source in the steady state. Enter the value in watts to the nearest watt.
+numericAnswer:
+  value: 120
+  tolerance: 1
+  unit: W
+explanation: '$X_L = \omega L = 80.0\ \Omega$ and $X_C = 1/(\omega C) = 40.0\ \Omega$, so $Z = \sqrt{30.0^2 + 40.0^2} = 50.0\ \Omega$ and $I_{\rm rms} = 2.00$ A. Only the resistor dissipates energy on average: $P = I_{\rm rms}^2R = 120$ W. Multiplying emf by current (200 W) omits the power factor $R/Z = 0.600$; $\mathcal E^2/R$ (333 W) applies only at resonance.'
+author: Renee
+source: HRW 10th ed., §31-3, p. 920; §31-4, p. 923; §31-5, p. 927; §31-5, p. 928

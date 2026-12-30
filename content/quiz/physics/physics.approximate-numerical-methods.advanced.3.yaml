@@ -1,0 +1,14 @@
+questionId: physics.approximate-numerical-methods.advanced.3
+topic: approximate-numerical-methods
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A force along an $x$ axis is $F(x)=-\dfrac{Cx}{(x^2+R^2)^{3/2}}$, with $C>0$ and $R=50.0\ \mathrm{cm}$. Near $x=0$ it is modelled by $F_{lin}(x)=-Cx/R^3$. Let $U(x)$ and $U_{lin}(x)$ be the potential energies for $F$ and $F_{lin}$, each zero at $x=0$. Find the positive $x$ at which $U_{lin}$ is exactly 10.0% larger than $U$. Do not use a series expansion. Give your answer in centimetres to three significant figures.
+numericAnswer:
+  value: 18.4
+  tolerance: 0.06
+  unit: cm
+explanation: Integrating $-F$ from 0 gives $U=C(1/R-1/\sqrt{x^2+R^2})$ and $U_{lin}=Cx^2/(2R^3)$. With $s=\sqrt{1+x^2/R^2}$, $U_{lin}/U=s(s+1)/2$. Setting this to 1.10 gives $s=(-1+\sqrt{9.8})/2=1.06525$ and $x=R\sqrt{s^2-1}=18.35$ cm, or 18.4 cm to three significant figures. A leading-order expansion gives 18.3 cm.
+author: Renee
+source: HRW 10th ed., §8-3, p. 188; §15-1, p. 419; Appendix E, p. A-11

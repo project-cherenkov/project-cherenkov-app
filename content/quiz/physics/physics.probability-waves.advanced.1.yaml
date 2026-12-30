@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.advanced.1
+topic: probability-waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'A particle of mass $m$ can move only on $x>0$, where its potential energy is $U(x)=Fx$ with $F$ a positive constant. Estimate its lowest energy with this model: a state that extends over a distance $a$ from the wall has momentum of magnitude $p\approx\hbar/a$ (an order-of-magnitude assumption based on the uncertainty principle) and potential energy $U\approx Fa$. Treat the motion nonrelativistically. What minimum total energy does the model give?'
+choices:
+- text: $\left(\dfrac{\hbar^2F^2}{m}\right)^{1/3}$
+  correct: false
+- text: $\dfrac{3}{2}\left(\dfrac{\hbar^2F^2}{m}\right)^{1/3}$
+  correct: true
+- text: $2\left(\dfrac{\hbar^2F^2}{m}\right)^{1/3}$
+  correct: false
+- text: $\dfrac{1}{2}\left(\dfrac{\hbar^2F^2}{m}\right)^{1/3}$
+  correct: false
+explanation: The model energy is $E(a)=\hbar^2/(2ma^2)+Fa$. Setting $dE/da=-\hbar^2/(ma^3)+F=0$ gives $a^3=\hbar^2/(mF)$. There the kinetic term is half the potential term $Fa=(\hbar^2F^2/m)^{1/3}$, so $E_{min}=\frac32(\hbar^2F^2/m)^{1/3}$. Keeping only one term gives $1$ or $\frac12$ times this combination; omitting the $2$ in $p^2/2m$ and not redoing the minimisation gives $2$. The result is an estimate, not the exact ground-state energy.
+author: Renee
+source: HRW 10th ed., §37-6, p. 1141; §38-7, p. 1173

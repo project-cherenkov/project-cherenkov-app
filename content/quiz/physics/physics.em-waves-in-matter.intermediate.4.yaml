@@ -1,0 +1,21 @@
+questionId: physics.em-waves-in-matter.intermediate.4
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Ideal polarizing sheets are used with light at normal incidence. Decide whether each statement is true or false.
+statements:
+- text: Linearly polarized light of intensity $I_0$, polarized at $60^\circ$ to a sheet's polarizing direction, is transmitted with intensity $I_0/4$.
+  isTrue: true
+- text: For unpolarized incident light, rotating a single sheet about the beam does not change the transmitted intensity.
+  isTrue: true
+- text: Linearly polarized light at $45^\circ$ to the polarizing direction is transmitted with about 0.71 of its intensity.
+  isTrue: false
+- text: Linearly polarized light passes through two sheets whose polarizing directions are at $30^\circ$ and then $60^\circ$ to the original polarization direction, both measured in the same sense. The fraction $9/16$ of the incident intensity emerges.
+  isTrue: true
+- text: Linearly polarized light that passes through a sheet whose polarizing direction is at $60^\circ$ to it keeps its original polarization direction.
+  isTrue: false
+explanation: '(1) True: $I = I_0\cos^2 60^\circ = I_0/4$. (2) True: unpolarized light loses half its intensity whatever the sheet''s orientation. (3) False: $\cos^2 45^\circ = 0.50$; 0.71 is $\cos 45^\circ$, the field ratio. (4) True: each sheet is at $30^\circ$ to the light reaching it, so the fraction is $(\cos^2 30^\circ)^2 = 9/16$. (5) False: the emerging light is polarized along the sheet''s polarizing direction.'
+author: Renee
+source: HRW 10th ed., §33-4, pp. 986-988

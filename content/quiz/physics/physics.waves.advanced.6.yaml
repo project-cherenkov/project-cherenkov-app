@@ -1,0 +1,14 @@
+questionId: physics.waves.advanced.6
+topic: waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A uniform rope of mass $2.0$ kg and length $12.0$ m hangs vertically from a ceiling with a $1.0$ kg block tied to its lower end. A small transverse pulse is made at the bottom. How long does it take to reach the ceiling? Take $g=9.8$ m/s$^2$ and ignore stiffness and stretching. Enter the time in seconds to three significant figures.
+numericAnswer:
+  value: 1.15
+  tolerance: 0.01
+  unit: s
+explanation: At height $y$ above the bottom the tension is $(M+\mu y)g$, so $v=\sqrt{g(M/\mu+y)}$ with $M/\mu=6.0$ m. Then $t=\int_0^{L}dy/v=(2/\sqrt g)\,(\sqrt{L+M/\mu}-\sqrt{M/\mu})=1.15$ s.
+author: Renee
+source: HRW 10th ed., §16-2, p. 452; §5-3, p. 107

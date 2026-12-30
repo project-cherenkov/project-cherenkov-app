@@ -1,0 +1,14 @@
+questionId: physics.laws-of-thermodynamics.intermediate.6
+topic: laws-of-thermodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A diatomic ideal gas, whose molecules rotate but do not vibrate, is at 300 K. It is compressed slowly and adiabatically to one eighth of its initial volume. What is its final temperature? Enter it in kelvins, rounded to the nearest kelvin.
+numericAnswer:
+  value: 689
+  tolerance: 1
+  unit: K
+explanation: 'For rotation without vibration $C_V = \tfrac52 R$, so $\gamma = 7/5$. For a slow adiabatic change $TV^{\gamma-1}$ is constant: $T_f = 300 \times 8^{0.40} = 689$ K. Using the monatomic value $\gamma = 5/3$ gives 1200 K.'
+author: Renee
+source: HRW 10th ed., §19-8, p. 569; §19-9, p. 572

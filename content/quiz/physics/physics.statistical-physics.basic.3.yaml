@@ -1,0 +1,21 @@
+questionId: physics.statistical-physics.basic.3
+topic: statistical-physics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about blackbody radiation and Planck's law are correct?
+choices:
+- text: Planck's law suggests that the energies of the oscillators in the cavity walls are quantised.
+  correct: true
+- text: The classical prediction approaches the measured spectrum at long wavelengths.
+  correct: true
+- text: The classical prediction grows without limit as the wavelength becomes very short.
+  correct: true
+- text: The measured spectral radiancy rises without limit at short wavelengths.
+  correct: false
+- text: The wavelength of the spectral peak increases as the temperature increases.
+  correct: false
+explanation: The measured spectrum has a maximum and Planck's formula reproduces it. Classical theory agrees at long wavelengths but grows without limit at short ones. The formula's success points to quantised energies of the wall oscillators. Raising the temperature moves the peak to shorter, not longer, wavelengths.
+author: Renee
+source: HRW 10th ed., §38-4, p. 1165; §38-4, p. 1166

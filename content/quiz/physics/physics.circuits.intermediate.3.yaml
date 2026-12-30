@@ -1,0 +1,23 @@
+questionId: physics.circuits.intermediate.3
+topic: circuits
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A series RLC circuit (with $R>0$) is driven by a sinusoidal source of fixed emf amplitude. The driving angular frequency $\omega_d$ is initially below the resonant value $\omega_0 = 1/\sqrt{LC}$. Consider steady-state behaviour. Which statements are correct? Select all that apply.
+choices:
+- text: Initially the current lags behind the driving emf.
+  correct: false
+- text: At $\omega_d=\omega_0$ the impedance equals $R$.
+  correct: true
+- text: Initially the capacitive reactance is larger than the inductive reactance.
+  correct: true
+- text: At $\omega_d=\omega_0$ the potential difference across the inductor is zero at every instant.
+  correct: false
+- text: The ideal capacitor absorbs a nonzero average power over a full cycle when $\omega_d=\omega_0$.
+  correct: false
+- text: Raising $\omega_d$ from its initial value to $\omega_0$ increases the current amplitude.
+  correct: true
+explanation: 'Since $X_C = 1/(\omega_d C)$ and $X_L = \omega_d L$, below resonance $X_C > X_L$: the circuit is capacitive and the current leads the emf. $Z = \sqrt{R^2 + (X_L - X_C)^2}$ falls to its minimum $R$ at resonance, so the current amplitude rises. At resonance the inductor and capacitor each still have a potential difference; the two are equal in size and opposite in phase, so only their sum is zero. Average power is dissipated only in the resistance; an ideal capacitor returns all the energy it stores each cycle.'
+author: Renee
+source: HRW 10th ed., §31-4, p. 922; §31-4, p. 923; §31-4, p. 924; §31-4, p. 925; §31-5, p. 927

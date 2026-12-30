@@ -1,0 +1,19 @@
+questionId: physics.magnetostatics.advanced.3
+topic: magnetostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The region $x>0$ contains a uniform magnetic field $\vec B = B\hat z$ with $B>0$; there is no field for $x<0$. The axes are right-handed. A particle of mass $m$ and positive charge $q$ enters the field region at the origin with velocity $v(\cos30^\circ\,\hat x + \sin30^\circ\,\hat y)$. Ignore gravity and radiation. How long does the particle remain in the region $x>0$?
+choices:
+- text: $\dfrac{2\pi m}{3qB}$
+  correct: false
+- text: $\dfrac{4\pi m}{3qB}$
+  correct: true
+- text: $\dfrac{\pi m}{qB}$
+  correct: false
+- text: $\dfrac{2\pi m}{qB}$
+  correct: false
+explanation: At entry, $q\vec v\times\vec B$ has components proportional to $(\sin30^\circ, -\cos30^\circ)$, so the velocity rotates clockwise as seen from $+z$. By the symmetry of a circle cut by a straight line, the particle leaves $x=0$ with its $x$-velocity reversed and its $y$-velocity unchanged, that is, at a direction of $150^\circ$. Rotating clockwise from $30^\circ$ to $150^\circ$ covers $240^\circ$, two-thirds of a period $T = 2\pi m/(qB)$. So $t = 4\pi m/(3qB)$. $2\pi m/(3qB)$ is the result for the opposite sense of rotation, and $\pi m/(qB)$ applies only to entry normal to the boundary.
+author: Renee
+source: HRW 10th ed., §28-4, p. 815

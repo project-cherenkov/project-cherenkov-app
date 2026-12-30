@@ -1,0 +1,14 @@
+questionId: physics.complex-numbers.advanced.3
+topic: complex-numbers
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A particle's spatial wave function is $\psi(x)=A\,e^{ikx}+A\,e^{i\phi}\,e^{-ikx}$, where $A$ is a positive real constant, $\phi$ is an unknown real phase with $-\pi<\phi\le\pi$, $k=4.00\ \mathrm{rad/m}$ and $i^2=-1$. At $x=0$ the probability density $|\psi|^2$ equals $3A^2$ and is increasing with $x$. Find the smallest positive $x$ at which $|\psi|^2$ is zero. Give your answer in metres to three significant figures.
+numericAnswer:
+  value: 0.524
+  tolerance: 0.002
+  unit: m
+explanation: $|\psi|^2=2A^2[1+\cos(2kx-\phi)]$. At $x=0$, $\cos\phi=1/2$. The slope there is $4kA^2\sin\phi$, which is positive only for $\phi=+\pi/3$. The first zero has $2kx-\pi/3=\pi$, so $x=\pi/6=0.524$ m.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172

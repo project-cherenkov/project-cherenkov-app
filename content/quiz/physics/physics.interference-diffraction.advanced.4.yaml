@@ -1,0 +1,14 @@
+questionId: physics.interference-diffraction.advanced.4
+topic: interference-diffraction
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A monochromatic X-ray beam, known to have a wavelength between $0.150\ \mathrm{nm}$ and $0.250\ \mathrm{nm}$, strikes a crystal. Consider one family of reflecting planes. A separate measurement shows that X rays of wavelength $0.154\ \mathrm{nm}$ give their first-order Bragg maximum from these planes when the beam makes an angle of $16.0^\circ$ with the planes. The unknown beam gives a Bragg maximum from the same planes when it makes an angle of $50.0^\circ$ with the normal to the planes. What is its wavelength? Enter your answer in nanometres, to three decimal places.
+numericAnswer:
+  value: 0.18
+  tolerance: 0.001
+  unit: nm
+explanation: 'Bragg''s law $2d\sin\theta = m\lambda$ uses the angle measured from the planes. From the known beam, $d = 0.154/(2\sin16.0^\circ) = 0.2794$ nm. For the unknown beam $\theta = 90^\circ-50^\circ = 40.0^\circ$, so $m\lambda = 2d\sin40.0^\circ = 0.3591$ nm. The possible wavelengths are 0.359, 0.180, 0.120 nm for $m = 1, 2, 3$. Only $m=2$ lies in the stated range: $\lambda = 0.180$ nm. Using $50^\circ$ directly is the usual angle-convention error.'
+author: Renee
+source: HRW 10th ed., §36-7, pp. 1105-1106

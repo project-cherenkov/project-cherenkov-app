@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.basic.2
+topic: geometrical-optics-photometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An object is placed between a thin converging lens and one of its focal points. Which describes the image formed by the lens?
+choices:
+- text: Virtual, upright and enlarged, on the same side of the lens as the object
+  correct: true
+- text: Real, inverted and enlarged, on the opposite side of the lens
+  correct: false
+- text: Virtual, inverted and reduced, on the same side of the lens as the object
+  correct: false
+- text: Real, upright and enlarged, on the opposite side of the lens
+  correct: false
+explanation: With the object inside the focal point, the rays leaving the lens still diverge. Their backward extensions meet on the object's side, giving a virtual, upright and enlarged image, as in a simple magnifier.
+author: Renee
+source: HRW 10th ed., §34-4, pp. 1025-1026

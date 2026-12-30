@@ -1,0 +1,14 @@
+questionId: physics.electrostatics.advanced.4
+topic: electrostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A $4.00\ \mu\mathrm{F}$ capacitor is charged to $120\ \mathrm{V}$ and disconnected from the source. A second, initially uncharged capacitor has capacitance $2.00\ \mu\mathrm{F}$ when empty; its gap is completely filled by a removable dielectric slab with $\kappa = 3.00$. The two capacitors are then connected in parallel (positive plate to positive plate) and allowed to reach equilibrium. With the capacitors still connected to each other and isolated from any source, the slab is slowly pulled completely out. How much work is done by the external agent pulling the slab? Neglect friction, resistive losses during the slow removal and edge effects. Enter the value in mJ to two decimal places.
+numericAnswer:
+  value: 7.68
+  tolerance: 0.03
+  unit: mJ
+explanation: 'With the slab in, the second capacitance is $\kappa(2.00) = 6.00\ \mu$F. The total charge is $q = (4.00\ \mu\mathrm{F})(120\ \mathrm{V}) = 480\ \mu$C, and it stays fixed. Before removal: $C = 10.0\ \mu$F, so $U_i = q^2/2C = 11.52$ mJ. After removal: $C = 6.00\ \mu$F, so $U_f = q^2/2C = 19.20$ mJ. For a slow, lossless removal the agent’s work equals the rise in stored energy: $W = 7.68$ mJ. The earlier energy loss on connecting the capacitors (from 28.8 mJ to 11.52 mJ) is not part of this work. Holding the voltage fixed at 48 V during removal would wrongly assume a battery is present.'
+author: Renee
+source: HRW 10th ed., §25-3, p. 724; §25-4, p. 729; §25-5, p. 732; §25-5, p. 733

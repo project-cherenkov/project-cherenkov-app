@@ -1,0 +1,19 @@
+questionId: physics.fluids.basic.2
+topic: fluids
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A swimmer is $5.0\ \mathrm{m}$ below the surface of a still freshwater lake. Take the water density as $1000\ \mathrm{kg/m^3}$, $g=9.8\ \mathrm{m/s^2}$ and atmospheric pressure as $1.01\times10^5\ \mathrm{Pa}$. What is the gauge pressure at the swimmer's depth?
+choices:
+- text: $4.9\times10^4\ \mathrm{Pa}$
+  correct: true
+- text: $1.5\times10^5\ \mathrm{Pa}$
+  correct: false
+- text: $5.0\times10^3\ \mathrm{Pa}$
+  correct: false
+- text: $5.0\times10^4\ \mathrm{Pa}$
+  correct: false
+explanation: 'Gauge pressure is the excess over atmospheric pressure: $\rho gh=(1000)(9.8)(5.0)=4.9\times10^4\ \mathrm{Pa}$. $1.5\times10^5\ \mathrm{Pa}$ is the absolute pressure; $5.0\times10^3\ \mathrm{Pa}$ omits $g$; $5.0\times10^4\ \mathrm{Pa}$ uses $g=10\ \mathrm{m/s^2}$ instead of the stated value.'
+author: Renee
+source: HRW 10th ed., §14-2, p. 390

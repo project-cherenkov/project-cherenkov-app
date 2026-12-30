@@ -1,0 +1,19 @@
+questionId: physics.complex-numbers.basic.2
+topic: complex-numbers
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Using Euler's formula, write $z = 6\,e^{-i\pi/3}$ in the form $a+ib$ with real $a$ and $b$. The angle is in radians.
+choices:
+- text: $3 + 3\sqrt{3}\,i$
+  correct: false
+- text: $3\sqrt{3} - 3i$
+  correct: false
+- text: $3 - 3\sqrt{3}\,i$
+  correct: true
+- text: $-3 + 3\sqrt{3}\,i$
+  correct: false
+explanation: Euler's formula gives $e^{-i\theta}=\cos\theta-i\sin\theta$. With $\theta=\pi/3$, $z=6(1/2-i\sqrt{3}/2)=3-3\sqrt{3}\,i$. The other options lose the minus sign in the exponent, interchange cosine and sine, or reverse both signs.
+author: Renee
+source: HRW 10th ed., §38-6, p. 1172

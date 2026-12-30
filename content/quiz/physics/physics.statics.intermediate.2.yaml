@@ -1,0 +1,19 @@
+questionId: physics.statics.intermediate.2
+topic: statics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A load of mass 20 kg hangs at rest from a steel wire of original length 2.0 m and cross-sectional area $1.0\times10^{-6}$ m$^2$. Young's modulus of the steel is $2.0\times10^{11}$ N/m$^2$, $g=9.8$ m/s$^2$, the wire's own weight is negligible and it stays in its elastic range. By how much does the wire stretch?
+choices:
+- text: $0.20$ mm
+  correct: false
+- text: $2.0$ mm
+  correct: true
+- text: $0.98$ mm
+  correct: false
+- text: $3.9$ mm
+  correct: false
+explanation: The tension is $F=mg=196$ N. From $F/A=E\,\Delta L/L$, $\Delta L=FL/(AE)=(196)(2.0)/(2.0\times10^5)=1.96\times10^{-3}$ m, about 2.0 mm. 0.20 mm uses the mass as the force, 0.98 mm omits the length 2.0 m, and 3.9 mm doubles the load.
+author: Renee
+source: HRW 10th ed., §12-3, p. 340; §12-3, p. 341

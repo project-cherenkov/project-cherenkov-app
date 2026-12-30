@@ -1,0 +1,19 @@
+questionId: physics.calculus.intermediate.1
+topic: calculus
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle on an $x$ axis has acceleration $a(t)=6t-4$. At $t=0$ its velocity is $v=3$ and its position is $x=-2$. SI units are used throughout. Which expression is $x(t)$?
+choices:
+- text: $x=t^3-2t^2-2$
+  correct: false
+- text: $x=t^3-2t^2+3t$
+  correct: false
+- text: $x=6t^3-4t^2+3t-2$
+  correct: false
+- text: $x=t^3-2t^2+3t-2$
+  correct: true
+explanation: 'Integrate once: $v=3t^2-4t+C_1$, and $v(0)=3$ gives $C_1=3$. Integrate again: $x=t^3-2t^2+3t+C_2$, and $x(0)=-2$ gives $C_2=-2$. The first two options each lose a constant of integration; the third multiplies by powers of $t$ without dividing by the new exponents.'
+author: Renee
+source: HRW 10th ed., §2-4, p. 26; §2-4, p. 27

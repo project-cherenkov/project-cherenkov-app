@@ -1,0 +1,19 @@
+questionId: physics.waves.basic.3
+topic: waves
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The intensity of a sound at a detector is increased by a factor of $100$. By how much does the sound level in decibels increase?
+choices:
+- text: $2\ \mathrm{dB}$
+  correct: false
+- text: $20\ \mathrm{dB}$
+  correct: true
+- text: $40\ \mathrm{dB}$
+  correct: false
+- text: $100\ \mathrm{dB}$
+  correct: false
+explanation: $\Delta\beta=(10\ \mathrm{dB})\log_{10}(I_2/I_1)=10\times2=20\ \mathrm{dB}$. $100\ \mathrm{dB}$ treats the decibel scale as linear.
+author: Renee
+source: HRW 10th ed., §17-4, p. 488

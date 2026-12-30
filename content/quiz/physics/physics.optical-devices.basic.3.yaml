@@ -1,0 +1,21 @@
+questionId: physics.optical-devices.basic.3
+topic: optical-devices
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Consider a simple compound microscope and a simple refracting telescope, each made of two thin converging lenses and adjusted so that the final image is at infinity. Select all correct statements.
+choices:
+- text: In the microscope, the object is placed just inside the first focal point of the objective
+  correct: false
+- text: The microscope objective forms a real, inverted image of the object
+  correct: true
+- text: The eyepiece of the microscope acts as a simple magnifier for the image formed by the objective
+  correct: true
+- text: The simple refracting telescope gives an upright final image
+  correct: false
+- text: In the telescope viewing a distant object, the second focal point of the objective coincides with the first focal point of the eyepiece
+  correct: true
+explanation: In a microscope the object is just outside the objective's first focal point, so the objective forms a real, inverted, enlarged image at the eyepiece's first focal point, and the eyepiece works as a magnifier. In a telescope viewing a distant object the second focal point of the objective coincides with the first focal point of the eyepiece, and the final image is inverted.
+author: Renee
+source: HRW 10th ed., §34-5, pp. 1032-1033

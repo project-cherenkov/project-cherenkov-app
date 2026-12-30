@@ -1,0 +1,19 @@
+questionId: physics.approximate-numerical-methods.advanced.1
+topic: approximate-numerical-methods
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle of mass $m$ has momentum $p$. Its total energy $E$ satisfies $E^2=(pc)^2+(mc^2)^2$ and its kinetic energy is $K=E-mc^2$, where $c$ is the speed of light. Let $u=p/(mc)\ll1$ and $K_0=p^2/(2m)$. What is the leading approximation to $(K-K_0)/K_0$?
+choices:
+- text: $+3u^2/4$
+  correct: false
+- text: $-u^2/2$
+  correct: false
+- text: $-u^2/4$
+  correct: true
+- text: $+u^2/4$
+  correct: false
+explanation: $K=mc^2(\sqrt{1+u^2}-1)$. The binomial theorem gives $\sqrt{1+u^2}\approx1+u^2/2-u^4/8$, so $K\approx K_0(1-u^2/4)$ and the fraction is $-u^2/4$. At fixed momentum the classical expression overestimates $K$. $+3u^2/4$ is the result at fixed speed, $-u^2/2$ results from a wrong second-order coefficient, and $+u^2/4$ has the wrong sign.
+author: Renee
+source: HRW 10th ed., §37-6, p. 1141; Appendix E, p. A-9

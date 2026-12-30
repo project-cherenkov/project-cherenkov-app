@@ -1,0 +1,21 @@
+questionId: physics.circuits.intermediate.4
+topic: circuits
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: An ideal $12\ \mathrm{V}$ battery is connected in series with a $2.0\ \Omega$ resistor and a parallel pair made of a $6.0\ \Omega$ resistor and a $3.0\ \Omega$ resistor. Wires have no resistance. Mark each statement true or false.
+statements:
+- text: The current through the battery is $3.0\ \mathrm{A}$.
+  isTrue: true
+- text: The potential difference across the $6.0\ \Omega$ resistor is $6.0\ \mathrm{V}$.
+  isTrue: true
+- text: The $3.0\ \Omega$ resistor dissipates $6.0\ \mathrm{W}$.
+  isTrue: false
+- text: If the $6.0\ \Omega$ resistor is removed, leaving its branch open, the battery current increases.
+  isTrue: false
+- text: If the $6.0\ \Omega$ resistor is removed, leaving its branch open, the potential difference across the $3.0\ \Omega$ resistor increases.
+  isTrue: true
+explanation: The parallel pair is equivalent to 2.0 Ω, so the total resistance is 4.0 Ω and the battery current is 3.0 A (true). The pair then has $3.0\times2.0 = 6.0$ V across it (true). The 3.0 Ω resistor dissipates $V^2/R = 36/3.0 = 12$ W, so the third statement is false. Removing a parallel branch raises the total resistance to 5.0 Ω and lowers the current to 2.4 A (fourth statement false). The 3.0 Ω resistor then has $2.4\times3.0 = 7.2$ V across it, more than before (true).
+author: Renee
+source: HRW 10th ed., §27-1, p. 777; §27-2, p. 783; §26-5, p. 760

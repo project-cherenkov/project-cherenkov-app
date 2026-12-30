@@ -1,0 +1,14 @@
+questionId: physics.waves.intermediate.6
+topic: waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A point source emits $0.50\ \mathrm{W}$ of sound power equally in all directions. Ignoring absorption and reflections, find the sound level $10\ \mathrm{m}$ from the source. Use a reference intensity of $1.0\times10^{-12}\ \mathrm{W/m^2}$ and give your answer in $\mathrm{dB}$ to one decimal place.
+numericAnswer:
+  value: 86.0
+  tolerance: 0.1
+  unit: dB
+explanation: $I=P/(4\pi r^2)=0.50/(4\pi\times100)=3.98\times10^{-4}\ \mathrm{W/m^2}$, so $\beta=10\log_{10}(I/I_0)=86.0\ \mathrm{dB}$.
+author: Renee
+source: HRW 10th ed., §17-4, p. 488; §17-4, p. 489

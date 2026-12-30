@@ -1,0 +1,21 @@
+questionId: physics.energy-momentum.basic.4
+topic: energy-momentum
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Select every correct statement about conservative forces.
+choices:
+- text: The force of an ideal spring is conservative.
+  correct: true
+- text: The gravitational force near Earth's surface is conservative.
+  correct: true
+- text: A conservative force can do different amounts of work on a particle taken from point A to point B along two different routes.
+  correct: false
+- text: A kinetic friction force is conservative.
+  correct: false
+- text: A conservative force does zero total work on a particle that goes out along one path and returns to its start along a different path.
+  correct: true
+explanation: 'Gravity and ideal spring forces are conservative: their work is independent of path and zero around a closed loop, so a potential energy can be assigned. Kinetic friction turns mechanical energy into thermal energy and is not conservative.'
+author: Renee
+source: HRW 10th ed., §8-1, p. 179; §8-1, p. 180

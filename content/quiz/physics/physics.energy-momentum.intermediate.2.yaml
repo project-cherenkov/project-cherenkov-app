@@ -1,0 +1,19 @@
+questionId: physics.energy-momentum.intermediate.2
+topic: energy-momentum
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A 40 kg crate is dragged across a level floor at a constant 1.5 m/s by a rope pulling upward at $30^\circ$ to the horizontal. The coefficient of kinetic friction is 0.30 and $g=9.8$ m/s$^2$. At what rate does the rope do work on the crate?
+choices:
+- text: $150$ W
+  correct: true
+- text: $174$ W
+  correct: false
+- text: $176$ W
+  correct: false
+- text: $588$ W
+  correct: false
+explanation: With no acceleration, $F\cos30^\circ=\mu_k(mg-F\sin30^\circ)$, giving $F=116$ N. The power is $P=Fv\cos30^\circ=150$ W. 174 W omits the cosine, 176 W takes the normal force to be $mg$ and pull horizontal, and 588 W is $mgv$, the power needed to lift the crate at that speed.
+author: Renee
+source: HRW 10th ed., §7-6, p. 167; §6-1, p. 127

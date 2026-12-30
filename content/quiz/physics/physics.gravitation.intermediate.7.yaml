@@ -1,0 +1,19 @@
+questionId: physics.gravitation.intermediate.7
+topic: gravitation
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A satellite circles an airless spherical planet just above its surface with a period of $90.0$ minutes. What is the planet's mean density? Take $G=6.67\times10^{-11}$ N m$^2$/kg$^2$.
+choices:
+- text: $4.85\times10^3$ kg/m$^3$
+  correct: true
+- text: $1.21\times10^3$ kg/m$^3$
+  correct: false
+- text: $1.54\times10^3$ kg/m$^3$
+  correct: false
+- text: $1.74\times10^7$ kg/m$^3$
+  correct: false
+explanation: 'For a circular orbit of radius $R$, $GM/R^2=4\pi^2R/T^2$. With $M=\rho\,4\pi R^3/3$ the radius cancels: $\rho=3\pi/(GT^2)$. Using $T=5400$ s gives $4.85\times10^3$ kg/m$^3$. The last option uses $T$ in minutes.'
+author: Renee
+source: HRW 10th ed., §13-1, p. 355; §13-6, p. 370

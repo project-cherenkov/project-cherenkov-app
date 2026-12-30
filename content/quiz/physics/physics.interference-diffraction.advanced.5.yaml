@@ -1,0 +1,14 @@
+questionId: physics.interference-diffraction.advanced.5
+topic: interference-diffraction
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A radio receiver is $12.0$ m above a calm lake. A distant source emitting waves of wavelength $2.00$ m rises slowly above the horizon. The receiver gets both the direct wave and the wave reflected from the water, which undergoes a phase change of half a cycle. At what elevation angle of the source does the received signal reach its second maximum? Enter the value in degrees to two decimal places.
+numericAnswer:
+  value: 7.18
+  tolerance: 0.02
+  unit: degrees
+explanation: 'The reflected wave acts as if it reaches an image receiver $12.0$ m below the surface, so the extra path is $2h\sin\theta$. The half-cycle shift makes the condition for maxima $2h\sin\theta=(m+\tfrac12)\lambda$. The second maximum has $m=1$: $\sin\theta=3.00/24.0$, so $\theta=7.18^\circ$.'
+author: Renee
+source: HRW 10th ed., §34-1, p. 1012; §35-2, p. 1056; §35-4, p. 1065

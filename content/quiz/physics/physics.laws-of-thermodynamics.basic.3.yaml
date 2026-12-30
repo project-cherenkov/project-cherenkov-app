@@ -1,0 +1,19 @@
+questionId: physics.laws-of-thermodynamics.basic.3
+topic: laws-of-thermodynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A gas absorbs 500 J of heat and does 200 J of work on its surroundings. Take $Q$ as positive when heat enters the gas and $W$ as positive when work is done by the gas. What is the change in its internal energy?
+choices:
+- text: +700 J
+  correct: false
+- text: +300 J
+  correct: true
+- text: −300 J
+  correct: false
+- text: −700 J
+  correct: false
+explanation: The first law gives $\Delta E_{\mathrm{int}} = Q - W = 500 - 200 = +300$ J. Adding $W$ confuses work done by the gas with work done on it.
+author: Renee
+source: HRW 10th ed., §18-5, p. 531

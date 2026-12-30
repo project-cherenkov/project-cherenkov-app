@@ -1,0 +1,21 @@
+questionId: physics.oscillations.basic.4
+topic: oscillations
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A block on an ideal spring oscillates without friction. Take the potential energy to be zero at equilibrium. Which statements are correct? Select all that apply.
+choices:
+- text: The total mechanical energy is proportional to the square of the amplitude.
+  correct: true
+- text: The kinetic energy is greatest when the displacement is zero.
+  correct: true
+- text: The total mechanical energy is constant in time.
+  correct: true
+- text: The potential energy varies with the same period as the displacement.
+  correct: false
+- text: The total mechanical energy is zero whenever the block is at equilibrium.
+  correct: false
+explanation: $E=K+U=\tfrac12kx_m^2$ is constant and proportional to the amplitude squared. At $x=0$ all the energy is kinetic. $U\propto x^2$ repeats twice per cycle of displacement, so its period is half the motion's period.
+author: Renee
+source: HRW 10th ed., §15-2, p. 422

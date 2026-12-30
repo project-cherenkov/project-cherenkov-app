@@ -1,0 +1,19 @@
+questionId: physics.optical-devices.advanced.2
+topic: optical-devices
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A transmission grating ruled with $500$ lines per millimetre is used at normal incidence to separate two spectral lines of wavelengths $576.96\ \mathrm{nm}$ and $579.07\ \mathrm{nm}$. Any order that exists may be used, and the illuminated width can be chosen. What is the smallest illuminated width that resolves the two lines?
+choices:
+- text: 0.184 mm
+  correct: true
+- text: 0.138 mm
+  correct: false
+- text: 0.274 mm
+  correct: false
+- text: 0.548 mm
+  correct: false
+explanation: The spacing is $d = 2000$ nm. Since $\sin\theta = m\lambda/d \le 1$, the highest order for both lines is $m = 3$. The required resolving power is $R = \lambda_{avg}/\Delta\lambda = 578.02/2.11 = 273.9$. With $R = Nm$, $N \ge 273.9/3 = 91.3$, so 92 lines are needed, a width of $92/500 = 0.184$ mm. Staying in first order would need 0.548 mm.
+author: Renee
+source: HRW 10th ed., §36-5, p. 1099; §36-6, pp. 1101-1103

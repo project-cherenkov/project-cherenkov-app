@@ -1,0 +1,14 @@
+questionId: physics.statistical-physics.advanced.3
+topic: statistical-physics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A small heated object sits in an evacuated enclosure with walls at an unknown uniform temperature $T_{\mathrm{env}}$. It exchanges energy only by thermal radiation, with constant emissivity and area. A heater power of 10.0 W holds it steady at 400 K, and 30.0 W holds it steady at 500 K. What is $T_{\mathrm{env}}$? Enter it in kelvins, rounded to the nearest kelvin.
+numericAnswer:
+  value: 291
+  tolerance: 1
+  unit: K
+explanation: 'In the steady state $P = \sigma\varepsilon A(T^4 - T_{\mathrm{env}}^4)$. Dividing the two cases removes the unknown $\sigma\varepsilon A$: $30.0(400^4 - T_{\mathrm{env}}^4) = 10.0(500^4 - T_{\mathrm{env}}^4)$. Hence $T_{\mathrm{env}}^4 = (3\times400^4 - 500^4)/2 = 7.15\times10^9\ \mathrm{K^4}$ and $T_{\mathrm{env}} = 291$ K.'
+author: Renee
+source: HRW 10th ed., §18-6, p. 536; §18-6, p. 537

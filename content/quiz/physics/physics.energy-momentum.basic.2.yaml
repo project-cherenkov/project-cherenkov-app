@@ -1,0 +1,19 @@
+questionId: physics.energy-momentum.basic.2
+topic: energy-momentum
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A constant force of 20 N acts at $60^\circ$ to the direction of motion of a box while the box moves 3.0 m in a straight line. How much work does this force do on the box?
+choices:
+- text: $60$ J
+  correct: false
+- text: $30$ J
+  correct: true
+- text: $52$ J
+  correct: false
+- text: $6.7$ J
+  correct: false
+explanation: $W=Fd\cos\phi=(20)(3.0)(\cos60^\circ)=30$ J. 60 J ignores the angle, 52 J uses the sine, and 6.7 J divides force by distance.
+author: Renee
+source: HRW 10th ed., §7-2, p. 151; §7-2, p. 152

@@ -1,0 +1,14 @@
+questionId: physics.circuits.advanced.4
+topic: circuits
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An ideal $12.0\ \mathrm{V}$ battery is connected through a switch to a $3.00\ \mathrm{k\Omega}$ resistor $R_1$, which is in series with a parallel combination of a $6.00\ \mathrm{k\Omega}$ resistor $R_2$ and a $5.00\ \mu\mathrm{F}$ capacitor. The capacitor is initially uncharged, and the switch is closed at $t=0$. At what time does the potential difference across the capacitor reach $6.00\ \mathrm{V}$? Enter the value in ms to one decimal place.
+numericAnswer:
+  value: 13.9
+  tolerance: 0.1
+  unit: ms
+explanation: Let $V$ be the capacitor voltage. The junction rule gives $(\mathcal E - V)/R_1 = V/R_2 + C\,dV/dt$, or $C\,dV/dt = \mathcal E/R_1 - V(1/R_1 + 1/R_2)$. So $V$ approaches $\mathcal E R_2/(R_1+R_2) = 8.00$ V with time constant $\tau = C R_1R_2/(R_1+R_2) = 10.0$ ms. Then $6.00 = 8.00(1 - e^{-t/\tau})$ gives $t = \tau\ln 4 = 13.9$ ms. Using $\tau = R_1C$ gives 20.8 ms, and using a final voltage of 12.0 V is also wrong.
+author: Renee
+source: HRW 10th ed., §27-2, p. 781; §27-4, p. 789

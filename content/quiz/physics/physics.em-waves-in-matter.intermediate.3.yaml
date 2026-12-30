@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.intermediate.3
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Consider refraction and reflection of visible light at flat interfaces between transparent media. Decide whether each statement is true or false.
+statements:
+- text: Fused quartz has a larger refractive index for $400\ \mathrm{nm}$ light than for $700\ \mathrm{nm}$ light.
+  isTrue: true
+- text: Light travelling in air can be totally internally reflected at a water surface if the angle of incidence is large enough.
+  isTrue: false
+- text: For light inside glass of index $1.52$, the critical angle at an interface with water (index $1.33$) is larger than at an interface with air (index $1.00$).
+  isTrue: true
+- text: When white light leaves glass for air at a non-zero angle of incidence, below the critical angle for every colour, blue emerges farther from the normal than red.
+  isTrue: true
+explanation: '(1) True: the index of fused quartz falls as wavelength increases, so it is larger at 400 nm. (2) False: total internal reflection needs the light to start in the medium of larger refractive index. (3) True: $\sin\theta_c = n_2/n_1$ gives $61.0^\circ$ for water and $41.1^\circ$ for air. (4) True: blue has the larger index in the glass, so on leaving into air it is bent more, to a larger angle from the normal.'
+author: Renee
+source: HRW 10th ed., §33-5, pp. 992-993; §33-6, pp. 996-997

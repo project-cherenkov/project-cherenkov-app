@@ -1,0 +1,19 @@
+questionId: physics.relativity.intermediate.1
+topic: relativity
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A carrier ship moves at $+0.600c$ relative to a space station. It launches a probe that moves at $0.800c$ relative to the carrier in the $-x$ direction. While station clocks record an interval of $13.0\,\mu\text{s}$ during the probe's flight, how much time elapses on the probe's clock?
+choices:
+- text: $12.7\,\mu\text{s}$
+  correct: false
+- text: $14.1\,\mu\text{s}$
+  correct: false
+- text: $4.22\,\mu\text{s}$
+  correct: false
+- text: $12.0\,\mu\text{s}$
+  correct: true
+explanation: The probe's velocity in the station frame is $(-0.800c+0.600c)/(1-0.480)=-(5/13)c$, so $\gamma=13/12$ and $\Delta t_0=13.0/\gamma=12.0\,\mu\text{s}$. $12.7\,\mu\text{s}$ uses the Galilean velocity $-0.200c$; $14.1\,\mu\text{s}$ multiplies by $\gamma$; $4.22\,\mu\text{s}$ takes the probe to be launched forward.
+author: Renee
+source: HRW 10th ed., §37-1, p. 1122; §37-4, p. 1134

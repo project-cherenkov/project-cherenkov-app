@@ -1,0 +1,19 @@
+questionId: physics.gravitation.advanced.2
+topic: gravitation
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A small probe is a distance $r_0$ from the centre of a star. Its speed equals the speed of a circular orbit of radius $r_0$, but its velocity makes an angle of $60^\circ$ with the outward radial direction. Only the star's gravity acts, and the star stays at rest. What is the probe's greatest distance from the star's centre?
+choices:
+- text: $2.00\,r_0$
+  correct: false
+- text: $1.87\,r_0$
+  correct: false
+- text: $1.50\,r_0$
+  correct: true
+- text: $1.33\,r_0$
+  correct: false
+explanation: At the extreme points the velocity is perpendicular to the radius. Angular momentum gives $r v=r_0v_0\sin60^\circ$. Energy gives $v^2/2-GM/r=-GM/(2r_0)$, using $v_0^2=GM/r_0$. With $u=r/r_0$ this becomes $u^2-2u+3/4=0$, so $u=0.50$ or $1.50$. $2.00\,r_0$ is what a purely radial launch would give.
+author: Renee
+source: HRW 10th ed., §11-5, p. 305; §11-8, p. 312; §13-5, p. 364; §13-6, p. 369; §13-6, p. 370

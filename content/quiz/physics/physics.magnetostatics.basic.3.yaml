@@ -1,0 +1,19 @@
+questionId: physics.magnetostatics.basic.3
+topic: magnetostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A straight wire segment of length $L$ carries a current $I$ in a uniform magnetic field of magnitude $B$. The wire makes an angle of $30^\circ$ with the field. What is the magnitude of the magnetic force on the segment?
+choices:
+- text: $\dfrac{1}{2}ILB$
+  correct: true
+- text: $ILB$
+  correct: false
+- text: $\dfrac{\sqrt3}{2}ILB$
+  correct: false
+- text: $0$
+  correct: false
+explanation: The force on a straight current-carrying segment is $\vec F = I\vec L\times\vec B$, with magnitude $ILB\sin\phi$, where $\phi$ is the angle between the wire (along the current) and the field. With $\phi = 30^\circ$ this is $ILB/2$. $ILB$ applies only to a wire perpendicular to the field, $(\sqrt3/2)ILB$ uses the cosine, and zero applies to a wire parallel to the field.
+author: Renee
+source: HRW 10th ed., §28-6, p. 821

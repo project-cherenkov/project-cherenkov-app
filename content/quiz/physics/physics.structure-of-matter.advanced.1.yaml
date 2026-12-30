@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.advanced.1
+topic: structure-of-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'A cubical box of edge $L$ with infinite potential walls has single-particle energies $(n_x^2+n_y^2+n_z^2)E_0$, where $E_0 = h^2/8mL^2$ and each $n$ is a positive integer. Compare two separate systems in this box, each in its ground state: (i) eleven electrons, and (ii) eleven identical spin-zero bosons with the same mass as an electron. Neglect all interactions between particles. By how much does the total energy of system (i) exceed that of system (ii)?'
+choices:
+- text: $0$
+  correct: false
+- text: $60E_0$
+  correct: false
+- text: $63E_0$
+  correct: false
+- text: $36E_0$
+  correct: true
+explanation: 'Electrons obey the Pauli principle: each spatial state holds two, of opposite spin. The levels $3E_0$, $6E_0$ and $9E_0$ offer 2, 6 and 6 places, so the total is $2(3)+6(6)+3(9) = 69E_0$. Bosons do not obey the principle, so all eleven occupy the $3E_0$ state, giving $33E_0$. The difference is $36E_0$. $0$ treats the two kinds alike, $60E_0$ omits electron spin, and $63E_0$ ignores the degeneracy of the excited levels.'
+author: Renee
+source: HRW 10th ed., §40-4, p. 1230; §40-4, p. 1231; §44-1, p. 1337

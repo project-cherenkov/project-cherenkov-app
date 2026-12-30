@@ -1,0 +1,14 @@
+questionId: physics.calculus.intermediate.5
+topic: calculus
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A force along an $x$ axis is $F(x)=\dfrac{24x}{(x^2+1)^2}$, with $F$ in newtons and $x$ the numerical value of the position in metres. Calculate the work done by this force on a particle that moves from $x=0$ to $x=2.0\ \mathrm{m}$. Give your answer in joules to two significant figures.
+numericAnswer:
+  value: 9.6
+  tolerance: 0.05
+  unit: J
+explanation: Let $u=x^2+1$, so $du=2x\,dx$ and the limits become $u=1$ to $u=5$. Then $W=\int_1^5 12u^{-2}\,du=12\left(1-\tfrac15\right)=9.6\ \mathrm{J}$. Keeping the old limits 0 and 2 after substituting fails, and forgetting the factor $1/2$ from $du$ doubles the result.
+author: Renee
+source: HRW 10th ed., §7-5, p. 163; §7-5, p. 164; Appendix E, p. A-11

@@ -1,0 +1,21 @@
+questionId: physics.electrodynamics.intermediate.5
+topic: electrodynamics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Coils are in vacuum, rigid and fixed in position, with no magnetic materials. Mark each statement true or false.
+statements:
+- text: For two coils, the mutual inductance of coil 2 with respect to coil 1 equals that of coil 1 with respect to coil 2.
+  isTrue: true
+- text: Doubling the current in a coil doubles its inductance.
+  isTrue: false
+- text: Doubling the current in a coil quadruples the energy stored in its magnetic field.
+  isTrue: true
+- text: A large but perfectly steady current in one coil induces a large emf in a nearby coil.
+  isTrue: false
+- text: For a long solenoid of given cross-section, the inductance per unit length near its middle is proportional to the square of the number of turns per unit length.
+  isTrue: true
+explanation: '(1) True: the two mutual inductances are equal, $M_{21} = M_{12} = M$. (2) False: inductance depends on geometry here; the flux linkage grows in proportion to the current. (3) True: $U_B = \tfrac12 Li^2$. (4) False: the induced emf is $M\,di/dt$, so a steady current induces none. (5) True: $L/l = \mu_0 n^2 A$.'
+author: Renee
+source: HRW 10th ed., §30-4, p. 879; §30-7, p. 887; §30-9, p. 891

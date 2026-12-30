@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.intermediate.6
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Unpolarized light of intensity $I_0$ passes through three ideal polarizing sheets. The first and third are fixed with their polarizing directions perpendicular. The middle sheet rotates at constant angular speed $\omega$, starting aligned with the first. What is the transmitted intensity at time $t$?
+choices:
+- text: $\dfrac{I_0}{4}\,\sin^2 2\omega t$
+  correct: false
+- text: $\dfrac{I_0}{16}\,(1-\cos4\omega t)$
+  correct: true
+- text: $\dfrac{I_0}{2}\cos^2\omega t\,\sin^2\omega t\,\cos^2\omega t$
+  correct: false
+- text: $\dfrac{I_0}{8}\,(1-\cos2\omega t)$
+  correct: false
+explanation: The first sheet transmits $I_0/2$. With the middle sheet at angle $\theta=\omega t$, the next factors are $\cos^2\theta$ and $\cos^2(90^\circ-\theta)=\sin^2\theta$. So $I=(I_0/2)\sin^2\theta\cos^2\theta=(I_0/8)\sin^22\theta=(I_0/16)(1-\cos4\theta)$.
+author: Renee
+source: HRW 10th ed., §33-4, p. 985; §33-4, p. 987; §33-4, p. 988

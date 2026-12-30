@@ -1,0 +1,19 @@
+questionId: physics.functions.basic.1
+topic: functions
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A vector in the $xy$ plane has components $a_x=-5.0$ and $a_y=+2.0$. A calculator gives $\tan^{-1}(a_y/a_x)\approx-22^\circ$. What is the vector's direction, measured counterclockwise from the positive $x$ axis?
+choices:
+- text: $22^\circ$
+  correct: false
+- text: $158^\circ$
+  correct: true
+- text: $202^\circ$
+  correct: false
+- text: $338^\circ$
+  correct: false
+explanation: With $a_x<0$ and $a_y>0$ the vector is in the second quadrant. The calculator returns a value between $-90^\circ$ and $90^\circ$; the other angle with the same tangent is $-22^\circ+180^\circ=158^\circ$. $338^\circ$ is the calculator's own direction (fourth quadrant), $22^\circ$ is in the first quadrant and $202^\circ$ in the third.
+author: Renee
+source: HRW 10th ed., §3-1, p. 45

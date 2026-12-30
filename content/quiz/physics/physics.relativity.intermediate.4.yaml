@@ -1,0 +1,19 @@
+questionId: physics.relativity.intermediate.4
+topic: relativity
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A particle of mass $m$ has kinetic energy $K = 2mc^2$. Mark each statement true or false.
+statements:
+- text: Its total energy is $3mc^2$.
+  isTrue: true
+- text: If its kinetic energy were doubled to $4mc^2$, its momentum would also double.
+  isTrue: false
+- text: Its momentum has magnitude $3mc$.
+  isTrue: false
+- text: Its speed is about $0.943c$.
+  isTrue: true
+explanation: '$E = mc^2 + K = 3mc^2$, so $\gamma = 3$. From $E^2 = (pc)^2 + (mc^2)^2$, $p = \sqrt{8}\,mc \approx 2.83mc$. From $\gamma = 3$, $v = c\sqrt{1-1/9} = 0.943c$. (1) True. (2) False: $K = 4mc^2$ gives $E = 5mc^2$ and $p = \sqrt{24}\,mc$, only about $1.73$ times the earlier momentum. (3) False: $3mc$ is $E/c$ and ignores the rest energy. (4) True.'
+author: Renee
+source: HRW 10th ed., §37-6, p. 1139; §37-6, p. 1141

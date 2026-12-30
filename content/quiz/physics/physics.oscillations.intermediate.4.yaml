@@ -1,0 +1,19 @@
+questionId: physics.oscillations.intermediate.4
+topic: oscillations
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A block of mass $m$ on a spring of constant $k$ experiences a damping force $-bv$, with $0<b\ll\sqrt{km}$. Judge each statement.
+statements:
+- text: The angular frequency of oscillation is slightly smaller than $\sqrt{k/m}$.
+  isTrue: true
+- text: Increasing $m$ while keeping $b$ and $k$ fixed makes the amplitude decay faster.
+  isTrue: false
+- text: The amplitude decreases exponentially with time.
+  isTrue: true
+- text: The mechanical energy halves in about half the time the amplitude takes to halve.
+  isTrue: true
+explanation: 'Amplitude: $x_me^{-bt/2m}$; energy: $\approx\tfrac12kx_m^2e^{-bt/m}$; $\omega''=\sqrt{k/m-b^2/4m^2}$. (1) True: from the expression for $\omega''$. (2) False: with $b$ fixed, a larger $m$ makes $b/2m$ smaller, so the decay is slower. (3) True: the amplitude envelope is exponential. (4) True: the exponent for energy is twice that for amplitude.'
+author: Renee
+source: HRW 10th ed., §15-5, p. 430; §15-5, p. 431

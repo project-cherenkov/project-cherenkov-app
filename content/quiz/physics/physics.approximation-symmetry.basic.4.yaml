@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.basic.4
+topic: approximation-symmetry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Five equal positive point charges $q$ sit at five corners of a regular hexagon whose centre-to-corner distance is $a$. The sixth corner is empty. What is the electric field at the centre?
+choices:
+- text: Magnitude $q/(4\pi\varepsilon_0a^2)$, directed away from the empty corner
+  correct: false
+- text: Magnitude $q/(4\pi\varepsilon_0a^2)$, directed towards the empty corner
+  correct: true
+- text: Magnitude $5q/(4\pi\varepsilon_0a^2)$, directed towards the empty corner
+  correct: false
+- text: Zero
+  correct: false
+explanation: Six equal charges would give zero field by symmetry. Removing one leaves the negative of the field that charge would produce. A positive charge at that corner would push away from it, so the remaining field points towards the empty corner.
+author: Renee
+source: HRW 10th ed., §22-2, p. 633; §22-2, p. 634

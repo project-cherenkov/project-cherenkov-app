@@ -1,0 +1,14 @@
+questionId: physics.statics.intermediate.6
+topic: statics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin uniform wire is bent at a right angle into an L shape. One straight arm runs from the origin to $(0.60,\,0)$ and the other from the origin to $(0,\,0.30)$, with coordinates in metres. How far is the centre of mass of the bent wire from the origin? Enter the value in metres, rounded to two decimal places.
+numericAnswer:
+  value: 0.21
+  tolerance: 0.005
+  unit: m
+explanation: 'Each arm acts as a particle at its midpoint with mass proportional to its length: mass $2m$ at $(0.30,0)$ and mass $m$ at $(0,0.15)$. So $x_{com}=0.20$ m and $y_{com}=0.050$ m, and the distance is $\sqrt{0.20^2+0.050^2}=0.21$ m. Giving the arms equal masses yields 0.17 m.'
+author: Renee
+source: HRW 10th ed., §9-1, p. 216; §9-1, p. 217

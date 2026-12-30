@@ -1,0 +1,14 @@
+questionId: physics.algebra.advanced.5
+topic: algebra
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A battery with a constant emf and constant internal resistance delivers $36$ W to an external resistor of $4.0\ \Omega$. When that resistor is replaced by one of $9.0\ \Omega$, the battery again delivers $36$ W to it. What is the emf of the battery? Enter the value in volts to three significant figures.
+numericAnswer:
+  value: 30.0
+  tolerance: 0.1
+  unit: V
+explanation: Equal power means $\varepsilon^2R_1/(R_1+r)^2=\varepsilon^2R_2/(R_2+r)^2$, which gives $r=\sqrt{R_1R_2}=6.0\ \Omega$. With $4.0\ \Omega$ the current is $\sqrt{36/4.0}=3.0$ A, so $\varepsilon=3.0(4.0+6.0)=30$ V.
+author: Renee
+source: HRW 10th ed., §26-5, p. 761; §27-1, p. 773; §27-1, p. 776

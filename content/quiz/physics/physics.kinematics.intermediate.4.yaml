@@ -1,0 +1,19 @@
+questionId: physics.kinematics.intermediate.4
+topic: kinematics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: A particle moves along the $x$ axis with $x(t)=t^3-6t^2+9t$ ($x$ in metres, $t\ge0$ in seconds). Mark each statement as true or false.
+statements:
+- text: Throughout the interval $2\,\mathrm{s}<t<3\,\mathrm{s}$ the speed of the particle is increasing.
+  isTrue: false
+- text: At $t=2$ s the particle is moving in the $-x$ direction.
+  isTrue: true
+- text: At $t=1.5$ s the speed of the particle is increasing.
+  isTrue: true
+- text: After $t=0$ the particle never returns to $x=0$.
+  isTrue: false
+explanation: '$v=3t^2-12t+9$ and $a=6t-12$. (1) False: for $2<t<3$ s, $v<0$ but $a>0$, so the particle slows. A positive acceleration does not by itself mean speeding up. (2) True: $v(2)=-3$ m/s. (3) True: at 1.5 s, $v=-2.25$ m/s and $a=-3$ m/s$^2$ have the same sign. (4) False: $x=t(t-3)^2$ is zero again at $t=3$ s.'
+author: Renee
+source: HRW 10th ed., §2-2, p. 18; §2-3, p. 20; §2-3, p. 22

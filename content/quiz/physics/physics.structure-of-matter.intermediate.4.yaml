@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.intermediate.4
+topic: structure-of-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Electrons of kinetic energy $K_0$ strike a solid target and produce X-rays. $K_0$ is large enough to create vacancies in the innermost (K) shell. Separately, for an unstable energy level use the estimate $\Delta E\,\Delta t \approx \hbar$, where $\Delta t$ is the mean lifetime. Mark each statement true or false.
+statements:
+- text: A level with one tenth the mean lifetime of another has about ten times its energy width.
+  isTrue: true
+- text: For fixed $K_0$, the cutoff wavelength of the continuous spectrum is the same for different target elements.
+  isTrue: true
+- text: The wavelengths of the characteristic $K_\alpha$ lines are the same for all target elements.
+  isTrue: false
+- text: For a given element, the $K_\alpha$ line has a longer wavelength than the $K_\beta$ line.
+  isTrue: true
+explanation: '(1) True: $\Delta E \approx \hbar/\Delta t$, so a tenfold shorter lifetime gives a tenfold broader level. (2) True: a photon can carry at most $K_0$, so $\lambda_{min} = hc/K_0$, whatever the target. (3) False: characteristic lines come from transitions between the target atom''s own levels, so they depend on the element. (4) True: a $K_\beta$ photon (vacancy filled from $n=3$) has more energy than a $K_\alpha$ photon (from $n=2$), so $K_\alpha$ has the longer wavelength.'
+author: Renee
+source: HRW 10th ed., §40-6, p. 1237; §40-6, p. 1238; §42-8, p. 1300

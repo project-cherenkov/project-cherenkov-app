@@ -1,0 +1,21 @@
+questionId: physics.entropy.intermediate.3
+topic: entropy
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An ideal gas in a thermally insulated container doubles its volume by free expansion into vacuum. Which statements about the gas are correct?
+choices:
+- text: The process can be drawn as a continuous curve on a p-V diagram.
+  correct: false
+- text: The entropy change is zero because no heat is transferred.
+  correct: false
+- text: The final temperature equals the initial temperature.
+  correct: true
+- text: The entropy change is $nR\ln 2$.
+  correct: true
+- text: No heat is transferred and no work is done.
+  correct: true
+explanation: 'No heat flows and no work is done, so the internal energy and therefore the temperature of an ideal gas are unchanged. Entropy is a state function, so $\Delta S$ is found from a reversible isothermal expansion between the same end states: $nR\ln 2 > 0$. $Q=0$ in the actual irreversible process does not imply $\Delta S = 0$, and its non-equilibrium intermediate states cannot be drawn as a $p$–$V$ path.'
+author: Renee
+source: HRW 10th ed., §19-9, p. 573; §20-1, p. 585; §20-1, p. 586

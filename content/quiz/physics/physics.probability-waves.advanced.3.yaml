@@ -1,0 +1,14 @@
+questionId: physics.probability-waves.advanced.3
+topic: probability-waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A hydrogen atom at rest in its ground state ($E_1 = -13.6\,\text{eV}$) absorbs one photon and is ionized. Far from the proton, the electron has de Broglie wavelength $0.500\,\text{nm}$. Neglect the recoil kinetic energy of the proton. Use $h = 6.626\times10^{-34}\,\text{J s}$, $m_e = 9.109\times10^{-31}\,\text{kg}$, $1\,\text{eV} = 1.602\times10^{-19}\,\text{J}$ and $hc = 1240\,\text{eV nm}$. What was the wavelength of the photon? Enter it in nanometres to one decimal place.
+numericAnswer:
+  value: 63.2
+  tolerance: 0.2
+  unit: nm
+explanation: $p = h/\lambda = 1.325\times10^{-24}\,\text{kg m/s}$ and $K = p^2/2m_e = 6.02\,\text{eV}$. Energy conservation gives $hf = 13.6 + 6.02 = 19.62\,\text{eV}$, so the photon wavelength is $1240/19.62 = 63.2\,\text{nm}$. Leaving out the ionization energy, or using $hc/\lambda$ as the electron's kinetic energy, gives a very different result.
+author: Renee
+source: HRW 10th ed., §38-5, p. 1167; §39-5, p. 1205; §39-5, p. 1206

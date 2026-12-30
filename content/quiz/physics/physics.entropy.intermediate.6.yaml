@@ -1,0 +1,14 @@
+questionId: physics.entropy.intermediate.6
+topic: entropy
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 2.00 mol of a monatomic ideal gas ($C_V = \tfrac{3}{2}R$, $R = 8.31$ J/(mol·K)) goes from 300 K and volume $V$ to 450 K and volume $3V$. What is its entropy change? Enter it in J/K, rounded to one decimal place.
+numericAnswer:
+  value: 28.4
+  tolerance: 0.1
+  unit: J/K
+explanation: Entropy is a state function, so any reversible path gives $\Delta S = nR\ln(V_f/V_i) + nC_V\ln(T_f/T_i) = 2.00 \times 8.31\,[\ln 3 + 1.5\ln 1.5] = 28.4$ J/K. Using $C_p$ in place of $C_V$ gives 35.1 J/K.
+author: Renee
+source: HRW 10th ed., §20-1, p. 587

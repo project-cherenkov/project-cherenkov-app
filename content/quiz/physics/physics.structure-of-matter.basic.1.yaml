@@ -1,0 +1,19 @@
+questionId: physics.structure-of-matter.basic.1
+topic: structure-of-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A strontium-90 nucleus ($Z = 38$, $A = 90$) undergoes beta-minus decay. What are the proton number $Z$ and mass number $A$ of the daughter nucleus?
+choices:
+- text: $Z = 37$, $A = 90$
+  correct: false
+- text: $Z = 36$, $A = 86$
+  correct: false
+- text: $Z = 39$, $A = 90$
+  correct: true
+- text: $Z = 39$, $A = 91$
+  correct: false
+explanation: In beta-minus decay a neutron turns into a proton, emitting an electron and an antineutrino. The proton number rises by one to $39$ and the mass number stays $90$. $Z=37$ describes beta-plus decay, and $Z=36$, $A=86$ describes alpha decay.
+author: Renee
+source: HRW 10th ed., §42-5, p. 1293

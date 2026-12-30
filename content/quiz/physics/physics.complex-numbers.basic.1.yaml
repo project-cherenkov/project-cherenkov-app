@@ -1,0 +1,19 @@
+questionId: physics.complex-numbers.basic.1
+topic: complex-numbers
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A complex amplitude is $z = (4 - 7i)\,e^{-i\beta}$, where $\beta$ is a real number and $i^2=-1$. Which expression is the complex conjugate $z^*$?
+choices:
+- text: $(4+7i)\,e^{-i\beta}$
+  correct: false
+- text: $(4+7i)\,e^{i\beta}$
+  correct: true
+- text: $(4-7i)\,e^{i\beta}$
+  correct: false
+- text: $(-4+7i)\,e^{i\beta}$
+  correct: false
+explanation: 'To form the conjugate, replace $i$ by $-i$ everywhere it occurs: in the factor $4-7i$ and in the exponent. This gives $z^*=(4+7i)e^{i\beta}$. The first option conjugates only the factor and the third only the exponent. The fourth conjugates the exponent but changes both signs in $4-7i$, so it equals $-(4-7i)e^{i\beta}$.'
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171

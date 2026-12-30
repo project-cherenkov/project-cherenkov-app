@@ -1,0 +1,19 @@
+questionId: physics.gravitation.basic.2
+topic: gravitation
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two particles attract each other gravitationally with a force of magnitude $F$. One particle's mass is then tripled, the other mass is unchanged, and the distance between them is doubled. What is the new magnitude of the force?
+choices:
+- text: $3F/2$
+  correct: false
+- text: $3F/4$
+  correct: true
+- text: $3F$
+  correct: false
+- text: $12F$
+  correct: false
+explanation: $F=Gm_1m_2/r^2$. Tripling one mass multiplies the force by $3$; doubling the separation divides it by $4$. The result is $3F/4$. $3F/2$ treats the force as varying as $1/r$.
+author: Renee
+source: HRW 10th ed., §13-1, p. 354

@@ -1,0 +1,19 @@
+questionId: physics.oscillations.advanced.2
+topic: oscillations
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle of mass $m$ moves along $x>0$ with potential energy $U(x)=U_0\left(\dfrac{x}{x_0}+\dfrac{x_0}{x}\right)$, where $U_0$ and $x_0$ are positive constants. What is the angular frequency of small oscillations about its equilibrium position?
+choices:
+- text: $\sqrt{U_0/(mx_0^2)}$
+  correct: false
+- text: $\sqrt{2U_0/(mx_0^2)}$
+  correct: true
+- text: $\sqrt{U_0/(2mx_0^2)}$
+  correct: false
+- text: $\sqrt{4U_0/(mx_0^2)}$
+  correct: false
+explanation: $F=-dU/dx=-U_0(1/x_0-x_0/x^2)$ vanishes at $x=x_0$. For $x=x_0+s$ with $|s|\ll x_0$, $x_0/x^2\approx(1/x_0)(1-2s/x_0)$, so $F\approx-(2U_0/x_0^2)s$. This is a linear restoring force with $k=2U_0/x_0^2$, giving $\omega=\sqrt{2U_0/(mx_0^2)}$.
+author: Renee
+source: HRW 10th ed., §8-3, p. 187; §15-1, p. 419; §15-4, p. 425

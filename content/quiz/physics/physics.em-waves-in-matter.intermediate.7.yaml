@@ -1,0 +1,14 @@
+questionId: physics.em-waves-in-matter.intermediate.7
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: 'A small lamp sits at the bottom of a tank under two horizontal liquid layers: $20.0$ cm of a liquid of index $1.60$, covered by $30.0$ cm of water of index $1.33$, with air (index $1.00$) above. Find the radius of the circle on the top surface through which light from the lamp can emerge directly. Enter the value in cm to the nearest centimetre.'
+numericAnswer:
+  value: 50
+  tolerance: 0.5
+  unit: cm
+explanation: 'Snell''s law keeps $n\sin\theta$ constant across the flat layers, so the last escaping ray has $n\sin\theta=1.00$: $\sin\theta_1=1/1.60$ in the lower liquid and $\sin\theta_2=1/1.33$ in water. The radius is $20.0\tan\theta_1+30.0\tan\theta_2=16.0+34.2=50.2$ cm.'
+author: Renee
+source: HRW 10th ed., §33-5, p. 990; §33-5, p. 992; §33-6, p. 996

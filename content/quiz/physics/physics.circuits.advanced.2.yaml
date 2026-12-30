@@ -1,0 +1,19 @@
+questionId: physics.circuits.advanced.2
+topic: circuits
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A non-ohmic element obeys $i = \alpha V^2$ for $V\ge0$, where $V$ is the potential difference across it, $i$ is the current through it in the direction of the potential drop, and $\alpha = 0.50\ \mathrm{A/V^2}$. It is connected in series with a variable resistor of resistance $R$ to an ideal $6.0\ \mathrm{V}$ battery, oriented so that $V>0$. For what value of $R$ is the power dissipated in the variable resistor greatest?
+choices:
+- text: $0.67\ \Omega$
+  correct: false
+- text: $1.0\ \Omega$
+  correct: false
+- text: $0.33\ \Omega$
+  correct: false
+- text: $0.25\ \Omega$
+  correct: true
+explanation: The loop rule gives $iR = 6.0 - V$, so the resistor power is $P = (6.0 - V)i = \alpha(6.0 - V)V^2$. Setting $dP/dV = \alpha V(12.0 - 3V) = 0$ gives $V = 4.0$ V, a maximum. Then $i = 8.0$ A and $R = (6.0 - 4.0)/8.0 = 0.25\ \Omega$, with $P = 16$ W. Making $R$ equal to the element’s $V/i$ gives $0.67\ \Omega$ and only 13.5 W; that matching rule does not hold for a nonlinear element.
+author: Renee
+source: HRW 10th ed., §26-4, p. 757; §26-5, p. 760; §27-1, p. 774; §27-1, p. 775

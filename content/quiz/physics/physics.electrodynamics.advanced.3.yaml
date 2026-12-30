@@ -1,0 +1,19 @@
+questionId: physics.electrodynamics.advanced.3
+topic: electrodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin insulating ring of radius $a$ and mass $m$ carries charge $Q>0$ spread uniformly and fixed to the ring. It is at rest, free to rotate without friction about its axis, which is the $z$-axis. A uniform field $B\hat z$ fills a cylindrical region of radius $R>a$ around the same axis. $B$ is increased from $0$ to $B_0$. Neglect the field produced by the rotating ring. What are the final angular speed and sense of rotation, as seen looking down from $+z$?
+choices:
+- text: $QB_0/(2m)$, counterclockwise
+  correct: false
+- text: $QB_0/m$, clockwise
+  correct: false
+- text: $QB_0/(2m)$, clockwise
+  correct: true
+- text: The result depends on how long the field takes to reach $B_0$
+  correct: false
+explanation: The changing flux induces a circular electric field at the ring with $E(2\pi a) = \pi a^2\,dB/dt$, so $E = (a/2)\,dB/dt$. By Lenz’s law it points clockwise seen from $+z$, and it pushes the positive charge that way. The torque is $QEa = (Qa^2/2)\,dB/dt$. Setting this equal to $ma^2\,d\omega/dt$ and integrating gives $\omega = QB_0/(2m)$. Only the total change in $B$ matters, not the duration.
+author: Renee
+source: HRW 10th ed., §30-3, p. 875; §30-3, p. 876; §30-3, p. 878

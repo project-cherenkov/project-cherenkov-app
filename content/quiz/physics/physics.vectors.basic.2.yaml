@@ -1,0 +1,19 @@
+questionId: physics.vectors.basic.2
+topic: vectors
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Let $\hat{i},\hat{j},\hat{k}$ be the unit vectors of a right-handed $xyz$ system. For $\vec{a}=2\hat{i}-3\hat{j}+\hat{k}$ and $\vec{b}=4\hat{i}+\hat{j}-2\hat{k}$ (dimensionless), what is the scalar (dot) product $\vec{a}\cdot\vec{b}$?
+choices:
+- text: $13$
+  correct: false
+- text: $8\hat{i}-3\hat{j}-2\hat{k}$
+  correct: false
+- text: $3$
+  correct: true
+- text: $\sqrt{14}\,\sqrt{21}$
+  correct: false
+explanation: 'Multiply matching components and add: $\vec{a}\cdot\vec{b}=(2)(4)+(-3)(1)+(1)(-2)=3$. The value 13 drops the minus signs. The expression with unit vectors keeps the three products separate, but a dot product is a single scalar. $\sqrt{14}\sqrt{21}$ is $ab$ without the factor $\cos\phi$.'
+author: Renee
+source: HRW 10th ed., §3-3, p. 51

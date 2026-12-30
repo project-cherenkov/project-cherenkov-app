@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.basic.1
+topic: em-waves-in-matter
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Light with a wavelength of $600\ \mathrm{nm}$ in vacuum enters glass of refractive index $1.50$. Take $c = 3.00\times10^8\ \mathrm{m/s}$. Which describes the light inside the glass?
+choices:
+- text: Speed $2.00\times10^8\ \mathrm{m/s}$, wavelength $400\ \mathrm{nm}$, same frequency as in vacuum
+  correct: true
+- text: Speed $2.00\times10^8\ \mathrm{m/s}$, wavelength $600\ \mathrm{nm}$, lower frequency than in vacuum
+  correct: false
+- text: Speed $3.00\times10^8\ \mathrm{m/s}$, wavelength $400\ \mathrm{nm}$, higher frequency than in vacuum
+  correct: false
+- text: Speed $4.50\times10^8\ \mathrm{m/s}$, wavelength $900\ \mathrm{nm}$, same frequency as in vacuum
+  correct: false
+explanation: The speed in the glass is $v = c/n = 2.00\times10^8$ m/s and the wavelength is $\lambda_n = \lambda/n = 400$ nm. The frequency does not change on entering a medium.
+author: Renee
+source: HRW 10th ed., §35-1, p. 1050

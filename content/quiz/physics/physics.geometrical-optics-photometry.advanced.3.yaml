@@ -1,0 +1,14 @@
+questionId: physics.geometrical-optics-photometry.advanced.3
+topic: geometrical-optics-photometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A solid glass sphere of radius $5.00\ \mathrm{cm}$ and refractive index $1.50$ is surrounded by air (index $1.00$). A small object in the air is $20.0\ \mathrm{cm}$ from the nearest point of the sphere. How far beyond the far surface of the sphere, measured along the line through the object and the sphere's centre, is the final image formed? Use the paraxial approximation and enter the distance in centimetres, to two decimal places.
+numericAnswer:
+  value: 5.71
+  tolerance: 0.02
+  unit: cm
+explanation: 'First surface: $p = 20.0$ cm, $r = +5.00$ cm. From $1.00/20.0 + 1.50/i_1 = 0.50/5.00$, $i_1 = 30.0$ cm. The far surface is only 10.0 cm from the near one, so this is a virtual object with $p_2 = -20.0$ cm. Light inside the glass faces a concave surface, $r = -5.00$ cm. Then $1.50/(-20.0) + 1.00/i = (1.00-1.50)/(-5.00)$, so $1/i = 0.100 + 0.075 = 0.175\ \mathrm{cm^{-1}}$ and $i = 5.71$ cm.'
+author: Renee
+source: HRW 10th ed., §34-3, pp. 1020-1022; §34-4, pp. 1027-1028

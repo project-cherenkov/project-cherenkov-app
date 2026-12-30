@@ -1,0 +1,21 @@
+questionId: physics.geometrical-optics-photometry.intermediate.2
+topic: geometrical-optics-photometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An object is placed on the axis of a thin converging lens of focal length $10\ \mathrm{cm}$. Rays are paraxial. Select all correct statements about the image for the stated object distance.
+choices:
+- text: At 20 cm the image is inverted and the same height as the object
+  correct: true
+- text: At 30 cm the image is real, inverted and half the object's height
+  correct: true
+- text: At 30 cm the image is 15 cm from the lens on the same side as the object
+  correct: false
+- text: At 15 cm the image is real and twice the object's height
+  correct: true
+- text: At 5 cm the image is 10 cm from the lens on the side opposite the object
+  correct: false
+explanation: 'Use $1/p + 1/i = 1/f$ and $m = -i/p$. $p = 30$ cm: $i = 15$ cm, $m = -0.50$ (reduced). $p = 20$ cm: $i = 20$ cm, $m = -1$. $p = 15$ cm: $i = 30$ cm, $m = -2$. $p = 5$ cm: $i = -10$ cm, $m = +2$, so the image is virtual and on the same side as the object.'
+author: Renee
+source: HRW 10th ed., §34-4, pp. 1024-1026

@@ -1,0 +1,19 @@
+questionId: physics.dynamics.advanced.3
+topic: dynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two small blocks lie along one radius of a horizontal turntable and are joined by a light straight cord that is just taut, with no tension when the table is at rest. The inner block has mass 1.0 kg at radius 0.20 m; the outer block has mass 2.0 kg at radius 0.40 m. The coefficient of static friction between each block and the table is 0.50. Take $g=9.8$ m/s$^2$. The table's angular speed is increased very slowly. What is the largest angular speed at which neither block slides?
+choices:
+- text: 3.5 rad/s
+  correct: false
+- text: 4.0 rad/s
+  correct: false
+- text: 3.8 rad/s
+  correct: true
+- text: 4.9 rad/s
+  correct: false
+explanation: 'At the limit both friction forces are at their maximum and point toward the axis. Adding the radial equations cancels the tension: $\mu_s(m_1+m_2)g=(m_1r_1+m_2r_2)\omega^2$, so $\omega^2=14.7$ and $\omega=3.8$ rad/s. The tension is then 2.0 N, pulling the outer block inward. 3.5 rad/s treats the outer block without the cord, 4.9 rad/s treats the inner block without the cord, and 4.0 rad/s uses the unweighted mean radius.'
+author: Renee
+source: HRW 10th ed., §5-2, p. 105; §6-1, p. 127; §6-3, p. 134; §10-3, p. 269

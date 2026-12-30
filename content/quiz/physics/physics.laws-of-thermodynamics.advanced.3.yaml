@@ -1,0 +1,19 @@
+questionId: physics.laws-of-thermodynamics.advanced.3
+topic: laws-of-thermodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A monatomic ideal gas expands quasi-statically along a straight line on a $p$–$V$ diagram from $(3p_0, V_0)$ to $(p_0, 3V_0)$. Up to what volume is the gas absorbing heat, after which it releases heat?
+choices:
+- text: $2.0\,V_0$
+  correct: false
+- text: $2.5\,V_0$
+  correct: true
+- text: $3.0\,V_0$ (it absorbs heat throughout)
+  correct: false
+- text: $1.5\,V_0$
+  correct: false
+explanation: The line is $p = p_0(4 - x)$ with $x = V/V_0$. Then $dQ = dE_{\mathrm{int}} + p\,dV = \tfrac32 d(pV) + p\,dV$, and $dQ/dx = p_0V_0\,[\tfrac32(4 - 2x) + (4 - x)] = p_0V_0(10 - 4x)$. This changes sign at $x = 2.5$. The temperature peaks earlier, at $x = 2$, but between 2 and 2.5 the work done still exceeds the fall in internal energy.
+author: Renee
+source: HRW 10th ed., §18-5, p. 529; §18-5, p. 531; §19-7, p. 565

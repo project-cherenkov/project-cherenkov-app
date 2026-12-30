@@ -1,0 +1,19 @@
+questionId: physics.calculus.basic.2
+topic: calculus
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle moving on an $x$ axis has a velocity that decreases uniformly (a straight line on a velocity-time graph) from $+6\ \mathrm{m/s}$ at $t=0$ to $-2\ \mathrm{m/s}$ at $t=4\ \mathrm{s}$. What is its displacement from $t=0$ to $t=4\ \mathrm{s}$?
+choices:
+- text: $+10\ \mathrm{m}$
+  correct: false
+- text: $-8\ \mathrm{m}$
+  correct: false
+- text: $+8\ \mathrm{m}$
+  correct: true
+- text: $+16\ \mathrm{m}$
+  correct: false
+explanation: Displacement is the integral of velocity, the signed area between the line and the time axis. The velocity is zero at $t=3\ \mathrm{s}$. The area above the axis is $+9\ \mathrm{m}$ and that below is $-1\ \mathrm{m}$, giving $+8\ \mathrm{m}$. Adding magnitudes gives 10 m, which is the distance travelled, not the displacement.
+author: Renee
+source: HRW 10th ed., §2-6, p. 29

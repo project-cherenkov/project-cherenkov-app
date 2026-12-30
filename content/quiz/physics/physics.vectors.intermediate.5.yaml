@@ -1,0 +1,21 @@
+questionId: physics.vectors.intermediate.5
+topic: vectors
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Let $\hat{i},\hat{j},\hat{k}$ be the unit vectors of a right-handed $xyz$ system, with $\vec{a}=2\hat{i}$ and $\vec{b}=3\hat{i}+4\hat{j}$. Evaluate any product inside parentheses first, and mark each statement as true or false.
+statements:
+- text: The magnitude of $\vec{a}\times\vec{b}$ is 8.
+  isTrue: true
+- text: $\vec{b}\times\vec{a}=8\hat{k}$.
+  isTrue: false
+- text: $\vec{a}\cdot\vec{b}=6$.
+  isTrue: true
+- text: $\vec{a}\times(\vec{a}\times\vec{b})$ is parallel to $\vec{a}$.
+  isTrue: false
+- text: $\vec{a}\cdot(\vec{a}\times\vec{b})=0$.
+  isTrue: true
+explanation: '$\vec{a}\times\vec{b}=8\hat{k}$, so 1 is true and $\vec{b}\times\vec{a}=-8\hat{k}$, making 2 false (order matters). $\vec{a}\cdot\vec{b}=(2)(3)=6$. For 4, $2\hat{i}\times 8\hat{k}=-16\hat{j}$, which is perpendicular to $\vec{a}$; a vector product is perpendicular to both of its factors. 5 is true for the same reason: $\vec{a}\times\vec{b}$ is perpendicular to $\vec{a}$.'
+author: Renee
+source: HRW 10th ed., §3-3, p. 50; §3-3, p. 52

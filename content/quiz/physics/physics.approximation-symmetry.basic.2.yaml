@@ -1,0 +1,19 @@
+questionId: physics.approximation-symmetry.basic.2
+topic: approximation-symmetry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: In the analysis of a simple pendulum, the restoring torque $-Lmg\sin\theta$ is replaced by $-Lmg\,\theta$. Which statement correctly describes when this replacement is justified?
+choices:
+- text: $\theta$ may be in degrees or radians, provided the angle is small
+  correct: false
+- text: $\theta$ must be in radians, and the replacement is equally accurate at every angle
+  correct: false
+- text: $\theta$ must be in radians, and the angle must be small
+  correct: true
+- text: $\theta$ may have any size, provided the mass of the bob is small
+  correct: false
+explanation: $\sin\theta\approx\theta$ compares two numbers that are close only when $\theta$ is measured in radians and is small. For example, at $5.00^\circ=0.0873$ rad, $\sin\theta=0.0872$. In degrees the two sides are completely different numbers. The error grows as the angle grows, and the mass of the bob has no bearing on how close $\sin\theta$ is to $\theta$.
+author: Renee
+source: HRW 10th ed., §15-4, p. 425

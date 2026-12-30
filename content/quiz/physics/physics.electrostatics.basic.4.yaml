@@ -1,0 +1,23 @@
+questionId: physics.electrostatics.basic.4
+topic: electrostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: An isolated solid metal object of irregular shape carries a net positive charge and is in electrostatic equilibrium. It has no internal cavity and there are no other charges or external fields nearby. Which statements are correct? Select all that apply.
+choices:
+- text: Just outside the surface, the electric field is perpendicular to the surface.
+  correct: true
+- text: The surface charge density must have the same value everywhere on the surface.
+  correct: false
+- text: With zero potential taken at infinity, the potential inside the metal must be zero.
+  correct: false
+- text: Every point of the object, inside and on its surface, is at the same electric potential.
+  correct: true
+- text: The excess charge is spread uniformly through the volume of the metal.
+  correct: false
+- text: The electric field is zero everywhere inside the metal.
+  correct: true
+explanation: In equilibrium the field inside a conductor is zero, otherwise free electrons would keep moving. The excess charge therefore sits on the surface, not in the volume. Zero internal field means no potential difference between any two points of the conductor, so it is one equipotential; that common value need not be zero, and for a net positive isolated object it is positive. A field component along the surface would drive surface currents, so the outside field is perpendicular. The surface charge density is uniform only in special cases such as an isolated sphere; on an irregular shape it varies.
+author: Renee
+source: HRW 10th ed., §23-3, p. 668; §23-3, p. 669; §24-8, p. 706; §24-8, p. 707

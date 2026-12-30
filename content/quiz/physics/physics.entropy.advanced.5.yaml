@@ -1,0 +1,14 @@
+questionId: physics.entropy.advanced.5
+topic: entropy
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A box with two equal halves holds 1.00 mol of identical gas molecules ($N$ molecules, with $Nk = 8.31$ J/K). Using $S = k\ln W$ and Stirling's approximation $\ln N! \approx N\ln N - N$, by how much does the entropy of the configuration with $N/2$ molecules in each half exceed that of the configuration with $3N/4$ on the left and $N/4$ on the right? Enter the difference in J/K, rounded to two decimal places.
+numericAnswer:
+  value: 1.09
+  tolerance: 0.01
+  unit: J/K
+explanation: $W = N!/(n_1!\,n_2!)$. With Stirling's approximation, $\ln W = -N[f\ln f + (1-f)\ln(1-f)]$, where $f = n_1/N$. For $f = 1/2$, $\ln W = N\ln 2 = 0.6931N$; for $f = 3/4$ it is $0.5623N$. The difference is $8.31 \times 0.1308 = 1.09$ J/K.
+author: Renee
+source: HRW 10th ed., §20-4, p. 599; §20-4, p. 601

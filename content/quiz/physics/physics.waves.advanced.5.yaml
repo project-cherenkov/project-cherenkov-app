@@ -1,0 +1,14 @@
+questionId: physics.waves.advanced.5
+topic: waves
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A horizontal string fixed at one end passes over a frictionless pulley and is held taut by a solid metal block hanging from it. The vibrating length between the fixed end and the pulley has a fundamental frequency of $300\ \mathrm{Hz}$. When the hanging block is fully immersed in water of density $1000\ \mathrm{kg/m^3}$, without touching the container, the fundamental falls to $280\ \mathrm{Hz}$. The vibrating length and linear density are unchanged. Find the density of the block in $\mathrm{kg/m^3}$, to the nearest $10\ \mathrm{kg/m^3}$.
+numericAnswer:
+  value: 7760
+  tolerance: 10
+  unit: kg/m^3
+explanation: $f\propto\sqrt{\tau}$. In air $\tau=\rho Vg$; immersed, $\tau'=(\rho-\rho_w)Vg$. Hence $(280/300)^2=1-\rho_w/\rho$, giving $\rho=1000/(1-0.87111)=7760\ \mathrm{kg/m^3}$. Taking $f\propto\tau$ gives $15000$.
+author: Renee
+source: HRW 10th ed., §16-2, p. 452; §16-7, p. 465; §14-5, p. 396

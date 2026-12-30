@@ -1,0 +1,21 @@
+questionId: physics.complex-numbers.intermediate.2
+topic: complex-numbers
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: In each case $A$ is a nonzero real constant, $k$ and $\omega$ are positive real constants, and $i^2=-1$. For which wave functions is $|\Psi|^2$ the same at every position $x$ and every time $t$?
+choices:
+- text: $\Psi = A\cos(kx)\,e^{-i\omega t}$
+  correct: false
+- text: $\Psi = (1+i)A\,e^{ikx}\,e^{-i\omega t}$
+  correct: true
+- text: $\Psi = A\,\left(e^{ikx}+e^{-ikx}\right)e^{-i\omega t}$
+  correct: false
+- text: $\Psi = iA\,e^{-i(kx+\omega t)}$
+  correct: true
+- text: $\Psi = A\,e^{i(kx-\omega t)}$
+  correct: true
+explanation: 'Multiply each function by its conjugate. A single complex exponential has modulus 1, so the first, third and fifth give $A^2$, $A^2$ and $2A^2$: all constants. By Euler''s formula $e^{ikx}+e^{-ikx}=2\cos kx$, so the second gives $4A^2\cos^2kx$ and the fourth $A^2\cos^2 kx$, both of which vary with $x$.'
+author: Renee
+source: HRW 10th ed., §38-6, p. 1171; §38-6, p. 1172

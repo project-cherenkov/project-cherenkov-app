@@ -1,0 +1,19 @@
+questionId: physics.dynamics.basic.3
+topic: dynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 'Only two horizontal forces act on a 2.0 kg puck: 6.0 N due east and 8.0 N due north. What is the magnitude of its acceleration?'
+choices:
+- text: $5.0$ m/s$^2$
+  correct: true
+- text: $7.0$ m/s$^2$
+  correct: false
+- text: $1.0$ m/s$^2$
+  correct: false
+- text: $10$ m/s$^2$
+  correct: false
+explanation: 'Forces add as vectors: $F_{net}=\sqrt{6^2+8^2}=10$ N, so $a=F_{net}/m=5.0$ m/s$^2$. Adding or subtracting the magnitudes gives 7.0 or 1.0, and 10 is the net force, not the acceleration.'
+author: Renee
+source: HRW 10th ed., §5-1, p. 98

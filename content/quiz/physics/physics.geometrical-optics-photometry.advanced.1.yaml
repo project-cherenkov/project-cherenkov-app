@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.advanced.1
+topic: geometrical-optics-photometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An object and a screen are fixed a certain distance apart. A thin converging lens placed between them gives a sharp image on the screen at two different lens positions. The image is $8.0\ \mathrm{cm}$ tall at one position and $2.0\ \mathrm{cm}$ tall at the other. Rays are paraxial. How tall is the object?
+choices:
+- text: 3.2 cm
+  correct: false
+- text: 5.0 cm
+  correct: false
+- text: 16 cm
+  correct: false
+- text: 4.0 cm
+  correct: true
+explanation: The lens equation $1/p + 1/i = 1/f$ is unchanged when $p$ and $i$ are exchanged, and $p + i$ is the fixed separation. So the two positions have $p$ and $i$ swapped, and their magnifications have magnitudes $i/p$ and $p/i$. Their product is 1, so $h_1 h_2 = h^2$ and $h = \sqrt{8.0\times2.0} = 4.0$ cm. The arithmetic mean, 5.0 cm, ignores the reciprocal relation.
+author: Renee
+source: HRW 10th ed., §34-4, pp. 1024-1026

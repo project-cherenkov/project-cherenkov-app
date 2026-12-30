@@ -1,0 +1,19 @@
+questionId: physics.laws-of-thermodynamics.advanced.2
+topic: laws-of-thermodynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: One mole of a monatomic ideal gas runs a Carnot cycle between 600 K and 300 K. The largest volume reached in the cycle is 8.00 times the smallest. What is the net work done per cycle? Use $R = 8.31$ J/(mol·K).
+choices:
+- text: 1.73 kJ
+  correct: false
+- text: 5.18 kJ
+  correct: false
+- text: 2.59 kJ
+  correct: true
+- text: 10.4 kJ
+  correct: false
+explanation: The smallest volume is at the start of the hot isothermal expansion and the largest at the start of the cold isothermal compression. Each adiabat changes the volume by the factor $(600/300)^{3/2} = 2.83$, so each isotherm has the volume ratio $8.00/2.83 = 2.83$. Then $W = R(T_H - T_L)\ln 2.83 = 8.31\times300\times1.040 = 2.59$ kJ. Using 8.00 as the isothermal ratio gives 5.18 kJ.
+author: Renee
+source: HRW 10th ed., §19-2, p. 552; §19-7, p. 567; §19-9, p. 572; §20-2, p. 592; §20-2, p. 593

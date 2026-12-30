@@ -1,0 +1,14 @@
+questionId: physics.electrostatics.advanced.5
+topic: electrostatics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A solid insulating sphere of radius $0.100\ \mathrm{m}$ carries a charge of $+5.00\ \mathrm{nC}$ spread uniformly through its volume. It is surrounded by a concentric thick conducting shell with inner radius $0.200\ \mathrm{m}$ and outer radius $0.300\ \mathrm{m}$. The shell’s net charge is $-2.00\ \mathrm{nC}$. Treat the insulator as having $\kappa = 1$, take $V = 0$ at infinity and use $k = 8.99\times10^9\ \mathrm{N\,m^2/C^2}$. Find the electric potential at the centre of the sphere. Enter the value in volts to the nearest volt.
+numericAnswer:
+  value: 539
+  tolerance: 2
+  unit: V
+explanation: 'Work inward from infinity. Outside the shell the enclosed charge is $5.00 - 2.00 = 3.00$ nC, so at $r = 0.300$ m, $V = k(3.00\ \mathrm{nC})/0.300 = 89.9$ V. The field is zero in the conductor, so $V$ is still 89.9 V at $r = 0.200$ m. In the gap only the sphere’s 5.00 nC matters: the rise from 0.200 m to 0.100 m is $k(5.00\ \mathrm{nC})(1/0.100 - 1/0.200) = 224.8$ V. Inside the insulator $E = kQr/R^3$, and integrating from $R$ to 0 adds $kQ/(2R) = 224.8$ V. The total is 539 V. Stopping at the sphere’s surface gives 315 V, and ignoring the conducting shell gives 674 V.'
+author: Renee
+source: HRW 10th ed., §23-6, p. 676; §23-3, p. 668; §24-1, p. 688; §24-3, p. 695; §24-8, p. 706

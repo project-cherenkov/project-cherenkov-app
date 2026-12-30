@@ -1,0 +1,14 @@
+questionId: physics.geometrical-optics-photometry.advanced.4
+topic: geometrical-optics-photometry
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin lens of index $1.50$ has two convex faces, each of radius of curvature $24.0$ cm. Its back face is silvered. A small object on the axis in front of the unsilvered face forms its final image in the object's own plane. How far is the object from the lens? Treat the lens as thin and the rays as paraxial. Enter the value in cm to three significant figures.
+numericAnswer:
+  value: 12.0
+  tolerance: 0.1
+  unit: cm
+explanation: The image coincides with the object when the rays strike the silvered face normally and retrace their paths. They must then, after the first refraction, appear to come from that face's centre of curvature, $24$ cm away on the object side. For refraction at the front face, $1/p+1.50/i=(1.50-1)/24$ with $i=-24$ cm (thin lens). So $1/p=1/48+1/16=1/12$ and $p=12.0$ cm.
+author: Renee
+source: HRW 10th ed., §34-3, p. 1020; §34-3, p. 1021; §34-2, p. 1014

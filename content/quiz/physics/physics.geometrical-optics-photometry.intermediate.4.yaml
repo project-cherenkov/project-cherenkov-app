@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.intermediate.4
+topic: geometrical-optics-photometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Rays are paraxial, the refractive index of air is $1.00$, and each object is on the axis. For a spherical refracting surface take the radius positive if the object faces a convex surface and negative if it faces a concave one. Decide whether each statement is true or false.
+statements:
+- text: A concave air-to-glass surface can form a real image of a real object in air.
+  isTrue: false
+- text: Light from a very distant object in air enters glass (index $1.50$) through a convex surface of radius $10\ \mathrm{cm}$ and focuses $30\ \mathrm{cm}$ inside the glass.
+  isTrue: true
+- text: A small fish $40\ \mathrm{cm}$ below a flat water surface (index $1.33$), viewed from directly above, appears about $30\ \mathrm{cm}$ below the surface.
+  isTrue: true
+- text: For that same surface, an object in air $10\ \mathrm{cm}$ away gives a virtual image $30\ \mathrm{cm}$ from the surface.
+  isTrue: true
+explanation: 'Use $n_1/p + n_2/i = (n_2-n_1)/r$. (1) False: going from air into glass at a concave surface the right side of the equation is negative, so $i$ is negative for every real object. (2) True: with $p\to\infty$, $i = n_2 r/(n_2-n_1) = 1.50(10)/0.50 = 30$ cm. (3) True: for a flat surface $i = -p\,n_2/n_1 = -40/1.33 = -30$ cm. (4) True: $1.50/i = 0.050 - 0.100$, so $i = -30$ cm, a virtual image.'
+author: Renee
+source: HRW 10th ed., §34-3, pp. 1020-1022

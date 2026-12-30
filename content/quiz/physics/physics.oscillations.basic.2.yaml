@@ -1,0 +1,19 @@
+questionId: physics.oscillations.basic.2
+topic: oscillations
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A block on an ideal spring oscillates on a frictionless surface with period $T$. The block is replaced by one of four times the mass, with the same spring. What is the new period?
+choices:
+- text: $T/2$
+  correct: false
+- text: $T$
+  correct: false
+- text: $4T$
+  correct: false
+- text: $2T$
+  correct: true
+explanation: $T=2\pi\sqrt{m/k}$, so quadrupling $m$ doubles the period. $4T$ takes $T\propto m$; $T/2$ inverts the square root.
+author: Renee
+source: HRW 10th ed., §15-1, p. 419

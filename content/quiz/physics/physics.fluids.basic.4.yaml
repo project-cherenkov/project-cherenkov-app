@@ -1,0 +1,21 @@
+questionId: physics.fluids.basic.4
+topic: fluids
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about the buoyant force on a body in a static fluid of uniform density are correct? Select all that apply.
+choices:
+- text: For a fully submerged body of fixed volume, it does not depend on the depth.
+  correct: true
+- text: It is zero on a body that is sinking.
+  correct: false
+- text: For fully submerged bodies of equal volume, it is larger on the denser body.
+  correct: false
+- text: It equals the weight of the fluid displaced by the body.
+  correct: true
+- text: For a body floating at rest with no other supports, it equals the body's weight.
+  correct: true
+explanation: 'Archimedes'' principle: the buoyant force equals the weight of the displaced fluid. A floating body in equilibrium therefore displaces its own weight of fluid. For a fully submerged body of fixed volume the displaced weight does not depend on depth or on the body''s density. A sinking body is still buoyed up; the force is just smaller than its weight.'
+author: Renee
+source: HRW 10th ed., §14-5, p. 395; §14-5, p. 396

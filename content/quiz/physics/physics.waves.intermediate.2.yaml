@@ -1,0 +1,19 @@
+questionId: physics.waves.intermediate.2
+topic: waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An oscillator sends sinusoidal waves of fixed frequency along a long stretched string. The tension is increased to four times its original value, while the linear density is unchanged. What happens to the wavelength?
+choices:
+- text: It doubles.
+  correct: true
+- text: It becomes four times as large.
+  correct: false
+- text: It is halved.
+  correct: false
+- text: It is unchanged.
+  correct: false
+explanation: $v=\sqrt{\tau/\mu}$ doubles. The frequency is set by the oscillator, so $\lambda=v/f$ also doubles. A factor of four omits the square root.
+author: Renee
+source: HRW 10th ed., §16-1, p. 449; §16-2, p. 452

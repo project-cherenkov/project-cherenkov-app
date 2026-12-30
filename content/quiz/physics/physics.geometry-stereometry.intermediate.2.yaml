@@ -1,0 +1,21 @@
+questionId: physics.geometry-stereometry.intermediate.2
+topic: geometry-stereometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A rigid disk rotates about a fixed axis through its centre at constant, nonzero angular speed. Point P is a distance $r$ from the axis and point Q a distance $2r$. Over the same time interval, which statements are correct? Select all that apply.
+choices:
+- text: Q has twice the magnitude of radial acceleration that P has
+  correct: true
+- text: Q travels twice the arc length that P does
+  correct: true
+- text: P and Q turn through the same angle
+  correct: true
+- text: Q has half the angular speed of P
+  correct: false
+- text: Q has four times the linear speed of P
+  correct: false
+explanation: Every point of a rigid body turns through the same angle, so angular speeds are equal. Arc length $s=r\theta$ and linear speed $v=\omega r$ are proportional to radius, so both double for Q. Radial acceleration $\omega^2r$ also doubles. A factor of four would follow from $v^2/r$ only if $r$ were held fixed while $v$ doubled.
+author: Renee
+source: HRW 10th ed., §10-3, p. 268

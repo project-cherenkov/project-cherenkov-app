@@ -1,0 +1,14 @@
+questionId: physics.optical-devices.intermediate.7
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Light containing wavelengths $589.0$ nm and $589.6$ nm falls normally on a grating with $600$ lines per millimetre. A lens of focal length $1.00$ m, with its axis along the second-order diffracted beam, focuses the light on a screen in its focal plane. How far apart are the two second-order lines on the screen? Enter the value in mm to three significant figures.
+numericAnswer:
+  value: 1.02
+  tolerance: 0.01
+  unit: mm
+explanation: The spacing is $d=1667$ nm and $\sin\theta=2\lambda/d$ gives $\theta=45.0^\circ$. The dispersion is $d\theta/d\lambda=m/(d\cos\theta)$, so $\Delta\theta=1.02\times10^{-3}$ rad. In the focal plane $\Delta x=f\,\Delta\theta=1.02$ mm.
+author: Renee
+source: HRW 10th ed., §36-5, p. 1099; §36-6, p. 1101; §36-3, p. 1094

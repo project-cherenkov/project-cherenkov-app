@@ -1,0 +1,14 @@
+questionId: physics.rotation-rigid-body.intermediate.6
+topic: rotation-rigid-body
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin uniform rod of length $0.80\ \mathrm{m}$ can rotate without friction in a vertical plane about a horizontal axis located one quarter of its length from one end. It is held horizontal and released from rest. Using $g=9.8\ \mathrm{m/s^2}$, find the magnitude of its angular acceleration immediately after release. Give your answer in $\mathrm{rad/s^2}$ to one decimal place.
+numericAnswer:
+  value: 21.0
+  tolerance: 0.1
+  unit: rad/s^2
+explanation: The pivot is $h=L/4$ from the centre of mass, so $I=\tfrac1{12}ML^2+M(L/4)^2=\tfrac7{48}ML^2$. The gravitational torque is $MgL/4$. Hence $\alpha=\tau/I=12g/(7L)=12(9.8)/(7\times0.80)=21.0\ \mathrm{rad/s^2}$. Omitting the $Mh^2$ term gives $36.8$; treating the rod as a point mass at its centre gives $49.0$.
+author: Renee
+source: HRW 10th ed., §10-5, p. 273; §10-5, p. 274; §10-6, p. 277; §10-7, p. 279

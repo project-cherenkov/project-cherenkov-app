@@ -1,0 +1,19 @@
+questionId: physics.electrodynamics.basic.2
+topic: electrodynamics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A circular conducting loop lies flat in the plane of this page, in a uniform magnetic field directed into the page. The magnitude of the field is steadily decreasing. As seen by you, looking at the page, what is the induced current in the loop?
+choices:
+- text: Clockwise
+  correct: true
+- text: Counterclockwise
+  correct: false
+- text: Zero, because the loop is not moving
+  correct: false
+- text: It alternates between clockwise and counterclockwise
+  correct: false
+explanation: 'The flux into the page is decreasing. By Lenz’s law the induced current opposes that change, so its own field inside the loop points into the page. The right-hand rule then gives a clockwise current. Counterclockwise would be correct for an increasing inward field. No motion is needed: a changing flux is enough, and a steady rate of decrease gives no reason for the direction to alternate.'
+author: Renee
+source: HRW 10th ed., §30-1, p. 868; §30-1, p. 869

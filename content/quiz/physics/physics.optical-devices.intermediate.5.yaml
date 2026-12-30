@@ -1,0 +1,14 @@
+questionId: physics.optical-devices.intermediate.5
+topic: optical-devices
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin flat sheet of refractive index $1.52$ is placed, perpendicular to the beam, in one arm of a Michelson interferometer in air (index $1.00$). To return the optical path difference between the arms to its value before the sheet was inserted, the mirror in the other arm has to be moved $3.90\ \mu\mathrm{m}$ farther from the beam splitter. What is the thickness of the sheet? Enter it in micrometres, to two decimal places.
+numericAnswer:
+  value: 7.5
+  tolerance: 0.01
+  unit: µm
+explanation: Light crosses the sheet twice, so inserting it adds $2(n-1)L$ to the optical path of its arm. Moving the other mirror by $x$ adds $2x$. Equating gives $(n-1)L = x$, so $L = 3.90/0.52 = 7.50\ \mu\mathrm{m}$. The value $3.75\ \mu\mathrm{m}$ counts the sheet twice but the mirror movement once, and $15.00\ \mu\mathrm{m}$ does the reverse.
+author: Renee
+source: HRW 10th ed., §35-5, pp. 1070-1071

@@ -1,0 +1,19 @@
+questionId: physics.algebra.basic.1
+topic: algebra
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A ball is thrown upward from a balcony at $t=0$. Taking up as positive and the ground as $y=0$, its height in metres is $y=15+10t-5t^2$, with $t$ in seconds (air resistance neglected, $g=10\ \mathrm{m/s^2}$). At what time does it reach the ground?
+choices:
+- text: $1$ s
+  correct: false
+- text: $2$ s
+  correct: false
+- text: $3$ s
+  correct: true
+- text: $-1$ s
+  correct: false
+explanation: Setting $y=0$ gives $t^2-2t-3=0$, or $(t-3)(t+1)=0$. The motion described starts at $t=0$, so only $t=3$ s is physical; $t=-1$ s solves the equation but lies before the throw. $1$ s is the time of maximum height, and $2$ s is when the ball passes the balcony height again.
+author: Renee
+source: HRW 10th ed., §2-4, p. 26; §2-5, p. 28

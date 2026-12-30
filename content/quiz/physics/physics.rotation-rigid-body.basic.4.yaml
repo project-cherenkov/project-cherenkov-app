@@ -1,0 +1,21 @@
+questionId: physics.rotation-rigid-body.basic.4
+topic: rotation-rigid-body
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which of the following statements about the rotational inertia (moment of inertia) of a rigid body are correct? Select all that apply.
+choices:
+- text: Two bodies of equal mass can have different rotational inertias about their symmetry axes if their mass is distributed differently.
+  correct: true
+- text: For a rigid body and a fixed axis, it does not change when the angular speed changes.
+  correct: true
+- text: Its value depends on which rotation axis is chosen.
+  correct: true
+- text: Its SI unit is $\mathrm{kg\,m/s}$.
+  correct: false
+- text: For any rigid body, it equals the total mass times the square of the distance from the axis to the centre of mass.
+  correct: false
+explanation: Rotational inertia is $I=\sum m_i r_i^2$, where each $r_i$ is the perpendicular distance from the chosen axis. It therefore depends on the axis and on how the mass is spread about it, but not on how fast the body turns. It is generally not $M$ times the squared distance of the centre of mass from the axis (a body spinning about an axis through its centre of mass still has $I>0$). Its SI unit is $\mathrm{kg\,m^2}$.
+author: Renee
+source: HRW 10th ed., §10-4, p. 272; §10-5, p. 273

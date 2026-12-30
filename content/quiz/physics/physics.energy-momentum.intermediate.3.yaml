@@ -1,0 +1,21 @@
+questionId: physics.energy-momentum.intermediate.3
+topic: energy-momentum
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A 2.0 kg cart moving at 6.0 m/s on a level frictionless track collides with a 4.0 kg cart at rest, and the two stick together. Select every correct statement.
+choices:
+- text: The total kinetic energy decreases by 24 J.
+  correct: true
+- text: The velocity of the two-cart centre of mass changes during the collision.
+  correct: false
+- text: The total momentum has magnitude 12 kg·m/s both before and after.
+  correct: true
+- text: The common speed after the collision is 2.0 m/s.
+  correct: true
+- text: The total kinetic energy is unchanged by the collision.
+  correct: false
+explanation: No external horizontal force acts, so momentum stays $(2.0)(6.0)=12$ kg·m/s and $V=12/6.0=2.0$ m/s. Kinetic energy falls from 36 J to 12 J, a loss of 24 J. The centre of mass moves at $P/M=2.0$ m/s before, during and after.
+author: Renee
+source: HRW 10th ed., §9-6, p. 233; §9-6, p. 234; §9-6, p. 235

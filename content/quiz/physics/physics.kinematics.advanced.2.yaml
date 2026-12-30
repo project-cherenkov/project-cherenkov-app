@@ -1,0 +1,19 @@
+questionId: physics.kinematics.advanced.2
+topic: kinematics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A car starts from rest on a flat circular track of radius 50 m and its speed increases at a constant rate, giving a tangential acceleration of 3.0 m/s$^2$. How far along the track has it travelled when the magnitude of its total acceleration first reaches 5.0 m/s$^2$?
+choices:
+- text: $42$ m
+  correct: false
+- text: $17$ m
+  correct: false
+- text: $33$ m
+  correct: true
+- text: $67$ m
+  correct: false
+explanation: The tangential and radial components are perpendicular, so the radial one is $\sqrt{5^2-3^2}=4.0$ m/s$^2$. Then $v^2=a_rR=200$ m$^2$/s$^2$. The speed grows at a constant rate along the path, so $v^2=2a_ts$ and $s=200/6=33$ m. Using 5.0 or $5.0-3.0$ for the radial part gives 42 m or 17 m; omitting the 2 gives 67 m.
+author: Renee
+source: HRW 10th ed., §10-3, p. 270; §2-4, p. 24; §4-5, p. 76

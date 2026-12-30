@@ -1,0 +1,14 @@
+questionId: physics.calculus.advanced.4
+topic: calculus
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A thin rod lies on the $x$ axis from $x=0$ to $x=L$, with $L=1.60\ \mathrm{m}$. Its mass per unit length is $\lambda(x)=\lambda_0\left[1+(x/L)^2\right]$, where $\lambda_0$ is a positive constant. The rod is cut into two pieces of equal mass. Find the distance between the centres of mass of the two pieces. Solve any equation numerically and give your answer in metres to three significant figures.
+numericAnswer:
+  value: 0.796
+  tolerance: 0.002
+  unit: m
+explanation: The total mass is $\tfrac43\lambda_0L$. With the cut at $x=uL$, equal masses require $u+u^3/3=2/3$, so $u=0.5961$. The left piece has $x_1=\tfrac32L(u^2/2+u^4/4)=0.5021$ m. The whole rod has $x_{com}=9L/16=0.900$ m, which for equal masses is the average of $x_1$ and $x_2$. So $x_2-x_1=2(0.900-0.5021)=0.796$ m.
+author: Renee
+source: HRW 10th ed., §9-1, p. 216; §22-4, p. 641

@@ -1,0 +1,19 @@
+questionId: physics.oscillations.advanced.3
+topic: oscillations
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A uniform disk of radius $R$ swings with small amplitude in its own vertical plane about a horizontal axis perpendicular to the disk, a distance $h$ from its centre with $0<h\le R$. For which $h$ is the period smallest?
+choices:
+- text: $h=R$
+  correct: false
+- text: $h=R/2$
+  correct: false
+- text: $h=R/\sqrt{2}$
+  correct: true
+- text: $h=R/4$
+  correct: false
+explanation: $I=\tfrac12MR^2+Mh^2$ and $T=2\pi\sqrt{I/(Mgh)}=2\pi\sqrt{(R^2/2h+h)/g}$. The derivative of $R^2/(2h)+h$ vanishes at $h^2=R^2/2$, so $h=R/\sqrt2$. A pivot at the rim is not optimal, and as $h\to0$ the period grows without limit.
+author: Renee
+source: HRW 10th ed., §15-4, p. 426; §10-5, p. 273; §10-5, p. 274

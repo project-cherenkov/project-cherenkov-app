@@ -1,0 +1,19 @@
+questionId: physics.fluids.advanced.2
+topic: fluids
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin uniform rod of length $1.00$ m has a density $0.64$ times that of water. Its upper end is on a frictionless horizontal hinge fixed $0.30$ m above a still water surface, and its lower part hangs in the water. What angle does the rod make with the vertical in the stable tilted equilibrium? Neglect surface tension.
+choices:
+- text: $33.6^\circ$
+  correct: false
+- text: $60^\circ$
+  correct: true
+- text: $72.5^\circ$
+  correct: false
+- text: $45^\circ$
+  correct: false
+explanation: 'Let $x$ be the immersed length, $L$ the rod length and $s=0.64$. The water that would fill the immersed segment would be in equilibrium, so the buoyant force acts at the middle of that segment, $L-x/2$ from the hinge. At a tilted equilibrium the torques give $sL\cdot L/2=x(L-x/2)$, so $x=L(1-\sqrt{1-s})=0.40$ m. The dry length $0.60$ m drops through $0.30$ m vertically, so $\cos\theta=0.30/0.60$ and $\theta=60^\circ$. It is stable: the vertical position has a net torque away from the vertical for a small tilt, and beyond $60^\circ$ less of the rod is immersed and gravity pulls it back. $72.5^\circ$ takes the whole rod length to be dry.'
+author: Renee
+source: HRW 10th ed., §14-5, p. 394; §14-5, p. 395; §12-1, p. 330

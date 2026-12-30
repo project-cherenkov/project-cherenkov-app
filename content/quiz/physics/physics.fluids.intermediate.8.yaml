@@ -1,0 +1,19 @@
+questionId: physics.fluids.intermediate.8
+topic: fluids
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A block of ice with a $0.780$ kg piece of steel frozen inside it floats in water in a cylindrical tank of horizontal cross-sectional area $0.0500$ m$^2$. All the ice melts, and the steel sinks to the bottom. Take the densities of water and steel as $1000$ and $7800$ kg/m$^3$, and neglect temperature effects on the water. How does the water level change?
+choices:
+- text: It does not change
+  correct: false
+- text: It falls by $15.6$ mm
+  correct: false
+- text: It rises by $2.0$ mm
+  correct: false
+- text: It falls by $13.6$ mm
+  correct: true
+explanation: 'While floating, the system displaces a mass of water equal to its own: volume $(M+m)/\rho_w$, with $M$ the ice mass. Afterwards the melt water occupies $M/\rho_w$ and the sunken steel only $m/\rho_s$. The change in level is $m(1/\rho_s-1/\rho_w)/A=-13.6$ mm. $15.6$ mm omits the volume of the sunken steel.'
+author: Renee
+source: HRW 10th ed., §14-5, p. 394; §14-5, p. 395

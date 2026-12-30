@@ -1,0 +1,21 @@
+questionId: physics.kinematics.intermediate.3
+topic: kinematics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: A disk starts from rest and turns about its fixed central axis with constant angular acceleration $2.0$ rad/s$^2$. Point P is fixed on the disk 0.50 m from the axis. Select every correct statement about P at $t=3.0$ s.
+choices:
+- text: The radial (centripetal) component of its acceleration is $3.0$ m/s$^2$.
+  correct: false
+- text: The tangential component of its acceleration is $1.0$ m/s$^2$.
+  correct: true
+- text: The magnitude of its total acceleration is $19$ m/s$^2$.
+  correct: false
+- text: The radial (centripetal) component of its acceleration is $18$ m/s$^2$.
+  correct: true
+- text: Its speed is $3.0$ m/s.
+  correct: true
+explanation: $\omega=\alpha t=6.0$ rad/s, so $v=\omega r=3.0$ m/s. The tangential component is $\alpha r=1.0$ m/s$^2$ and the radial component is $\omega^2r=18$ m/s$^2$; 3.0 is $\omega r$, a speed. The two components are perpendicular, so the total is $\sqrt{18^2+1^2}=18.0$ m/s$^2$, not their sum 19.
+author: Renee
+source: HRW 10th ed., §10-2, p. 266; §10-3, p. 269; §10-3, p. 270

@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.basic.2
+topic: rotation-rigid-body
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A wrench can turn about a fixed axis. A force of magnitude $20\ \mathrm{N}$ is applied in the plane perpendicular to the axis, at a point $0.50\ \mathrm{m}$ from the axis. The angle between the position vector from the axis to that point and the force vector is $30^\circ$. What is the magnitude of the torque about the axis?
+choices:
+- text: $8.7\ \mathrm{N\,m}$
+  correct: false
+- text: $5.0\ \mathrm{N\,m}$
+  correct: true
+- text: $10\ \mathrm{N\,m}$
+  correct: false
+- text: $20\ \mathrm{N\,m}$
+  correct: false
+explanation: $\tau = rF\sin\phi = (0.50)(20)\sin 30^\circ = 5.0\ \mathrm{N\,m}$. Only the force component perpendicular to the position vector turns the body. $8.7\ \mathrm{N\,m}$ uses the cosine, and $10\ \mathrm{N\,m}$ ignores the angle.
+author: Renee
+source: HRW 10th ed., §10-6, p. 277

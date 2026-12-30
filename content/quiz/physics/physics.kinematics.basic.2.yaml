@@ -1,0 +1,19 @@
+questionId: physics.kinematics.basic.2
+topic: kinematics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A particle moves along the $x$ axis with $x(t)=2t^3-5t+1$, where $x$ is in metres and $t$ in seconds. What is its velocity at $t=2$ s?
+choices:
+- text: $+3.5$ m/s
+  correct: false
+- text: $+7$ m/s
+  correct: false
+- text: $+24$ m/s
+  correct: false
+- text: $+19$ m/s
+  correct: true
+explanation: 'Velocity is the time derivative of position: $v=dx/dt=6t^2-5$, which is $+19$ m/s at 2 s. The value 3.5 is $x/t$, 7 is the position in metres, and 24 is the acceleration $12t$ in m/s$^2$.'
+author: Renee
+source: HRW 10th ed., §2-2, p. 18

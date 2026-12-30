@@ -1,0 +1,19 @@
+questionId: physics.entropy.intermediate.2
+topic: entropy
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: 0.150 kg of water at 273 K freezes completely to ice at 273 K, giving heat to large surroundings that stay at 263 K. Take the heat of fusion as 333 kJ/kg. What is the total entropy change of the water plus surroundings, to the nearest J/K?
+choices:
+- text: +7 J/K
+  correct: true
+- text: 0 J/K
+  correct: false
+- text: −183 J/K
+  correct: false
+- text: +373 J/K
+  correct: false
+explanation: The water releases $Q = 0.150 \times 333000 = 49\,950$ J. Its entropy change is $-Q/273 = -183.0$ J/K; the surroundings gain $+Q/263 = +189.9$ J/K. The total is $+7$ J/K, positive as required for an irreversible transfer across a finite temperature difference. −183 J/K counts only the water.
+author: Renee
+source: HRW 10th ed., §18-4, p. 526; §20-1, p. 586; §20-1, p. 589

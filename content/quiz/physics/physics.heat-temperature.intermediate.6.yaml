@@ -1,0 +1,14 @@
+questionId: physics.heat-temperature.intermediate.6
+topic: heat-temperature
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: An open flask of fixed volume contains an ideal gas at $27\,^{\circ}\mathrm{C}$. It is slowly heated to $127\,^{\circ}\mathrm{C}$ while remaining open to surroundings at constant pressure. What percentage of the molecules originally in the flask have left it? Use $T = T_C + 273$. Enter the percentage, rounded to one decimal place.
+numericAnswer:
+  value: 25.0
+  tolerance: 0.1
+  unit: '%'
+explanation: Pressure and volume are unchanged, so $pV = NkT$ gives $N \propto 1/T$. The fraction remaining is $300/400 = 0.75$, so 25.0% have left. Using Celsius temperatures would give 78.7%.
+author: Renee
+source: HRW 10th ed., §19-2, p. 551

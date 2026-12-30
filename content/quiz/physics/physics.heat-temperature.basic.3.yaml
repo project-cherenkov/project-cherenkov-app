@@ -1,0 +1,19 @@
+questionId: physics.heat-temperature.basic.3
+topic: heat-temperature
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Which statement correctly describes heat in thermodynamics?
+choices:
+- text: It is the total internal energy that is stored inside a hot object and stays there until the object cools.
+  correct: false
+- text: It is another name for temperature, measured in joules instead of kelvins.
+  correct: false
+- text: It is energy transferred between a system and its environment because of a temperature difference between them.
+  correct: true
+- text: It is energy transferred when a force moves the boundary of a system.
+  correct: false
+explanation: Heat is energy in transit that is driven by a temperature difference. An object does not contain heat; it has internal energy. Temperature is a different quantity, and energy transferred by a force moving a boundary is work.
+author: Renee
+source: HRW 10th ed., §18-4, p. 524

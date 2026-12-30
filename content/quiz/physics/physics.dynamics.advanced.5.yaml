@@ -1,0 +1,14 @@
+questionId: physics.dynamics.advanced.5
+topic: dynamics
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A block is given an initial speed of 5.0 m/s up a long ramp inclined at $35^\circ$ to the horizontal. The coefficients of static and kinetic friction are 0.40 and 0.30. Take $g=9.8$ m/s$^2$. How long after launch does the block return to its starting point? Enter the value in seconds, rounded to two decimal places.
+numericAnswer:
+  value: 1.61
+  tolerance: 0.01
+  unit: s
+explanation: 'Going up, friction acts down the ramp: $a_1=g(\sin35^\circ+0.30\cos35^\circ)=8.03$ m/s$^2$, so $t_1=0.623$ s and the block rises 1.557 m. It does not stay at rest, because $\tan35^\circ>0.40$. Coming down, friction acts up the ramp: $a_2=g(\sin35^\circ-0.30\cos35^\circ)=3.21$ m/s$^2$ and $t_2=0.984$ s. The total is 1.61 s. Using one acceleration both ways gives 1.25 s.'
+author: Renee
+source: HRW 10th ed., §5-3, p. 111; §6-1, p. 127; §2-4, p. 23; §2-4, p. 24

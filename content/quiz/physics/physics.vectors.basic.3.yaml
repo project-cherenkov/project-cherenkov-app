@@ -1,0 +1,19 @@
+questionId: physics.vectors.basic.3
+topic: vectors
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: In a right-handed $xyz$ system, $\vec{a}$ has magnitude 3 and points along $+y$, and $\vec{b}$ has magnitude 4 and points along $+x$. What is $\vec{a}\times\vec{b}$?
+choices:
+- text: A vector of magnitude 12 along $-z$
+  correct: true
+- text: A vector of magnitude 12 along $+z$
+  correct: false
+- text: A vector of magnitude 5 in the $xy$ plane
+  correct: false
+- text: The scalar 0
+  correct: false
+explanation: The magnitude is $ab\sin 90^\circ=12$. By the right-hand rule, sweeping $\vec{a}$ (along $+y$) into $\vec{b}$ (along $+x$) points the thumb along $-z$. The $+z$ answer is $\vec{b}\times\vec{a}$. Magnitude 5 belongs to the vector sum, and zero is the scalar product of these perpendicular vectors.
+author: Renee
+source: HRW 10th ed., §3-3, p. 52

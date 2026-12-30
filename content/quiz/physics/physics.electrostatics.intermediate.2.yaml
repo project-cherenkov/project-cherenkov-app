@@ -1,0 +1,19 @@
+questionId: physics.electrostatics.intermediate.2
+topic: electrostatics
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Two identical, initially neutral metal spheres X and Y sit on insulating stands and touch each other. A negatively charged rod is brought near X, on the side away from Y, without touching it. With the rod held in place, Y is moved far from X by its stand. Only then is the rod taken away. What charges do the spheres now carry?
+choices:
+- text: X has a net positive charge and Y a net negative charge of equal magnitude.
+  correct: true
+- text: X has a net negative charge and Y a net positive charge of equal magnitude.
+  correct: false
+- text: Both spheres are neutral, because the rod touched neither of them.
+  correct: false
+- text: Both spheres have a net positive charge.
+  correct: false
+explanation: While the spheres touch they form one conductor. The rod repels conduction electrons from X into Y, leaving X positive and Y negative. Separating the spheres while the rod is present traps these charges. The pair started neutral and nothing else gained or lost charge, so the two charges are equal in magnitude. No contact with the rod is needed.
+author: Renee
+source: HRW 10th ed., §21-1, p. 612; §21-3, p. 621

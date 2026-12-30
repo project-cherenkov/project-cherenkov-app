@@ -1,0 +1,14 @@
+questionId: physics.energy-momentum.intermediate.6
+topic: energy-momentum
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A spring of spring constant 800 N/m, lying on a level floor, is compressed 0.10 m and used to launch a 0.50 kg block that is not attached to it. The coefficient of kinetic friction between block and floor is 0.20 everywhere, including while the spring pushes. Take $g=9.8$ m/s$^2$ and neglect the spring's mass. How far from its starting position does the block come to rest, given that it leaves the spring? Enter the value in metres, rounded to two decimal places.
+numericAnswer:
+  value: 4.08
+  tolerance: 0.01
+  unit: m
+explanation: The stored energy $\tfrac12kx^2=4.0$ J ends entirely as thermal energy, $\mu_kmgd$, where $d$ is the whole distance slid from the start. Since $\mu_kmg=0.98$ N, $d=4.0/0.98=4.08$ m.
+author: Renee
+source: HRW 10th ed., §8-1, p. 182; §8-4, p. 193

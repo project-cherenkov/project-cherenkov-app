@@ -1,0 +1,19 @@
+questionId: physics.geometrical-optics-photometry.basic.1
+topic: geometrical-optics-photometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A small upright object stands $1.5\ \mathrm{m}$ in front of a flat mirror. Which describes its image?
+choices:
+- text: Real, upright, the same height, 1.5 m behind the mirror
+  correct: false
+- text: Virtual, upright, smaller than the object, 0.75 m behind the mirror
+  correct: false
+- text: Virtual, upright, the same height, 1.5 m behind the mirror
+  correct: true
+- text: Real, inverted, the same height, 1.5 m in front of the mirror
+  correct: false
+explanation: A plane mirror gives a virtual image as far behind the mirror as the object is in front, with the same height and orientation. The reflected rays do not actually pass through the image; only their backward extensions do.
+author: Renee
+source: HRW 10th ed., §34-1, pp. 1011-1013

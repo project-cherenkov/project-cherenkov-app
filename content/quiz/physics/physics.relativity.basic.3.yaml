@@ -1,0 +1,21 @@
+questionId: physics.relativity.basic.3
+topic: relativity
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which of the following statements agree with special relativity for observers in inertial reference frames? Select all that apply.
+choices:
+- text: Light in vacuum emitted by a fast-moving source still travels at $c$ for an observer in the laboratory.
+  correct: true
+- text: The laws of physics are the same in every inertial frame.
+  correct: true
+- text: No inertial frame is preferred over the others.
+  correct: true
+- text: Every inertial observer obtains the same numerical value for every measured physical quantity.
+  correct: false
+- text: A particle with nonzero mass can reach speed $c$ if it is given a large enough but finite kinetic energy.
+  correct: false
+explanation: The first postulate says that the laws of physics are the same in all inertial frames, and the second that light in vacuum has speed $c$ in all of them, whatever the motion of the source. The postulates do not say that measured quantities (times, lengths, velocities) agree between frames. No entity carrying energy or information exceeds $c$, and a particle with mass cannot even reach it, however much energy it receives.
+author: Renee
+source: HRW 10th ed., §37-1, p. 1117; §37-1, p. 1118

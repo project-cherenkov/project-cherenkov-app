@@ -1,0 +1,19 @@
+questionId: physics.rotation-rigid-body.advanced.2
+topic: rotation-rigid-body
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A thin rod lies on $0\le x\le L$ and has linear mass density $\lambda(x)=\lambda_0 x/L$, with $\lambda_0$ a positive constant. Its total mass is $M$. What is its rotational inertia about an axis through its centre of mass and perpendicular to the rod?
+choices:
+- text: $ML^2/2$
+  correct: false
+- text: $ML^2/12$
+  correct: false
+- text: $ML^2/18$
+  correct: true
+- text: $17ML^2/18$
+  correct: false
+explanation: '$M=\int_0^L\lambda\,dx=\lambda_0L/2$. About $x=0$: $I_0=\int_0^L x^2\lambda\,dx=\lambda_0L^3/4=ML^2/2$. The centre of mass is at $x_{\rm com}=\frac1M\int x\lambda\,dx=2L/3$. The parallel-axis theorem gives $I_{\rm com}=I_0-Mx_{\rm com}^2=ML^2/2-4ML^2/9=ML^2/18$. $ML^2/12$ assumes a uniform rod; $ML^2/2$ is $I_0$; $17ML^2/18$ applies the theorem with the wrong sign.'
+author: Renee
+source: HRW 10th ed., §10-5, p. 273; §10-5, p. 274

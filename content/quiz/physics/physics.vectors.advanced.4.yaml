@@ -1,0 +1,14 @@
+questionId: physics.vectors.advanced.4
+topic: vectors
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: A particle moves with position $\vec{r}(t)=(t^2-5)\hat{i}+(2t)\hat{j}+\hat{k}$, with $\vec{r}$ in metres, $t\ge 0$ in seconds and fixed unit vectors. Find its smallest distance from the origin during the motion. Enter the value in metres, rounded to two decimal places.
+numericAnswer:
+  value: 4.12
+  tolerance: 0.01
+  unit: m
+explanation: The squared distance is $\vec{r}\cdot\vec{r}=(t^2-5)^2+4t^2+1$. Its derivative, $2\,\vec{r}\cdot\vec{v}=4t(t^2-3)$, vanishes at $t=0$ and $t=\sqrt{3}$ s. At $t=0$ the distance is $\sqrt{26}$ m (a local maximum); at $t=\sqrt3$ s it is $\sqrt{4+12+1}=\sqrt{17}=4.12$ m, the minimum.
+author: Renee
+source: HRW 10th ed., §3-3, p. 51; §4-2, p. 65

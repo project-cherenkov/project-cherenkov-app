@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.intermediate.1
+topic: em-waves-in-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Unpolarized light travelling in water (refractive index $1.33$) strikes a flat glass surface (refractive index $1.52$). At which angle of incidence, measured from the normal, is the reflected light fully linearly polarized, and in which direction does its electric field oscillate?
+choices:
+- text: $41.2^\circ$, perpendicular to the plane of incidence
+  correct: false
+- text: $48.8^\circ$, parallel to the plane of incidence
+  correct: false
+- text: $48.8^\circ$, perpendicular to the plane of incidence
+  correct: true
+- text: $56.7^\circ$, perpendicular to the plane of incidence
+  correct: false
+explanation: Brewster's angle is $\theta_B = \tan^{-1}(n_2/n_1) = \tan^{-1}(1.52/1.33) = 48.8^\circ$, with $n_1$ the medium the light comes from. The reflected light has its electric field perpendicular to the plane of incidence. $41.2^\circ$ comes from inverting the ratio; $56.7^\circ$ assumes the light comes from air.
+author: Renee
+source: HRW 10th ed., §33-7, pp. 997-998

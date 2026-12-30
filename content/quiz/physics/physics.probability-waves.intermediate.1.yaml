@@ -1,0 +1,19 @@
+questionId: physics.probability-waves.intermediate.1
+topic: probability-waves
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: An electron and a proton each have the same kinetic energy, small enough that both are nonrelativistic. Take the proton mass to be $1836$ times the electron mass. What is the ratio $\lambda_e/\lambda_p$ of their de Broglie wavelengths?
+choices:
+- text: $1.00$
+  correct: false
+- text: $1836$
+  correct: false
+- text: $0.0233$
+  correct: false
+- text: $42.8$
+  correct: true
+explanation: For a nonrelativistic particle $p = \sqrt{2mK}$, so $\lambda = h/\sqrt{2mK}$. At equal $K$, $\lambda_e/\lambda_p = \sqrt{m_p/m_e} = \sqrt{1836} \approx 42.8$. A ratio of $1$ assumes equal momentum, $1836$ assumes equal speed, and $1/42.8$ inverts the dependence.
+author: Renee
+source: HRW 10th ed., §38-5, p. 1167; §38-6, p. 1171

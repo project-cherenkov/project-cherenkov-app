@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.basic.2
+topic: geometry-stereometry
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: The radius of a sphere is multiplied by $3$. By what factors are its surface area and its volume multiplied?
+choices:
+- text: Area by $9$, volume by $27$
+  correct: true
+- text: Area by $3$, volume by $9$
+  correct: false
+- text: Area by $6$, volume by $9$
+  correct: false
+- text: Area by $27$, volume by $9$
+  correct: false
+explanation: Surface area $4\pi r^2$ scales as $r^2$, giving $3^2=9$. Volume $\tfrac43\pi r^3$ scales as $r^3$, giving $3^3=27$. The other choices use the wrong powers or swap them.
+author: Renee
+source: HRW 10th ed., §17-4, p. 489; §23-6, p. 676

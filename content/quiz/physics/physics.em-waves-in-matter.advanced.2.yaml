@@ -1,0 +1,19 @@
+questionId: physics.em-waves-in-matter.advanced.2
+topic: em-waves-in-matter
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A beam is a mixture of unpolarized light and linearly polarized light whose polarization direction is unknown. It passes at normal incidence through an ideal polarizing sheet. With the sheet's polarizing direction at $0^\circ$, $45^\circ$ and $90^\circ$ from a reference line (all measured in the same sense), the transmitted intensities are $11.0$, $12.0$ and $5.0$ units. What fraction of the incident beam's intensity is linearly polarized?
+choices:
+- text: '0.375'
+  correct: false
+- text: '0.500'
+  correct: false
+- text: '0.750'
+  correct: false
+- text: '0.625'
+  correct: true
+explanation: Let $I_u$ and $I_p$ be the unpolarized and polarized intensities and $\phi$ the polarization angle. Then $I(\alpha) = I_u/2 + I_p\cos^2(\alpha-\phi)$. From this, $I(0^\circ)+I(90^\circ) = I_u+I_p = 16.0$, $I(0^\circ)-I(90^\circ) = I_p\cos 2\phi = 6.0$, and $2I(45^\circ) - [I(0^\circ)+I(90^\circ)] = I_p\sin 2\phi = 8.0$. So $I_p = \sqrt{6.0^2+8.0^2} = 10.0$ and the fraction is $10.0/16.0 = 0.625$. The value 0.375 assumes the reference line is the polarization direction.
+author: Renee
+source: HRW 10th ed., §33-4, pp. 986-988

@@ -1,0 +1,19 @@
+questionId: physics.relativity.advanced.2
+topic: relativity
+difficulty: advanced
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: In inertial frame $S$, event B occurs $4.00\,\mu\text{s}$ after event A and $600\,\text{m}$ from it in the $+x$ direction. Frame $S'$ moves at constant velocity along the $x$ axis relative to $S$. In $S'$, event B is $600\,\text{m}$ from event A in the $-x$ direction. An observer at rest in $S'$ is at the place of event A when A occurs. A light signal is emitted from event B. How long after event A, as measured in $S$, does the signal reach this observer? Take $c=3.00\times10^8\,\text{m/s}$.
+choices:
+- text: $4.00\,\mu\text{s}$
+  correct: false
+- text: $6.00\,\mu\text{s}$
+  correct: false
+- text: $10.0\,\mu\text{s}$
+  correct: true
+- text: $16.7\,\mu\text{s}$
+  correct: false
+explanation: 'With $\beta=v/c$, the condition $\gamma(\Delta x-v\Delta t)=-\Delta x$ gives $\gamma(2\beta-1)=1$, so $\beta=0.800$. In $S$ the observer is at $x=vt$, ahead of B at $t=4.00\,\mu\text{s}$, so the signal travelling toward $+x$ must catch up: $600\,\text{m}+c(t-4.00\,\mu\text{s})=0.800ct$, giving $t=10.0\,\mu\text{s}$. $4.00\,\mu\text{s}$ uses $v=0.500c$, which puts the two events at the same place in $S''$; $6.00\,\mu\text{s}$ is the reading of the observer''s own clock; $16.7\,\mu\text{s}$ applies $\gamma=5/3$ to a time already measured in $S$.'
+author: Renee
+source: HRW 10th ed., §37-1, p. 1122; §37-3, p. 1130; §37-3, p. 1131

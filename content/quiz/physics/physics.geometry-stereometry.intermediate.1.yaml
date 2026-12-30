@@ -1,0 +1,19 @@
+questionId: physics.geometry-stereometry.intermediate.1
+topic: geometry-stereometry
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: A walker goes $4.0$ km due east, then $2.0$ km in a direction $60^\circ$ north of east, on flat ground. What are the magnitude and direction of the total displacement?
+choices:
+- text: $6.0$ km at $30^\circ$ north of east
+  correct: false
+- text: $4.5$ km at $27^\circ$ north of east
+  correct: false
+- text: $5.3$ km at $71^\circ$ north of east
+  correct: false
+- text: $5.3$ km at $19^\circ$ north of east
+  correct: true
+explanation: 'East component: $4.0+2.0\cos60^\circ=5.0$ km. North component: $2.0\sin60^\circ=1.73$ km. Magnitude $\sqrt{5.0^2+1.73^2}=5.3$ km, at $\tan^{-1}(1.73/5.0)=19^\circ$. Adding lengths gives $6.0$ km; treating the legs as perpendicular gives $4.5$ km; $71^\circ$ is the angle measured from north.'
+author: Renee
+source: HRW 10th ed., §3-2, p. 47

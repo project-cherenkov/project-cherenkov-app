@@ -1,0 +1,14 @@
+questionId: physics.structure-of-matter.intermediate.5
+topic: structure-of-matter
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: numeric_response
+prompt: Light of wavelength $250\,\text{nm}$ falls on a metal. The stopping potential for the emitted electrons is $1.20\,\text{V}$. What is the longest wavelength of light that can eject electrons from this metal by single-photon absorption? Take $hc = 1240\,\text{eV nm}$. Enter the value in nanometres to the nearest whole number.
+numericAnswer:
+  value: 330
+  tolerance: 1
+  unit: nm
+explanation: The photon energy is $1240/250 = 4.96\,\text{eV}$ and $K_{max} = 1.20\,\text{eV}$, so $\Phi = 3.76\,\text{eV}$. The cutoff wavelength is $hc/\Phi = 1240/3.76 = 330\,\text{nm}$.
+author: Renee
+source: HRW 10th ed., §38-2, p. 1156; §38-2, p. 1157

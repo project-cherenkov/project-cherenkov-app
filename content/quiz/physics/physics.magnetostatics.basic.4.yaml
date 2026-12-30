@@ -1,0 +1,21 @@
+questionId: physics.magnetostatics.basic.4
+topic: magnetostatics
+difficulty: basic
+status: reviewed
+archived: false
+questionType: multiple_select
+prompt: Which statements about magnets and magnetic materials are correct? Select all that apply.
+choices:
+- text: In a nonuniform external field, a diamagnetic sample is pushed away from the region of stronger field.
+  correct: true
+- text: Cutting a bar magnet in half separates an isolated north pole from an isolated south pole.
+  correct: false
+- text: A paramagnetic sample in a nonuniform field is attracted toward the region of stronger field.
+  correct: true
+- text: The magnetic dipole moment that an external field produces in a diamagnetic material points in the same direction as that field.
+  correct: false
+- text: Above its Curie temperature, a ferromagnetic material loses its ferromagnetism and behaves paramagnetically.
+  correct: true
+explanation: 'A diamagnet develops a dipole moment opposite to the applied field, so in a nonuniform field it is repelled from the stronger-field region. A paramagnet’s permanent atomic moments tend to align with the field, so it is attracted there. Cutting a magnet gives two smaller magnets, each with both a north and a south pole: isolated magnetic poles have not been found. Above the Curie temperature, thermal agitation destroys the alignment produced by exchange coupling, leaving paramagnetic behaviour.'
+author: Renee
+source: HRW 10th ed., §32-1, p. 942; §32-6, p. 958; §32-7, p. 959; §32-8, p. 962

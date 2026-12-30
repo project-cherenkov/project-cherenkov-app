@@ -1,0 +1,21 @@
+questionId: physics.gravitation.intermediate.4
+topic: gravitation
+difficulty: intermediate
+status: reviewed
+archived: false
+questionType: true_false_set
+prompt: Satellites A and B have equal masses and move in circular orbits of radii $r$ and $2r$, respectively, about the same much more massive planet. Take gravitational potential energy as zero at infinity. Judge each statement.
+statements:
+- text: Doubling A's mass, while keeping it much smaller than the planet's, would double A's period.
+  isTrue: false
+- text: B has a greater total mechanical energy than A.
+  isTrue: true
+- text: B's kinetic energy is half of A's kinetic energy.
+  isTrue: true
+- text: B's period is twice A's period.
+  isTrue: false
+- text: A's speed is $\sqrt2$ times B's speed.
+  isTrue: true
+explanation: '$v=\sqrt{GM/r}$, $K=GMm/(2r)$, $E=-GMm/(2r)$, $T\propto r^{3/2}$. (1) False: the satellite''s mass cancels from the period when it is much smaller than the planet''s. (2) True: B''s energy is less negative. (3) True: $K\propto1/r$. (4) False: $T_B/T_A=2^{3/2}$, not $2$. (5) True: $v_A/v_B=\sqrt2$.'
+author: Renee
+source: HRW 10th ed., §13-6, p. 368; §13-7, p. 372

@@ -1,0 +1,19 @@
+questionId: physics.entropy.basic.3
+topic: entropy
+difficulty: basic
+status: reviewed
+archived: false
+questionType: single_choice
+prompt: Which procedure carries out an expansion of a gas reversibly?
+choices:
+- text: Opening a valve so that the gas rushes through a narrow opening into an evacuated, insulated chamber and is then left to settle
+  correct: false
+- text: Suddenly removing all the weights from a loaded piston
+  correct: false
+- text: With the gas in contact with a thermal reservoir, removing small weights from the piston one at a time, very slowly
+  correct: true
+- text: Letting the gas leak very slowly through a pinhole into an evacuated, insulated chamber
+  correct: false
+explanation: 'A reversible process passes through equilibrium states and can be reversed by small changes in the environment. Removing small weights one at a time does this. Opening a valve or removing all the weights at once is sudden. A slow leak through a pinhole is still irreversible: no small change in the environment sends the gas back, so slowness alone is not enough.'
+author: Renee
+source: HRW 10th ed., §20-1, p. 585; §20-1, p. 586
